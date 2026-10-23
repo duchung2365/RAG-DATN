@@ -272,6 +272,10 @@ class ApplicationTests(unittest.TestCase):
                 self.assertEqual(response.read(), Path(version["immutable_path"]).read_bytes())
             with self.assertRaises(urllib.error.HTTPError):
                 urllib.request.urlopen(base + "/../app.sqlite3")
+            Path(version["immutable_path"]).write_bytes(b"tampered")
+            with self.assertRaises(urllib.error.HTTPError) as error:
+                urllib.request.urlopen(f"{base}/{version['checksum']}.pdf")
+            self.assertEqual(error.exception.code, 409)
         finally:
             server.shutdown()
             server.server_close()

@@ -1,6 +1,7 @@
 """Local Streamlit application; business logic lives in the shared modules."""
 
 import json
+import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import re
@@ -30,16 +31,18 @@ def source_server(directory):
             if not path.is_file() or path.is_symlink():
                 self.send_error(404)
                 return
+            payload = path.read_bytes()
+            if hashlib.sha256(payload).hexdigest() != name[:-4]:
+                self.send_error(409, "Source checksum mismatch")
+                return
             self.send_response(200)
             self.send_header("Content-Type", "application/pdf")
-            self.send_header("Content-Length", str(path.stat().st_size))
+            self.send_header("Content-Length", str(len(payload)))
             self.send_header("Content-Disposition", "inline")
             self.send_header("Cache-Control", "private, no-cache")
             self.end_headers()
             try:
-                with path.open("rb") as stream:
-                    while block := stream.read(65536):
-                        self.wfile.write(block)
+                self.wfile.write(payload)
             except (BrokenPipeError, ConnectionResetError):
                 pass
 
