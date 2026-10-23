@@ -1,0 +1,559 @@
+﻿# BÁO CÁO TIẾN ĐỘ VÀ HƯỚNG DẪN SỬ DỤNG
+
+Ngày cập nhật: **23/10/2026 — triển khai ứng dụng theo kế hoạch**.
+
+## Hiện trạng đang chạy
+
+Ứng dụng Streamlit cục bộ đã có tra cứu theo môn, quản lý/duyệt PDF và phản hồi. CLI, giao diện và công cụ đánh giá dùng chung hàm xử lý. **BM25 đã chạy trên dữ liệu thật; embedding của snapshot mới và hỏi đáp DeepSeek còn cần API key và kiểm chứng dịch vụ thật. Chưa nghiệm thu toàn bộ đồ án.**
+
+| Hạng mục | Kết quả thực tế |
+|---|---|
+| SQLite schema v3 | 19 môn từ nguồn thật; xuất tại `data/manifests/subjects.csv` |
+| Nạp PDF | Đã xử lý 192 PDF/7.536 trang, 192 artifact, tổng 7.877 chunk |
+| Snapshot BM25 hoạt động | **143 PDF, 5.843 chunk, 16 môn**; ID `061c04fc515e4af394dea21231f318bc` |
+| Chờ kiểm tra | 49 PDF; chưa đưa vào tra cứu |
+| Duyệt corpus phát triển | Checksum nguồn/offset đúng, có chunk, <=15% trang dưới 40 ký tự chữ/số; chưa xác minh đầy đủ hình/công thức |
+| Cập nhật và snapshot | PDF theo checksum tại `runtime/sources/`, artifact tại `runtime/artifacts/`, snapshot tại `runtime/snapshots/`; duyệt gắn đúng artifact, đổi con trỏ DB bằng CAS; nguồn cũ vẫn dùng khi bản mới lỗi |
+| Truy xuất | BM25; code dense/FAISS/hybrid RRF trên cùng snapshot đã kiểm thử vector giả; lọc subject_ids trước top-k; snapshot mới **chưa có embedding** |
+| Hỏi đáp | LangChain PromptTemplate + DeepSeek adapter; ngân sách context; mã citation do backend cấp; log câu hỏi, snapshot, cấu hình, nguồn, độ trễ và usage |
+| Citation | UI mở PDF theo checksum tại đúng trang qua loopback, có tải nguồn; kiểm tra mã citation chưa chứng minh mọi phát biểu đúng nguồn |
+| Phản hồi | Chờ duyệt, quyết định có lý do, sửa lỗi cần bằng chứng; không tự thay corpus/model |
+| Kiểm chứng | **38/38 test**, Ruff check/format và lock qua kiểm tra; UI chạy trên dữ liệu thật không lỗi, HTTP health 200; SQLite integrity `ok` |
+| Sao lưu | SQLite trước nâng schema; ZIP trạng thái 965 tệp tham chiếu, đã kiểm tra từng hash; khôi phục vào runtime mới được kiểm thử |
+| Phiên bản | Repository Git cục bộ ở gốc workspace; bỏ qua nguồn riêng, runtime, môi trường, key, cache và đầu ra sinh tự động |
+
+143 tài liệu được công bố bằng gate tự động có giới hạn nêu trên, không phải xác nhận đã đọc hiểu từng trang. KTLT/IOT hiện chưa có nguồn hoạt động do chất lượng lớp chữ; Lập trình mạng chỉ có PowerPoint/Word, pipeline chưa nạp trực tiếp. Các môn đang hoạt động vẫn có thể thiếu chương hoặc phần hình/công thức. **Đã xác nhận lại SHA-256 của cả 237 tệp gốc không đổi.** ZIP/RAR không nạp lặp. Hai artifact thử cũ ở `data/processed/` và index dense Toán Rời Rạc cũ giữ độc lập để đối chiếu.
+
+### Chạy ứng dụng và kiểm tra code
+
+Mở PowerShell tại workspace; môi trường đã tạo, không cần cài lại:
+
+```powershell
+cd 'C:\Users\ADMIN\Desktop\KH DATN\code'
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --browser.gatherUsageStats false
+```
+
+Mở http://127.0.0.1:8501 (hoặc cổng terminal hiển thị). Chỉ dùng cục bộ; UI duyệt chưa có xác thực nhiều người. Mặc định chỉ tìm BM25, không gọi API. Khi sinh trả lời, kết quả phân biệt `retrieved`, `answered`, `no_evidence`, `insufficient_evidence` và `service_error`; không chuyển lỗi API thành câu trả lời thành công.
+
+Máy khác cần Python >=3.12 và uv, chạy `uv sync --locked` tại `code/`. `pyproject.toml` + `uv.lock` là cấu hình chuẩn; `requirements.txt` giữ đường cài tương thích. Dùng `.venv` cho ứng dụng mới, thay cho lệnh runtime Python + `.deps` ở phần lịch sử.
+
+```powershell
+# Tra cứu cùng luồng với UI, không gọi LLM:
+.\.venv\Scripts\python.exe -B -X utf8 rag.py 'database management system' --subject-id it3090
+
+# Chỉ chạy khi đã đặt DEEPSEEK_API_KEY trong cùng PowerShell; gửi context và có phí API:
+.\.venv\Scripts\python.exe -B -X utf8 rag.py 'What is a DBMS?' --subject-id it3090 --generate
+
+.\.venv\Scripts\python.exe -B -m pytest -q
+.\.venv\Scripts\ruff.exe check .
+.\.venv\Scripts\ruff.exe format --check .
+uv lock --locked
+
+# Nạp tiếp theo cấu hình đã kiểm tra, tái sử dụng artifact cùng bố cục:
+.\.venv\Scripts\python.exe -B -X utf8 ingestion.py --db ../runtime/app.sqlite3 --import-plan ../data/manifests/ingestion_plan.json --review-native --publish
+```
+
+Không cần chạy lại ingestion để xem trạng thái. `--review-native` là lựa chọn duyệt tự động cho phát triển, không thay rà soát nội dung. Muốn tạo embedding cho snapshot mới, đặt `OPENAI_API_KEY` và dùng lựa chọn tạo embedding khi công bố trong UI hoặc `retrieval.publish_corpus(..., with_dense=True)`; thao tác gửi nội dung tới OpenAI và có phí. Không ghép index dense cũ vào snapshot khác. Thiếu key hoặc lỗi API không tự chuyển phương pháp truy xuất hay công bố snapshot dở dang.
+
+Key đọc từ môi trường, không tự đọc `.env`; `.env.example` chỉ liệt kê tên biến. Không gửi key vào chat/code/log. Model mặc định `deepseek-flash` cấu hình qua `DEEPSEEK_MODEL`, đã đối chiếu [tài liệu DeepSeek ngày 23/10/2026](https://api-docs.deepseek.com/); chưa gọi API thật trong phiên này.
+
+### Đánh giá đã chạy
+
+`data/benchmark/questions.json`: 26 câu, gồm 22 debug (20 có nhãn/2 thiếu dữ kiện), 4 dev OOP, **0 test độc lập**. Q/P cùng họ diễn đạt lại giữ chung debug. Nhãn gắn checksum PDF, trang/vùng và các bằng chứng thay thế đã biết; chưa bảo đảm liệt kê hết mọi đoạn tương đương trong toàn kho. Bốn câu dev cũng do người phát triển soạn, chưa dùng để tinh chỉnh; không phải đánh giá độc lập.
+
+| BM25 trên cùng snapshot | Câu có nhãn | Recall@5 | MRR@10 |
+|---|---:|---:|---:|
+| Debug, lọc môn | 20 | 0,80 | 0,6925 |
+| Debug, lọc môn + gộp trùng | 20 | 0,80 | 0,6925 |
+| Debug, toàn kho | 20 | 0,70 | 0,5560 |
+| Dev OOP, lọc môn | 4 | 1,00 | 0,8750 |
+
+Recall@5 đếm tỷ lệ nhóm bằng chứng bắt buộc tìm được trong năm kết quả; một nhóm có thể có bằng chứng thay thế. MRR@10 dùng hạng bằng chứng phù hợp đầu tiên. Hai câu thiếu dữ kiện không nằm trong mẫu số retrieval; chưa chấm hành vi từ chối thật của LLM. Đây là số đo trên nhãn debug/dev, không phải độ chính xác RAG hoặc chất lượng của 19 môn.
+
+Kết quả từng câu, checksum dataset/corpus và cấu hình ở `experiments/20261023_bm25_*.json`. Có một phản hồi **mô phỏng phát triển**, được ghi rõ và duyệt trong DB, xác nhận Q01 có đoạn trùng trong top-5 để thử gộp trùng. Ứng viên không tăng chỉ số nên không bật mặc định; không mô tả đây là cải tiến từ phản hồi người dùng thật.
+
+### Sao lưu và khôi phục
+
+`runtime/backups/registered_state_20261023.zip` có DB, nguồn bất biến, artifact và snapshot được tham chiếu, kể cả tài liệu chờ kiểm tra: 965 tệp + manifest checksum, đã kiểm tra đủ hash. Không chứa key hoặc thư viện. Bản SQLite trước nâng schema nằm cạnh đó. Không đọc/quét backup mặc định.
+
+```powershell
+# Tên mới; không ghi đè:
+.\.venv\Scripts\python.exe storage.py backup --output ../runtime/backups/ten_ban_moi.zip
+# Chỉ khôi phục vào thư mục chưa tồn tại:
+.\.venv\Scripts\python.exe storage.py restore --archive ../runtime/backups/registered_state_20261023.zip --destination ../runtime_restored
+```
+
+Khôi phục kiểm tra hash/SQLite, đổi đường dẫn nguồn/artifact và cập nhật checksum chunks/metadata dense. Đặt `RAG_DATABASE` trỏ DB khôi phục để chạy. ZIP này sao lưu runtime được quản lý, không thay bản sao riêng của học liệu Word/PowerPoint gốc hay toàn workspace.
+
+Rút tài liệu trong UI tạo snapshot mới không chứa nguồn đó; lượt hỏi đang chạy giữ snapshot cũ. Nguồn lịch sử vẫn được giữ cho citation; chưa có chính sách dọn vật lý theo thời hạn. Nếu công bố lỗi sau khi ghi thư mục cuối, thư mục đó không có con trỏ DB hoạt động, giữ để chẩn đoán; không tự coi là snapshot hợp lệ hoặc tự xóa.
+
+### Phần còn phải hoàn tất trước nghiệm thu
+
+1. Đặt key trong môi trường khởi chạy, tạo embedding phù hợp và đo dense/hybrid thật; kiểm chứng DeepSeek, token/độ trễ và lỗi dịch vụ thật.
+2. Rà soát 49 PDF chờ kiểm tra; OCR/nguồn có chữ, xử lý Office khi mở rộng và kiểm tra hình/công thức theo tài liệu.
+3. Nhãn benchmark cho nhiều môn, bộ test độc lập và rubric chấm câu trả lời/citation/thiếu căn cứ. Không dùng test để chọn cấu hình.
+4. Xác nhận quyền sử dụng nguồn, yêu cầu giảng viên, chính sách giữ/xóa lịch sử và kiểm chứng demo; chưa mở UI cho nhiều người.
+
+## Ghi chép trước lần triển khai ứng dụng
+
+Các mục **1–18 bên dưới là lịch sử**: DB trống, thiếu UI/LLM hoặc chỉ có hai artifact mô tả thời điểm cũ. Dùng phần **Hiện trạng đang chạy** ở trên cho trạng thái mới nhất; kết quả lịch sử giữ ngày chạy gốc để đối chiếu.
+
+**Kiểm kê ngày 23/10/2026:** `datamonhoc/` hiện có 237 tệp trong 19 thư mục môn, khoảng 592,33 MiB; đây là số tệp nguồn, chưa phải số tài liệu đã nạp hoặc kiểm tra chất lượng. Hai bộ artifact đang giữ vẫn là Toán Rời Rạc (417 chunk) và Điện tử giới thiệu (18 chunk). Giữ code, test, dependency, kế hoạch, nguồn học liệu, artifact, DB, chỉ mục, tài liệu cá nhân và ZIP lịch sử. Thư mục chỉ mục FAISS bị từ chối quyền đọc trong phiên kiểm kê này nên chưa xác minh lại bên trong.
+
+Đã dọn 10 tệp phụ tạo phiếu tại `outputs/20261022_pgnv/`: 5 ảnh kiểm tra (gồm 2 cặp trùng), 3 script dùng một lần, `changes.json` và log `.inspect.ndjson`. Giữ `Phieu_giao_nhiem_vu_DATN_da_dien.xlsx`; đã kiểm tra CRC của gói XLSX, đối chiếu đủ 14 ô đã điền với dữ liệu tạo phiếu và xác nhận SHA-256 không đổi sau khi dọn. Không sửa code hoặc chạy lại ingestion/API. Cây thư mục ở mục 1 mô tả nền tảng cũ; kho nguồn hiện đã mở rộng như số liệu kiểm kê này.
+
+Đây là bản tổng kết hiện trạng duy nhất. Kế hoạch chức năng đầy đủ: ../PLAN/PROJECT_PLAN.md. Báo cáo phân biệt phần đã triển khai, phần đã chạy trên tài liệu thật và phần mới kiểm thử bằng dữ liệu tạm.
+
+**Mục tiêu:** xây dựng hệ thống hỏi đáp học liệu các môn đã học, có nguồn kiểm chứng và cơ chế cập nhật/cải tiến từ phản hồi. Giai đoạn hiện tại tập trung vào nền tảng đọc tài liệu, quản lý metadata và tìm kiếm; chưa có chatbot RAG hoàn chỉnh.
+
+**Công việc đã thực hiện:** khảo sát PDF thực tế; trích xuất bằng PyMuPDF theo hai bố cục chọn thủ công; làm sạch và chia đoạn giữ vị trí nguồn; xây BM25; xây metadata SQLite và nối luồng nạp; kiểm thử; tổ chức lại code và dọn bản thử dư thừa.
+
+**Kết quả trên tài liệu thật:** 12 PDF, tổng 125 trang, tạo 435 đoạn từ hai bộ tài liệu. Đây là dữ liệu phát triển, chưa phải corpus được duyệt hoặc dữ liệu đã nhập SQLite. Các ví dụ truy vấn tìm được trang nguồn phù hợp; chưa có benchmark để kết luận độ chính xác.
+
+**Kiểm chứng hiện tại:** 19/19 kiểm thử thành công ngày 19/10/2026. Luồng SQLite–ingestion dùng PDF và database tạm; FAISS dùng vector giả, chưa gọi embedding API. Database chính chưa nhập môn/tài liệu. Thống kê corpus giữ từ các lần xử lý trước.
+
+**Giới hạn hiện tại:** đã tạo OpenAI embedding/FAISS thật cho 417 chunk Toán Rời Rạc và thử một câu P05 thành công (mục 17); chưa so đủ 16 câu hoặc đánh giá độc lập. Chưa có hybrid, LLM, giao diện hoặc vòng cải tiến phản hồi. Chưa có nhận dạng bố cục tự động/OCR; hình, công thức và giả mã còn hạn chế.
+
+## 1. Cây thư mục cần dùng
+
+```text
+KH DATN/
+├── code/
+│   ├── ingestion.py               # Đọc PDF, xử lý và chia đoạn; tùy chọn nối DB
+│   ├── retrieval.py               # BM25; kiểm kê token, tạo/tìm FAISS tùy chọn
+│   ├── storage.py                 # SQLite: môn/tài liệu/version/trạng thái
+│   ├── tests/
+│   │   ├── test_pipeline.py       # Kiểm tra đọc PDF, chunk, BM25 và tích hợp DB
+│   │   └── test_storage.py        # Kiểm tra SQLite, file trùng và phiên bản
+│   ├── requirements.txt           # PyMuPDF, OpenAI SDK, FAISS, NumPy, tiktoken
+│   ├── README.md                  # Bản tổng kết này
+│   ├── AGENTS.md                  # Hướng dẫn ngắn cho trợ lý
+│   ├── .gitignore
+│   └── .deps/                     # Thư viện cài sẵn, không phải code tự viết
+├── datamonhoc/Toán Rời Rạc/        # 11 PDF gốc
+├── data/processed/
+│   ├── toan_roi_rac/              # Kết quả PyMuPDF: 11 PDF, 107 trang
+│   └── dien_tu_gioi_thieu/         # Kết quả PDF thử: 1 PDF, 18 trang
+├── runtime/
+│   ├── app.sqlite3                # DB hiện trống, chưa nhập corpus thật
+│   └── .gitignore
+├── PLAN/PROJECT_PLAN.md           # Một kế hoạch chính
+├── learning/                      # Tài liệu cá nhân giữ nguyên
+├── backups/before_cleanup_20261016.zip # Lịch sử trước dọn, không dùng khi chạy
+└── AGENTS.md                      # Quy tắc phạm vi workspace
+```
+
+Không cần mở .deps/ hoặc backups/ khi làm việc thông thường. Thư viện trong .deps có nhiều file do nhà cung cấp đóng gói; không phải module dự án được sinh thêm.
+
+## 2. Đã làm được gì
+
+- Đọc PDF có chữ bằng PyMuPDF; chọn page-text (nguyên trang) hoặc slides-2x2 (bốn vùng), không tự đoán bố cục.
+- Với slide: thử khôi phục khoảng trắng, sắp dòng và loại footer theo vị trí; giữ văn bản gốc và log thay đổi.
+- Chia đoạn tối đa 180 từ tách bởi khoảng trắng, overlap 30; không vượt trang/vùng. Đây là tham số khởi đầu, chưa tối ưu trên benchmark.
+- Mỗi chunk giữ tài liệu, checksum, trang PDF, vùng và offset trong văn bản đã xử lý.
+- BM25 nhận câu hỏi và artifact được chỉ định, trả đoạn xếp hạng với file/trang/URI mở nguồn; lọc tên môn trước top-k.
+- SQLite có subject_id/document_id/version_id ổn định, danh mục môn, liên kết một tài liệu nhiều môn, checksum chống trùng và trạng thái xử lý.
+- Ingestion có thể nối SQLite: đăng ký → processing → xử lý vùng tạm → ghi artifact → needs_review. Lỗi thông thường là failed, giữ bản cũ.
+- 19 kiểm thử bao phủ PDF văn bản/slide/ảnh/mật khẩu, offset, BM25, SQLite, dedup, lỗi bản thay thế và FAISS dùng vector giả. Test không còn phụ thuộc code/data cũ đã bỏ.
+- Có CLI đếm token không gọi embedding API, tạo FAISS từ OpenAI embedding, tìm dense có lọc môn và kiểm tra checksum chunks/chỉ mục. Chưa chạy embedding thật; chi tiết mục 16.
+
+## 3. Đầu vào thực tế
+
+| Dữ liệu | Vị trí | Quy mô | Chế độ |
+|---|---|---|---|
+| Toán Rời Rạc | ../datamonhoc/Toán Rời Rạc/ | 11 PDF, 107 trang | slides-2x2 |
+| Giới thiệu Điện tử cho CNTT | C:/Users/ADMIN/Downloads/chuong_0_-_gioi_thieu_1.2m.pdf | 1 PDF, 18 trang, một slide/trang | page-text |
+
+File Điện tử vẫn ở Downloads, chưa sao chép vào corpus chính. Đường dẫn nguồn được giữ trong output; di chuyển/xóa file có thể làm liên kết mở nguồn không còn đúng. Không đọc hay sao chép các file Downloads khác.
+
+## 4. Đầu ra đang giữ và ý nghĩa từng file
+
+Mỗi thư mục môn ở data/processed/ có bốn file:
+
+| File | Chứa gì | Ai dùng |
+|---|---|---|
+| manifest.jsonl | Danh sách tài liệu, checksum, môn, số trang, nguồn/quyền chưa xác nhận | Kiểm kê |
+| regions.jsonl | Chữ gốc và sau xử lý theo trang/vùng, vị trí và cảnh báo | ingestion và kiểm tra dữ liệu |
+| chunks.jsonl | Các đoạn nhỏ cùng metadata/offset | retrieval.py |
+| summary.json | Thống kê và cấu hình xử lý | Người phát triển |
+
+JSONL là mỗi dòng một bản ghi JSON; không cần đọc cả file lớn để xem tổng quan, xem summary.json trước.
+
+| Bộ đầu ra | Trang | Ô bố cục | Chunk |
+|---|---:|---:|---:|
+| toan_roi_rac | 107 | 428 | 417 |
+| dien_tu_gioi_thieu | 18 | 18 | 18 |
+
+428 ô không có nghĩa 428 slide xác minh; gồm ô trống/ít chữ. Khi dọn, chunks Toán Rời Rạc được dựng từ regions đã có, không trích xuất lại PDF. Đã kiểm tra tất cả chunk khớp offset nguồn và file nguồn còn tồn tại. Truy vấn Dijkstra đưa chương 9/trang PDF 7 lên đầu; truy vấn ưu điểm hệ thống số đưa trang 10 của PDF Điện tử lên đầu. Đây là kiểm tra chức năng, không phải kết quả đánh giá độ chính xác.
+
+Hai bộ đầu ra hiện tại là kết quả thử KHÔNG đăng ký trong SQLite, không có version_id/subject_ids từ DB. Database thật đọc kiểm tra thấy schema v1, 0 môn, 0 tài liệu, 0 version. Storage mới hỗ trợ schema v2 và sẽ nâng khi mở bằng Storage; không xóa DB này.
+
+## 5. Từng file code nhận gì, trả gì
+
+| Code | Đầu vào | Đầu ra |
+|---|---|---|
+| ingestion.py | File/thư mục PDF, bố cục, thư mục output mới; tùy chọn DB và subject_id đã có | Bốn file artifact ở trên; có DB thì thêm bản ghi/status/artifact pointer |
+| retrieval.py | Câu hỏi, chunks.jsonl, top-k/tên môn; tùy chọn --plan-index, --build-index hoặc --index | Kiểm kê token, chỉ mục FAISS hoặc danh sách đoạn + điểm BM25/cosine + file/trang/URI |
+| storage.py | Lệnh init/add-subject/list-subjects hoặc API đăng ký tài liệu/cập nhật trạng thái | SQLite; lệnh CLI in JSON |
+| tests/test_pipeline.py | PDF/DB tạm do test tự tạo | Kết quả pass/fail, không nhập dữ liệu thật |
+| tests/test_storage.py | DB và file tạm | Kết quả pass/fail |
+
+## 6. Chạy phần đã có
+
+Mở PowerShell ở KH DATN. Máy này chưa có lệnh python trong PATH; dùng runtime đã kiểm tra:
+
+```powershell
+$ragPython = 'C:\Users\ADMIN\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
+
+# Tìm kiếm ngay, không trích xuất lại:
+& $ragPython -B -X utf8 code/retrieval.py 'Dijkstra' --chunks data/processed/toan_roi_rac/chunks.jsonl -k 3
+& $ragPython -B -X utf8 code/retrieval.py 'Ưu điểm của hệ thống số' --chunks data/processed/dien_tu_gioi_thieu/chunks.jsonl -k 3
+
+# Kiểm thử:
+& $ragPython -B -X utf8 -m unittest discover -s code/tests -v
+```
+
+Để nạp mới độc lập, ví dụ (chỉ chạy khi muốn tạo output mới):
+
+```powershell
+& $ragPython -B -X utf8 code/ingestion.py --source 'datamonhoc/Toán Rời Rạc' --layout slides-2x2 --output data/processed/new_run
+```
+
+Để nạp có SQLite, trước hết thêm môn đã xác nhận rồi chỉ định ID đó:
+
+```powershell
+& $ragPython -B -X utf8 code/storage.py add-subject 'Toán Rời Rạc' --id toan-roi-rac
+& $ragPython -B -X utf8 code/ingestion.py --source 'datamonhoc/Toán Rời Rạc' --layout slides-2x2 --output data/processed/registered_run --db runtime/app.sqlite3 --subject-id toan-roi-rac
+```
+
+Các lệnh nạp trên là hướng dẫn, CHƯA chạy trên corpus thật. Không ghi đè output tồn tại. --source nhận một PDF hoặc thư mục; một lần nạp dùng cùng bố cục. Không DB: --subject là tên môn. Có DB: dùng --subject-id (lặp để gắn nhiều môn), không dùng --subject; --document-id dành cho một file thay phiên bản.
+
+PyMuPDF ở code/.deps/. Sandbox trợ lý hiện cần quyền ngoài sandbox để đọc thư viện này; BM25/SQLite/--help không cần PyMuPDF. Máy khác cài theo requirements.txt; chưa có môi trường uv/lock.
+
+## 7. Chưa làm được / giới hạn
+
+- Có embedding/FAISS thật cho Toán Rời Rạc, đã thử P05 (mục 17); chưa đo đủ 16 câu. Chưa có hybrid RRF, DeepSeek, giao diện hoặc hỏi đáp hoàn chỉnh.
+- Chưa có tự nhận dạng bố cục, OCR, đọc hình/công thức đầy đủ hoặc kiểm chứng nhiều cột. Chữ dính, ký hiệu font và giả mã còn lỗi.
+- Chưa có benchmark/dev/test hoặc số đo chất lượng RAG.
+- Retrieval chưa đọc DB/subject_id và trạng thái version; needs_review/processed không có nghĩa nguồn hoạt động.
+- Chưa có active snapshot, xóa/cập nhật chỉ mục, feedback, khôi phục sau crash hoặc transaction chung DB/file.
+- Code DB có ID ổn định nhưng hai bộ output thử giữ ID theo đường dẫn cũ. Nguồn chưa lưu thành bản bất biến.
+
+## 8. Đã dọn những gì
+
+Đã gộp 65 file lịch sử vào một ZIP đã kiểm tra toàn vẹn: bốn script cũ, báo cáo trùng, ảnh/văn bản thử, baseline pypdf và các kế hoạch đã hợp nhất. Đã bỏ các bản rời tương ứng và cache Python trong cây làm việc. Chỉ giữ PROJECT_PLAN.md trong PLAN. Không sửa PDF gốc, tài liệu cá nhân hoặc thư viện cài sẵn. ZIP chỉ để khôi phục khi cần, không tham gia chạy code.
+
+## 9. Công việc tiếp theo dự kiến
+
+1. Xác nhận danh mục môn, nguồn và quyền sử dụng; đăng ký và nạp bộ tài liệu thật vào SQLite có kiểm soát.
+2. Rà soát vùng cảnh báo và xây câu hỏi debug có bằng chứng trang nguồn.
+3. Nối phạm vi truy xuất với subject_id/phiên bản trong DB, sau đó triển khai dense/FAISS và hybrid trên cùng bộ chunk.
+4. Khi retrieval được kiểm chứng, kết nối DeepSeek và citation, rồi xây giao diện và benchmark theo kế hoạch.
+
+Đây là việc dự kiến, chưa thực hiện trong lần viết báo cáo này. Không quy đổi số file hoặc số test thành tỷ lệ phần trăm hoàn thành đồ án.
+
+## 10. Kiểm tra truy vấn thực tế ngày 19/10/2026
+
+Chạy retrieval.py trên các chunk đang giữ, lấy hai kết quả đầu mỗi câu. Không trích xuất lại PDF, không nhập SQLite, không thay code. Đánh giá dưới đây dựa trên văn bản đoạn trả về và metadata trang, chưa đối chiếu hình ảnh PDF trong lần này.
+
+| Câu truy vấn | Kết quả quan sát | Nhận xét |
+|---|---|---|
+| Dijkstra | Chương 9, trang PDF 7 rồi 6 | Đúng chủ đề; trang 6 mô tả cách gán nhãn, trang 7 chứa định lý/điều kiện dừng |
+| Thuật toán Dijkstra tìm đường đi ngắn nhất như thế nào? | Chương 9 trang 7; chương 10 trang 8 về chọn đường tăng luồng | Top 1 liên quan nhưng chưa giải thích đủ cách làm; top 2 lệch chủ đề |
+| Ưu điểm của hệ thống số | PDF Điện tử trang 10 rồi 9 | Top 1 có danh sách ưu điểm trực tiếp |
+| Mạch tổ hợp hoạt động như thế nào? | PDF Điện tử trang 16 về linh kiện thụ động rồi trang 9 về hệ thống số | Hai đoạn chưa đủ bằng chứng trả lời câu hỏi |
+
+Kết luận trong phạm vi bốn câu: BM25 hiện tại hữu ích cho từ khóa nhưng có thể xếp cao đoạn khớp từ chung khi câu hỏi dài. Điểm BM25 không phải xác suất trả lời đúng; không dùng kết quả này để công bố tỷ lệ chính xác hoặc tự chọn ngưỡng từ chối. Chưa nối LLM trong bước này.
+
+Bước kế tiếp: chọn trang bằng chứng cho một bộ câu hỏi debug nhỏ, gồm câu có và chưa có đủ nội dung trong tài liệu. Dùng bộ đó để so sánh thay đổi retrieval; vẫn cần bộ đánh giá độc lập về sau. Chưa tạo file dữ liệu hay module mới cho bộ câu hỏi.
+
+## 11. Bộ 10 câu hỏi debug ban đầu
+
+Chọn ngày 19/10/2026 từ tài liệu Toán Rời Rạc. Đã đọc văn bản trực tiếp và xem ảnh bốn trang PDF được dẫn dưới đây; không sửa PDF hoặc chạy lại ingestion. Trang là trang PDF, không phải số slide. Vị trí vùng tính theo trang nhìn bình thường. Đây là bộ phát triển có chủ đích, tập trung bốn chủ đề, chưa đại diện toàn bộ 11 PDF và không dùng làm bộ test độc lập.
+
+Tất cả file nguồn trong bảng nằm tại `datamonhoc/Toán Rời Rạc/`.
+
+| ID | Câu hỏi | File, trang PDF và vùng bằng chứng | Nội dung tối thiểu cần tìm được |
+|---|---|---|---|
+| Q01 | Bài toán liệt kê tổ hợp là gì? | chap3_1.7m.pdf, trang 2, trên trái | Đưa ra danh sách tất cả cấu hình tổ hợp thỏa mãn các tính chất cho trước |
+| Q02 | Làm sao biết một thuật toán liệt kê đã liệt kê đầy đủ và không bị trùng? | chap3_1.7m.pdf, trang 2, dưới trái | Hai yêu cầu: không lặp lại cấu hình và không bỏ sót cấu hình |
+| Q03 | Cây và rừng khác nhau ở điểm nào? | chap8_1.2m.pdf, trang 2, trên trái | Cây vô hướng, liên thông, không chu trình; rừng không chu trình, mỗi thành phần liên thông là cây |
+| Q04 | Cây khung của một đồ thị vô hướng liên thông là gì? | chap8_1.2m.pdf, trang 2, dưới phải | Cây T=(V,F), giữ tập đỉnh V của G=(V,E), với F là tập con của E |
+| Q05 | Thuật toán Dijkstra yêu cầu gì đối với trọng số? | chap9_1.8m.pdf, trang 7, trên trái | Giả thiết trọng số không âm; trang 6 dưới phải cũng có bằng chứng thay thế |
+| Q06 | Nếu chỉ cần đường đi ngắn nhất từ s đến t thì Dijkstra có thể dừng khi nào? | chap9_1.8m.pdf, trang 7, trên phải | Khi đỉnh t có nhãn cố định |
+| Q07 | Trong mô hình mạng của tài liệu, đỉnh nguồn và đỉnh đích có đặc điểm gì? | chap10_1.5m.pdf, trang 2, trên trái | Duy nhất nguồn s không có cung đi vào, duy nhất đích t không có cung đi ra |
+| Q08 | Một phép gán luồng phải thỏa mãn hai điều kiện nào? | chap10_1.5m.pdf, trang 2, trên phải hoặc dưới trái | 0 ≤ f(e) ≤ c(e); tổng luồng vào bằng tổng luồng ra tại mỗi đỉnh khác s,t |
+| Q09 | Hãy chạy Dijkstra từ A đến B trên đồ thị của tôi và cho biết đường đi cụ thể. | Không có đồ thị đầu vào trong câu hỏi | Phải hỏi thêm tập đỉnh, cạnh và trọng số; không bịa đường đi hoặc khoảng cách |
+| Q10 | Trên máy tính của tôi, Dijkstra chạy nhanh hơn Bellman-Ford bao nhiêu mili giây? | Chưa có phép đo thực nghiệm trên máy và dữ liệu xác định | Không suy ra thời gian thực tế từ độ phức tạp; cần dữ liệu, cách cài đặt, môi trường và phép đo |
+
+Q09–Q10 là trường hợp thiếu dữ kiện, không phải khẳng định đã rà toàn corpus và chứng minh một chủ đề vắng mặt. Retrieval vẫn có thể trả đoạn liên quan; hiện chưa có LLM hoặc cơ chế từ chối để kiểm tra hành vi trả lời.
+
+Cách kiểm tra: cố định các câu trên, chạy top-3 và xem từng đoạn có chứa nội dung tối thiểu hay chỉ khớp từ. Không tính là đạt chỉ vì trùng trang (một trang có bốn slide); chấp nhận trang khác nếu có bằng chứng tương đương. Q01–Q08 kiểm tra truy xuất bằng chứng, Q09–Q10 dành cho kiểm tra thiếu dữ kiện khi có phần trả lời. Kết quả chạy Q01–Q08 ở mục 12.
+
+## 12. Kết quả BM25 trên tám câu debug
+
+Chạy ngày 19/10/2026 bằng hàm `retrieval.search`, k=3, trên 417 chunk Toán Rời Rạc. Lấy nguyên câu hỏi Q01–Q08 từ bảng mục 11; đọc nội dung cả 24 kết quả và đối chiếu bằng chứng đã chọn. Không thay câu hỏi, tham số BM25 hoặc code để đạt kết quả. Không chạy ingestion, không sửa DB, không gọi LLM.
+
+| Câu | Kết quả đầu tiên: file / trang PDF / vùng | Điểm BM25 | Đánh giá nội dung và các kết quả tiếp theo |
+|---|---|---:|---|
+| Q01 | chap3_1.7m.pdf / 2 / trên trái | 19.460 | Đủ định nghĩa. Hạng 2–3 chỉ là mục lục ở chương 4 và 2 |
+| Q02 | chap3_1.7m.pdf / 2 / dưới trái | 15.638 | Đủ hai yêu cầu không lặp, không bỏ sót. Hạng 2 nói về các dạng đồ thị; hạng 3 nói về phương pháp sinh |
+| Q03 | chap8_1.2m.pdf / 2 / trên trái | 15.682 | Đủ định nghĩa cây và rừng. Hạng 2 là cạnh an toàn của Kruskal/Prim; hạng 3 là ứng dụng luồng |
+| Q04 | chap8_1.2m.pdf / 2 / dưới phải | 28.434 | Đủ định nghĩa cây khung, nhưng ký hiệu tập con dùng font đặc biệt. Hạng 2–3 là cây/rừng và cây khung nhỏ nhất |
+| Q05 | chap9_1.8m.pdf / 6 / dưới phải | 13.678 | Có điều kiện trọng số không âm. Hạng 2 lệch sang tối ưu tổ hợp; hạng 3 chứa giả thiết Dijkstra trực tiếp |
+| Q06 | chap9_1.8m.pdf / 7 / trên phải | 43.534 | Đủ điều kiện dừng khi t có nhãn cố định. Hạng 2–3 nói về các dạng đường đi ngắn nhất và tìm đường bằng DFS/BFS |
+| Q07 | chap10_1.5m.pdf / 2 / trên trái | 18.328 | Đủ đặc điểm nguồn và đích trong mô hình mạng này. Hạng 2–3 chỉ liên quan nguồn/đích hoặc ứng dụng mạng |
+| Q08 | chap10_1.5m.pdf / 2 / dưới trái | 21.058 | Đúng đoạn hai điều kiện; bất đẳng thức còn nhận ra nhưng công thức cân bằng bị tách dòng/ký hiệu font. Hạng 2 cũng chứa hai điều kiện với cùng lỗi công thức; hạng 3 lệch sang thứ tự tôpô |
+
+**Kết quả truy xuất bằng chứng:** 8/8 câu có vùng bằng chứng phù hợp ở hạng 1, do đó cũng nằm trong top-3. Đây là kết quả thủ công trên bộ debug nhỏ đã chọn từ tài liệu, không phải độ chính xác chung của hệ thống hoặc đánh giá câu trả lời RAG. Q05 chấp nhận trang 6 như bằng chứng thay thế đã ghi trước khi chạy.
+
+**Chất lượng nội dung:** Q01–Q07 có phần văn bản cần thiết để trả lời về khái niệm; Q04 vẫn có ký hiệu font cần chú ý. Q08 chỉ xác nhận tìm đúng vùng bằng chứng, chưa coi văn bản công thức đủ tin cậy để trả lời đầy đủ. Không đánh đồng tìm đúng trang/vùng với trích xuất đúng công thức.
+
+**Vấn đề còn lại:** top-3 chứa mục lục, nội dung gần chủ đề và đoạn lệch chủ đề. Điểm số không phải độ tin cậy và không so sánh trực tiếp giữa các câu để chọn ngưỡng từ chối. Chưa thử Q09–Q10 vì chưa có thành phần trả lời/kiểm tra thiếu dữ kiện.
+
+Bước tiếp theo đề xuất: bổ sung câu hỏi diễn đạt khác và nội dung khó hơn để kiểm tra điểm yếu của retrieval trước khi sửa; giữ tám câu này làm mốc so sánh. Với câu hỏi công thức, cần xử lý hoặc kiểm tra bằng chứng PDF riêng trước khi nối phần trả lời.
+
+## 13. Kiểm tra cách diễn đạt khác
+
+Tám câu dưới đây được cố định trước khi chạy; đáp án tối thiểu và vùng bằng chứng giữ như câu Q tương ứng ở mục 11. Chỉ thay cách hỏi, không thêm kiến thức cần trả lời. Đây vẫn là dữ liệu debug do người phát triển soạn, chưa phải đánh giá độc lập hoặc câu hỏi thực tế từ sinh viên.
+
+| ID | Câu hỏi diễn đạt khác | Đối chiếu |
+|---|---|---|
+| P01 | Nếu đề yêu cầu xuất ra toàn bộ cấu hình hợp lệ thì đó là dạng bài gì? | Q01 |
+| P02 | Khi xuất danh sách cấu hình, cần tránh những lỗi nào để kết quả vừa đủ vừa không lặp? | Q02 |
+| P03 | Một cấu trúc không có chu trình nhưng bị tách thành nhiều thành phần thì khác cây ở đâu? | Q03 |
+| P04 | Giữ tất cả đỉnh, chọn một phần cạnh để tạo thành cây thì cấu trúc thu được gọi là gì? | Q04 |
+| P05 | Muốn áp dụng Dijkstra thì độ dài các cạnh phải đáp ứng ràng buộc nào? | Q05 |
+| P06 | Đã cố định nhãn đỉnh đích rồi, có cần tiếp tục Dijkstra nếu chỉ quan tâm đường tới đỉnh đó không? | Q06 |
+| P07 | Trong mạng luồng, nơi phát và nơi thu được phân biệt bằng chiều các cung như thế nào? | Q07 |
+| P08 | Để lượng đi qua các cung tạo thành luồng hợp lệ, phải tuân theo giới hạn và quy tắc cân bằng nào? | Q08 |
+
+### Kết quả chạy P01–P08
+
+Ngày 19/10/2026, dùng cùng `retrieval.search`, k=3 và 417 chunk như mục 12. Đã đọc 24 đoạn trả về. Không thay code, không thêm từ đồng nghĩa theo đáp án, không sửa câu hỏi sau khi chạy.
+
+| Câu | Hạng đầu tiên có bằng chứng phù hợp trong top-3 | File / trang PDF / vùng | Nhận xét |
+|---|---|---|---|
+| P01 | 1 | chap3_1.7m.pdf / 2 / dưới trái | Bằng chứng thay thế: đoạn nêu tên bài toán liệt kê tổ hợp và việc xây dựng tất cả cấu hình, đủ nhận diện dạng bài |
+| P02 | 2 | chap3_1.7m.pdf / 2 / dưới trái | Hạng 1 là định nghĩa bài toán, chưa có hai yêu cầu cần tìm |
+| P03 | 1 | chap8_1.2m.pdf / 2 / trên trái | Có định nghĩa cây/rừng và các thành phần liên thông |
+| P04 | Không có | — | Top-3 gồm số Ramsey, giới thiệu đồ thị và liên thông có hướng; không có định nghĩa cây khung |
+| P05 | Không có | — | Top-3 gồm xâu nhị phân, DFS và cây khung nhỏ nhất; không có giả thiết Dijkstra |
+| P06 | 2 (bằng chứng trực tiếp) | chap9_1.8m.pdf / 7 / trên phải | Hạng 1 có ý nghĩa nhãn cố định, liên quan và có thể suy luận; quy tắc dừng sớm được phát biểu trực tiếp ở hạng 2 |
+| P07 | Không có | — | Hai hạng đầu cùng trang PDF 2 chương 10 nhưng nói về điều kiện/giá trị luồng, không nêu đầy đủ nguồn không có cung vào và đích không có cung ra |
+| P08 | 1 | chap10_1.5m.pdf / 2 / trên phải | Đúng vùng hai điều kiện; lỗi tách dòng và ký hiệu công thức vẫn tồn tại |
+
+Theo tiêu chí bằng chứng trực tiếp (chấp nhận đoạn thay thế đủ ý của P01): 3/8 câu có bằng chứng ở hạng 1, 5/8 trong top-3; 3/8 chưa có đủ bằng chứng trong top-3. Với P06 dùng tiêu chí chặt là quy tắc dừng được phát biểu trực tiếp, không tính đoạn chỉ cho phép suy luận. P08 tính tìm đúng vùng, chưa tính công thức trích xuất đủ tin cậy. Các con số chỉ mô tả bộ debug này, không phải độ chính xác tổng quát.
+
+**Điểm yếu quan sát:** P04 bỏ từ “cây khung”, P05 dùng “độ dài các cạnh” thay “trọng số”, P07 dùng “nơi phát/nơi thu” thay “đỉnh nguồn/đỉnh đích”. BM25 hiện cộng điểm từ trùng riêng lẻ nên từ phổ biến có thể lấn át thuật ngữ quan trọng. Đây là chẩn đoán từ các đoạn trả về, chưa phải kết luận nhân quả đã kiểm chứng bằng thí nghiệm tách từng yếu tố.
+
+**Hướng xử lý tiếp:** thử giảm ảnh hưởng từ chức năng phổ biến với cấu hình tùy chọn, so sánh cả Q01–Q08 và P01–P08 trước khi giữ thay đổi. Không thêm quy tắc riêng cho từng câu hoặc tự suy ra từ đồng nghĩa chỉ từ đáp án. Nếu khớp từ vẫn bỏ sót cách diễn đạt tương đương, triển khai và so sánh retrieval ngữ nghĩa/hybrid theo kế hoạch. Chưa thực hiện các thay đổi đó trong bước kiểm tra này.
+
+## 14. Thử bỏ từ phổ biến khỏi câu hỏi
+
+Thử ngày 19/10/2026 trong bộ nhớ, không sửa retrieval.py. Chỉ lọc token câu hỏi, giữ nguyên văn bản tài liệu, thống kê và công thức BM25. Danh sách thử thủ công, chưa coi là bộ stopword tiếng Việt chuẩn:
+
+```text
+là thì gì nào của một các những được để và với có cho khi trong như đó này hãy tôi bạn
+```
+
+Giữ nguyên từ phủ định “không”, số và tên thuật toán. Không áp dụng danh sách này vào sản phẩm vì kết quả dưới đây giảm so với baseline.
+
+| Bộ câu | Hạng 1 trước → sau | Trong top-3 trước → sau |
+|---|---|---|
+| Q01–Q08 | 8/8 → 5/8 | 8/8 → 6/8 |
+| P01–P08 | 3/8 → 3/8 | 5/8 → 6/8 |
+| Tổng | 11/16 → 8/16 | 13/16 → 12/16 |
+
+Hạng bằng chứng trước → sau, dấu “—” nghĩa là không có trong top-3:
+
+```text
+Q01 1→—   Q02 1→—   Q03 1→1   Q04 1→1
+Q05 1→2   Q06 1→1   Q07 1→1   Q08 1→1
+P01 1→1   P02 2→2   P03 1→1   P04 —→—
+P05 —→—   P06 2→2   P07 —→3   P08 1→1
+```
+
+Đối chiếu theo vùng bằng chứng đã xác định ở mục 11–13, gồm bằng chứng thay thế của P01, Q05 và bằng chứng dừng sớm trực tiếp của P06. Đây là kiểm tra debug, không phải chất lượng trả lời tổng quát; lỗi công thức Q08/P08 chưa được xử lý.
+
+Ví dụ Q01: khi bỏ “là gì”, ba hạng đầu trở thành các đoạn mục lục lặp ở chương 4, 2 và 3, không có định nghĩa. P07 được cải thiện lên hạng 3 nhưng không bù được các câu bị mất. Kết luận: chưa chấp nhận cách bỏ từ này; giữ nguyên thuật toán hiện có.
+
+Lệnh tự kiểm tra tại thư mục gốc dự án (không tạo output hoặc sửa dữ liệu):
+
+```powershell
+$ragPython = 'C:\Users\ADMIN\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
+& $ragPython -B -X utf8 code/retrieval.py 'Bài toán liệt kê tổ hợp là gì?' --chunks data/processed/toan_roi_rac/chunks.jsonl -k 3
+& $ragPython -B -X utf8 code/retrieval.py 'bài toán liệt kê tổ hợp' --chunks data/processed/toan_roi_rac/chunks.jsonl -k 3
+```
+
+Phép so sánh 16 câu được chạy bằng Python tạm qua PowerShell (`@' ... '@ | & $ragPython -B -X utf8 -`): lấy bảng câu hỏi riêng ở mục 11 và 13, kiểm tra đúng 16 ID duy nhất, gọi `search` với câu gốc rồi với câu đã lọc, đối chiếu vùng bằng chứng. Lần thử đầu lấy cả bảng kết quả do biểu thức tìm quá rộng; đã loại bỏ lần đó và chạy lại đúng 16 câu để lập bảng trên. Không tạo script mới và không thay bộ unit test vì chưa đổi code.
+
+Bước tiếp theo: xem xét xử lý các đoạn mục lục lặp và so sánh retrieval ngữ nghĩa theo kế hoạch. Cần đo lại trên cả hai bộ câu trước khi chấp nhận bất kỳ thay đổi nào; không tiếp tục tinh chỉnh danh sách bỏ từ chỉ để khớp bộ debug.
+
+## 15. Thử gộp đoạn trùng trong danh sách kết quả
+
+Ngày 19/10/2026, chạy Python tạm qua PowerShell, chỉ đọc chunks và câu hỏi. Mỗi câu được chấm BM25 trên toàn bộ 417 chunk bằng `search(query, chunks, k=len(chunks))`; sau khi sắp hạng, giữ bản xuất hiện đầu tiên của mỗi nội dung giống nhau rồi lấy ba kết quả. Khóa so trùng là `' '.join(unicodedata.normalize('NFC', text).split())`, phân biệt hoa/thường và giữ dấu câu, số, ký hiệu. Không lọc riêng mục lục, không thay thống kê BM25, không xóa artifact hoặc mất bản nguồn trong dữ liệu gốc.
+
+Kiểm kê: 417 chunk, 365 nội dung duy nhất và 16 nhóm có từ hai bản trùng trở lên. Ví dụ: trang giới thiệu môn/nhóm giảng viên lặp 10 lần, mục lục lý thuyết đồ thị lặp 6 lần, mục lục chương luồng lặp 6 lần. Chưa kiểm tra mọi nhóm bằng ảnh PDF, nên đây là thống kê trùng văn bản, không phải phân loại tự động trang mục lục.
+
+| Tiêu chí trên Q01–Q08 và P01–P08 | Trước | Sau gộp |
+|---|---:|---:|
+| Có bằng chứng trực tiếp/phù hợp ở hạng 1 | 11/16 | 11/16 |
+| Có bằng chứng trong top-3 | 13/16 | 13/16 |
+| Câu có nội dung trùng nhau trong top-3 | 1/16 | 0/16 |
+
+Q01 là câu duy nhất đổi danh sách top-3: hạng 3 trước đây lặp nguyên mục lục ở hạng 2; sau gộp, thay bằng một mục lục khác về chương liệt kê. Đã đọc đoạn thay thế: vẫn chưa thêm bằng chứng mới cho đáp án. Ba câu P04/P05/P07 chưa có đủ bằng chứng trong top-3 như trước. Q08/P08 vẫn còn lỗi công thức, không được coi là trích xuất công thức thành công.
+
+Kết luận: gộp trùng có lợi cho độ đa dạng nội dung ở Q01 nhưng chưa tăng số câu tìm được bằng chứng trên bộ debug. Không triển khai thay đổi vào retrieval.py trong bước này. Gộp nội dung trùng cũng không đồng nghĩa loại mọi mục lục; chưa thử giảm điểm mục lục hoặc thay corpus tính BM25, nên không kết luận những cách đó vô hiệu.
+
+Để tự xem ví dụ bị lặp, chạy lệnh hiện tại và so nội dung hạng 2–3:
+
+```powershell
+$ragPython = 'C:\Users\ADMIN\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
+& $ragPython -B -X utf8 code/retrieval.py 'Bài toán liệt kê tổ hợp là gì?' --chunks data/processed/toan_roi_rac/chunks.jsonl -k 3
+```
+
+Bước tiếp theo nên tập trung cách tìm theo ý nghĩa để xử lý ba câu diễn đạt khác bị bỏ sót; cần chọn mô hình và cách chạy trước khi triển khai, giữ BM25 hiện tại làm mốc. Chưa tải mô hình, gọi API hoặc tạo chỉ mục embedding trong lần này.
+
+## 16. Code embedding/FAISS và lệnh chạy
+
+Bổ sung ngày 19/10/2026 vào retrieval.py, không thêm module/script. Cài thêm dependency trong code/.deps, khóa phiên bản trực tiếp trong requirements.txt; chưa chuyển sang uv/lock. PyMuPDF và hai artifact processed giữ nguyên.
+
+**Luồng:** chunks → OpenAI text-embedding-3-small (1536 chiều) → chuẩn hóa vector → FAISS IndexFlatIP. Câu hỏi dùng cùng model/số chiều và chuẩn hóa để so cosine. Giữ BM25 mặc định, không bỏ từ phổ biến hoặc tự loại mục lục. Cách gọi dựa trên [OpenAI Docs: Embeddings API](https://developers.openai.com/api/reference/resources/embeddings/methods/create); phép tìm cosine theo [FAISS: MetricType and distances](https://github.com/facebookresearch/faiss/wiki/MetricType-and-distances).
+
+Chỉ mục phát triển dự kiến ở runtime/indexes/toan_roi_rac/, có hai file thực sự cần: index.faiss (vector), metadata.json (model, số chiều, metric, checksum, thứ tự chunk_id và thống kê token). Chưa có chỉ mục thật tại đó. Không sao chép thêm chunks. Khi chunks thay đổi dù chỉ khoảng trắng, code yêu cầu chỉ mục tương ứng; không dùng lẫn. Lỗi API không tự retry; không xuất key hoặc nội dung lỗi dịch vụ. Lỗi giữa chừng có thể đã tốn phí các batch trước và chưa có cache/resume; chưa có active snapshot hoặc nối SQLite.
+
+### Chạy từng bước trong PowerShell
+
+Mở PowerShell tại KH DATN, dùng cùng cửa sổ đã đặt OPENAI_API_KEY:
+
+```powershell
+cd 'C:\Users\ADMIN\Desktop\KH DATN'
+$ragPython = 'C:\Users\ADMIN\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
+
+# 1. Kiểm kê; không gọi embedding API, không cần key:
+& $ragPython -B -X utf8 code/retrieval.py --chunks data/processed/toan_roi_rac/chunks.jsonl --plan-index
+
+# 2. Tạo chỉ mục mới; gửi nội dung chunk tới OpenAI, có phí API:
+& $ragPython -B -X utf8 code/retrieval.py --chunks data/processed/toan_roi_rac/chunks.jsonl --build-index runtime/indexes/toan_roi_rac
+
+# 3. Tìm theo ngữ nghĩa; gửi câu hỏi tới OpenAI, có phí API:
+& $ragPython -B -X utf8 code/retrieval.py 'Muốn áp dụng Dijkstra thì độ dài các cạnh phải đáp ứng ràng buộc nào?' --chunks data/processed/toan_roi_rac/chunks.jsonl --index runtime/indexes/toan_roi_rac -k 3
+
+# 4. So cùng câu với BM25; không gọi API:
+& $ragPython -B -X utf8 code/retrieval.py 'Muốn áp dụng Dijkstra thì độ dài các cạnh phải đáp ứng ràng buộc nào?' --chunks data/processed/toan_roi_rac/chunks.jsonl -k 3
+```
+
+Nếu chưa đặt key, nhập ẩn trong cửa sổ đó (không gửi key qua chat):
+
+```powershell
+$ragKey = Read-Host 'Nhap OpenAI API key' -AsSecureString
+$env:OPENAI_API_KEY = [System.Net.NetworkCredential]::new('', $ragKey).Password
+Remove-Variable ragKey
+[bool]$env:OPENAI_API_KEY
+```
+
+Key chỉ có hiệu lực với cửa sổ đó và tiến trình con. Không ghi key vào code hoặc README. --build-index từ chối thư mục tồn tại; mỗi batch tối đa 16 đoạn, không tự cắt input quá 8191 token. --subject lọc tên môn trước lấy top-k; chưa dùng subject_id từ SQLite. --plan-index có thể cần mạng lần đầu để tiktoken tải bảng mã tokenizer, nhưng không gửi văn bản cho embedding API.
+
+**Đã chạy:** --plan-index trả 417 chunk, 64.583 token, dài nhất 438 token. 19/19 unit test pass: FAISS thật với vector giả, đảo thứ tự response, cosine, URI trang, lọc môn trước top-k, từ chối checksum/cấu hình sai, response sai số chiều, thiếu key và không xuất artifact khi lỗi. SDK import/khởi tạo client thành công nhưng không gọi API. BM25 Dijkstra vẫn trả chương 9/trang PDF 7.
+
+**Chưa chạy được:** phiên trợ lý không có OPENAI_API_KEY. Lệnh --build-index đã thử và dừng với thông báo thiếu key, không gọi API hoặc tạo thư mục index. Vì vậy chưa có kết quả dense thật và chưa kết luận cải thiện so với BM25. Sau khi tạo chỉ mục trong PowerShell có key, chạy cùng 16 câu và đối chiếu bằng chứng như mục 11–13.
+
+## 17. Chỉ mục thật và kết quả P05 do người dùng chạy
+
+Cập nhật sau mục 16: người dùng đã thiết lập thanh toán API, chạy --build-index thành công trong PowerShell riêng và gửi kết quả. Model text-embedding-3-small, 1536 chiều, 417 chunk, 64.583 token đầu vào, chunk dài nhất 438 token. Đã kiểm tra tồn tại hai file index.faiss và metadata.json tại runtime/indexes/toan_roi_rac/. Chỉ mục này dùng để phát triển, chưa nối SQLite hoặc active snapshot. Không cần chạy lại --build-index để đặt câu hỏi.
+
+Người dùng chạy P05: “Muốn áp dụng Dijkstra thì độ dài các cạnh phải đáp ứng ràng buộc nào?” và gửi nguyên kết quả terminal:
+
+| Hạng | File / trang PDF / vùng theo nội dung | Cosine | Bằng chứng |
+|---|---|---:|---|
+| 1 | chap9_1.8m.pdf / 6 / dưới phải | 0.732 | Trọng số trên các cung không âm — đủ trả lời |
+| 2 | chap9_1.8m.pdf / 7 / trên phải | 0.694 | Điều kiện dừng và định lý; liên quan nhưng không nêu điều kiện trọng số |
+| 3 | chap9_1.8m.pdf / 7 / trên trái | 0.678 | Giả thiết w[u,v] ≥ 0 — đủ trả lời |
+
+BM25 trước đây không tìm được bằng chứng P05 trong top-3; dense đưa bằng chứng lên hạng 1. Đây là cải thiện quan sát trên một câu, không suy ra chất lượng chung hoặc 73,2% chính xác từ cosine 0.732. Chưa có kết quả dense của 15 câu còn lại. Trợ lý chỉ đọc trạng thái và kết quả người dùng cung cấp trong bước ghi nhận, không gọi lại API.
+
+Bước tiếp theo: thử hai câu từng bỏ sót P04 và P07 bằng --index hiện có, rồi so đủ Q01–Q08/P01–P08 trước khi triển khai hybrid.
+
+## 18. Kiểm tra toàn bộ kho học liệu ngày 23/10/2026
+
+Theo yêu cầu kiểm tra toàn bộ một lượt, đã thay phép lấy mẫu ban đầu bằng kiểm tra lớp chữ trên **cả 7.536 trang của 192 PDF**. Kho vẫn có **237 tệp trong 19 thư mục môn**: 192 PDF, 19 DOCX, 17 PPTX, 2 PPT, 4 ZIP và 3 RAR. Đây là tệp nguồn hiện có, chưa phải corpus đã nạp hoặc đã duyệt.
+
+**Phạm vi và cách kiểm tra:** tính SHA-256 cho toàn bộ 237 tệp; mở từng PDF và đọc chữ, vị trí dòng, kích thước trang, ký tự font đặc biệt và vị trí ảnh trên từng trang bằng PyMuPDF. Đã render và xem trang giữa của từng PDF (192 trang thu nhỏ), cộng một trang nội dung KTLT ở kích thước lớn để đối chiếu dấu hiệu mất chữ. Với DOCX/PPTX, kiểm tra CRC toàn gói, phân tích XML và đọc lớp chữ; với PPT cũ, mở cấu trúc OLE và đọc bản ghi chữ. Tệp nén được đọc trong bộ nhớ để kiểm tra CRC và đối chiếu SHA-256 với bản giải nén, không tạo thêm bản tài liệu trên đĩa.
+
+Đây là kiểm tra kỹ thuật toàn kho, không phải đọc hiểu toàn bộ học liệu hay xác minh từng hình/công thức. Chưa render từng trang PDF, Word hoặc từng slide PowerPoint; chưa đo chất lượng retrieval trên kho mới. Bố cục quan sát ở trang giữa cần được kiểm tra lại nếu một tài liệu có nhiều kiểu trang.
+
+### PDF theo từng môn
+
+Tất cả 192 PDF mở và đọc lớp chữ được mà không báo lỗi, không yêu cầu mật khẩu, không cần cơ chế sửa file của PyMuPDF. Điều này không có nghĩa mọi trang đều có chữ dùng được.
+
+“Ít chữ” là dưới 40 ký tự chữ/số trên toàn trang; “font đặc biệt” là ít nhất 5 ký tự vùng Unicode riêng hoặc ký tự thay thế trên trang. Ngưỡng chỉ đánh dấu để rà soát, không dùng để tự loại tài liệu. Font đặc biệt có thể chỉ là dấu đầu dòng Wingdings, không đồng nghĩa văn bản hỏng.
+
+| Thư mục môn | PDF | Trang | Trang ít chữ | Trang có font đặc biệt |
+|---|---:|---:|---:|---:|
+| ANDROID | 24 | 822 | 171 | 1 |
+| BigData | 14 | 500 | 151 | 0 |
+| CNW | 18 | 733 | 41 | 0 |
+| CSDL | 11 | 421 | 31 | 10 |
+| CTDL & TT | 15 | 654 | 57 | 15 |
+| Hệ Nhúng | 10 | 386 | 34 | 0 |
+| Hệ phân tán | 7 | 474 | 116 | 54 |
+| Hệ Điều Hành | 1 | 136 | 3 | 1 |
+| IOT | 1 | 349 | 94 | 0 |
+| KTLT | 1 | 49 | 49 | 0 |
+| Lập trình mạng | 0 | 0 | — | — |
+| Mạng máy tính | 1 | 112 | 9 | 0 |
+| Nhập môn CNTT & TT | 17 | 529 | 22 | 172 |
+| OOP | 1 | 12 | 0 | 0 |
+| PTTKHT | 14 | 574 | 2 | 163 |
+| Toán Rời Rạc | 11 | 107 | 0 | 57 |
+| TTUD | 14 | 479 | 89 | 6 |
+| XLTH | 22 | 379 | 0 | 4 |
+| ĐIện tử | 10 | 820 | 46 | 0 |
+| **Tổng** | **192** | **7.536** | **915** | **483** |
+
+Có 131 PDF chứa ít nhất một trang ít chữ; trong 915 trang ít chữ có 134 trang không đọc ra ký tự chữ/số và 791 trang có một ảnh chiếm ít nhất 45% diện tích trang. Các số này chồng lấp, không cộng với nhau; bao gồm cả trang tiêu đề, sơ đồ, trang trống và nội dung dạng ảnh. Không kết luận tất cả 915 trang cần OCR. Ngược lại, trang vượt ngưỡng 40 ký tự vẫn có thể mất nhãn sơ đồ, mã nguồn hoặc công thức trong ảnh.
+
+Các điểm cần xử lý trước khi nạp rộng:
+
+- **KTLT:** `lec1._ktlt_9.7m.pdf` có 49/49 trang không đọc ra chữ. Trang 10 nhìn rõ nội dung nhưng có 490 đối tượng nét vẽ và không có lớp chữ; không gọi đây là bản scan chỉ từ hiện tượng đó. Cần bản nguồn có chữ hoặc OCR trước khi dùng cho tìm kiếm.
+- **BigData:** `4.6_presto_4.4m.pdf` có 34/52 trang ít chữ; `9_lambda_data_processing_architecture_3.2m.pdf` có 10/14 trang ít chữ. **TTUD:** `week10-chap5-graph-algorithms_DFS_3.7m.pdf` có 30/50 trang ít chữ. Đây là ba PDF ngoài KTLT có ít nhất nửa số trang bị đánh dấu; cần rà soát phần ảnh/sơ đồ, không tự bỏ cả file.
+- **Bố cục bốn slide/trang:** đã thấy ở trang giữa của cả 11 PDF Toán Rời Rạc và PDF OOP `bai_01_-_tong_quan_oop_2.0m.pdf`. Dùng `slides-2x2` làm cấu hình ứng viên, kiểm tra thêm trang biên trước khi nạp. Không dùng `page-text` chung cho toàn kho.
+- **Bố cục còn lại:** trang giữa của các PDF khác là một slide/trang hoặc trang tài liệu/thực hành; `page-text` là cấu hình ứng viên. Không tự coi mọi trang trong một file có cùng bố cục hoặc đủ chữ.
+- **Ký hiệu và công thức:** 483 trang thuộc 50 PDF có dấu hiệu font đặc biệt. Kiểm tra font cho thấy phần lớn ký tự thường gặp đến từ Wingdings/Wingdings 2, ngoài ra có SymbolMT và CIDFont dùng cho toán học. Toán Rời Rạc, XLTH, Điện tử và các tài liệu thuật toán vẫn cần đối chiếu công thức/hình; số chữ đọc được không chứng minh công thức đúng.
+
+### Word và PowerPoint
+
+19 DOCX và 17 PPTX đều qua kiểm tra CRC và phân tích XML, đọc được chữ. Hai PPT cũ mở được cấu trúc OLE, đọc được các bản ghi chữ mà không gặp bản ghi vượt giới hạn dữ liệu; chưa kiểm tra trình chiếu bằng PowerPoint.
+
+- **18 DOCX có mã học phần và thông tin học phần**, tương ứng 18 thư mục ngoài Toán Rời Rạc. Dùng để đối chiếu tên/mã môn, mục tiêu và đề cương; không coi đó là nội dung bài giảng đầy đủ. Các mã đọc được: ANDROID IT4785; BigData IT4931; CNW IT4409; CSDL IT3090; CTDL & TT IT3011; Hệ Nhúng IT4210; Hệ phân tán IT4611; Hệ Điều Hành IT3070; IOT IT4735; KTLT IT3040; Lập trình mạng IT4060; Mạng máy tính IT3080; Nhập môn CNTT & TT IT2000; OOP IT3100; PTTKHT IT3120; TTUD IT3170; XLTH IT4172; Điện tử IT3420. Chưa ghi các mã này vào DB.
+- **Một DOCX hướng dẫn thực hành:** `Mạng máy tính/Lab_IT3080_Mang_may_tinh_20210405.docx`; giữ như học liệu, cần tránh nạp trùng nội dung với PDF thực hành nếu chọn cả hai định dạng. Chưa đối chiếu toàn văn hai định dạng để kết luận chúng tương đương hoàn toàn.
+- **17 PPTX có 861 slide**, gồm Hệ Điều Hành: 1 file/52 slide; Lập trình mạng: 7 file/211 slide; Mạng máy tính: 4 file/464 slide; TTUD: 5 file/134 slide. Có 92 slide đọc ra dưới 40 ký tự chữ/số; đây cũng là dấu hiệu rà soát, không phải 92 slide hỏng.
+- **Hai PPT cũ** thuộc Mạng máy tính, chương 2 và 5. Đọc được chữ trong bản ghi, nhưng bản ghi có thể chứa dữ liệu lịch sử; chưa dùng phép đếm bản ghi làm số slide hiện hành. Cần chuyển đổi có kiểm tra hoặc bổ sung bộ đọc trước khi nạp.
+
+Pipeline hiện chỉ nhận PDF; DOCX/PPTX/PPT chưa phải đầu vào được hỗ trợ. Lập trình mạng hiện có nguồn slide, nhưng chưa có PDF để chạy pipeline hiện tại.
+
+### Trùng lặp và tệp nén
+
+**Không có hai tệp trong 237 tệp ngoài trùng hoàn toàn theo SHA-256.** Điều này không loại trừ nội dung giống nhau khác định dạng hoặc khác phiên bản. Hai PDF CNW `lec_8-backend-student_2.5m.pdf` và `lec_8-backend_2.5m.pdf` có phần nội dung chung qua ảnh mẫu nhưng toàn văn sau chuẩn hóa khoảng trắng khác nhau; giữ cả hai để chọn vai trò/phiên bản khi nạp, không tự xóa.
+
+Đã kiểm tra CRC và đọc đủ **74 tệp thành viên** trong 7 tệp nén; từng tệp đều khớp SHA-256 với bản đã giải nén trong cùng thư mục môn:
+
+| Tệp nén | Tệp thành viên khớp |
+|---|---:|
+| ANDROID/slides_-_soict_format_16.5m.zip | 24/24 |
+| CSDL/it3090(e)_15.5m.rar | 11/11 |
+| Mạng máy tính/slide_mang_may_tinh_(vn)_17.9m.zip | 6/6 |
+| Mạng máy tính/tai_lieu_thuc_hanh_13.5m.zip | 2/2 |
+| Nhập môn CNTT & TT/it2000-_thuc_hanh_3.0m.rar | 4/4 |
+| Nhập môn CNTT & TT/nhap_mon_cntt_21.4m.rar | 13/13 |
+| PTTKHT/ooad_8.1m.zip | 14/14 |
+
+Khớp với xác nhận của người dùng: các bản nén chỉ đang được giữ lại. Bỏ qua ZIP/RAR khi nạp để tránh trùng, không cần giải nén lại. Giữ nguyên tệp nén theo trao đổi hiện tại.
+
+### Kết luận để chọn bước nạp
+
+Ưu tiên thử một PDF CSDL với `page-text` hoặc PDF OOP với `slides-2x2`, đăng ký môn và nạp vào output mới qua SQLite, rồi kiểm tra đoạn/trang nguồn. KTLT cần nguồn chữ/OCR; các PDF giàu ảnh và công thức cần kiểm tra nội dung tương ứng; Word/PowerPoint cần bộ đọc hoặc chuyển đổi trước. Không nạp toàn kho với một cấu hình hoặc tạo embedding hàng loạt khi chưa kiểm chứng chất lượng đầu ra.
+
+**Trạng thái sau kiểm tra:** chưa đăng ký danh mục, chưa nạp tài liệu mới, chưa đổi code/DB, chưa chạy OCR hoặc gọi API. Hai artifact cũ vẫn tổng 435 chunk. DB chính vẫn schema v1, 0 môn/tài liệu/version ở lần kiểm tra chỉ đọc trong phiên trước. Metadata chỉ mục Toán Rời Rạc đọc được: `text-embedding-3-small`, 1536 chiều, 417 chunk; checksum chunks khớp ở lần đối chiếu trước. Không dùng kết quả kiểm tra kho nguồn để tuyên bố DB hoặc toàn kho đã tra cứu được.
+

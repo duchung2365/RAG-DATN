@@ -1,0 +1,372 @@
+"""Lifecycle, snapshot, model-contract and UI integration checks; never call paid APIs."""
+
+import json
+import os
+from pathlib import Path
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+import tempfile
+
+from config import Settings
+import evaluate
+import ingestion
+import rag
+import retrieval
+from storage import Storage
+
+
+class ApplicationTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.base = Path(self.tmp.name)
+        self.store = Storage(self.base / "app.sqlite3")
+        self.store.add_subject("Subject A", "a")
+        self.store.add_subject("Subject B", "b")
+        self.settings = Settings(self.store.path, self.base, top_k=5)
+
+    def tearDown(self):
+        self.store.close()
+        self.tmp.cleanup()
+
+    def pdf(self, name, text):
+        path = self.base / name
+        pdf = ingestion.load_pymupdf()
+        with pdf.open() as doc:
+            doc.new_page().insert_text((50, 100), text)
+            doc.save(path)
+        return path
+
+    def ingest(self, path, subject="a", document_id=None):
+        return ingestion.ingest_one(self.store, path, [subject], "page-text", document_id)
+
+    def approve(self, info):
+        self.store.review_version(
+            info["version_id"], True, "Verified native text, source and offsets"
+        )
+
+    def publish(self, text="Dijkstra shortest path nonnegative weights", subject="a", name="a.pdf"):
+        info = self.ingest(self.pdf(name, text), subject)
+        self.approve(info)
+        retrieval.publish_corpus(self.store, [info["version_id"]])
+        return info
+
+    def test_unreviewed_versions_never_enter_snapshot_and_failed_publish_keeps_pointer(self):
+        first = self.publish()
+        old = self.store.active_snapshot_id()
+        other = self.ingest(self.pdf("other.pdf", "tree forest cycle"), "b")
+        with self.assertRaisesRegex(ValueError, "duyet"):
+            retrieval.publish_corpus(self.store, [other["version_id"]])
+        self.assertEqual(self.store.active_snapshot_id(), old)
+        self.assertEqual(retrieval.retrieve(self.store, "forest", ["b"]), [])
+        with self.assertRaises(ValueError):
+            self.store.review_version(first["version_id"], False, "unapprove active")
+
+    def test_scope_multi_subject_and_removal_preserve_old_snapshot(self):
+        first = self.publish()
+        self.publish("Dijkstra graph search", "b", "b.pdf")
+        old = self.store.active_snapshot_id()
+        self.assertEqual(
+            {r["subject_ids"][0] for r in retrieval.retrieve(self.store, "Dijkstra", ["b"])}, {"b"}
+        )
+        self.assertEqual(len(retrieval.retrieve(self.store, "Dijkstra", ["a", "b"])), 2)
+        self.assertEqual(retrieval.retrieve(self.store, "Dijkstra", []), [])
+        with self.assertRaises(ValueError):
+            retrieval.retrieve(self.store, "Dijkstra", ["missing"])
+        retrieval.publish_corpus(self.store, remove_document=first["document_id"], reason="retired")
+        self.assertEqual(retrieval.retrieve(self.store, "Dijkstra", ["a"]), [])
+        self.assertEqual(len(retrieval.retrieve(self.store, "Dijkstra", ["a"], snapshot_id=old)), 1)
+        self.assertTrue(
+            Path(self.store.get_version(first["version_id"])["immutable_path"]).is_file()
+        )
+
+    def test_source_replacement_old_citations_and_active_version_are_stable(self):
+        first = self.publish()
+        original = self.base / "a.pdf"
+        original.unlink()
+        new_path = self.pdf("a.pdf", "Bellman Ford allows negative edges")
+        second = self.ingest(new_path, document_id=first["document_id"])
+        self.assertNotEqual(first["version_id"], second["version_id"])
+        self.assertEqual(len(retrieval.retrieve(self.store, "Dijkstra", ["a"])), 1)
+        self.approve(second)
+        retrieval.publish_corpus(self.store, [second["version_id"]])
+        self.assertEqual(retrieval.retrieve(self.store, "Dijkstra", ["a"]), [])
+        self.assertEqual(len(retrieval.retrieve(self.store, "Bellman", ["a"])), 1)
+
+    def test_concurrent_publication_is_rejected(self):
+        self.publish()
+        snapshot = self.store.get_snapshot()
+        with self.assertRaisesRegex(ValueError, "thay doi"):
+            self.store.publish_snapshot("conflict", self.base / "conflict", "hash", {}, {}, None)
+        self.assertEqual(self.store.active_snapshot_id(), snapshot["snapshot_id"])
+
+    def test_corrupt_artifact_offset_or_source_cannot_be_approved(self):
+        info = self.ingest(self.pdf("a.pdf", "Evidence for offset checking"))
+        path = Path(info["artifact_path"]) / "chunks.jsonl"
+        row = json.loads(path.read_text(encoding="utf-8").strip())
+        row["char_end"] += 4
+        path.write_text(json.dumps(row) + "\n", encoding="utf-8")
+        with self.assertRaises(ValueError):
+            self.approve(info)
+        self.assertIsNone(self.store.active_snapshot_id())
+
+    def test_empty_image_only_artifact_cannot_be_approved(self):
+        pdf = ingestion.load_pymupdf()
+        path = self.base / "empty.pdf"
+        with pdf.open() as doc:
+            doc.new_page()
+            doc.save(path)
+        info = self.ingest(path)
+        with self.assertRaises(ValueError):
+            self.approve(info)
+
+    def test_reingest_same_bytes_reuses_artifact_and_adds_scope_only_after_publication(self):
+        first = self.publish()
+        second = self.ingest(self.base / "a.pdf", "b")
+        self.assertTrue(second["reused"])
+        self.assertEqual(retrieval.retrieve(self.store, "Dijkstra", ["b"]), [])
+        retrieval.publish_corpus(self.store, [first["version_id"]])
+        self.assertEqual(len(retrieval.retrieve(self.store, "Dijkstra", ["b"])), 1)
+
+    def test_rrf_counts_ranks_not_incomparable_scores_and_is_deterministic(self):
+        a, b = dict(chunk_id="a", score=100), dict(chunk_id="b", score=0.3)
+        result = retrieval.reciprocal_rank_fusion([[a, b], [b, a]])
+        self.assertEqual([r["chunk_id"] for r in result], ["a", "b"])
+        self.assertAlmostEqual(result[0]["score"], 1 / 61 + 1 / 62)
+
+    def test_dense_and_hybrid_use_same_snapshot_and_scope(self):
+        first = self.publish()
+        second = self.ingest(self.pdf("b.pdf", "Graph tree algorithm"), "b")
+        self.approve(second)
+
+        def create(**kwargs):
+            rows = []
+            for n, text in enumerate(kwargs["input"]):
+                vector = [0.0] * retrieval.EMBEDDING_DIMENSIONS
+                vector[0 if "Dijkstra" in text else 1] = 1.0
+                rows.append(SimpleNamespace(index=n, embedding=vector))
+            return SimpleNamespace(data=rows)
+
+        client = SimpleNamespace(embeddings=SimpleNamespace(create=create))
+        retrieval.publish_corpus(self.store, [second["version_id"]], with_dense=True, client=client)
+        dense = retrieval.retrieve(self.store, "Dijkstra", ["b"], "dense", client=client)
+        self.assertEqual(dense[0]["version_id"], second["version_id"])
+        hybrid = retrieval.retrieve(self.store, "Dijkstra", ["a"], "hybrid", client=client)
+        self.assertEqual(hybrid[0]["version_id"], first["version_id"])
+        path = Path(self.store.get_snapshot()["artifact_path"]) / "dense/index.faiss"
+        path.write_bytes(b"bad")
+        with self.assertRaises(ValueError):
+            retrieval.retrieve(self.store, "Dijkstra", method="hybrid", client=client)
+
+    def test_context_budget_refusal_citation_validation_and_sanitized_api_error(self):
+        self.publish()
+        retrieved = rag.answer_question(self.store, "Dijkstra", ["a"], settings=self.settings)
+        self.assertEqual(retrieved["status"], "retrieved")
+        self.assertEqual(retrieved["evidence"][0]["evidence_id"], "E1")
+        self.assertEqual(
+            rag.answer_question(self.store, "unseen-word", ["a"])["status"], "no_evidence"
+        )
+
+        def client(payload):
+            response = SimpleNamespace(
+                choices=[SimpleNamespace(message=SimpleNamespace(content=json.dumps(payload)))],
+                usage=None,
+                model="fake",
+            )
+            return SimpleNamespace(
+                chat=SimpleNamespace(completions=SimpleNamespace(create=lambda **kwargs: response))
+            )
+
+        valid = rag.answer_question(
+            self.store,
+            "Dijkstra",
+            ["a"],
+            generate=True,
+            settings=self.settings,
+            model_client=client(dict(status="answered", answer="Nonnegative weights [E1].")),
+        )
+        self.assertEqual(valid["status"], "answered")
+        invalid = rag.answer_question(
+            self.store,
+            "Dijkstra",
+            ["a"],
+            generate=True,
+            settings=self.settings,
+            model_client=client(dict(status="answered", answer="Invented source [E99].")),
+        )
+        self.assertEqual(invalid["status"], "service_error")
+        refusal = rag.answer_question(
+            self.store,
+            "Dijkstra",
+            ["a"],
+            generate=True,
+            settings=self.settings,
+            model_client=client(dict(status="insufficient_evidence", answer="unsupported essay")),
+        )
+        self.assertEqual(refusal["status"], "insufficient_evidence")
+        self.assertNotIn("essay", refusal["answer"])
+        with patch.dict(os.environ, {}, clear=True):
+            missing = rag.answer_question(
+                self.store, "Dijkstra", ["a"], generate=True, settings=self.settings
+            )
+        self.assertEqual(missing["status"], "service_error")
+
+        def fail(**kwargs):
+            raise RuntimeError("SECRET_KEY response body")
+
+        failing = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=fail)))
+        result = rag.answer_question(
+            self.store,
+            "Dijkstra",
+            ["a"],
+            generate=True,
+            settings=self.settings,
+            model_client=failing,
+        )
+        self.assertNotIn("SECRET_KEY", json.dumps(result))
+
+    def test_feedback_review_requires_evidence_and_never_modifies_corpus(self):
+        self.publish()
+        before = self.store.active_snapshot_id()
+        run = rag.answer_question(self.store, "Dijkstra", ["a"])
+        feedback_id = self.store.submit_feedback(run["run_id"], "wrong_answer", "Needs correction")
+        with self.assertRaises(ValueError):
+            self.store.review_feedback(feedback_id, True, "verified")
+        self.store.review_feedback(feedback_id, False, "No evidence supplied")
+        self.assertEqual(self.store.active_snapshot_id(), before)
+        self.assertEqual(self.store.list_feedback()[0]["status"], "rejected")
+
+    def test_recall_requires_all_evidence_groups_and_no_answer_is_excluded(self):
+        a = dict(version="sha", page=1, region="whole_page", text="first")
+        groups = [[dict(sha256="sha", page=1)], [dict(sha256="sha", page=2)]]
+        score = evaluate.score_retrieval([a], groups)
+        self.assertEqual(score["recall_at_5"], 0.5)
+        self.assertEqual(score["mrr_at_10"], 1)
+        self.assertIsNone(evaluate.score_retrieval([], [])["recall_at_5"])
+
+    def test_new_layout_for_same_bytes_requires_a_new_artifact_review(self):
+        first = self.publish()
+        old = self.store.active_snapshot_id()
+        new = ingestion.ingest_one(self.store, self.base / "a.pdf", ["a"], "slides-2x2")
+        self.assertEqual(first["version_id"], new["version_id"])
+        self.assertFalse(self.store.artifact_approved(new["version_id"], new["artifact_path"]))
+        with self.assertRaisesRegex(ValueError, "Artifact"):
+            retrieval.publish_corpus(self.store, [new["version_id"]])
+        self.assertEqual(self.store.active_snapshot_id(), old)
+        self.approve(new)
+        retrieval.publish_corpus(self.store, [new["version_id"]])
+        self.assertNotEqual(self.store.active_snapshot_id(), old)
+
+    def test_source_http_serves_only_hash_named_pdfs(self):
+        import urllib.request
+        import urllib.error
+        from app import source_server
+
+        info = self.publish()
+        version = self.store.get_version(info["version_id"])
+        server = source_server(str(self.base / "sources"))
+        try:
+            base = f"http://127.0.0.1:{server.server_port}"
+            with urllib.request.urlopen(f"{base}/{version['checksum']}.pdf") as response:
+                self.assertEqual(response.headers["Content-Type"], "application/pdf")
+                self.assertEqual(response.read(), Path(version["immutable_path"]).read_bytes())
+            with self.assertRaises(urllib.error.HTTPError):
+                urllib.request.urlopen(base + "/../app.sqlite3")
+        finally:
+            server.shutdown()
+            server.server_close()
+
+    def test_streamlit_search_and_feedback_use_shared_backend(self):
+        from streamlit.testing.v1 import AppTest
+
+        self.publish()
+        with patch.dict(
+            os.environ, {"RAG_DATABASE": str(self.store.path), "RAG_RUNTIME": str(self.base)}
+        ):
+            app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run(
+                timeout=30
+            )
+            next(t for t in app.text_area if t.label == "Câu hỏi").set_value("Dijkstra").run(
+                timeout=30
+            )
+            next(b for b in app.button if b.label == "Tìm trong học liệu").click().run(timeout=30)
+            self.assertEqual(len(app.exception), 0)
+            result = app.session_state["result"]
+            self.assertEqual(result["status"], "retrieved")
+            self.assertEqual(self.store.get_run(result["run_id"])["query"], "Dijkstra")
+            next(t for t in app.text_area if t.label == "Nội dung góp ý").set_value(
+                "Helpful source"
+            )
+            next(b for b in app.button if b.label == "Gửi góp ý").click().run(timeout=30)
+            self.assertEqual(len(app.exception), 0)
+            self.assertEqual(self.store.list_feedback()[0]["status"], "pending")
+
+    def test_backup_restore_preserves_snapshot_provenance_and_approvals(self):
+        from storage import restore_backup
+
+        self.publish()
+        report = self.store.backup(self.base / "backup.zip")
+        self.assertGreater(report["files"], 4)
+        restored = restore_backup(self.base / "backup.zip", self.base / "restored")
+        with Storage(restored) as store:
+            rows = retrieval.retrieve(store, "Dijkstra", ["a"])
+            self.assertEqual(len(rows), 1)
+            self.assertTrue(Path(rows[0]["source_path"]).is_relative_to(restored.parent))
+            version_id = rows[0]["version_id"]
+            self.assertTrue(store.artifact_approved(version_id, store.artifact_for(version_id)))
+            self.assertFalse(ingestion.validate_artifact(store.artifact_for(version_id))["errors"])
+            retrieval.publish_corpus(store, [version_id])
+        with self.assertRaises(FileExistsError):
+            restore_backup(self.base / "backup.zip", self.base / "restored")
+
+    def test_restore_rejects_path_traversal_and_does_not_leave_destination(self):
+        import zipfile
+        from storage import restore_backup
+
+        archive = self.base / "bad.zip"
+        with zipfile.ZipFile(archive, "w") as z:
+            z.writestr(
+                "manifest.json",
+                json.dumps(
+                    dict(
+                        schema=1,
+                        original_runtime=str(self.base),
+                        database="app.sqlite3",
+                        files={"../escape.pdf": "bad"},
+                    )
+                ),
+            )
+        with self.assertRaises(ValueError):
+            restore_backup(archive, self.base / "restored")
+        self.assertFalse((self.base / "restored").exists())
+
+    def test_benchmark_refuses_paraphrase_families_across_splits(self):
+        self.publish()
+        case = dict(
+            question_id="a",
+            split="debug",
+            family="same-concept",
+            question="q",
+            subject_ids=["a"],
+            answerable=False,
+            evidence_groups=[],
+        )
+        dataset = dict(version="x", questions=[case, dict(case, question_id="b", split="test")])
+        with self.assertRaisesRegex(ValueError, "nhieu split"):
+            evaluate.evaluate(self.store, dataset)
+
+    def test_streamlit_app_runs_without_api_keys(self):
+        from streamlit.testing.v1 import AppTest
+
+        with patch.dict(
+            os.environ, {"RAG_DATABASE": str(self.store.path), "RAG_RUNTIME": str(self.base)}
+        ):
+            app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run(
+                timeout=30
+            )
+            self.assertEqual(len(app.exception), 0)
+            self.assertEqual(app.title[0].value, "Học liệu các môn đã học")
+
+
+if __name__ == "__main__":
+    unittest.main()

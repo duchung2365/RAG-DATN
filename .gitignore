@@ -1,0 +1,17 @@
+# Local/private sources and generated state
+/datamonhoc/
+/runtime/
+/backups/
+/outputs/
+/learning/
+/tmp/
+/data/processed/
+**/.deps/
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+**/.env
+**/.env.*
+!**/.env.example
+*.pyc

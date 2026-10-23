@@ -1,0 +1,1350 @@
+{
+  "schema": 1,
+  "basis": "Full source audit 2026-10-23; midpoint layout checked for every PDF; native-text development corpus only",
+  "documents": [
+    {
+      "source": "datamonhoc/ANDROID/Chapter 0 -Introduction.pdf",
+      "subject_ids": [
+        "it4785"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ANDROID/Chapter 1.1 - Android Introduction.pdf",
+      "subject_ids": [
+        "it4785"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ANDROID/Chapter 1.2 - Build Your First App.pdf",
+      "subject_ids": [
+        "it4785"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ANDROID/Chapter 1.3 - ConstraintLayout-Lab.pdf",
+      "subject_ids": [
+        "it4785"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ANDROID/Chapter 1.3 - ConstraintLayout.pdf",
+      "subject_ids": [
+        "it4785"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ANDROID/Chapter 1.3 - Layout.pdf",
+      "subject_ids": [
+        "it4785"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ANDROID/Chapter 1.4 - Text and Scrolling View.pdf",
+      "subject_ids": [
+        "it4785"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ANDROID/Chapter 2.1. Activities and Intent.pdf",
+      "subject_ids": [
+        "it4785"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ANDROID/Chapter 2.2. Activity life cycle and state.pdf",
+      "subject_ids": [
+        "it4785"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ANDROID/Chapter 2.3. Implicit Intent.pdf",
+      "subject_ids": [
+        "it4785"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ANDROID/Chapter 3.1 The Android Studio debugger.pdf",
+      "subject_ids": [
+        "it4785"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ANDROID/Chapter 4.1. Button and Clickable Image.pdf",
+      "subject_ids": [
+        "it4785"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ANDROID/Chapter 4.2. Input Control.pdf",
+      "subject_ids": [
+        "it4785"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ANDROID/Chapter 4.3. Menu and Picker.pdf",
+      "subject_ids": [
+        "it4785"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ANDROID/Chapter 4.4. User Navigation.pdf",
+      "subject_ids": [
+        "it4785"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ANDROID/Chapter 4.5. View model.pdf",
+      "subject_ids": [
+        "it4785"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ANDROID/Chapter 4.6. Recycle View.pdf",
+      "subject_ids": [
+        "it4785"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ANDROID/Chapter 4.7. Fragment.pdf",
+      "subject_ids": [
+        "it4785"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ANDROID/Chapter 5.2. Material design.pdf",
+      "subject_ids": [
+        "it4785"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ANDROID/Chapter 7.1. Async Task and Async Task Loader.pdf",
+      "subject_ids": [
+        "it4785"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ANDROID/Chapter 7.2. Internet Connection.pdf",
+      "subject_ids": [
+        "it4785"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ANDROID/Chapter 8. Advance Location.pdf",
+      "subject_ids": [
+        "it4785"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ANDROID/Chapter 9. Share Preference.pdf",
+      "subject_ids": [
+        "it4785"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ANDROID/Sumarry.pdf",
+      "subject_ids": [
+        "it4785"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/BigData/10_big_data_analysis_1.4m.pdf",
+      "subject_ids": [
+        "it4931"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/BigData/1_introduction_to_big_data_management_and_processing_14.6m.pdf",
+      "subject_ids": [
+        "it4931"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/BigData/2_hadoop_ecosystem_4.2m.pdf",
+      "subject_ids": [
+        "it4931"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/BigData/3.1_file_systems_1.9m.pdf",
+      "subject_ids": [
+        "it4931"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/BigData/3.3_hdfs_4.6m.pdf",
+      "subject_ids": [
+        "it4931"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/BigData/4.1_intro_nosql_9.1m.pdf",
+      "subject_ids": [
+        "it4931"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/BigData/4.2_cap_theorem_4.3m.pdf",
+      "subject_ids": [
+        "it4931"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/BigData/4.3_amazon_dynamodb_1.5m.pdf",
+      "subject_ids": [
+        "it4931"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/BigData/4.6_presto_4.4m.pdf",
+      "subject_ids": [
+        "it4931"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/BigData/5_kafka_2.7m.pdf",
+      "subject_ids": [
+        "it4931"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/BigData/6_mapreduce_2.5m.pdf",
+      "subject_ids": [
+        "it4931"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/BigData/7_apache_spark_9.3m.pdf",
+      "subject_ids": [
+        "it4931"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/BigData/8_spark_streaming_22.2m.pdf",
+      "subject_ids": [
+        "it4931"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/BigData/9_lambda_data_processing_architecture_3.2m.pdf",
+      "subject_ids": [
+        "it4931"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CNW/ex1._html,_css_.6m.pdf",
+      "subject_ids": [
+        "it4409"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CNW/ex2._react-crud_1.4m.pdf",
+      "subject_ids": [
+        "it4409"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CNW/ex3._fullstack_.3m.pdf",
+      "subject_ids": [
+        "it4409"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CNW/ex4._cicd-docker_.3m.pdf",
+      "subject_ids": [
+        "it4409"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CNW/ex4._deployment-be_.8m.pdf",
+      "subject_ids": [
+        "it4409"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CNW/ex4._deployment-fe_1.4m.pdf",
+      "subject_ids": [
+        "it4409"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CNW/lec_0-description_1.0m.pdf",
+      "subject_ids": [
+        "it4409"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CNW/lec_1-introduction_6.5m.pdf",
+      "subject_ids": [
+        "it4409"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CNW/lec_10-deployment_3.4m.pdf",
+      "subject_ids": [
+        "it4409"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CNW/lec_2-html_5.0m.pdf",
+      "subject_ids": [
+        "it4409"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CNW/lec_3-css_5.0m.pdf",
+      "subject_ids": [
+        "it4409"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CNW/lec_4-javascript_4.2m.pdf",
+      "subject_ids": [
+        "it4409"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CNW/lec_5-js_advanced_4.7m.pdf",
+      "subject_ids": [
+        "it4409"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CNW/lec_6-react_3.6m.pdf",
+      "subject_ids": [
+        "it4409"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CNW/lec_7-web_api_3.1m.pdf",
+      "subject_ids": [
+        "it4409"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CNW/lec_8-backend-student_2.5m.pdf",
+      "subject_ids": [
+        "it4409"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CNW/lec_8-backend_2.5m.pdf",
+      "subject_ids": [
+        "it4409"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CNW/lec_9-web_security_4.8m.pdf",
+      "subject_ids": [
+        "it4409"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CSDL/01_02_Introduction_RDB.pdf",
+      "subject_ids": [
+        "it3090"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CSDL/03_Relational_Algebra.pdf",
+      "subject_ids": [
+        "it3090"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CSDL/04_structured_query_language.pdf",
+      "subject_ids": [
+        "it3090"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CSDL/05_structured_query_language - part 2.pdf",
+      "subject_ids": [
+        "it3090"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CSDL/06_entity_relationship_model.pdf",
+      "subject_ids": [
+        "it3090"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CSDL/07_Functional_Dependency.pdf",
+      "subject_ids": [
+        "it3090"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CSDL/08_Normalization.pdf",
+      "subject_ids": [
+        "it3090"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CSDL/10_storage_index.pdf",
+      "subject_ids": [
+        "it3090"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CSDL/11_query_processing.pdf",
+      "subject_ids": [
+        "it3090"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CSDL/13_Constraints_and_Triggers.pdf",
+      "subject_ids": [
+        "it3090"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CSDL/13_Security.pdf",
+      "subject_ids": [
+        "it3090"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CTDL & TT/IT3011_week01_basic_concepts_2.3m.pdf",
+      "subject_ids": [
+        "it3011"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CTDL & TT/IT3011_week02_chapter2_dequy_dequy_co_nho_2.7m.pdf",
+      "subject_ids": [
+        "it3011"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CTDL & TT/IT3011_week03_chapter2_dequy_quay_lui_2.0m.pdf",
+      "subject_ids": [
+        "it3011"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CTDL & TT/IT3011_week04_chapter2_nhanh_va_can_1.9m.pdf",
+      "subject_ids": [
+        "it3011"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CTDL & TT/IT3011_week05_divide_and_conquer_2.5m.pdf",
+      "subject_ids": [
+        "it3011"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CTDL & TT/IT3011_week06_dynamic_programming_2.0m.pdf",
+      "subject_ids": [
+        "it3011"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CTDL & TT/IT3011_week07_linked_list_2.0m.pdf",
+      "subject_ids": [
+        "it3011"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CTDL & TT/IT3011_week08_stack_queue_2.5m.pdf",
+      "subject_ids": [
+        "it3011"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CTDL & TT/IT3011_Week09_Trees_2.5m.pdf",
+      "subject_ids": [
+        "it3011"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CTDL & TT/IT3011_week10_sorting_3.0m.pdf",
+      "subject_ids": [
+        "it3011"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CTDL & TT/IT3011_Week11_searching_2.3m.pdf",
+      "subject_ids": [
+        "it3011"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CTDL & TT/IT3011_week12_red_black_trees_1.9m.pdf",
+      "subject_ids": [
+        "it3011"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CTDL & TT/IT3011_week13_Hashing_2.3m.pdf",
+      "subject_ids": [
+        "it3011"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CTDL & TT/IT3011_week14_chapter9_graph-dfs-bfs_1.8m.pdf",
+      "subject_ids": [
+        "it3011"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/CTDL & TT/IT3011_week15_chapter9_graph-disjointset-priority-queue_2.1m.pdf",
+      "subject_ids": [
+        "it3011"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Hệ Nhúng/bai_3_1.4m.pdf",
+      "subject_ids": [
+        "it4210"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Hệ Nhúng/embedded_system-2024.2-chap1_1.3m.pdf",
+      "subject_ids": [
+        "it4210"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Hệ Nhúng/embedded_system-2024.2-chap2_2.5m.pdf",
+      "subject_ids": [
+        "it4210"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Hệ Nhúng/embedded_system-2024.2-chap3_4.0m.pdf",
+      "subject_ids": [
+        "it4210"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Hệ Nhúng/embedded_system-2024.2-chap4_4.2m.pdf",
+      "subject_ids": [
+        "it4210"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Hệ Nhúng/embedded_system-2024.2-chap5_2.0m.pdf",
+      "subject_ids": [
+        "it4210"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Hệ Nhúng/embedded_system-2024.2-chap6_2.3m.pdf",
+      "subject_ids": [
+        "it4210"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Hệ Nhúng/embedded_system-2024.2-chap7_2.9m.pdf",
+      "subject_ids": [
+        "it4210"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Hệ Nhúng/thuc_hanh_1_.9m.pdf",
+      "subject_ids": [
+        "it4210"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Hệ Nhúng/thuc_hanh_2_1.0m.pdf",
+      "subject_ids": [
+        "it4210"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Hệ phân tán/01-tongquan-kientruc_4.5m.pdf",
+      "subject_ids": [
+        "it4611"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Hệ phân tán/02-tientrinh-traodoithongtin_4.2m.pdf",
+      "subject_ids": [
+        "it4611"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Hệ phân tán/03-dinhdanh_2.7m.pdf",
+      "subject_ids": [
+        "it4611"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Hệ phân tán/04-dongbohoa-vie_9.1m.pdf",
+      "subject_ids": [
+        "it4611"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Hệ phân tán/05-nhanban-nhatquan_3.4m.pdf",
+      "subject_ids": [
+        "it4611"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Hệ phân tán/06-tinhchiuloi-vie_2.7m.pdf",
+      "subject_ids": [
+        "it4611"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Hệ phân tán/07-cloudcomputing-eng_4.9m.pdf",
+      "subject_ids": [
+        "it4611"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Hệ Điều Hành/ch01_3.9m.pdf",
+      "subject_ids": [
+        "it3070"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/IOT/it4735_iot_va_ung_dung_v2025_16.1m.pdf",
+      "subject_ids": [
+        "it4735"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/KTLT/lec1._ktlt_9.7m.pdf",
+      "subject_ids": [
+        "it3040"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Mạng máy tính/IT3080-Huong-dan-thuc-hanh_Mang_may_tinh_20210405.pdf",
+      "subject_ids": [
+        "it3080"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Nhập môn CNTT & TT/Bai 1-Gioi-thieu-Truong-CNTTTT-va-CTDT.pdf",
+      "subject_ids": [
+        "it2000"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Nhập môn CNTT & TT/Bai 10-Co so du lieu va He thong thong tin.pdf",
+      "subject_ids": [
+        "it2000"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Nhập môn CNTT & TT/Bai 11-Dao duc may tinh.pdf",
+      "subject_ids": [
+        "it2000"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Nhập môn CNTT & TT/Bai 12-Co hoi nghe nghiep.pdf",
+      "subject_ids": [
+        "it2000"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Nhập môn CNTT & TT/Bai 13-Tuong lai va tam nhin.pdf",
+      "subject_ids": [
+        "it2000"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Nhập môn CNTT & TT/Bai 14-Demo quan tri du an.pdf",
+      "subject_ids": [
+        "it2000"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Nhập môn CNTT & TT/Bai 2-Gioi thieu chung ve CNTT.pdf",
+      "subject_ids": [
+        "it2000"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Nhập môn CNTT & TT/Bai 3-Lam viec nhom.pdf",
+      "subject_ids": [
+        "it2000"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Nhập môn CNTT & TT/Bai 4-Nghiencuu.pdf",
+      "subject_ids": [
+        "it2000"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Nhập môn CNTT & TT/Bai 5-Viet bao cao va Thuyet trinh.pdf",
+      "subject_ids": [
+        "it2000"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Nhập môn CNTT & TT/Bai 6-Phan cung va Mang may tinh.pdf",
+      "subject_ids": [
+        "it2000"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Nhập môn CNTT & TT/Bai 7-Phan mem may tinh.pdf",
+      "subject_ids": [
+        "it2000"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Nhập môn CNTT & TT/Bai 9-Lap trinh va Ngon ngu lap trinh.pdf",
+      "subject_ids": [
+        "it2000"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Nhập môn CNTT & TT/Mualaptop.pdf",
+      "subject_ids": [
+        "it2000"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Nhập môn CNTT & TT/NoiQuy_ComputerLab_TTMT_SoICT_25_May_2022.pdf",
+      "subject_ids": [
+        "it2000"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Nhập môn CNTT & TT/Qui trình sử dụng phòng thực hành 2022.pdf",
+      "subject_ids": [
+        "it2000"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Nhập môn CNTT & TT/Thí nghiệm-IT2000-Nhập môn CNTT.pdf",
+      "subject_ids": [
+        "it2000"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/OOP/bai_01_-_tong_quan_oop_2.0m.pdf",
+      "subject_ids": [
+        "it3100"
+      ],
+      "layout": "slides-2x2"
+    },
+    {
+      "source": "datamonhoc/PTTKHT/c00-intro.pdf",
+      "subject_ids": [
+        "it3120"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/PTTKHT/c01-overview.pdf",
+      "subject_ids": [
+        "it3120"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/PTTKHT/c02-object-oriented-modeling.pdf",
+      "subject_ids": [
+        "it3120"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/PTTKHT/c03-business-modeling.pdf",
+      "subject_ids": [
+        "it3120"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/PTTKHT/c04-requirements - VN.pdf",
+      "subject_ids": [
+        "it3120"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/PTTKHT/c04-requirements-2.pdf",
+      "subject_ids": [
+        "it3120"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/PTTKHT/c05-analysis-design.pdf",
+      "subject_ids": [
+        "it3120"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/PTTKHT/c06-architecture.pdf",
+      "subject_ids": [
+        "it3120"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/PTTKHT/c07-uc-analysis.pdf",
+      "subject_ids": [
+        "it3120"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/PTTKHT/c08-design-elements.pdf",
+      "subject_ids": [
+        "it3120"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/PTTKHT/c09-uc-design.pdf",
+      "subject_ids": [
+        "it3120"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/PTTKHT/c10-subsystem-design.pdf",
+      "subject_ids": [
+        "it3120"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/PTTKHT/c11-class-design.pdf",
+      "subject_ids": [
+        "it3120"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/PTTKHT/c12-database-design.pdf",
+      "subject_ids": [
+        "it3120"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/Toán Rời Rạc/chap0_1.7m.pdf",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "layout": "slides-2x2"
+    },
+    {
+      "source": "datamonhoc/Toán Rời Rạc/chap10_1.5m.pdf",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "layout": "slides-2x2"
+    },
+    {
+      "source": "datamonhoc/Toán Rời Rạc/chap1_1.5m.pdf",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "layout": "slides-2x2"
+    },
+    {
+      "source": "datamonhoc/Toán Rời Rạc/chap2_1.2m.pdf",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "layout": "slides-2x2"
+    },
+    {
+      "source": "datamonhoc/Toán Rời Rạc/chap3_1.7m.pdf",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "layout": "slides-2x2"
+    },
+    {
+      "source": "datamonhoc/Toán Rời Rạc/chap4_1.3m.pdf",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "layout": "slides-2x2"
+    },
+    {
+      "source": "datamonhoc/Toán Rời Rạc/chap5_1.8m.pdf",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "layout": "slides-2x2"
+    },
+    {
+      "source": "datamonhoc/Toán Rời Rạc/chap6_1.0m.pdf",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "layout": "slides-2x2"
+    },
+    {
+      "source": "datamonhoc/Toán Rời Rạc/chap7_1.2m.pdf",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "layout": "slides-2x2"
+    },
+    {
+      "source": "datamonhoc/Toán Rời Rạc/chap8_1.2m.pdf",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "layout": "slides-2x2"
+    },
+    {
+      "source": "datamonhoc/Toán Rời Rạc/chap9_1.8m.pdf",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "layout": "slides-2x2"
+    },
+    {
+      "source": "datamonhoc/TTUD/week1-chap1-introduction-library_1.7m.pdf",
+      "subject_ids": [
+        "it3170"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/TTUD/week10-chap5-graph-algorithms_DFS_3.7m.pdf",
+      "subject_ids": [
+        "it3170"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/TTUD/week11-chap5-graph-algorithms_sum_path_on_tree_1.6m.pdf",
+      "subject_ids": [
+        "it3170"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/TTUD/week12-chap5-MaxFlow-max-matching-Hungarian_3.5m.pdf",
+      "subject_ids": [
+        "it3170"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/TTUD/week13-chap6-geometry_2.0m.pdf",
+      "subject_ids": [
+        "it3170"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/TTUD/week14-chap7-string-algorithms_3.4m.pdf",
+      "subject_ids": [
+        "it3170"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/TTUD/week15-chap8-np-complete_trungbq_2.0m.pdf",
+      "subject_ids": [
+        "it3170"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/TTUD/week2-chap2-advanced-data-structures_1.6m.pdf",
+      "subject_ids": [
+        "it3170"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/TTUD/week3-chap2-advanced-data-structures_1.8m.pdf",
+      "subject_ids": [
+        "it3170"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/TTUD/week4-chap3-recursion-branch-and-bound-cbus-binpacking-2D_1.8m.pdf",
+      "subject_ids": [
+        "it3170"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/TTUD/week5-chap3-recursion-branch-and-bound-cvrp_1.8m.pdf",
+      "subject_ids": [
+        "it3170"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/TTUD/week6_chap4-greedy_1.9m.pdf",
+      "subject_ids": [
+        "it3170"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/TTUD/week7_chap4-divide-and-conquer_1.6m.pdf",
+      "subject_ids": [
+        "it3170"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/TTUD/week8-9-chap4-dynamic-programming_2.6m.pdf",
+      "subject_ids": [
+        "it3170"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/XLTH/bai_10_phep_bien_đoi_z_va_mien_hoi_tu_cua_bien_đoi_z_.6m.pdf",
+      "subject_ids": [
+        "it4172"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/XLTH/bai_11_cac_tinh_chat_cua_bien_đoi_z_.5m.pdf",
+      "subject_ids": [
+        "it4172"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/XLTH/bai_12_phep_bien_đoi_z_nguoc_.5m.pdf",
+      "subject_ids": [
+        "it4172"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/XLTH/bai_13_ham_truyen_đat_.4m.pdf",
+      "subject_ids": [
+        "it4172"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/XLTH/bai_14_khao_sat_tinh_nhan_qua_va_on_đinh_tren_mien_z_.6m.pdf",
+      "subject_ids": [
+        "it4172"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/XLTH/bai_15_phep_bien_đoi_z_mot_phia_.5m.pdf",
+      "subject_ids": [
+        "it4172"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/XLTH/bai_16_thuc_hien_he_thong_tren_mien_z_.5m.pdf",
+      "subject_ids": [
+        "it4172"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/XLTH/bai_17_khai_niem_bo_loc_so_.4m.pdf",
+      "subject_ids": [
+        "it4172"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/XLTH/bai_18_cac_bo_loc_so_ly_tuong_.9m.pdf",
+      "subject_ids": [
+        "it4172"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/XLTH/bai_19_bo_loc_so_fir_pha_tuyen_tinh_.6m.pdf",
+      "subject_ids": [
+        "it4172"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/XLTH/bai_1_cac_khai_niem_co_ban_.5m.pdf",
+      "subject_ids": [
+        "it4172"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/XLTH/bai_20_đac_điem_va_ung_dung_cua_tung_loai_bo_loc_fir_.6m.pdf",
+      "subject_ids": [
+        "it4172"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/XLTH/bai_21_tong_hop_bo_loc_fir_pha_tuyen_tinh_su_dung_phuong_phap_cua_so_.7m.pdf",
+      "subject_ids": [
+        "it4172"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/XLTH/bai_22_bo_loc_so_iir_.5m.pdf",
+      "subject_ids": [
+        "it4172"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/XLTH/bai_2_chuyen_đoi_tin_hieu_tuong_tu_-_so_.5m.pdf",
+      "subject_ids": [
+        "it4172"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/XLTH/bai_3_tin_hieu_roi_rac_.7m.pdf",
+      "subject_ids": [
+        "it4172"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/XLTH/bai_4_he_thong_tuyen_tinh_bat_bien_roi_rac_.7m.pdf",
+      "subject_ids": [
+        "it4172"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/XLTH/bai_5_tinh_nhan_qua_va_on_đinh_cua_he_thong_roi_rac_.5m.pdf",
+      "subject_ids": [
+        "it4172"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/XLTH/bai_6_thuc_hien_he_thong_roi_rac_.7m.pdf",
+      "subject_ids": [
+        "it4172"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/XLTH/bai_7_phan_tich_pho_cua_tin_hieu_lien_tuc_.7m.pdf",
+      "subject_ids": [
+        "it4172"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/XLTH/bai_8_phan_tich_pho_cua_tin_hieu_roi_rac_.8m.pdf",
+      "subject_ids": [
+        "it4172"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/XLTH/bai_9_bieu_dien_he_thong_roi_rac_tren_mien_tan_so_.5m.pdf",
+      "subject_ids": [
+        "it4172"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ĐIện tử/chuong_0_-_gioi_thieu_1.2m.pdf",
+      "subject_ids": [
+        "it3420"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ĐIện tử/chuong_1_-_rlc_5.1m.pdf",
+      "subject_ids": [
+        "it3420"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ĐIện tử/chuong_2_-_diode_5.9m.pdf",
+      "subject_ids": [
+        "it3420"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ĐIện tử/chuong_3_-_transistor_13.5m.pdf",
+      "subject_ids": [
+        "it3420"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ĐIện tử/chuong_4_-_op-amps_7.6m.pdf",
+      "subject_ids": [
+        "it3420"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ĐIện tử/chuong_5_-_cs_ly_thuyet_mach_so_3.9m.pdf",
+      "subject_ids": [
+        "it3420"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ĐIện tử/chuong_6_-_đai_so_boole_v3_4.9m.pdf",
+      "subject_ids": [
+        "it3420"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ĐIện tử/chuong_7_-_mach_to_hop_v1_2.6m.pdf",
+      "subject_ids": [
+        "it3420"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ĐIện tử/chuong_8_-_mach_tuan_tu_v1_2.1m.pdf",
+      "subject_ids": [
+        "it3420"
+      ],
+      "layout": "page-text"
+    },
+    {
+      "source": "datamonhoc/ĐIện tử/chuong_8_-_mach_tuan_tu_v1_exercise_1.1m.pdf",
+      "subject_ids": [
+        "it3420"
+      ],
+      "layout": "page-text"
+    }
+  ]
+}

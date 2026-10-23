@@ -1,0 +1,484 @@
+"""BM25 baseline and optional OpenAI embeddings/FAISS over explicit artifacts."""
+
+import argparse
+from collections import Counter
+import json
+import hashlib
+import math
+import os
+from pathlib import Path
+import re
+import sys
+import tempfile
+import unicodedata
+import uuid
+
+EMBEDDING_MODEL = "text-embedding-3-small"
+EMBEDDING_DIMENSIONS = 1536
+
+
+def dense_dependencies():
+    try:
+        import faiss
+        import numpy as np
+        import tiktoken
+    except ImportError:
+        deps = str(Path(__file__).resolve().parent / ".deps")
+        if deps not in sys.path:
+            sys.path.insert(0, deps)
+        try:
+            import faiss
+            import numpy as np
+            import tiktoken
+        except ImportError as error:
+            raise RuntimeError("Cai requirements.txt truoc khi dung embedding/FAISS.") from error
+    return faiss, np, tiktoken
+
+
+def embedding_plan(chunks):
+    if not chunks or len({r["chunk_id"] for r in chunks}) != len(chunks):
+        raise ValueError("Chunks phai khong rong va chunk_id phai duy nhat.")
+    _, _, tiktoken = dense_dependencies()
+    encoding = tiktoken.get_encoding("cl100k_base")
+    lengths = [len(encoding.encode(r["text"], disallowed_special=())) for r in chunks]
+    if any(not r["text"].strip() for r in chunks) or any(n > 8191 for n in lengths):
+        raise ValueError("Chunk rong hoac qua 8191 token; can xu ly lai, khong tu cat bo.")
+    return dict(
+        model=EMBEDDING_MODEL,
+        dimensions=EMBEDDING_DIMENSIONS,
+        chunks=len(chunks),
+        input_tokens=sum(lengths),
+        max_chunk_tokens=max(lengths),
+    )
+
+
+def embed_texts(texts, client=None):
+    # Fixed batches cap request tokens at 16 * 8191, below the API total limit.
+    faiss, np, tiktoken = dense_dependencies()
+    encoding = tiktoken.get_encoding("cl100k_base")
+    if not texts or any(
+        not text.strip() or len(encoding.encode(text, disallowed_special=())) > 8191
+        for text in texts
+    ):
+        raise ValueError("Input embedding rong hoac qua 8191 token.")
+    owned = client is None
+    if owned:
+        if not os.environ.get("OPENAI_API_KEY", "").strip():
+            raise RuntimeError("Chua co OPENAI_API_KEY trong phien PowerShell nay.")
+        from openai import OpenAI
+
+        client = OpenAI(
+            api_key=os.environ["OPENAI_API_KEY"],
+            base_url="https://api.openai.com/v1",
+            timeout=30,
+            max_retries=0,
+        )
+    vectors = []
+    try:
+        for start in range(0, len(texts), 16):
+            batch = texts[start : start + 16]
+            try:
+                response = client.embeddings.create(
+                    model=EMBEDDING_MODEL,
+                    input=batch,
+                    dimensions=EMBEDDING_DIMENSIONS,
+                    encoding_format="float",
+                )
+            except Exception as error:
+                # Do not echo SDK error bodies, headers, API keys or document text.
+                raise RuntimeError(
+                    f"Embedding API that bai ({type(error).__name__}); "
+                    "kiem tra key, quota va ket noi. Khong tu retry."
+                ) from None
+            ordered = sorted(response.data, key=lambda row: row.index)
+            if [r.index for r in ordered] != list(range(len(batch))):
+                raise ValueError("Embedding response thieu hoac trung index.")
+            vectors.extend(r.embedding for r in ordered)
+    finally:
+        if owned:
+            client.close()
+    matrix = np.asarray(vectors, dtype="float32")
+    if (
+        matrix.shape != (len(texts), EMBEDDING_DIMENSIONS)
+        or not np.isfinite(matrix).all()
+        or (np.linalg.norm(matrix, axis=1) == 0).any()
+    ):
+        raise ValueError("Embedding response sai so chieu hoac co vector khong hop le.")
+    faiss.normalize_L2(matrix)
+    return matrix
+
+
+def read_chunks(path):
+    raw = Path(path).read_bytes()
+    chunks = [json.loads(line) for line in raw.decode("utf-8").splitlines() if line.strip()]
+    return chunks, hashlib.sha256(raw).hexdigest()
+
+
+def build_dense_index(chunks_path, output, client=None):
+    output = Path(output)
+    if output.exists():
+        raise FileExistsError("Thu muc chi muc da ton tai; chon output moi.")
+    chunks, digest = read_chunks(chunks_path)
+    plan = embedding_plan(chunks)
+    matrix = embed_texts([r["text"] for r in chunks], client)
+    faiss, _, _ = dense_dependencies()
+    index = faiss.IndexFlatIP(EMBEDDING_DIMENSIONS)
+    index.add(matrix)
+    payload = faiss.serialize_index(index).tobytes()
+    metadata = dict(
+        plan,
+        schema=1,
+        metric="cosine",
+        chunks_sha256=digest,
+        chunk_ids=[r["chunk_id"] for r in chunks],
+        index_sha256=hashlib.sha256(payload).hexdigest(),
+    )
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".dense-", dir=output.parent) as directory:
+        stage = Path(directory) / "artifact"
+        stage.mkdir()
+        (stage / "index.faiss").write_bytes(payload)
+        (stage / "metadata.json").write_text(
+            json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        stage.rename(output)
+    return plan
+
+
+def dense_search(query, chunks_path, index_path, k=5, subjects=None, client=None):
+    if k < 1 or not query.strip():
+        raise ValueError("k phai >= 1 va cau hoi khong rong.")
+    chunks, digest = read_chunks(chunks_path)
+    metadata = json.loads((Path(index_path) / "metadata.json").read_text(encoding="utf-8"))
+    if (
+        metadata.get("schema") != 1
+        or metadata.get("model") != EMBEDDING_MODEL
+        or metadata.get("dimensions") != EMBEDDING_DIMENSIONS
+        or metadata.get("metric") != "cosine"
+        or metadata.get("chunks_sha256") != digest
+        or metadata.get("chunk_ids") != [r["chunk_id"] for r in chunks]
+    ):
+        raise ValueError("Chi muc khong khop chunks/model/cau hinh; can tao lai.")
+    payload = (Path(index_path) / "index.faiss").read_bytes()
+    if hashlib.sha256(payload).hexdigest() != metadata.get("index_sha256"):
+        raise ValueError("File FAISS da thay doi hoac bi hong.")
+    faiss, np, _ = dense_dependencies()
+    index = faiss.deserialize_index(np.frombuffer(payload, dtype="uint8").copy())
+    if (
+        not isinstance(index, faiss.IndexFlatIP)
+        or index.d != EMBEDDING_DIMENSIONS
+        or index.ntotal != len(chunks)
+    ):
+        raise ValueError("FAISS sai loai, so chieu hoac so vector.")
+    selected = set(subjects) if subjects is not None else None
+    if not any(selected is None or r["subject"] in selected for r in chunks):
+        return []
+    vector = embed_texts([query], client)
+    scores, positions = index.search(vector, len(chunks))
+    results = []
+    for score, position in zip(scores[0], positions[0]):
+        row = chunks[int(position)]
+        if selected is None or row["subject"] in selected:
+            results.append(
+                dict(
+                    row,
+                    score=float(score),
+                    source_uri=Path(row["source_path"]).as_uri() + f"#page={row['page']}",
+                )
+            )
+    # Filter before top-k, including ties, so another subject cannot occupy the limit.
+    return sorted(results, key=lambda row: (-row["score"], row["chunk_id"]))[:k]
+
+
+def tokens(text):
+    return re.findall(r"[^\W_]+", unicodedata.normalize("NFC", text).lower())
+
+
+def search(query, chunks, k=5, subjects=None):
+    if k < 1:
+        raise ValueError("k phai >= 1")
+    if subjects is not None:
+        selected = set(subjects)
+        chunks = [chunk for chunk in chunks if chunk["subject"] in selected]
+    if not chunks:
+        return []
+    counts = [Counter(tokens(chunk["text"])) for chunk in chunks]
+    lengths = [sum(count.values()) for count in counts]
+    avg = sum(lengths) / len(counts) or 1
+    df = Counter(term for count in counts for term in count)
+    results = []
+    for chunk, count, length in zip(chunks, counts, lengths):
+        score = 0.0
+        for term in set(tokens(query)):
+            freq = count[term]
+            if freq:
+                idf = math.log(1 + (len(chunks) - df[term] + 0.5) / (df[term] + 0.5))
+                score += idf * freq * 2.5 / (freq + 1.5 * (0.25 + 0.75 * length / avg))
+        if score > 0:
+            results.append(
+                dict(
+                    chunk,
+                    score=score,
+                    source_uri=Path(chunk["source_path"]).as_uri() + f"#page={chunk['page']}",
+                )
+            )
+    return sorted(results, key=lambda row: (-row["score"], row["chunk_id"]))[:k]
+
+
+def reciprocal_rank_fusion(rankings, k=5, rank_constant=60):
+    if k < 1 or rank_constant < 1:
+        raise ValueError("k va rank_constant phai duong")
+    scores, rows = Counter(), {}
+    for ranking in rankings:
+        seen = set()
+        for rank, row in enumerate(ranking, 1):
+            key = row["chunk_id"]
+            if key not in seen:
+                scores[key] += 1 / (rank_constant + rank)
+                rows[key] = row
+                seen.add(key)
+    return [
+        dict(rows[key], score=score)
+        for key, score in sorted(scores.items(), key=lambda pair: (-pair[1], pair[0]))[:k]
+    ]
+
+
+def publish_corpus(
+    store, additions=(), remove_document=None, reason=None, with_dense=False, client=None
+):
+    """Build a whole immutable snapshot, then atomically swap its DB pointer."""
+    from ingestion import validate_artifact, write_jsonl
+
+    active = store.get_snapshot()
+    expected = active["snapshot_id"] if active else None
+    versions = {r["version_id"]: r["artifact_path"] for r in active["versions"]} if active else {}
+    for version_id in additions:
+        version = store.get_version(version_id)
+        if version["status"] != "processed":
+            raise ValueError("Can duyet phien ban truoc khi cong bo")
+        versions = {
+            v: a
+            for v, a in versions.items()
+            if store.get_version(v)["document_id"] != version["document_id"]
+        }
+        versions[version_id] = str(store.artifact_for(version_id))
+    if remove_document:
+        if not reason or not reason.strip():
+            raise ValueError("Can ly do rut tai lieu")
+        if not any(store.get_version(v)["document_id"] == remove_document for v in versions):
+            raise ValueError("Tai lieu khong nam trong snapshot dang hoat dong")
+        versions = {
+            v: a
+            for v, a in versions.items()
+            if store.get_version(v)["document_id"] != remove_document
+        }
+    cache = {}
+    chunks = []
+    for version_id, artifact in versions.items():
+        if artifact not in cache:
+            checked = validate_artifact(artifact)
+            if checked["errors"]:
+                raise ValueError("Artifact khong dat kiem tra nguon/offset")
+            cache[artifact] = read_chunks(Path(artifact) / "chunks.jsonl")[0]
+        selected = [
+            dict(row, subject_ids=store.document_subject_ids(row["document_id"]))
+            for row in cache[artifact]
+            if row["version_id"] == version_id
+        ]
+        if not selected:
+            raise ValueError("Phien ban khong co chunk")
+        chunks.extend(selected)
+    if len({r["chunk_id"] for r in chunks}) != len(chunks):
+        raise ValueError("Chunk ID trung trong snapshot")
+    chunks.sort(key=lambda row: row["chunk_id"])
+    snapshot_id = uuid.uuid4().hex
+    parent = store.path.parent / "snapshots"
+    parent.mkdir(parents=True, exist_ok=True)
+    final = parent / snapshot_id
+    with tempfile.TemporaryDirectory(prefix=".snapshot-", dir=parent) as directory:
+        stage = Path(directory) / "artifact"
+        stage.mkdir()
+        write_jsonl(stage / "chunks.jsonl", chunks)
+        digest = hashlib.sha256((stage / "chunks.jsonl").read_bytes()).hexdigest()
+        if with_dense and chunks:
+            build_dense_index(stage / "chunks.jsonl", stage / "dense", client)
+        config = dict(
+            schema=1,
+            chunks=len(chunks),
+            documents=len(versions),
+            dense=bool(with_dense and chunks),
+            embedding_model=EMBEDDING_MODEL if with_dense and chunks else None,
+            rrf_constant=60,
+        )
+        (stage / "manifest.json").write_text(
+            json.dumps(
+                dict(
+                    config, snapshot_id=snapshot_id, chunks_sha256=digest, versions=sorted(versions)
+                ),
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        stage.rename(final)
+    # A failure below leaves an unreferenced immutable directory, never an active half-build.
+    store.publish_snapshot(
+        snapshot_id,
+        final,
+        digest,
+        config,
+        versions,
+        expected,
+        (remove_document, reason.strip()) if remove_document else None,
+    )
+    return store.get_snapshot(snapshot_id)
+
+
+def snapshot_chunks(store, snapshot_id=None, subject_ids=None):
+    snapshot = store.get_snapshot(snapshot_id)
+    if snapshot is None:
+        return None, []
+    path = Path(snapshot["artifact_path"]) / "chunks.jsonl"
+    chunks, digest = read_chunks(path)
+    if digest != snapshot["chunks_sha256"]:
+        raise ValueError("Snapshot chunks da thay doi; dung tra cuu de tranh sai nguon")
+    allowed_versions = {r["version_id"] for r in snapshot["versions"]}
+    if any(r.get("version_id") not in allowed_versions for r in chunks):
+        raise ValueError("Snapshot co phien ban khong nam trong manifest DB")
+    if subject_ids is not None:
+        selected = set(subject_ids)
+        known = {s["subject_id"] for s in store.list_subjects()}
+        if not selected <= known:
+            raise ValueError("Mon khong ton tai")
+        chunks = [r for r in chunks if selected.intersection(r["subject_ids"])]
+    return snapshot, chunks
+
+
+def retrieve(
+    store,
+    query,
+    subject_ids=None,
+    method="bm25",
+    k=5,
+    snapshot_id=None,
+    client=None,
+    deduplicate=False,
+):
+    if not query.strip() or k < 1:
+        raise ValueError("Can cau hoi khong rong va k duong")
+    if method not in ("bm25", "dense", "hybrid"):
+        raise ValueError("Phuong phap khong hop le")
+    snapshot, chunks = snapshot_chunks(store, snapshot_id, subject_ids)
+    if not snapshot or not chunks:
+        return []
+    limit = max(k, 50) if method == "hybrid" else k
+    if deduplicate:
+        limit = len(chunks)
+    bm = search(query, chunks, limit) if method in ("bm25", "hybrid") else []
+    dense = []
+    if method in ("dense", "hybrid"):
+        if not snapshot["config"]["dense"]:
+            raise RuntimeError(
+                "Snapshot chua co chi muc dense; chon BM25 hoac dung snapshot co embedding"
+            )
+        base = Path(snapshot["artifact_path"])
+        # Restrict vector IDs first; do not select a global top-k and then drop other subjects.
+        all_chunks, digest = read_chunks(base / "chunks.jsonl")
+        metadata = json.loads((base / "dense/metadata.json").read_text(encoding="utf-8"))
+        payload = (base / "dense/index.faiss").read_bytes()
+        if (
+            metadata.get("chunks_sha256") != digest
+            or metadata.get("model") != EMBEDDING_MODEL
+            or metadata.get("dimensions") != EMBEDDING_DIMENSIONS
+            or metadata.get("metric") != "cosine"
+            or metadata.get("schema") != 1
+            or metadata.get("chunk_ids") != [r["chunk_id"] for r in all_chunks]
+            or metadata.get("index_sha256") != hashlib.sha256(payload).hexdigest()
+        ):
+            raise ValueError("Chi muc dense khong khop snapshot")
+        faiss, np, _ = dense_dependencies()
+        index = faiss.deserialize_index(np.frombuffer(payload, dtype="uint8").copy())
+        if (
+            not isinstance(index, faiss.IndexFlatIP)
+            or index.ntotal != len(all_chunks)
+            or index.d != EMBEDDING_DIMENSIONS
+        ):
+            raise ValueError("Cau truc FAISS khong hop snapshot")
+        eligible = {r["chunk_id"] for r in chunks}
+        positions = [n for n, r in enumerate(all_chunks) if r["chunk_id"] in eligible]
+        vectors = np.vstack([index.reconstruct(n) for n in positions])
+        vector = embed_texts([query], client)[0]
+        scores = vectors @ vector
+        dense = sorted(
+            [
+                dict(
+                    all_chunks[n],
+                    score=float(score),
+                    source_uri=Path(all_chunks[n]["source_path"]).as_uri()
+                    + f"#page={all_chunks[n]['page']}",
+                )
+                for n, score in zip(positions, scores)
+            ],
+            key=lambda row: (-row["score"], row["chunk_id"]),
+        )[:limit]
+    results = reciprocal_rank_fusion([bm, dense], limit) if method == "hybrid" else (bm or dense)
+    if deduplicate:
+        seen, unique = set(), []
+        for row in results:
+            key = " ".join(unicodedata.normalize("NFC", row["text"]).split())
+            if key not in seen:
+                seen.add(key)
+                unique.append(row)
+        results = unique
+    return results[:k]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("query", nargs="?")
+    parser.add_argument("--chunks", type=Path, required=True)
+    parser.add_argument(
+        "--subject", action="append", help="Lap lai de chon nhieu mon; bo qua de tim tat ca"
+    )
+    parser.add_argument("-k", type=int, default=5)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--plan-index", action="store_true", help="Dem token, khong goi embedding API"
+    )
+    mode.add_argument(
+        "--build-index", type=Path, help="Tao FAISS moi; gui text den OpenAI, co phi API"
+    )
+    mode.add_argument("--index", type=Path, help="Tim dense; gui cau hoi den OpenAI, co phi API")
+    args = parser.parse_args()
+    if args.k < 1:
+        parser.error("k phai >= 1")
+    try:
+        if args.plan_index or args.build_index:
+            if args.query is not None or args.subject is not None:
+                parser.error(
+                    "Tao/kiem ke chi muc dung toan bo --chunks; khong nhan query/--subject."
+                )
+            if args.build_index:
+                result = build_dense_index(args.chunks, args.build_index)
+            else:
+                result = embedding_plan(read_chunks(args.chunks)[0])
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return
+        if not args.query or not args.query.strip():
+            parser.error("Can cau hoi de tim kiem.")
+        if args.index:
+            results = dense_search(args.query, args.chunks, args.index, args.k, args.subject)
+        else:
+            results = search(args.query, read_chunks(args.chunks)[0], args.k, args.subject)
+    except (OSError, ValueError, RuntimeError, KeyError) as error:
+        parser.error(str(error))
+    if not results:
+        print("Khong tim thay doan khop tu khoa.")
+    for i, row in enumerate(results, 1):
+        label = "Cosine" if args.index else "BM25"
+        print(f"\n[{i}] {row['file']} | trang PDF {row['page']} | {label} {row['score']:.3f}")
+        print(row["text"])
+        print(row["source_uri"])
+
+
+if __name__ == "__main__":
+    main()

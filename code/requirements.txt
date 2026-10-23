@@ -1,0 +1,8 @@
+# Compatibility install; pyproject.toml + uv.lock are authoritative. Python >=3.12.
+PyMuPDF==1.28.2
+openai==3.35.1
+faiss-cpu==1.15.1
+numpy==2.5.4
+tiktoken==0.14.0
+streamlit==1.66.1
+langchain-core==1.7.0

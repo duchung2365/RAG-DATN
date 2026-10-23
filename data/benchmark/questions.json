@@ -1,0 +1,560 @@
+{
+  "version": "2026-10-23-debug-v1",
+  "independent": false,
+  "annotation": "Developer-authored debug/dev questions with source-page labels. Not an independent test set. Legacy Q/P paraphrase families stay together in debug. Formula questions evaluate evidence location only.",
+  "questions": [
+    {
+      "question_id": "Q01",
+      "split": "debug",
+      "family": "legacy-1",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Bài toán liệt kê tổ hợp là gì?",
+      "answerable": true,
+      "reference_answer": "Đưa ra danh sách tất cả cấu hình tổ hợp thỏa mãn các tính chất cho trước",
+      "source_file": "chap3_1.7m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 2,
+            "region": "tren_trai",
+            "sha256": "bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "Q02",
+      "split": "debug",
+      "family": "legacy-2",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Làm sao biết một thuật toán liệt kê đã liệt kê đầy đủ và không bị trùng?",
+      "answerable": true,
+      "reference_answer": "Hai yêu cầu: không lặp lại cấu hình và không bỏ sót cấu hình",
+      "source_file": "chap3_1.7m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 2,
+            "region": "duoi_trai",
+            "sha256": "bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "Q03",
+      "split": "debug",
+      "family": "legacy-3",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Cây và rừng khác nhau ở điểm nào?",
+      "answerable": true,
+      "reference_answer": "Cây vô hướng, liên thông, không chu trình; rừng không chu trình, mỗi thành phần liên thông là cây",
+      "source_file": "chap8_1.2m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 2,
+            "region": "tren_trai",
+            "sha256": "81eeec3ac7b051fcc4396d8b648ff5e70c87e47c2dbf6739e59e311c7ce9b62a"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "Q04",
+      "split": "debug",
+      "family": "legacy-4",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Cây khung của một đồ thị vô hướng liên thông là gì?",
+      "answerable": true,
+      "reference_answer": "Cây T=(V,F), giữ tập đỉnh V của G=(V,E), với F là tập con của E",
+      "source_file": "chap8_1.2m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 2,
+            "region": "duoi_phai",
+            "sha256": "81eeec3ac7b051fcc4396d8b648ff5e70c87e47c2dbf6739e59e311c7ce9b62a"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "Q05",
+      "split": "debug",
+      "family": "legacy-5",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Thuật toán Dijkstra yêu cầu gì đối với trọng số?",
+      "answerable": true,
+      "reference_answer": "Giả thiết trọng số không âm; trang 6 dưới phải cũng có bằng chứng thay thế",
+      "source_file": "chap9_1.8m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 7,
+            "region": "tren_trai",
+            "sha256": "d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905"
+          },
+          {
+            "page": 6,
+            "region": "duoi_phai",
+            "sha256": "d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "Q06",
+      "split": "debug",
+      "family": "legacy-6",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Nếu chỉ cần đường đi ngắn nhất từ s đến t thì Dijkstra có thể dừng khi nào?",
+      "answerable": true,
+      "reference_answer": "Khi đỉnh t có nhãn cố định",
+      "source_file": "chap9_1.8m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 7,
+            "region": "tren_phai",
+            "sha256": "d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "Q07",
+      "split": "debug",
+      "family": "legacy-7",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Trong mô hình mạng của tài liệu, đỉnh nguồn và đỉnh đích có đặc điểm gì?",
+      "answerable": true,
+      "reference_answer": "Duy nhất nguồn s không có cung đi vào, duy nhất đích t không có cung đi ra",
+      "source_file": "chap10_1.5m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 2,
+            "region": "tren_trai",
+            "sha256": "9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "Q08",
+      "split": "debug",
+      "family": "legacy-8",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Một phép gán luồng phải thỏa mãn hai điều kiện nào?",
+      "answerable": true,
+      "reference_answer": "0 ≤ f(e) ≤ c(e); tổng luồng vào bằng tổng luồng ra tại mỗi đỉnh khác s,t",
+      "source_file": "chap10_1.5m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 2,
+            "region": "tren_phai",
+            "sha256": "9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9"
+          },
+          {
+            "page": 2,
+            "region": "duoi_trai",
+            "sha256": "9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "P01",
+      "split": "debug",
+      "family": "legacy-1",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Nếu đề yêu cầu xuất ra toàn bộ cấu hình hợp lệ thì đó là dạng bài gì?",
+      "answerable": true,
+      "reference_answer": "Đưa ra danh sách tất cả cấu hình tổ hợp thỏa mãn các tính chất cho trước",
+      "source_file": "chap3_1.7m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 2,
+            "region": "tren_trai",
+            "sha256": "bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a"
+          },
+          {
+            "page": 2,
+            "region": "duoi_trai",
+            "sha256": "bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "P02",
+      "split": "debug",
+      "family": "legacy-2",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Khi xuất danh sách cấu hình, cần tránh những lỗi nào để kết quả vừa đủ vừa không lặp?",
+      "answerable": true,
+      "reference_answer": "Hai yêu cầu: không lặp lại cấu hình và không bỏ sót cấu hình",
+      "source_file": "chap3_1.7m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 2,
+            "region": "duoi_trai",
+            "sha256": "bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "P03",
+      "split": "debug",
+      "family": "legacy-3",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Một cấu trúc không có chu trình nhưng bị tách thành nhiều thành phần thì khác cây ở đâu?",
+      "answerable": true,
+      "reference_answer": "Cây vô hướng, liên thông, không chu trình; rừng không chu trình, mỗi thành phần liên thông là cây",
+      "source_file": "chap8_1.2m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 2,
+            "region": "tren_trai",
+            "sha256": "81eeec3ac7b051fcc4396d8b648ff5e70c87e47c2dbf6739e59e311c7ce9b62a"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "P04",
+      "split": "debug",
+      "family": "legacy-4",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Giữ tất cả đỉnh, chọn một phần cạnh để tạo thành cây thì cấu trúc thu được gọi là gì?",
+      "answerable": true,
+      "reference_answer": "Cây T=(V,F), giữ tập đỉnh V của G=(V,E), với F là tập con của E",
+      "source_file": "chap8_1.2m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 2,
+            "region": "duoi_phai",
+            "sha256": "81eeec3ac7b051fcc4396d8b648ff5e70c87e47c2dbf6739e59e311c7ce9b62a"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "P05",
+      "split": "debug",
+      "family": "legacy-5",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Muốn áp dụng Dijkstra thì độ dài các cạnh phải đáp ứng ràng buộc nào?",
+      "answerable": true,
+      "reference_answer": "Giả thiết trọng số không âm; trang 6 dưới phải cũng có bằng chứng thay thế",
+      "source_file": "chap9_1.8m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 7,
+            "region": "tren_trai",
+            "sha256": "d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905"
+          },
+          {
+            "page": 6,
+            "region": "duoi_phai",
+            "sha256": "d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "P06",
+      "split": "debug",
+      "family": "legacy-6",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Đã cố định nhãn đỉnh đích rồi, có cần tiếp tục Dijkstra nếu chỉ quan tâm đường tới đỉnh đó không?",
+      "answerable": true,
+      "reference_answer": "Khi đỉnh t có nhãn cố định",
+      "source_file": "chap9_1.8m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 7,
+            "region": "tren_phai",
+            "sha256": "d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "P07",
+      "split": "debug",
+      "family": "legacy-7",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Trong mạng luồng, nơi phát và nơi thu được phân biệt bằng chiều các cung như thế nào?",
+      "answerable": true,
+      "reference_answer": "Duy nhất nguồn s không có cung đi vào, duy nhất đích t không có cung đi ra",
+      "source_file": "chap10_1.5m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 2,
+            "region": "tren_trai",
+            "sha256": "9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "P08",
+      "split": "debug",
+      "family": "legacy-8",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Để lượng đi qua các cung tạo thành luồng hợp lệ, phải tuân theo giới hạn và quy tắc cân bằng nào?",
+      "answerable": true,
+      "reference_answer": "0 ≤ f(e) ≤ c(e); tổng luồng vào bằng tổng luồng ra tại mỗi đỉnh khác s,t",
+      "source_file": "chap10_1.5m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 2,
+            "region": "tren_phai",
+            "sha256": "9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9"
+          },
+          {
+            "page": 2,
+            "region": "duoi_trai",
+            "sha256": "9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "Q09",
+      "split": "debug",
+      "family": "missing-input-Q09",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Hãy chạy Dijkstra từ A đến B trên đồ thị của tôi và cho biết đường đi cụ thể.",
+      "answerable": false,
+      "reference_answer": "Insufficient input: ask for the graph or measured experiment; do not invent results.",
+      "evidence_groups": []
+    },
+    {
+      "question_id": "Q10",
+      "split": "debug",
+      "family": "missing-input-Q10",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Trên máy tính của tôi, Dijkstra chạy nhanh hơn Bellman-Ford bao nhiêu mili giây?",
+      "answerable": false,
+      "reference_answer": "Insufficient input: ask for the graph or measured experiment; do not invent results.",
+      "evidence_groups": []
+    },
+    {
+      "question_id": "C01",
+      "split": "debug",
+      "family": "database_definition",
+      "subject_ids": [
+        "it3090"
+      ],
+      "question": "What is a database?",
+      "answerable": true,
+      "reference_answer": "A shared collection of related data, organized so it can be accessed, managed and updated.",
+      "source_file": "01_02_Introduction_RDB.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 14,
+            "region": "whole_page",
+            "sha256": "7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "C02",
+      "split": "debug",
+      "family": "dbms_definition",
+      "subject_ids": [
+        "it3090"
+      ],
+      "question": "What is a Database Management System (DBMS)?",
+      "answerable": true,
+      "reference_answer": "Software to create and maintain a database, providing systematic creation, retrieval, update and management of data.",
+      "source_file": "01_02_Introduction_RDB.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 19,
+            "region": "whole_page",
+            "sha256": "7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "C03",
+      "split": "debug",
+      "family": "file_system_limitations",
+      "subject_ids": [
+        "it3090"
+      ],
+      "question": "What are the limitations of the file management system approach?",
+      "answerable": true,
+      "reference_answer": "Uncontrolled redundancy, inconsistent data, inflexibility, limited sharing, poor enforcement of standards and excessive maintenance.",
+      "source_file": "01_02_Introduction_RDB.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 28,
+            "region": "whole_page",
+            "sha256": "7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "C04",
+      "split": "debug",
+      "family": "database_approach",
+      "subject_ids": [
+        "it3090"
+      ],
+      "question": "What are the benefits of the database approach to data management?",
+      "answerable": true,
+      "reference_answer": "Controlled redundancy, integration and sharing of data, flexibility, security/privacy, backup/recovery and easier application development.",
+      "source_file": "01_02_Introduction_RDB.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 30,
+            "region": "whole_page",
+            "sha256": "7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "O01",
+      "split": "dev",
+      "family": "abstraction",
+      "subject_ids": [
+        "it3100"
+      ],
+      "question": "Trừu tượng hóa giữ lại và loại bỏ những thông tin nào?",
+      "answerable": true,
+      "reference_answer": "Loại thông tin/tính chất cụ thể, giữ thông tin/tính chất chung và các đặc điểm cơ bản; phụ thuộc góc nhìn.",
+      "source_file": "bai_01_-_tong_quan_oop_2.0m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 6,
+            "region": "duoi_trai",
+            "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "O02",
+      "split": "dev",
+      "family": "encapsulation",
+      "subject_ids": [
+        "it3100"
+      ],
+      "question": "Đóng gói che giấu điều gì và cung cấp điều gì ra bên ngoài?",
+      "answerable": true,
+      "reference_answer": "Che giấu chi tiết thực hiện bên trong, cung cấp giao diện để bên ngoài sử dụng.",
+      "source_file": "bai_01_-_tong_quan_oop_2.0m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 7,
+            "region": "tren_trai",
+            "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "O03",
+      "split": "dev",
+      "family": "polymorphism",
+      "subject_ids": [
+        "it3100"
+      ],
+      "question": "Tài liệu minh họa đa hình qua nạp chồng và ghi đè phương thức như thế nào?",
+      "answerable": true,
+      "reference_answer": "Nạp chồng: các phương thức Add cùng tên với kiểu/số tham số khác nhau; ghi đè: phương thức quẹt thẻ của Intern khác Staff.",
+      "source_file": "bai_01_-_tong_quan_oop_2.0m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 7,
+            "region": "duoi_trai",
+            "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "O04",
+      "split": "dev",
+      "family": "message_method",
+      "subject_ids": [
+        "it3100"
+      ],
+      "question": "Thông điệp và phương thức khác nhau ở điểm nào?",
+      "answerable": true,
+      "reference_answer": "Thông điệp yêu cầu dịch vụ và không chứa mã thực thi; phương thức là đoạn mã thực hiện dịch vụ được yêu cầu.",
+      "source_file": "bai_01_-_tong_quan_oop_2.0m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 5,
+            "region": "duoi_trai",
+            "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23"
+          }
+        ]
+      ]
+    }
+  ]
+}
