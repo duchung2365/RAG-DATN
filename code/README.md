@@ -30,6 +30,8 @@ Ngày cập nhật: **23/10/2026 — triển khai ứng dụng theo kế hoạch
 
 ### Chạy ứng dụng và kiểm tra code
 
+Giao diện đã được làm gọn theo yêu cầu: trang **Tra cứu** chỉ giữ chọn môn, câu hỏi và nút tìm kiếm; kết quả đầu tiên mở sẵn, có nút mở đúng trang PDF và góp ý thu gọn. Trang **Quản lý** chứa danh sách, thêm/duyệt/rút tài liệu và duyệt góp ý trong các mục thu gọn. Đã ẩn Deploy/thanh công cụ phát triển, JSON/ID/trạng thái kỹ thuật và lựa chọn AI/chỉ mục chưa sẵn sàng. Chức năng nghiệp vụ vẫn gọi các hàm chung; không thay đổi học liệu hoặc snapshot. Cấu hình hiển thị tại `code/.streamlit/config.toml`. Đã kiểm thử chuyển trang, tìm kiếm và gửi góp ý bằng Streamlit AppTest; chưa kiểm tra hình ảnh trực tiếp trong trình duyệt vì công cụ không có trình duyệt kết nối ở phiên sửa này.
+
 Mở PowerShell tại workspace; môi trường đã tạo, không cần cài lại:
 
 ```powershell

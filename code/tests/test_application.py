@@ -290,10 +290,8 @@ class ApplicationTests(unittest.TestCase):
             app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run(
                 timeout=30
             )
-            next(t for t in app.text_area if t.label == "Câu hỏi").set_value("Dijkstra").run(
-                timeout=30
-            )
-            next(b for b in app.button if b.label == "Tìm trong học liệu").click().run(timeout=30)
+            next(t for t in app.text_area if t.label == "Câu hỏi").set_value("Dijkstra")
+            next(b for b in app.button if b.label == "Tìm kiếm").click().run(timeout=30)
             self.assertEqual(len(app.exception), 0)
             result = app.session_state["result"]
             self.assertEqual(result["status"], "retrieved")
@@ -369,7 +367,12 @@ class ApplicationTests(unittest.TestCase):
                 timeout=30
             )
             self.assertEqual(len(app.exception), 0)
-            self.assertEqual(app.title[0].value, "Học liệu các môn đã học")
+            self.assertEqual(app.title[0].value, "Tra cứu học liệu")
+            self.assertEqual(len(app.dataframe), 0)
+            self.assertFalse(any(c.label == "Sinh câu trả lời bằng DeepSeek" for c in app.checkbox))
+            app.radio(key="page").set_value("Quản lý").run(timeout=30)
+            self.assertEqual(len(app.exception), 0)
+            self.assertGreater(len(app.dataframe), 0)
 
 
 if __name__ == "__main__":
