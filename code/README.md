@@ -6,6 +6,10 @@ Ngày cập nhật: **23/10/2026 — triển khai ứng dụng theo kế hoạch
 
 Ứng dụng Streamlit cục bộ đã có tra cứu theo môn, quản lý/duyệt PDF và phản hồi. CLI, giao diện và công cụ đánh giá dùng chung hàm xử lý. **BM25 đã chạy trên dữ liệu thật; embedding của snapshot mới và hỏi đáp DeepSeek còn cần API key và kiểm chứng dịch vụ thật. Chưa nghiệm thu toàn bộ đồ án.**
 
+**Mốc chốt tiến độ theo yêu cầu người dùng ngày 23/10/2026:** dừng tại bản ứng dụng tra cứu BM25 với nguồn được quản lý. Đã đối chiếu lại DB chỉ đọc, snapshot, bốn kết quả đánh giá và HTTP health 200; không chạy lại ingestion hoặc bộ test chỉ để lập báo cáo. DB có hai snapshot đã lưu, một lượt tra cứu phát triển và một phản hồi mô phỏng được gắn nhãn; đây chưa phải số liệu sử dụng từ người dùng thật.
+
+**Bước API mới chỉ chuẩn bị:** đã kiểm kê 5.843 chunk của snapshot hiện tại: **862.331 token đầu vào**, chunk dài nhất 598 token, cấu hình `text-embedding-3-small`/1536 chiều. Đây là thống kê cục bộ, chưa phải token đã gửi hoặc phí đã phát sinh. Không tìm thấy key OpenAI/DeepSeek trong môi trường tiến trình/User/Machine của phiên kiểm tra; **chưa gọi API, chưa tạo dense cho snapshot mới, chưa chạy so sánh dense/hybrid thật hoặc sinh câu trả lời DeepSeek thật**. Index dense cũ của Toán Rời Rạc vẫn là kết quả riêng đã ghi nhận ở lịch sử.
+
 | Hạng mục | Kết quả thực tế |
 |---|---|
 | SQLite schema v3 | 19 môn từ nguồn thật; xuất tại `data/manifests/subjects.csv` |
