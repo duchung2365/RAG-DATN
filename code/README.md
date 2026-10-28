@@ -4,7 +4,7 @@ Ngày cập nhật: **23/10/2026 — triển khai ứng dụng theo kế hoạch
 
 ## Hiện trạng đang chạy
 
-Ứng dụng Streamlit cục bộ đã có tra cứu theo môn, quản lý/duyệt PDF và phản hồi. CLI, giao diện và công cụ đánh giá dùng chung hàm xử lý. **BM25 đã chạy trên dữ liệu thật; embedding của snapshot mới và hỏi đáp DeepSeek còn cần API key và kiểm chứng dịch vụ thật. Chưa nghiệm thu toàn bộ đồ án.**
+Ứng dụng Streamlit cục bộ đã có tra cứu theo môn, quản lý/duyệt PDF và phản hồi. CLI, giao diện và công cụ đánh giá dùng chung hàm xử lý. **BM25 đã chạy trên dữ liệu thật; ngày 28/10/2026 đã tạo snapshot dense bằng OpenAI thật (862.331 token vào) và đo so sánh dense/hybrid; hỏi đáp DeepSeek còn cần key. Chưa nghiệm thu toàn bộ đồ án.**
 
 **Mốc chốt tiến độ theo yêu cầu người dùng ngày 23/10/2026:** dừng tại bản ứng dụng tra cứu BM25 với nguồn được quản lý. Đã đối chiếu lại DB chỉ đọc, snapshot, bốn kết quả đánh giá và HTTP health 200; không chạy lại ingestion hoặc bộ test chỉ để lập báo cáo. DB có hai snapshot đã lưu, một lượt tra cứu phát triển và một phản hồi mô phỏng được gắn nhãn; đây chưa phải số liệu sử dụng từ người dùng thật.
 
@@ -18,7 +18,7 @@ Ngày cập nhật: **23/10/2026 — triển khai ứng dụng theo kế hoạch
 | Chờ kiểm tra | 49 PDF; chưa đưa vào tra cứu |
 | Duyệt corpus phát triển | Checksum nguồn/offset đúng, có chunk, <=15% trang dưới 40 ký tự chữ/số; chưa xác minh đầy đủ hình/công thức |
 | Cập nhật và snapshot | PDF theo checksum tại `runtime/sources/`, artifact tại `runtime/artifacts/`, snapshot tại `runtime/snapshots/`; duyệt gắn đúng artifact, đổi con trỏ DB bằng CAS; nguồn cũ vẫn dùng khi bản mới lỗi |
-| Truy xuất | BM25; code dense/FAISS/hybrid RRF trên cùng snapshot đã kiểm thử vector giả; lọc subject_ids trước top-k; snapshot mới **chưa có embedding** |
+| Truy xuất | BM25; ngày 28/10/2026 đã có snapshot dense thật (OpenAI, 5.843 chunk) và kết quả so sánh dense/hybrid dưới mục Đánh giá; lọc subject_ids trước top-k |
 | Hỏi đáp | LangChain PromptTemplate + DeepSeek adapter; ngân sách context; mã citation do backend cấp; log câu hỏi, snapshot, cấu hình, nguồn, độ trễ và usage |
 | Citation | UI mở PDF theo checksum tại đúng trang qua loopback, có tải nguồn; kiểm tra mã citation chưa chứng minh mọi phát biểu đúng nguồn |
 | Phản hồi | Chờ duyệt, quyết định có lý do, sửa lỗi cần bằng chứng; không tự thay corpus/model |
@@ -78,6 +78,25 @@ Recall@5 đếm tỷ lệ nhóm bằng chứng bắt buộc tìm được trong 
 
 Kết quả từng câu, checksum dataset/corpus và cấu hình ở `experiments/20261023_bm25_*.json`. Có một phản hồi **mô phỏng phát triển**, được ghi rõ và duyệt trong DB, xác nhận Q01 có đoạn trùng trong top-5 để thử gộp trùng. Ứng viên không tăng chỉ số nên không bật mặc định; không mô tả đây là cải tiến từ phản hồi người dùng thật.
 
+### So sánh BM25 / dense / hybrid (ngày 28/10/2026)
+
+Snapshot mới `7450bd841a704888abbc08bcb66aa730` có chỉ mục FAISS thật: 5.843 chunk, model `text-embedding-3-small`, 862.331 token vào OpenAI (chi phí theo bảng giá hiện hành ≈ 0,0087 $/100k token vào cho embedding, tức gần 0,01 USD; chưa đối chiếu hóa đơn thật). Snapshot BM25 cũ không bị sửa, chỉ con trỏ DB đổi theo cơ chế CAS; sao lưu trước đổi trỏ: `runtime/backups/state_before_dense_20261028.zip` (395 MiB).
+
+| Phương pháp | Debug (20 câu) | Dev OOP (4 câu) |
+|---|---:|---:|
+| BM25, lọc môn (23/10, snapshot cũ) | R@5 0,80 · MRR@10 0,6925 | R@5 1,00 · MRR@10 0,8750 |
+| Dense, lọc môn (28/10) | R@5 0,90 · MRR@10 0,7317 | R@5 1,00 · MRR@10 1,00 |
+| Hybrid RRF, lọc môn (28/10) | R@5 0,90 · MRR@10 0,7933 | R@5 1,00 · MRR@10 1,00 |
+
+Mỗi phương pháp chạy độc lập trên snapshot tương ứng của nó (BM25 trên snapshot không có embedding, dense/hybrid trên snapshot mới); số câu và nhãn không đổi. Kết quả từng câu ở `experiments/20261028_{dense,hybrid}_{debug,dev}.json`.
+
+Từng câu (20 câu debug):
+- Dense/hybrid cứu được 3 câu BM25 bỏ sót trong top-5: **C01, C04, P05** (ví dụ P05 "Muốn áp dụng Dijkstra thì độ dài các cạnh phải đáp ứng ràng buộc nào?" — đúng câu đã từng sai ở BM25 và đúng trang bằng chứng chap9).
+- Cả ba đều **mất P07** (mạng luồng: "nơi phát và nơi thu...") mà BM25 đã tìm được — dense đưa 3 ô cùng trang 2 vào top-3 nhưng không ô nào chứa đủ đặc điểm đỉnh nguồn/đích, nên P07 tụt ra khỏi top-5.
+- Q09/Q10 (thiếu dữ kiện) và P04 vẫn không có bằng chứng trong top-5 ở mọi phương pháp, đúng như thiết kế nhãn.
+
+Kết luận trung thực: **hybrid là cấu hình tốt nhất hiện có** (R@5 0,90, MRR@10 0,7933), nhưng không thắng BM25 trên mọi câu — nó đổi 1 câu được (P07) lấy 3 câu khác (C01/C04/P05), tổng cộng +2/20. Đây là đo trên 20 câu debug do người phát triển soạn, chưa phải kết luận chung; chưa chạy trên bộ test độc lập (vẫn 0 câu).
+
 ### Sao lưu và khôi phục
 
 `runtime/backups/registered_state_20261023.zip` có DB, nguồn bất biến, artifact và snapshot được tham chiếu, kể cả tài liệu chờ kiểm tra: 965 tệp + manifest checksum, đã kiểm tra đủ hash. Không chứa key hoặc thư viện. Bản SQLite trước nâng schema nằm cạnh đó. Không đọc/quét backup mặc định.
@@ -95,7 +114,7 @@ Rút tài liệu trong UI tạo snapshot mới không chứa nguồn đó; lư�
 
 ### Phần còn phải hoàn tất trước nghiệm thu
 
-1. Đặt key trong môi trường khởi chạy, tạo embedding phù hợp và đo dense/hybrid thật; kiểm chứng DeepSeek, token/độ trễ và lỗi dịch vụ thật.
+1. Đặt `DEEPSEEK_API_KEY` trong môi trường khởi chạy; kiểm chứng DeepSeek thật (token/độ trễ/lỗi dịch vụ). Phần dense/hybrid đã hoàn thành ngày 28/10/2026 (mục So sánh BM25/dense/hybrid ở trên).
 2. Rà soát 49 PDF chờ kiểm tra; OCR/nguồn có chữ, xử lý Office khi mở rộng và kiểm tra hình/công thức theo tài liệu.
 3. Nhãn benchmark cho nhiều môn, bộ test độc lập và rubric chấm câu trả lời/citation/thiếu căn cứ. Không dùng test để chọn cấu hình.
 4. Xác nhận quyền sử dụng nguồn, yêu cầu giảng viên, chính sách giữ/xóa lịch sử và kiểm chứng demo; chưa mở UI cho nhiều người.
