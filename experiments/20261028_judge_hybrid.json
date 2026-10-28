@@ -1,0 +1,271 @@
+{
+  "judge_model": "gpt-4o-mini",
+  "snapshot_id": "7450bd841a704888abbc08bcb66aa730",
+  "method": "hybrid",
+  "results": [
+    {
+      "question_id": "Q01",
+      "split": "debug",
+      "recall_at_5": true,
+      "labeled_rank_in_top10": 1,
+      "judge": {
+        "du": true,
+        "ly_do": "Các đoạn nội dung cung cấp đầy đủ thông tin về bài toán liệt kê tổ hợp và các yêu cầu liên quan."
+      },
+      "attribution": "du_bang_chung"
+    },
+    {
+      "question_id": "Q02",
+      "split": "debug",
+      "recall_at_5": true,
+      "labeled_rank_in_top10": 1,
+      "judge": {
+        "du": false,
+        "ly_do": "Các đoạn nội dung không cung cấp thông tin chi tiết về cách đảm bảo không bỏ sót cấu hình."
+      },
+      "attribution": "doan_yeu_hoac_nhan"
+    },
+    {
+      "question_id": "Q03",
+      "split": "debug",
+      "recall_at_5": true,
+      "labeled_rank_in_top10": 1,
+      "judge": {
+        "du": true,
+        "ly_do": "Các đoạn nội dung cung cấp định nghĩa rõ ràng về cây và rừng, cùng với mối quan hệ giữa chúng."
+      },
+      "attribution": "du_bang_chung"
+    },
+    {
+      "question_id": "Q04",
+      "split": "debug",
+      "recall_at_5": true,
+      "labeled_rank_in_top10": 1,
+      "judge": {
+        "du": true,
+        "ly_do": "Đoạn 1 cung cấp định nghĩa rõ ràng về cây khung của đồ thị vô hướng liên thông, phù hợp với đáp án tham khảo."
+      },
+      "attribution": "du_bang_chung"
+    },
+    {
+      "question_id": "Q05",
+      "split": "debug",
+      "recall_at_5": true,
+      "labeled_rank_in_top10": 1,
+      "judge": {
+        "du": true,
+        "ly_do": "Các đoạn nội dung cung cấp thông tin rõ ràng về yêu cầu trọng số không âm cho thuật toán Dijkstra."
+      },
+      "attribution": "du_bang_chung"
+    },
+    {
+      "question_id": "Q06",
+      "split": "debug",
+      "recall_at_5": true,
+      "labeled_rank_in_top10": 1,
+      "judge": {
+        "du": true,
+        "ly_do": "Đoạn 1 nêu rõ rằng thuật toán Dijkstra có thể dừng khi đỉnh t có nhãn cố định, phù hợp với đáp án tham khảo."
+      },
+      "attribution": "du_bang_chung"
+    },
+    {
+      "question_id": "Q07",
+      "split": "debug",
+      "recall_at_5": true,
+      "labeled_rank_in_top10": 1,
+      "judge": {
+        "du": true,
+        "ly_do": "Các đoạn nội dung đều xác nhận rằng đỉnh nguồn s không có cung đi vào và đỉnh đích t không có cung đi ra."
+      },
+      "attribution": "du_bang_chung"
+    },
+    {
+      "question_id": "Q08",
+      "split": "debug",
+      "recall_at_5": true,
+      "labeled_rank_in_top10": 1,
+      "judge": {
+        "du": true,
+        "ly_do": "Các điều kiện cần thiết cho phép gán luồng được nêu rõ trong đoạn 1 và 2."
+      },
+      "attribution": "du_bang_chung"
+    },
+    {
+      "question_id": "P01",
+      "split": "debug",
+      "recall_at_5": true,
+      "labeled_rank_in_top10": 1,
+      "judge": {
+        "du": true,
+        "ly_do": "Các đoạn nội dung cung cấp thông tin đầy đủ về bài toán liệt kê tổ hợp và yêu cầu xuất ra toàn bộ cấu hình hợp lệ."
+      },
+      "attribution": "du_bang_chung"
+    },
+    {
+      "question_id": "P02",
+      "split": "debug",
+      "recall_at_5": true,
+      "labeled_rank_in_top10": 1,
+      "judge": {
+        "du": false,
+        "ly_do": "Các đoạn nội dung không cung cấp đủ thông tin chi tiết về cách tránh lỗi trong việc xuất danh sách cấu hình."
+      },
+      "attribution": "doan_yeu_hoac_nhan"
+    },
+    {
+      "question_id": "P03",
+      "split": "debug",
+      "recall_at_5": true,
+      "labeled_rank_in_top10": 2,
+      "judge": {
+        "du": true,
+        "ly_do": "Các đoạn nội dung cung cấp thông tin rõ ràng về sự khác biệt giữa cây và rừng, phù hợp với đáp án tham khảo."
+      },
+      "attribution": "du_bang_chung"
+    },
+    {
+      "question_id": "P04",
+      "split": "debug",
+      "recall_at_5": false,
+      "labeled_rank_in_top10": null,
+      "judge": {
+        "du": false,
+        "ly_do": "Không có đoạn nào đề cập đến việc giữ tất cả đỉnh và chọn một phần cạnh để tạo thành cây."
+      },
+      "attribution": "bong_sat_thuanh"
+    },
+    {
+      "question_id": "P05",
+      "split": "debug",
+      "recall_at_5": true,
+      "labeled_rank_in_top10": 1,
+      "judge": {
+        "du": true,
+        "ly_do": "Đoạn 1 nêu rõ yêu cầu trọng số không âm cho thuật toán Dijkstra, đáp ứng yêu cầu câu hỏi."
+      },
+      "attribution": "du_bang_chung"
+    },
+    {
+      "question_id": "P06",
+      "split": "debug",
+      "recall_at_5": true,
+      "labeled_rank_in_top10": 2,
+      "judge": {
+        "du": true,
+        "ly_do": "Đoạn 2 nêu rõ rằng có thể chấm dứt thuật toán khi đỉnh t có nhãn cố định, phù hợp với câu hỏi."
+      },
+      "attribution": "du_bang_chung"
+    },
+    {
+      "question_id": "P07",
+      "split": "debug",
+      "recall_at_5": false,
+      "labeled_rank_in_top10": 6,
+      "judge": {
+        "du": false,
+        "ly_do": "Không có thông tin về cách phân biệt nguồn và đích trong mạng luồng."
+      },
+      "attribution": "thuanh_sai"
+    },
+    {
+      "question_id": "P08",
+      "split": "debug",
+      "recall_at_5": true,
+      "labeled_rank_in_top10": 2,
+      "judge": {
+        "du": true,
+        "ly_do": "Các đoạn nội dung cung cấp đầy đủ thông tin về giới hạn luồng và quy tắc cân bằng cần thiết cho hệ thống hỏi đáp."
+      },
+      "attribution": "du_bang_chung"
+    },
+    {
+      "question_id": "C01",
+      "split": "debug",
+      "recall_at_5": true,
+      "labeled_rank_in_top10": 1,
+      "judge": {
+        "du": true,
+        "ly_do": "Các đoạn nội dung cung cấp định nghĩa rõ ràng về cơ sở dữ liệu, phù hợp với đáp án tham khảo."
+      },
+      "attribution": "du_bang_chung"
+    },
+    {
+      "question_id": "C02",
+      "split": "debug",
+      "recall_at_5": true,
+      "labeled_rank_in_top10": 1,
+      "judge": {
+        "du": true,
+        "ly_do": "Các đoạn nội dung cung cấp định nghĩa và chức năng của DBMS, phù hợp với đáp án tham khảo."
+      },
+      "attribution": "du_bang_chung"
+    },
+    {
+      "question_id": "C03",
+      "split": "debug",
+      "recall_at_5": true,
+      "labeled_rank_in_top10": 1,
+      "judge": {
+        "du": true,
+        "ly_do": "Các đoạn nội dung cung cấp đầy đủ các giới hạn của hệ thống quản lý tệp, bao gồm cả sự dư thừa không kiểm soát, dữ liệu không nhất quán, tính không linh hoạt, chia sẻ dữ liệu hạn chế, và bảo trì quá mức."
+      },
+      "attribution": "du_bang_chung"
+    },
+    {
+      "question_id": "C04",
+      "split": "debug",
+      "recall_at_5": true,
+      "labeled_rank_in_top10": 5,
+      "judge": {
+        "du": true,
+        "ly_do": "Các đoạn nội dung cung cấp đầy đủ thông tin về các lợi ích của cách tiếp cận cơ sở dữ liệu như kiểm soát độ dư thừa, tích hợp và chia sẻ dữ liệu, tính linh hoạt, bảo mật, sao lưu/phục hồi và phát triển ứng dụng dễ dàng."
+      },
+      "attribution": "du_bang_chung"
+    },
+    {
+      "question_id": "O01",
+      "split": "dev",
+      "recall_at_5": true,
+      "labeled_rank_in_top10": 1,
+      "judge": {
+        "du": true,
+        "ly_do": "Các đoạn nội dung cung cấp thông tin rõ ràng về quá trình trừu tượng hóa, bao gồm việc loại bỏ thông tin cụ thể và giữ lại thông tin chung, cùng với việc nhấn mạnh rằng điều này phụ thuộc vào góc nhìn."
+      },
+      "attribution": "du_bang_chung"
+    },
+    {
+      "question_id": "O02",
+      "split": "dev",
+      "recall_at_5": true,
+      "labeled_rank_in_top10": 1,
+      "judge": {
+        "du": true,
+        "ly_do": "Các đoạn nội dung đều đề cập đến việc che giấu chi tiết thực hiện bên trong và cung cấp giao diện cho bên ngoài."
+      },
+      "attribution": "du_bang_chung"
+    },
+    {
+      "question_id": "O03",
+      "split": "dev",
+      "recall_at_5": true,
+      "labeled_rank_in_top10": 1,
+      "judge": {
+        "du": false,
+        "ly_do": "Các đoạn nội dung không cung cấp đủ thông tin về ghi đè phương thức và không có ví dụ cụ thể cho Intern và Staff."
+      },
+      "attribution": "doan_yeu_hoac_nhan"
+    },
+    {
+      "question_id": "O04",
+      "split": "dev",
+      "recall_at_5": true,
+      "labeled_rank_in_top10": 1,
+      "judge": {
+        "du": true,
+        "ly_do": "Các đoạn nội dung cung cấp thông tin rõ ràng về sự khác biệt giữa thông điệp và phương thức, phù hợp với đáp án tham khảo."
+      },
+      "attribution": "du_bang_chung"
+    }
+  ]
+}

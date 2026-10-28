@@ -97,6 +97,19 @@ Từng câu (20 câu debug):
 
 Kết luận trung thực: **hybrid là cấu hình tốt nhất hiện có** (R@5 0,90, MRR@10 0,7933), nhưng không thắng BM25 trên mọi câu — nó đổi 1 câu được (P07) lấy 3 câu khác (C01/C04/P05), tổng cộng +2/20. Đây là đo trên 20 câu debug do người phát triển soạn, chưa phải kết luận chung; chưa chạy trên bộ test độc lập (vẫn 0 câu).
 
+### Chấm LLM và phân loại lỗi trên kết quả hybrid (ngày 28/10/2026)
+
+Chấm `gpt-4o-mini` (temperature 0) với vai trò giám khảo: đọc top-5 bằng chứng hybrid của 24 câu debug/dev trả lời được và kết luận "5 đoạn này có đủ để trả lời đúng theo đáp án tham khảo không", kèm lý do một câu. Kết quả tại `experiments/20261028_judge_hybrid.json`; không dùng đáp án để sửa bằng chứng.
+
+| Kết quả (24 câu) | Số câu | Chi tiết |
+|---|---:|---|
+| Đủ bằng chứng trong top-5 | 19 | Rank 1 với 15/24 câu |
+| Có bằng chứng ở rank đúng (≤5) nhưng judge chấm thiếu chi tiết | 3 | Q02/P02 (đúng trang 2/dưới trái nhưng judge cho rằng đoạn chưa nêu đủ yêu cầu "không bỏ sót"), O03 (judge thiếu ví dụ cụ thể Intern/Staff — cần kiểm tra thủ công) |
+| Sai thứ hạng: bằng chứng ở rank 6 (ngoài top-5) | 1 | P07 — trùng chính xác câu mà dense/hybrid tụt hạng so với BM25 ở phần trên |
+| Bằng chứng vắng hẳn khỏi top-10 | 1 | P04 ("cây khung" diễn đạt lộn xộn) — chưa tìm được bằng đúng |
+
+Phân tích nhanh: 5/24 câu chưa đạt, trong đó P07 là lỗi **thứ hạng** (ứng viên cải tiến rõ nhất: rerank hoặc giữ P07 cho BM25), P04 là lỗi **khớp câu hỏi** (từ "cây khung" không khớp nội dung được trích), 3 câu còn lại là lỗi **đoạn yếu/đủ không chi tiết** (cần đối chiếu PDF thủ công). Chưa thử reranker hay đổi ngưỡng; chưa chấm hành vi từ chối của câu no-answer (Q09/Q10).
+
 ### Sao lưu và khôi phục
 
 `runtime/backups/registered_state_20261023.zip` có DB, nguồn bất biến, artifact và snapshot được tham chiếu, kể cả tài liệu chờ kiểm tra: 965 tệp + manifest checksum, đã kiểm tra đủ hash. Không chứa key hoặc thư viện. Bản SQLite trước nâng schema nằm cạnh đó. Không đọc/quét backup mặc định.
