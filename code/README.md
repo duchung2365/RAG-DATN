@@ -1,6 +1,8 @@
 ﻿# BÁO CÁO TIẾN ĐỘ VÀ HƯỚNG DẪN SỬ DỤNG
 
-Ngày cập nhật: **23/10/2026 — triển khai ứng dụng theo kế hoạch**.
+Ngày cập nhật: **29/10/2026 — mốc đối chiếu trạng thái, không có thay đổi code hay dữ liệu từ sau 28/10**.
+
+**Mốc đối chiếu ngày 29/10/2026:** chỉ đọc, không chạy ingestion/eval. Trạng thái đĩa khớp hoàn toàn lần ghi nhận 28/10: HEAD `476b00e` (judge + phân loại lỗi hybrid), tree sạch; kết quả mới nhất vẫn là `experiments/20261028_judge_hybrid.json`; DB chưa đổi nội dung nghiệp vụ. Chưa đặt `DEEPSEEK_API_KEY`, chưa chạy generation thật, chưa mở rộng benchmark, chưa rà soát 49 PDF. Quyết định định hướng 29/10: dùng OpenAI (`OPENAI_API_KEY` đã có, đã chứng minh hoạt động cho embedding/judge) cho bước sinh câu trả lời thay vì DeepSeek chưa xác minh; chỉ thêm adapter OpenAI khi triển khai, model đặt qua cấu hình, chưa sửa code ở mốc này.
 
 ## Hiện trạng đang chạy
 
