@@ -140,12 +140,15 @@ def render_search(store, settings, subjects):
             key="question",
         )
         dense_ready = bool(snapshot and snapshot["config"]["dense"])
-        if dense_ready or has_key("deepseek"):
+        generation_ready = has_key(
+            "openai" if settings.generation_provider == "openai" else "deepseek"
+        )
+        if dense_ready or generation_ready:
             with st.expander("Tùy chọn tìm kiếm"):
                 if dense_ready:
                     names = {"bm25": "Theo từ khóa", "dense": "Theo ý nghĩa", "hybrid": "Kết hợp"}
                     method = st.selectbox("Cách tìm kiếm", list(names), format_func=names.get)
-                if has_key("deepseek"):
+                if generation_ready:
                     generate = st.checkbox(
                         "Tổng hợp câu trả lời bằng AI",
                         help="Gửi câu hỏi và các đoạn tìm được tới dịch vụ AI, có phí sử dụng.",

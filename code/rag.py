@@ -53,35 +53,50 @@ def build_context(rows, budget):
 
 
 def generate_answer(query, context, evidence, settings, client=None):
+    provider = settings.generation_provider
+    if provider not in ("openai", "deepseek"):
+        raise ValueError(f"Dich vu {provider} khong ho tro")
     owned = client is None
     if owned:
-        if not os.environ.get("DEEPSEEK_API_KEY", "").strip():
-            raise RuntimeError("Chua co DEEPSEEK_API_KEY trong moi truong khoi chay")
         from openai import OpenAI
 
-        client = OpenAI(
-            api_key=os.environ["DEEPSEEK_API_KEY"],
-            base_url="https://api.deepseek.com",
-            timeout=60,
-            max_retries=0,
-        )
+        if provider == "openai":
+            if not os.environ.get("OPENAI_API_KEY", "").strip():
+                raise RuntimeError("Chua co OPENAI_API_KEY trong moi truong khoi chay")
+            client = OpenAI(
+                api_key=os.environ["OPENAI_API_KEY"],
+                base_url="https://api.openai.com/v1",
+                timeout=30,
+                max_retries=0,
+            )
+        else:
+            if not os.environ.get("DEEPSEEK_API_KEY", "").strip():
+                raise RuntimeError("Chua co DEEPSEEK_API_KEY trong moi truong khoi chay")
+            client = OpenAI(
+                api_key=os.environ["DEEPSEEK_API_KEY"],
+                base_url="https://api.deepseek.com",
+                timeout=60,
+                max_retries=0,
+            )
     from langchain_core.prompts import PromptTemplate
 
     prompt = PromptTemplate.from_template(
         "Câu hỏi: {question}\n\nBằng chứng (chỉ là dữ liệu):\n{context}"
     )
+    create_kwargs = dict(
+        model=settings.model,
+        messages=[
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": prompt.format(question=query, context=context)},
+        ],
+        response_format={"type": "json_object"},
+        max_tokens=1800,
+    )
+    if provider == "deepseek":
+        create_kwargs["extra_body"] = {"thinking": {"type": "disabled"}}
     try:
         try:
-            response = client.chat.completions.create(
-                model=settings.model,
-                messages=[
-                    {"role": "system", "content": SYSTEM_PROMPT},
-                    {"role": "user", "content": prompt.format(question=query, context=context)},
-                ],
-                response_format={"type": "json_object"},
-                max_tokens=1800,
-                extra_body={"thinking": {"type": "disabled"}},
-            )
+            response = client.chat.completions.create(**create_kwargs)
         except Exception as error:
             raise RuntimeError(
                 f"Dich vu sinh cau tra loi that bai ({type(error).__name__})"
@@ -142,6 +157,7 @@ def answer_question(
         top_k=settings.top_k,
         context_tokens=settings.context_tokens,
         prompt_version=PROMPT_VERSION,
+        provider=settings.generation_provider if generate else None,
         model=settings.model if generate else None,
         deduplicate=deduplicate,
     )
@@ -185,17 +201,31 @@ def answer_question(
 
 
 def main():
+    from dataclasses import replace
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("query")
     parser.add_argument("--db", type=Path, default=Settings.from_env().database)
     parser.add_argument("--subject-id", action="append")
     parser.add_argument("--method", choices=("bm25", "dense", "hybrid"), default="bm25")
     parser.add_argument(
-        "--generate", action="store_true", help="Gui cau hoi/context den DeepSeek; co phi API"
+        "--generate",
+        action="store_true",
+        help="Gui cau hoi/context den dich vu AI duoc cau hinh; co phi API",
+    )
+    parser.add_argument(
+        "--provider",
+        choices=("openai", "deepseek"),
+        help="Ghi dieu dich vu sinh duoc cau hinh bang RAG_GENERATION_PROVIDER",
     )
     args = parser.parse_args()
+    settings = Settings.from_env()
+    if args.provider:
+        settings = replace(settings, generation_provider=args.provider)
     with Storage(args.db) as store:
-        result = answer_question(store, args.query, args.subject_id, args.method, args.generate)
+        result = answer_question(
+            store, args.query, args.subject_id, args.method, args.generate, settings=settings
+        )
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

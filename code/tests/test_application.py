@@ -225,6 +225,219 @@ class ApplicationTests(unittest.TestCase):
         )
         self.assertNotIn("SECRET_KEY", json.dumps(result))
 
+    def test_generation_provider_uses_matching_client_kwargs_and_key(self):
+        from dataclasses import replace
+
+        self.publish()
+        calls = []
+
+        def client(payload):
+            response = SimpleNamespace(
+                choices=[SimpleNamespace(message=SimpleNamespace(content=json.dumps(payload)))],
+                usage=None,
+                model="fake",
+            )
+            return SimpleNamespace(
+                chat=SimpleNamespace(
+                    completions=SimpleNamespace(
+                        create=lambda **kwargs: (calls.append(kwargs), response)[1]
+                    )
+                )
+            )
+
+        openai = rag.answer_question(
+            self.store,
+            "Dijkstra",
+            ["a"],
+            generate=True,
+            settings=replace(self.settings, model="gpt-4o-mini"),
+            model_client=client(dict(status="answered", answer="Nonnegative weights [E1].")),
+        )
+        self.assertEqual(openai["status"], "answered")
+        kwargs = calls[0]
+        self.assertNotIn("extra_body", kwargs)
+        self.assertEqual(kwargs["model"], "gpt-4o-mini")
+
+        deepseek = replace(self.settings, generation_provider="deepseek", model="deepseek-flash")
+        with patch.dict(os.environ, {}, clear=True):
+            owned = rag.answer_question(
+                self.store, "Dijkstra", ["a"], generate=True, settings=deepseek
+            )
+        self.assertEqual(owned["status"], "service_error")
+        self.assertEqual(owned["answer"], "Chua co DEEPSEEK_API_KEY trong moi truong khoi chay")
+        with patch.dict(os.environ, {}, clear=True):
+            missing_openai = rag.answer_question(
+                self.store, "Dijkstra", ["a"], generate=True, settings=self.settings
+            )
+        self.assertEqual(missing_openai["status"], "service_error")
+        self.assertEqual(
+            missing_openai["answer"], "Chua co OPENAI_API_KEY trong moi truong khoi chay"
+        )
+        with self.assertRaisesRegex(ValueError, "khong ho tro"):
+            rag.generate_answer(
+                "Dijkstra",
+                "",
+                [],
+                replace(self.settings, generation_provider="mistral"),
+                client(dict(status="answered", answer="x")),
+            )
+
+    def fake_model(self):
+        def client(payload):
+            response = SimpleNamespace(
+                choices=[SimpleNamespace(message=SimpleNamespace(content=json.dumps(payload)))],
+                usage=None,
+                model="fake-gen",
+            )
+            return SimpleNamespace(
+                chat=SimpleNamespace(completions=SimpleNamespace(create=lambda **kwargs: response))
+            )
+
+        return client
+
+    def fake_judge(self, calls):
+        def create(**kwargs):
+            prompt = kwargs["messages"][1]["content"]
+            calls.append(prompt)
+            refusal = "invented_answer" in prompt
+            payload = dict(
+                verdict="appropriate_refusal" if refusal else "grounded",
+                citation_support={"E1": "supports"},
+                reason="r",
+            )
+            return SimpleNamespace(
+                choices=[SimpleNamespace(message=SimpleNamespace(content=json.dumps(payload)))]
+            )
+
+        return SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+
+    def test_judge_answer_validates_verdict_and_citation_support(self):
+        self.publish()
+        result = rag.answer_question(self.store, "Dijkstra", ["a"])
+        case = dict(answerable=True, question="Dijkstra")
+        ok = evaluate.judge_answer(
+            case,
+            dict(status="answered", answer="x [E1]", evidence=result["evidence"]),
+            self.settings,
+            client=self.fake_judge([]),
+        )
+        self.assertEqual(ok["verdict"], "grounded")
+        self.assertTrue(ok["graded"])
+        self.assertIn("E1", ok["citation_support"])
+
+    def test_judge_answer_returns_judge_error_on_invalid_or_failing_call(self):
+        self.publish()
+        case = dict(answerable=True, question="Dijkstra")
+        base = dict(status="answered", answer="x [E1]", evidence=[])
+
+        def out_of_set():
+            payload = json.dumps(dict(verdict="nonsense"))
+            return SimpleNamespace(
+                choices=[SimpleNamespace(message=SimpleNamespace(content=payload))]
+            )
+
+        out_of_set_client = SimpleNamespace(
+            chat=SimpleNamespace(completions=SimpleNamespace(create=lambda **k: out_of_set()))
+        )
+        error = evaluate.judge_answer(case, base, self.settings, client=out_of_set_client)
+        self.assertEqual(error["verdict"], "judge_error")
+        self.assertFalse(error["graded"])
+
+        def raise_now(**kwargs):
+            raise RuntimeError("boom")
+
+        failing_client = SimpleNamespace(
+            chat=SimpleNamespace(completions=SimpleNamespace(create=raise_now))
+        )
+        error2 = evaluate.judge_answer(case, base, self.settings, client=failing_client)
+        self.assertEqual(error2["verdict"], "judge_error")
+        self.assertNotIn("boom", json.dumps(error2))
+
+    def test_grade_answers_grades_generated_answers_and_marks_unanswerable_runs(self):
+        self.publish()
+        dataset = dict(
+            version="t",
+            questions=[
+                dict(
+                    question_id="A1",
+                    split="debug",
+                    subject_ids=["a"],
+                    answerable=True,
+                    reference_answer="nonnegative",
+                    question="Dijkstra",
+                    evidence_groups=[[dict(sha256="sha", page=1)]],
+                ),
+                dict(
+                    question_id="A2",
+                    split="debug",
+                    subject_ids=["a"],
+                    answerable=True,
+                    reference_answer="x",
+                    question="zzz-no-match",
+                    evidence_groups=[],
+                ),
+                dict(
+                    question_id="N1",
+                    split="debug",
+                    subject_ids=["a"],
+                    answerable=False,
+                    reference_answer="insufficient input",
+                    question="Dijkstra",
+                    evidence_groups=[],
+                ),
+            ],
+        )
+        judge_calls = []
+        report = evaluate.grade_answers(
+            self.store,
+            dataset,
+            "debug",
+            "bm25",
+            settings=self.settings,
+            model_client=self.fake_model()(
+                dict(status="answered", answer="Nonnegative weights [E1].")
+            ),
+            judge_client=self.fake_judge(judge_calls),
+        )
+        by_id = {g["question_id"]: g for g in report["grades"]}
+        self.assertEqual(by_id["A1"]["verdict"], "grounded")
+        self.assertEqual(by_id["A1"]["citation_support"]["E1"], "supports")
+        self.assertIn("retrieval", by_id["A1"])
+        self.assertEqual(by_id["A2"]["answer_status"], "no_evidence")
+        self.assertFalse(by_id["A2"]["graded"])
+        self.assertIsNone(by_id["A2"]["verdict"])
+        self.assertEqual(by_id["N1"]["verdict"], "appropriate_refusal")
+        self.assertEqual(report["summary"]["questions"], 3)
+        self.assertEqual(report["summary"]["graded"], 2)
+        self.assertEqual(report["summary"]["judge_errors"], 0)
+        self.assertEqual(len(judge_calls), 2)
+        self.assertTrue(any("invented_answer" in c for c in judge_calls))
+
+    def test_grade_answers_without_keys_marks_service_error_not_a_grade(self):
+        self.publish()
+        dataset = dict(
+            version="t",
+            questions=[
+                dict(
+                    question_id="A1",
+                    split="debug",
+                    subject_ids=["a"],
+                    answerable=True,
+                    reference_answer="nonnegative",
+                    question="Dijkstra",
+                    evidence_groups=[[dict(sha256="sha", page=1)]],
+                ),
+            ],
+        )
+        with patch.dict(os.environ, {}, clear=True):
+            report = evaluate.grade_answers(
+                self.store, dataset, "debug", "bm25", settings=self.settings
+            )
+        entry = report["grades"][0]
+        self.assertEqual(entry["answer_status"], "service_error")
+        self.assertFalse(entry["graded"])
+        self.assertIsNone(entry["verdict"])
+
     def test_feedback_review_requires_evidence_and_never_modifies_corpus(self):
         self.publish()
         before = self.store.active_snapshot_id()

@@ -14,16 +14,26 @@ class Settings:
     model: str = "deepseek-flash"
     context_tokens: int = 4000
     top_k: int = 5
+    generation_provider: str = "openai"
+    judge_model: str = "gpt-4o-mini"
 
     @classmethod
     def from_env(cls):
         runtime = Path(os.environ.get("RAG_RUNTIME", str(ROOT / "runtime"))).resolve()
+        provider = os.environ.get("RAG_GENERATION_PROVIDER", "openai").strip().lower()
+        if provider == "deepseek":
+            model = os.environ.get("DEEPSEEK_MODEL", "deepseek-flash")
+        else:
+            provider = "openai"
+            model = os.environ.get("OPENAI_MODEL", "gpt-4o-mini")
         return cls(
             Path(os.environ.get("RAG_DATABASE", str(runtime / "app.sqlite3"))).resolve(),
             runtime,
-            os.environ.get("DEEPSEEK_MODEL", "deepseek-flash"),
+            model,
             int(os.environ.get("RAG_CONTEXT_TOKENS", "4000")),
             int(os.environ.get("RAG_TOP_K", "5")),
+            provider,
+            os.environ.get("RAG_JUDGE_MODEL", "gpt-4o-mini"),
         )
 
 

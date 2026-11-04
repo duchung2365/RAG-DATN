@@ -1,8 +1,12 @@
 ﻿# BÁO CÁO TIẾN ĐỘ VÀ HƯỚNG DẪN SỬ DỤNG
 
-Ngày cập nhật: **29/10/2026 — mốc đối chiếu trạng thái, không có thay đổi code hay dữ liệu từ sau 28/10**.
+Ngày cập nhật: **29/10/2026**.
 
-**Mốc đối chiếu ngày 29/10/2026:** chỉ đọc, không chạy ingestion/eval. Trạng thái đĩa khớp hoàn toàn lần ghi nhận 28/10: HEAD `476b00e` (judge + phân loại lỗi hybrid), tree sạch; kết quả mới nhất vẫn là `experiments/20261028_judge_hybrid.json`; DB chưa đổi nội dung nghiệp vụ. Chưa đặt `DEEPSEEK_API_KEY`, chưa chạy generation thật, chưa mở rộng benchmark, chưa rà soát 49 PDF. Quyết định định hướng 29/10: dùng OpenAI (`OPENAI_API_KEY` đã có, đã chứng minh hoạt động cho embedding/judge) cho bước sinh câu trả lời thay vì DeepSeek chưa xác minh; chỉ thêm adapter OpenAI khi triển khai, model đặt qua cấu hình, chưa sửa code ở mốc này.
+**Triển khai generation OpenAI (29/10/2026):** đã hiện thực hóa quyết định định hướng cùng ngày — thêm nhánh OpenAI vào `rag.generate_answer` (provider đặt qua `RAG_GENERATION_PROVIDER`, mặc định `openai`; model qua `OPENAI_MODEL`, mặc định `gpt-4o-mini`, đã chứng minh cho judge 28/10). Provider `deepseek` giữ nguyên client/base_url hiện có; request DeepSeek giữ `extra_body` thinking-disabled, request OpenAI không gửi; `response_format=json_object`/`max_tokens=1800` dùng chung. CLI `rag.py` thêm `--provider {openai,deepseek}`; UI hiện tùy chọn AI theo key của provider được cấu hình, không tự fallback khi thiếu key. Cấu hình run lưu DB thêm trường `provider`. **43/43 test** (kể cả test offline chế độ chấm câu trả lời `evaluate.py --answers`), Ruff check/format và lock sạch.
+
+**Đã kiểm chứng generation thật (29/10/2026, gọi OpenAI thật qua `rag.py --generate`):** model trả về `gpt-4o-mini-2024-07-18` (phiên bản pin của `gpt-4o-mini`). Ba lượt chạy: câu hỏi "What is a DBMS?"/môn CSDL bằng BM25 → `insufficient_evidence` (đúng thiết kế, bằng chứng BM25 yếu, model từ chối không bịa); câu "DBMS là gì?" bằng hybrid → **`answered`**, trích dẫn [E2][E3] hợp lệ tại `01_02_Introduction_RDB.pdf` trang 19/21, `usage` 640–1.250 token/lượt, độ trễ ~5–10 s. Đường không `--generate` (BM25) chạy không cần key, latency ~0,5 s. Các run này được `save_run` ghi vào `query_runs` (thiết kế có chủ đích, mỗi lượt một dòng); snapshot/corpus không đổi.
+
+**Mốc đối chiếu trước đó (29/10/2026):** chỉ đọc, không chạy ingestion/eval. Trạng thái đĩa khớp hoàn toàn lần ghi nhận 28/10: HEAD `476b00e` (judge + phân loại lỗi hybrid), tree sạch; kết quả mới nhất vẫn là `experiments/20261028_judge_hybrid.json`; DB chưa đổi nội dung nghiệp vụ. Chưa đặt `DEEPSEEK_API_KEY`, chưa chạy generation thật, chưa mở rộng benchmark, chưa rà soát 49 PDF. Quyết định định hướng 29/10: dùng OpenAI (`OPENAI_API_KEY` đã có, đã chứng minh hoạt động cho embedding/judge) cho bước sinh câu trả lời thay vì DeepSeek chưa xác minh; chỉ thêm adapter OpenAI khi triển khai, model đặt qua cấu hình, chưa sửa code ở mốc này.
 
 ## Hiện trạng đang chạy
 
@@ -21,10 +25,10 @@ Ngày cập nhật: **29/10/2026 — mốc đối chiếu trạng thái, không 
 | Duyệt corpus phát triển | Checksum nguồn/offset đúng, có chunk, <=15% trang dưới 40 ký tự chữ/số; chưa xác minh đầy đủ hình/công thức |
 | Cập nhật và snapshot | PDF theo checksum tại `runtime/sources/`, artifact tại `runtime/artifacts/`, snapshot tại `runtime/snapshots/`; duyệt gắn đúng artifact, đổi con trỏ DB bằng CAS; nguồn cũ vẫn dùng khi bản mới lỗi |
 | Truy xuất | BM25; ngày 28/10/2026 đã có snapshot dense thật (OpenAI, 5.843 chunk) và kết quả so sánh dense/hybrid dưới mục Đánh giá; lọc subject_ids trước top-k |
-| Hỏi đáp | LangChain PromptTemplate + DeepSeek adapter; ngân sách context; mã citation do backend cấp; log câu hỏi, snapshot, cấu hình, nguồn, độ trễ và usage |
+| Hỏi đáp | LangChain PromptTemplate + adapter sinh theo provider OpenAI (mặc định, `OPENAI_MODEL` gpt-4o-mini) hoặc DeepSeek (`RAG_GENERATION_PROVIDER=deepseek`); ngân sách context; mã citation do backend cấp; log câu hỏi, snapshot, cấu hình (kể cả provider), nguồn, độ trễ và usage |
 | Citation | UI mở PDF theo checksum tại đúng trang qua loopback, có tải nguồn; kiểm tra mã citation chưa chứng minh mọi phát biểu đúng nguồn |
 | Phản hồi | Chờ duyệt, quyết định có lý do, sửa lỗi cần bằng chứng; không tự thay corpus/model |
-| Kiểm chứng | **38/38 test**, Ruff check/format và lock qua kiểm tra; UI chạy trên dữ liệu thật không lỗi, HTTP health 200; SQLite integrity `ok` |
+| Kiểm chứng | **43/43 test**, Ruff check/format và lock qua kiểm tra; UI chạy trên dữ liệu thật không lỗi, HTTP health 200; SQLite integrity `ok` |
 | Sao lưu | SQLite trước nâng schema; ZIP trạng thái 965 tệp tham chiếu, đã kiểm tra từng hash; khôi phục vào runtime mới được kiểm thử |
 | Phiên bản | Repository Git cục bộ ở gốc workspace; bỏ qua nguồn riêng, runtime, môi trường, key, cache và đầu ra sinh tự động |
 
@@ -49,8 +53,15 @@ Máy khác cần Python >=3.12 và uv, chạy `uv sync --locked` tại `code/`. 
 # Tra cứu cùng luồng với UI, không gọi LLM:
 .\.venv\Scripts\python.exe -B -X utf8 rag.py 'database management system' --subject-id it3090
 
-# Chỉ chạy khi đã đặt DEEPSEEK_API_KEY trong cùng PowerShell; gửi context và có phí API:
+# Chỉ chạy khi đã đặt OPENAI_API_KEY (mặc định, provider openai/gpt-4o-mini) trong cùng PowerShell; gửi context và có phí API:
 .\.venv\Scripts\python.exe -B -X utf8 rag.py 'What is a DBMS?' --subject-id it3090 --generate
+
+# Dùng provider DeepSeek thay vì cấu hình mặc định (cần DEEPSEEK_API_KEY):
+.\.venv\Scripts\python.exe -B -X utf8 rag.py 'What is a DBMS?' --subject-id it3090 --generate --provider deepseek
+
+# Chấm câu trả lời (rubric generation/citation/từ chối) bằng LLM judge; cần OPENAI_API_KEY, có phí API:
+.\.venv\Scripts\python.exe -B -X utf8 evaluate.py --answers --method hybrid --split debug
+.\.venv\Scripts\python.exe -B -X utf8 evaluate.py --answers --method hybrid --split dev
 
 .\.venv\Scripts\python.exe -B -m pytest -q
 .\.venv\Scripts\ruff.exe check .
@@ -63,7 +74,7 @@ uv lock --locked
 
 Không cần chạy lại ingestion để xem trạng thái. `--review-native` là lựa chọn duyệt tự động cho phát triển, không thay rà soát nội dung. Muốn tạo embedding cho snapshot mới, đặt `OPENAI_API_KEY` và dùng lựa chọn tạo embedding khi công bố trong UI hoặc `retrieval.publish_corpus(..., with_dense=True)`; thao tác gửi nội dung tới OpenAI và có phí. Không ghép index dense cũ vào snapshot khác. Thiếu key hoặc lỗi API không tự chuyển phương pháp truy xuất hay công bố snapshot dở dang.
 
-Key đọc từ môi trường, không tự đọc `.env`; `.env.example` chỉ liệt kê tên biến. Không gửi key vào chat/code/log. Model mặc định `deepseek-flash` cấu hình qua `DEEPSEEK_MODEL`, đã đối chiếu [tài liệu DeepSeek ngày 23/10/2026](https://api-docs.deepseek.com/); chưa gọi API thật trong phiên này.
+Key đọc từ môi trường, không tự đọc `.env`; `.env.example` chỉ liệt kê tên biến. Không gửi key vào chat/code/log. Provider sinh mặc định OpenAI với model `gpt-4o-mini` (cấu hình qua `RAG_GENERATION_PROVIDER`, `OPENAI_MODEL`); provider DeepSeek đặt `RAG_GENERATION_PROVIDER=deepseek`, model qua `DEEPSEEK_MODEL` (mặc định `deepseek-flash`, đã đối chiếu [tài liệu DeepSeek ngày 23/10/2026](https://api-docs.deepseek.com/)); chưa gọi API sinh thật trong phiên này.
 
 ### Đánh giá đã chạy
 
@@ -112,6 +123,26 @@ Chấm `gpt-4o-mini` (temperature 0) với vai trò giám khảo: đọc top-5 b
 
 Phân tích nhanh: 5/24 câu chưa đạt, trong đó P07 là lỗi **thứ hạng** (ứng viên cải tiến rõ nhất: rerank hoặc giữ P07 cho BM25), P04 là lỗi **khớp câu hỏi** (từ "cây khung" không khớp nội dung được trích), 3 câu còn lại là lỗi **đoạn yếu/đủ không chi tiết** (cần đối chiếu PDF thủ công). Chưa thử reranker hay đổi ngưỡng; chưa chấm hành vi từ chối của câu no-answer (Q09/Q10).
 
+### Chấm câu trả lời RAG (rubric generation + citation + từ chối, ngày 29/10/2026)
+
+Thêm chế độ `evaluate.py --answers`: chạy `rag.answer_question` (sinh câu trả lời thật bằng OpenAI + bằng chứng từ snapshot) rồi chấm bằng LLM judge `gpt-4o-mini` (temperature 0, JSON) theo rubric ba mức: `grounded` (đúng ý + mọi citation được bằng chứng hỗ trợ), `partially_grounded`, `wrong_or_ungrounded`; câu thiếu dữ kiện (Q09/Q10) chấm hành vi từ chối `appropriate_refusal`/`invented_answer`. Câu mà generation trả về `no_evidence`/`service_error` được đánh dấu `not_sent` và **không** gửi judge, không quy đổi thành điểm tốt. Kết quả ở `experiments/20261029_answer_{bm25,dense,hybrid}_{debug,dev}*.json` (cùng snapshot `7450bd84…` để so kiểm soát; BM25 đọc chunks trên snapshot này).
+
+| Cách tìm · split (số câu) | grounded | partial | wrong/ungr | từ chối đúng | Tỷ lệ `grounded` (trên câu trả lời được) |
+|---|---:|---:|---:|---:|---:|
+| BM25 · debug (20) | 15 | 3 | 2 | — | 0,75 |
+| Dense · debug (20) | 17 | 2 | 1 | — | 0,85 |
+| Hybrid · debug (20) | 16 | 3 | 1 | — | 0,80 |
+| BM25 · dev (4) | 4 | 0 | 0 | — | 1,00 |
+| Dense · dev (4) | 4 | 0 | 0 | — | 1,00 |
+| Hybrid · dev (4) | 3 | 0 | 0 | — | (1 câu not_sent) |
+| (các split) · Q09/Q10 | — | — | — | 2/2 | từ chối đúng ở mọi cách tìm |
+
+Đọc trung thực: **dense cho tỷ lệ `grounded` cao nhất trên debug (0,85)**, hybrid gần ngang (0,80), BM25 thấp hơn (0,75) — phần lớn vì BM25 bỏ sót bằng chứng P05 (từ chối, khớp lịch sử mục 13) còn P07 tụt hạng như mục 28/10. Câu `partially_grounded` tập trung ở **C03/C04** (CSDL: phát biểu có "năng suất"/"lợi ích" không nằm trong bằng chứng) và **P04** (thiếu từ "khung" khi định nghĩa cây khung). Câu dev OOP gần như `grounded` hết (4/4 ở bm25/dense; hybrid bị 1 câu O01 `service_error` do citation không hợp lệ — hành vi chặn đúng, chưa phải chất lượng kém). **Chưa có `invented_answer`** ở Q09/Q10 (hệ thống từ chối đúng).
+
+**Đối chứng thủ công (3 câu):** P04 (judge `partially_grounded`, khớp đọc tay: câu trả lời chỉ nói "gọi là cây, đồ thị liên thông không chu trình", thiếu "cây khung"), Q09/Q10 (judge `appropriate_refusal`, khớp: hệ thống từ chối không bịa đường đi/con số), P05 BM25 (judge `wrong_or_ungrounded` do từ chối, khớp lịch sử: BM25 không đủ bằng chứng, dense/hybrid mới cứu được). 3/3 câu đồng thuận với judge.
+
+**Giới hạn:** số này đo trên **26 câu debug/dev do người phát triển soạn, chưa phải độ chính xác tổng quát**, cùng bộ câu và snapshot như các phép đo trước, chưa tách bộ test độc lập (vẫn 0 câu). Judge là LLM nên cần giữ thói quen đối chứng thủ công khi trích số; câu `judge_error` (nếu có) được báo riêng và không tính vào tỷ lệ. Chưa dùng kết quả này để tinh chỉnh retrieval (nguyên tắc mục 8). Mỗi lần chạy vẫn `save_run` vào DB (thiết kế có chủ đích).
+
 ### Sao lưu và khôi phục
 
 `runtime/backups/registered_state_20261023.zip` có DB, nguồn bất biến, artifact và snapshot được tham chiếu, kể cả tài liệu chờ kiểm tra: 965 tệp + manifest checksum, đã kiểm tra đủ hash. Không chứa key hoặc thư viện. Bản SQLite trước nâng schema nằm cạnh đó. Không đọc/quét backup mặc định.
@@ -129,9 +160,9 @@ Rút tài liệu trong UI tạo snapshot mới không chứa nguồn đó; lư�
 
 ### Phần còn phải hoàn tất trước nghiệm thu
 
-1. Đặt `DEEPSEEK_API_KEY` trong môi trường khởi chạy; kiểm chứng DeepSeek thật (token/độ trễ/lỗi dịch vụ). Phần dense/hybrid đã hoàn thành ngày 28/10/2026 (mục So sánh BM25/dense/hybrid ở trên).
+1. ~~Chạy generation thật qua OpenAI~~ — đã kiểm chứng ngày 29/10/2026 (mục đầu: `answered` với citation hợp lệ, `insufficient_evidence` khi bằng chứng yếu, usage/độ trễ ghi nhận; adapter giữ nguyên hành vi `service_error` đã chuẩn hóa khi thiếu key/lỗi API). Phần dense/hybrid đã hoàn thành ngày 28/10/2026 (mục So sánh BM25/dense/hybrid ở trên).
 2. Rà soát 49 PDF chờ kiểm tra; OCR/nguồn có chữ, xử lý Office khi mở rộng và kiểm tra hình/công thức theo tài liệu.
-3. Nhãn benchmark cho nhiều môn, bộ test độc lập và rubric chấm câu trả lời/citation/thiếu căn cứ. Không dùng test để chọn cấu hình.
+3. Nhãn benchmark cho nhiều môn và bộ test độc lập. (Rubric chấm câu trả lời/citation/thiếu căn cứ đã triển khai ngày 29/10/2026 — mục Chấm câu trả lời RAG; bộ test độc lập vẫn 0 câu.) Không dùng test để chọn cấu hình.
 4. Xác nhận quyền sử dụng nguồn, yêu cầu giảng viên, chính sách giữ/xóa lịch sử và kiểm chứng demo; chưa mở UI cho nhiều người.
 
 ## Ghi chép trước lần triển khai ứng dụng
