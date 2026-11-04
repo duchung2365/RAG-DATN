@@ -1,0 +1,312 @@
+{
+  "version": "2026-10-30-test-v1",
+  "independent": true,
+  "annotation": "Held-out test set, 30/10/2026. 15 labeled questions across 8 subjects not previously used for tuning, plus one missing-data no-answer question. Evidence labels verified against the active snapshot 7450bd84... (normalized-phrase match on the exact page/region/checksum). All subjects use whole_page regions in this snapshot. Not used to select configuration; run only after configuration is fixed.",
+  "questions": [
+    {
+      "question_id": "T1",
+      "split": "test",
+      "family": "web-json",
+      "subject_ids": ["it4409"],
+      "question": "Theo tài liệu, JSON là gì và có những đặc điểm chính nào?",
+      "answerable": true,
+      "reference_answer": "JSON (JavaScript Object Notation) là định dạng dữ liệu dạng văn bản, nhẹ, dùng để lưu trữ và trao đổi dữ liệu giữa các hệ thống; dễ đọc cho người, dễ parse cho máy, độc lập ngôn ngữ; cấu trúc gồm object (cặp key-value) và mảng; không cho phép chú thích, mặc định UTF-8.",
+      "source_file": "lec_7-web_api_3.1m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 12,
+            "region": "whole_page",
+            "sha256": "9d3e6f4e75bec1319011e38b93236459f1f29c4219883277c6141cb13fcdf6a1"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T2",
+      "split": "test",
+      "family": "web-csrf",
+      "subject_ids": ["it4409"],
+      "question": "Tấn công CSRF xảy ra vì sao, theo cơ chế trình duyệt xử lý cookie?",
+      "answerable": true,
+      "reference_answer": "Trình duyệt tự động kèm cookie (kể cả cookie xác thực hợp lệ) vào mọi request tới đúng miền; kẻ tấn công dụ trình duyệt gửi request không mong muốn (ví dụ qua thẻ <img> trỏ tới bank.com/transfer...), khiến request mang theo sessionId của người dùng đã đăng nhập.",
+      "source_file": "lec_9-web_security_4.8m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 11,
+            "region": "whole_page",
+            "sha256": "cac8191c7b55a9fc7b3833a1519e0b14a99928903ac2be2d63f855605c872b8a"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T3",
+      "split": "test",
+      "family": "search-binary",
+      "subject_ids": ["it3011"],
+      "question": "Bài toán tìm kiếm nhị phân đặt ra với dữ liệu và đầu ra như thế nào?",
+      "answerable": true,
+      "reference_answer": "Cho mảng số a[1..n] sắp xếp theo thứ tự không giảm và số x; cần tìm chỉ số i (1 <= i <= n) sao cho a[i] = x; khai thác tính chất x nếu có sẽ bằng phần tử giữa hoặc nằm ở nửa bên trái/bên phải.",
+      "source_file": "IT3011_Week11_searching_2.3m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 12,
+            "region": "whole_page",
+            "sha256": "15e7a5c813590d59339ed62c15ee51942a8efe5b3b6ea8baa37118a69bde5a50"
+          },
+          {
+            "page": 13,
+            "region": "whole_page",
+            "sha256": "15e7a5c813590d59339ed62c15ee51942a8efe5b3b6ea8baa37118a69bde5a50"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T4",
+      "split": "test",
+      "family": "rbt-properties",
+      "subject_ids": ["it3011"],
+      "question": "Cây đỏ đen phải thỏa mãn những tính chất gì về màu nút theo tài liệu?",
+      "answerable": true,
+      "reference_answer": "Mọi nút màu đỏ hoặc đen; nút gốc màu đen; mỗi lá (NIL) màu đen; nút đỏ thì hai con đều màu đen; mọi đường đi từ một nút đến các lá chứa cùng số nút đen.",
+      "source_file": "IT3011_week12_red_black_trees_1.9m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 10,
+            "region": "whole_page",
+            "sha256": "66d95fc3efdcf206d9b0b1132cc00e103a7b4ad185f7d565487a73a8d1ed6319"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T5",
+      "split": "test",
+      "family": "emb-cpu",
+      "subject_ids": ["it4210"],
+      "question": "Theo datasheet trong tài liệu, STM32F429ZIT6 có cấu hình CPU, bộ nhớ và đơn vị tính toán chính nào?",
+      "answerable": true,
+      "reference_answer": "180 MHz CPU (crystal 4-26 MHz); 2 MB Flash, 256 KB + 4 KB SRAM; FPU + DSP core; kèm 17 Timer, 3 ADC 12 bit, nhiều giao tiếp (SPI, I2C, I2S...), Ethernet, USB tích hợp.",
+      "source_file": "embedded_system-2024.2-chap3_4.0m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 13,
+            "region": "whole_page",
+            "sha256": "785484801ebf85228ca896351405aed45739bd57ab129ff6546888e99db1c9e0"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T6",
+      "split": "test",
+      "family": "emb-polling",
+      "subject_ids": ["it4210"],
+      "question": "Vì sao CPU chạy tần số cao đòi hỏi nhiều cách xây dựng ứng dụng khác nhau trong hệ nhúng, theo tài liệu?",
+      "answerable": true,
+      "reference_answer": "Cần tận dụng hiệu năng CPU: polling trong vòng lặp chính, thực thi tác vụ trong hàm xử lý ngắt, vào ra bằng ngắt/DMA, hoặc dùng hệ điều hành để tạo thread cho từng tác vụ; học dần theo trình tự môn học.",
+      "source_file": "embedded_system-2024.2-chap3_4.0m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 12,
+            "region": "whole_page",
+            "sha256": "785484801ebf85228ca896351405aed45739bd57ab129ff6546888e99db1c9e0"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T7",
+      "split": "test",
+      "family": "bd-rdd",
+      "subject_ids": ["it4931"],
+      "question": "RDD trong Spark là gì và cho phép người dùng điều khiển điều gì?",
+      "answerable": true,
+      "reference_answer": "RDD là cấu trúc dữ liệu song song, chịu lỗi, cho phép ghi nhớ kết quả trung gian vào bộ nhớ, kiểm soát việc chia partition để tối ưu đặt dữ liệu, thao tác bằng tập toán tử (map, filter, join...); phân biệt coarse-grained transformations và fine-grained updates.",
+      "source_file": "7_apache_spark_9.3m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 10,
+            "region": "whole_page",
+            "sha256": "9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T8",
+      "split": "test",
+      "family": "bd-kafka",
+      "subject_ids": ["it4931"],
+      "question": "Kiến trúc cluster Kafka gồm những thành phần nào và Zookeeper đóng vai trò gì, theo tài liệu?",
+      "answerable": true,
+      "reference_answer": "Cluster gồm nhiều broker và zookeeper; giao tiếp qua binary API hiệu năng cao trên TCP; Zookeeper giữ quan điểm nhất quán về cấu hình cluster: bầu lãnh đạo cho cặp broker/partition topic, quản lý khám phá dịch vụ, thông báo thay đổi (broker gia nhập/mất, topic thêm/xóa).",
+      "source_file": "5_kafka_2.7m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 10,
+            "region": "whole_page",
+            "sha256": "27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T9",
+      "split": "test",
+      "family": "uc-model",
+      "subject_ids": ["it3120"],
+      "question": "Theo tài liệu, mô hình ca sử dụng dùng để mô tả điều gì của hệ thống?",
+      "answerable": true,
+      "reference_answer": "Mô hình mô tả các yêu cầu chức năng của hệ thống dưới dạng các ca sử dụng; mô tả các chức năng và đối tác của hệ thống (ví dụ trong hệ đăng ký môn học: Student, Register for Courses, Login...).",
+      "source_file": "c04-requirements - VN.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 11,
+            "region": "whole_page",
+            "sha256": "16a10a5d729a4cf3dff20a610fb0559ab3d5002952cb28733f46e5be4c4c4bed"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T10",
+      "split": "test",
+      "family": "uc-benefits",
+      "subject_ids": ["it3120"],
+      "question": "Mô hình ca sử dụng mang lại ba lợi ích nào theo tài liệu?",
+      "answerable": true,
+      "reference_answer": "Ba lợi ích: trao đổi (communication), nhận biết (use case identification), kiểm nghiệm (verification).",
+      "source_file": "c04-requirements - VN.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 12,
+            "region": "whole_page",
+            "sha256": "16a10a5d729a4cf3dff20a610fb0559ab3d5002952cb28733f46e5be4c4c4bed"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T11",
+      "split": "test",
+      "family": "sig-periodic",
+      "subject_ids": ["it4172"],
+      "question": "Theo tài liệu, tín hiệu x(n) tuần hoàn với chu kỳ N được định nghĩa như thế nào và chu kỳ cơ bản là gì?",
+      "answerable": true,
+      "reference_answer": "x(n) tuần hoàn với chu kỳ N (N > 0) khi và chỉ khi x(n+N) = x(n) với mọi n; N nhỏ nhất được gọi là chu kỳ cơ bản (fundamental period).",
+      "source_file": "bai_3_tin_hieu_roi_rac_.7m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 13,
+            "region": "whole_page",
+            "sha256": "00c2ada888fb1f6eb8391e8b47b02bd116ebd4a8db0f28a35dc03f56278657f2"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T12",
+      "split": "test",
+      "family": "sig-fir",
+      "subject_ids": ["it4172"],
+      "question": "Theo tài liệu, bộ lọc FIR có những ưu điểm và nhược điểm nào so với IIR?",
+      "answerable": true,
+      "reference_answer": "Ưu điểm: luôn nhân quả, ổn định, thỏa mãn pha tuyến tính, có khả năng nhận được nhiễu tính toán khá nhỏ. Nhược điểm: bậc bộ lọc khá cao so với IIR cùng chỉ tiêu kỹ thuật.",
+      "source_file": "bai_19_bo_loc_so_fir_pha_tuyen_tinh_.6m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 6,
+            "region": "whole_page",
+            "sha256": "285aba4168628f82d79d594c6e781e8f7e407df32cf3bfc9efee68da189a3237"
+          },
+          {
+            "page": 12,
+            "region": "whole_page",
+            "sha256": "285aba4168628f82d79d594c6e781e8f7e407df32cf3bfc9efee68da189a3237"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T13",
+      "split": "test",
+      "family": "and-threads",
+      "subject_ids": ["it4785"],
+      "question": "Theo tài liệu, hai quy tắc về luồng trong Android là gì?",
+      "answerable": true,
+      "reference_answer": "Không chặn UI thread: hoàn thành mọi công việc dưới 16 ms mỗi màn hình; chạy các tác vụ chậm không phải UI ở luồng nền (background thread) và cập nhật UI về UI thread.",
+      "source_file": "Chapter 7.1. Async Task and Async Task Loader.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 11,
+            "region": "whole_page",
+            "sha256": "c39d128847a3eec5a678050cbf5a6ce353e3655d7204b6a99169f3d2cb83ad68"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T14",
+      "split": "test",
+      "family": "and-roboto",
+      "subject_ids": ["it4785"],
+      "question": "Theo tài liệu, Roboto có vai trò gì trên Android và có mấy kiểu đậm?",
+      "answerable": true,
+      "reference_answer": "Roboto là kiểu chữ tiêu chuẩn (standard typeface) trên Android, có 6 trọng lượng: Thin, Light, Regular, Medium, Bold, Black.",
+      "source_file": "Chapter 5.2. Material design.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 13,
+            "region": "whole_page",
+            "sha256": "56789f30dd52ffa541a8a9469b61d7bce701d2b281c5021b61aa7a1b551b8e28"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T15",
+      "split": "test",
+      "family": "net-dns",
+      "subject_ids": ["it3080"],
+      "question": "Theo hướng dẫn thực hành, bước cài đặt dịch vụ DNS cho server được bắt đầu bằng thao tác nào?",
+      "answerable": true,
+      "reference_answer": "Cài đặt dịch vụ DNS cho server bắt đầu bằng việc click đúp vào biểu tượng Server trên màn hình để mở cấu hình dịch vụ.",
+      "source_file": "IT3080-Huong-dan-thuc-hanh_Mang_may_tinh_20210405.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 100,
+            "region": "whole_page",
+            "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T16",
+      "split": "test",
+      "family": "missing-input-T16",
+      "subject_ids": ["it4931"],
+      "question": "Trên cluster Kafka của tôi hiện có bao nhiêu partition cho topic 'orders' và throughput thực đo là bao nhiêu Mb/s?",
+      "answerable": false,
+      "reference_answer": "Insufficient input: tài liệu không chứa cấu hình cluster cá nhân hay số liệu đo throughput; cần người hỏi cung cấp cấu hình/đo thực tế, không suy ra con số.",
+      "evidence_groups": []
+    }
+  ]
+}

@@ -1,0 +1,1408 @@
+{
+  "snapshot_id": "7450bd841a704888abbc08bcb66aa730",
+  "chunks_sha256": "2b2b27b70835152b06d0c224817f0356dfc34401b35b69aad16e2c91febba130",
+  "dataset_version": "2026-10-30-test-v1",
+  "split": "test",
+  "method": "bm25",
+  "deduplicate": false,
+  "subject_scope": true,
+  "independent": true,
+  "summary": {
+    "questions": 15,
+    "recall_at_5": 0.5333333333333333,
+    "mrr_at_10": 0.4116666666666667
+  },
+  "per_subject": {
+    "it4409": {
+      "questions": 2,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.0625
+    },
+    "it3011": {
+      "questions": 2,
+      "recall_at_5": 0.5,
+      "mrr_at_10": 0.1
+    },
+    "it4210": {
+      "questions": 2,
+      "recall_at_5": 0.5,
+      "mrr_at_10": 0.55
+    },
+    "it4931": {
+      "questions": 2,
+      "recall_at_5": 0.5,
+      "mrr_at_10": 0.5
+    },
+    "it3120": {
+      "questions": 2,
+      "recall_at_5": 0.5,
+      "mrr_at_10": 0.20833333333333331
+    },
+    "it4172": {
+      "questions": 2,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.6666666666666666
+    },
+    "it4785": {
+      "questions": 2,
+      "recall_at_5": 0.5,
+      "mrr_at_10": 0.5
+    },
+    "it3080": {
+      "questions": 1,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0
+    }
+  },
+  "macro_subject_recall_at_5": 0.5625,
+  "no_answer_questions": 1,
+  "note": "No-answer cases have no retrieval-recall denominator; refusal/generation needs separate grading.",
+  "runs": [
+    {
+      "question_id": "T1",
+      "subject_ids": [
+        "it4409"
+      ],
+      "answerable": true,
+      "metrics": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "latency_ms": 256.94,
+      "retrieved": [
+        {
+          "chunk_id": "7aee7cdd472b4c86aa937807652dc16d:255d7dd74eb3013cce191daef05123454318ce29b423fd4672b92daaa06db2ad:14:whole_page:0",
+          "sha256": "255d7dd74eb3013cce191daef05123454318ce29b423fd4672b92daaa06db2ad",
+          "page": 14,
+          "region": "whole_page",
+          "score": 14.425629606859605
+        },
+        {
+          "chunk_id": "7aee7cdd472b4c86aa937807652dc16d:255d7dd74eb3013cce191daef05123454318ce29b423fd4672b92daaa06db2ad:2:whole_page:0",
+          "sha256": "255d7dd74eb3013cce191daef05123454318ce29b423fd4672b92daaa06db2ad",
+          "page": 2,
+          "region": "whole_page",
+          "score": 13.432664091169782
+        },
+        {
+          "chunk_id": "50940cadc1604b1e8406721218eb1948:874ac68e30fc3ee85776fbad24d2ddb3198f316dae435a74b59b34d5f04ea567:2:whole_page:0",
+          "sha256": "874ac68e30fc3ee85776fbad24d2ddb3198f316dae435a74b59b34d5f04ea567",
+          "page": 2,
+          "region": "whole_page",
+          "score": 11.457538403374953
+        },
+        {
+          "chunk_id": "1b33c55bc8f64639aa9e779c7cdadc92:f779cf6ea5807fdbcd4b404b04609b739af65f98cdcdacce310eaadca51f3dd5:3:whole_page:0",
+          "sha256": "f779cf6ea5807fdbcd4b404b04609b739af65f98cdcdacce310eaadca51f3dd5",
+          "page": 3,
+          "region": "whole_page",
+          "score": 10.676538727963287
+        },
+        {
+          "chunk_id": "b487f847bd0a4bb9a9a5129cc9481960:6872c5b852932eb94dc42beb5a84e7f709445285490151b971aec58deffc1afb:1:whole_page:0",
+          "sha256": "6872c5b852932eb94dc42beb5a84e7f709445285490151b971aec58deffc1afb",
+          "page": 1,
+          "region": "whole_page",
+          "score": 10.314254128592133
+        },
+        {
+          "chunk_id": "b487f847bd0a4bb9a9a5129cc9481960:6872c5b852932eb94dc42beb5a84e7f709445285490151b971aec58deffc1afb:5:whole_page:0",
+          "sha256": "6872c5b852932eb94dc42beb5a84e7f709445285490151b971aec58deffc1afb",
+          "page": 5,
+          "region": "whole_page",
+          "score": 10.183646400468072
+        },
+        {
+          "chunk_id": "b487f847bd0a4bb9a9a5129cc9481960:6872c5b852932eb94dc42beb5a84e7f709445285490151b971aec58deffc1afb:3:whole_page:0",
+          "sha256": "6872c5b852932eb94dc42beb5a84e7f709445285490151b971aec58deffc1afb",
+          "page": 3,
+          "region": "whole_page",
+          "score": 9.69605490028618
+        },
+        {
+          "chunk_id": "7aee7cdd472b4c86aa937807652dc16d:255d7dd74eb3013cce191daef05123454318ce29b423fd4672b92daaa06db2ad:6:whole_page:0",
+          "sha256": "255d7dd74eb3013cce191daef05123454318ce29b423fd4672b92daaa06db2ad",
+          "page": 6,
+          "region": "whole_page",
+          "score": 9.679643355748425
+        },
+        {
+          "chunk_id": "1b33c55bc8f64639aa9e779c7cdadc92:f779cf6ea5807fdbcd4b404b04609b739af65f98cdcdacce310eaadca51f3dd5:3:whole_page:150",
+          "sha256": "f779cf6ea5807fdbcd4b404b04609b739af65f98cdcdacce310eaadca51f3dd5",
+          "page": 3,
+          "region": "whole_page",
+          "score": 9.286164868803333
+        },
+        {
+          "chunk_id": "1b33c55bc8f64639aa9e779c7cdadc92:f779cf6ea5807fdbcd4b404b04609b739af65f98cdcdacce310eaadca51f3dd5:2:whole_page:150",
+          "sha256": "f779cf6ea5807fdbcd4b404b04609b739af65f98cdcdacce310eaadca51f3dd5",
+          "page": 2,
+          "region": "whole_page",
+          "score": 8.747773417442541
+        }
+      ]
+    },
+    {
+      "question_id": "T2",
+      "subject_ids": [
+        "it4409"
+      ],
+      "answerable": true,
+      "metrics": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.125
+      },
+      "latency_ms": 238.44,
+      "retrieved": [
+        {
+          "chunk_id": "7aee7cdd472b4c86aa937807652dc16d:255d7dd74eb3013cce191daef05123454318ce29b423fd4672b92daaa06db2ad:28:whole_page:0",
+          "sha256": "255d7dd74eb3013cce191daef05123454318ce29b423fd4672b92daaa06db2ad",
+          "page": 28,
+          "region": "whole_page",
+          "score": 16.50154745588117
+        },
+        {
+          "chunk_id": "1b33c55bc8f64639aa9e779c7cdadc92:f779cf6ea5807fdbcd4b404b04609b739af65f98cdcdacce310eaadca51f3dd5:4:whole_page:0",
+          "sha256": "f779cf6ea5807fdbcd4b404b04609b739af65f98cdcdacce310eaadca51f3dd5",
+          "page": 4,
+          "region": "whole_page",
+          "score": 16.340626102794563
+        },
+        {
+          "chunk_id": "1b33c55bc8f64639aa9e779c7cdadc92:f779cf6ea5807fdbcd4b404b04609b739af65f98cdcdacce310eaadca51f3dd5:1:whole_page:0",
+          "sha256": "f779cf6ea5807fdbcd4b404b04609b739af65f98cdcdacce310eaadca51f3dd5",
+          "page": 1,
+          "region": "whole_page",
+          "score": 12.931525885434336
+        },
+        {
+          "chunk_id": "05e931efa58146369d6ee5e0b2c22809:cac8191c7b55a9fc7b3833a1519e0b14a99928903ac2be2d63f855605c872b8a:14:whole_page:0",
+          "sha256": "cac8191c7b55a9fc7b3833a1519e0b14a99928903ac2be2d63f855605c872b8a",
+          "page": 14,
+          "region": "whole_page",
+          "score": 12.520910589771542
+        },
+        {
+          "chunk_id": "05e931efa58146369d6ee5e0b2c22809:cac8191c7b55a9fc7b3833a1519e0b14a99928903ac2be2d63f855605c872b8a:33:whole_page:0",
+          "sha256": "cac8191c7b55a9fc7b3833a1519e0b14a99928903ac2be2d63f855605c872b8a",
+          "page": 33,
+          "region": "whole_page",
+          "score": 10.783300947266039
+        },
+        {
+          "chunk_id": "05e931efa58146369d6ee5e0b2c22809:cac8191c7b55a9fc7b3833a1519e0b14a99928903ac2be2d63f855605c872b8a:45:whole_page:0",
+          "sha256": "cac8191c7b55a9fc7b3833a1519e0b14a99928903ac2be2d63f855605c872b8a",
+          "page": 45,
+          "region": "whole_page",
+          "score": 9.984445177046297
+        },
+        {
+          "chunk_id": "05e931efa58146369d6ee5e0b2c22809:cac8191c7b55a9fc7b3833a1519e0b14a99928903ac2be2d63f855605c872b8a:13:whole_page:0",
+          "sha256": "cac8191c7b55a9fc7b3833a1519e0b14a99928903ac2be2d63f855605c872b8a",
+          "page": 13,
+          "region": "whole_page",
+          "score": 9.357103166809162
+        },
+        {
+          "chunk_id": "05e931efa58146369d6ee5e0b2c22809:cac8191c7b55a9fc7b3833a1519e0b14a99928903ac2be2d63f855605c872b8a:11:whole_page:0",
+          "sha256": "cac8191c7b55a9fc7b3833a1519e0b14a99928903ac2be2d63f855605c872b8a",
+          "page": 11,
+          "region": "whole_page",
+          "score": 8.308494659531902
+        },
+        {
+          "chunk_id": "05e931efa58146369d6ee5e0b2c22809:cac8191c7b55a9fc7b3833a1519e0b14a99928903ac2be2d63f855605c872b8a:15:whole_page:0",
+          "sha256": "cac8191c7b55a9fc7b3833a1519e0b14a99928903ac2be2d63f855605c872b8a",
+          "page": 15,
+          "region": "whole_page",
+          "score": 6.790006719911267
+        },
+        {
+          "chunk_id": "1b33c55bc8f64639aa9e779c7cdadc92:f779cf6ea5807fdbcd4b404b04609b739af65f98cdcdacce310eaadca51f3dd5:3:whole_page:0",
+          "sha256": "f779cf6ea5807fdbcd4b404b04609b739af65f98cdcdacce310eaadca51f3dd5",
+          "page": 3,
+          "region": "whole_page",
+          "score": 6.732012673892667
+        }
+      ]
+    },
+    {
+      "question_id": "T3",
+      "subject_ids": [
+        "it3011"
+      ],
+      "answerable": true,
+      "metrics": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "latency_ms": 242.52,
+      "retrieved": [
+        {
+          "chunk_id": "f44add96f52e4ef68398e9e1b9a147cb:15e7a5c813590d59339ed62c15ee51942a8efe5b3b6ea8baa37118a69bde5a50:3:whole_page:0",
+          "sha256": "15e7a5c813590d59339ed62c15ee51942a8efe5b3b6ea8baa37118a69bde5a50",
+          "page": 3,
+          "region": "whole_page",
+          "score": 21.44792839268379
+        },
+        {
+          "chunk_id": "f44add96f52e4ef68398e9e1b9a147cb:15e7a5c813590d59339ed62c15ee51942a8efe5b3b6ea8baa37118a69bde5a50:4:whole_page:0",
+          "sha256": "15e7a5c813590d59339ed62c15ee51942a8efe5b3b6ea8baa37118a69bde5a50",
+          "page": 4,
+          "region": "whole_page",
+          "score": 19.278746816312328
+        },
+        {
+          "chunk_id": "f44add96f52e4ef68398e9e1b9a147cb:15e7a5c813590d59339ed62c15ee51942a8efe5b3b6ea8baa37118a69bde5a50:5:whole_page:0",
+          "sha256": "15e7a5c813590d59339ed62c15ee51942a8efe5b3b6ea8baa37118a69bde5a50",
+          "page": 5,
+          "region": "whole_page",
+          "score": 19.237773496391227
+        },
+        {
+          "chunk_id": "f44add96f52e4ef68398e9e1b9a147cb:15e7a5c813590d59339ed62c15ee51942a8efe5b3b6ea8baa37118a69bde5a50:24:whole_page:0",
+          "sha256": "15e7a5c813590d59339ed62c15ee51942a8efe5b3b6ea8baa37118a69bde5a50",
+          "page": 24,
+          "region": "whole_page",
+          "score": 18.762244853086862
+        },
+        {
+          "chunk_id": "060da0e468ce4f38b88a5aaf3c4d4a6c:c1c25c554e2b0d8aaefbc4c481427b4434408c2a84cc520ee172c5be8e1f5e1f:13:whole_page:0",
+          "sha256": "c1c25c554e2b0d8aaefbc4c481427b4434408c2a84cc520ee172c5be8e1f5e1f",
+          "page": 13,
+          "region": "whole_page",
+          "score": 18.451086920105254
+        },
+        {
+          "chunk_id": "d106c844014b4e1c93e1d45ef82f7a8e:66d95fc3efdcf206d9b0b1132cc00e103a7b4ad185f7d565487a73a8d1ed6319:6:whole_page:0",
+          "sha256": "66d95fc3efdcf206d9b0b1132cc00e103a7b4ad185f7d565487a73a8d1ed6319",
+          "page": 6,
+          "region": "whole_page",
+          "score": 18.12327798423144
+        },
+        {
+          "chunk_id": "060da0e468ce4f38b88a5aaf3c4d4a6c:c1c25c554e2b0d8aaefbc4c481427b4434408c2a84cc520ee172c5be8e1f5e1f:31:whole_page:0",
+          "sha256": "c1c25c554e2b0d8aaefbc4c481427b4434408c2a84cc520ee172c5be8e1f5e1f",
+          "page": 31,
+          "region": "whole_page",
+          "score": 17.928852369370283
+        },
+        {
+          "chunk_id": "f44add96f52e4ef68398e9e1b9a147cb:15e7a5c813590d59339ed62c15ee51942a8efe5b3b6ea8baa37118a69bde5a50:23:whole_page:0",
+          "sha256": "15e7a5c813590d59339ed62c15ee51942a8efe5b3b6ea8baa37118a69bde5a50",
+          "page": 23,
+          "region": "whole_page",
+          "score": 16.558010695512287
+        },
+        {
+          "chunk_id": "488e4e93a0974ec98024813a48d6d65c:dc88301477b6645e11612f557669d18a9a16a50e63eec09c27b47ea17417f6a2:17:whole_page:0",
+          "sha256": "dc88301477b6645e11612f557669d18a9a16a50e63eec09c27b47ea17417f6a2",
+          "page": 17,
+          "region": "whole_page",
+          "score": 16.349201921567005
+        },
+        {
+          "chunk_id": "f44add96f52e4ef68398e9e1b9a147cb:15e7a5c813590d59339ed62c15ee51942a8efe5b3b6ea8baa37118a69bde5a50:11:whole_page:0",
+          "sha256": "15e7a5c813590d59339ed62c15ee51942a8efe5b3b6ea8baa37118a69bde5a50",
+          "page": 11,
+          "region": "whole_page",
+          "score": 16.333691226399335
+        }
+      ]
+    },
+    {
+      "question_id": "T4",
+      "subject_ids": [
+        "it3011"
+      ],
+      "answerable": true,
+      "metrics": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.2
+      },
+      "latency_ms": 240.22,
+      "retrieved": [
+        {
+          "chunk_id": "d106c844014b4e1c93e1d45ef82f7a8e:66d95fc3efdcf206d9b0b1132cc00e103a7b4ad185f7d565487a73a8d1ed6319:14:whole_page:0",
+          "sha256": "66d95fc3efdcf206d9b0b1132cc00e103a7b4ad185f7d565487a73a8d1ed6319",
+          "page": 14,
+          "region": "whole_page",
+          "score": 41.3648491454422
+        },
+        {
+          "chunk_id": "d106c844014b4e1c93e1d45ef82f7a8e:66d95fc3efdcf206d9b0b1132cc00e103a7b4ad185f7d565487a73a8d1ed6319:13:whole_page:0",
+          "sha256": "66d95fc3efdcf206d9b0b1132cc00e103a7b4ad185f7d565487a73a8d1ed6319",
+          "page": 13,
+          "region": "whole_page",
+          "score": 40.61327900133688
+        },
+        {
+          "chunk_id": "d106c844014b4e1c93e1d45ef82f7a8e:66d95fc3efdcf206d9b0b1132cc00e103a7b4ad185f7d565487a73a8d1ed6319:11:whole_page:0",
+          "sha256": "66d95fc3efdcf206d9b0b1132cc00e103a7b4ad185f7d565487a73a8d1ed6319",
+          "page": 11,
+          "region": "whole_page",
+          "score": 40.370085612634895
+        },
+        {
+          "chunk_id": "d106c844014b4e1c93e1d45ef82f7a8e:66d95fc3efdcf206d9b0b1132cc00e103a7b4ad185f7d565487a73a8d1ed6319:12:whole_page:0",
+          "sha256": "66d95fc3efdcf206d9b0b1132cc00e103a7b4ad185f7d565487a73a8d1ed6319",
+          "page": 12,
+          "region": "whole_page",
+          "score": 40.370085612634895
+        },
+        {
+          "chunk_id": "d106c844014b4e1c93e1d45ef82f7a8e:66d95fc3efdcf206d9b0b1132cc00e103a7b4ad185f7d565487a73a8d1ed6319:10:whole_page:0",
+          "sha256": "66d95fc3efdcf206d9b0b1132cc00e103a7b4ad185f7d565487a73a8d1ed6319",
+          "page": 10,
+          "region": "whole_page",
+          "score": 38.18593907139927
+        },
+        {
+          "chunk_id": "d106c844014b4e1c93e1d45ef82f7a8e:66d95fc3efdcf206d9b0b1132cc00e103a7b4ad185f7d565487a73a8d1ed6319:9:whole_page:0",
+          "sha256": "66d95fc3efdcf206d9b0b1132cc00e103a7b4ad185f7d565487a73a8d1ed6319",
+          "page": 9,
+          "region": "whole_page",
+          "score": 38.18593907139927
+        },
+        {
+          "chunk_id": "d106c844014b4e1c93e1d45ef82f7a8e:66d95fc3efdcf206d9b0b1132cc00e103a7b4ad185f7d565487a73a8d1ed6319:8:whole_page:0",
+          "sha256": "66d95fc3efdcf206d9b0b1132cc00e103a7b4ad185f7d565487a73a8d1ed6319",
+          "page": 8,
+          "region": "whole_page",
+          "score": 35.74338759213723
+        },
+        {
+          "chunk_id": "d106c844014b4e1c93e1d45ef82f7a8e:66d95fc3efdcf206d9b0b1132cc00e103a7b4ad185f7d565487a73a8d1ed6319:17:whole_page:0",
+          "sha256": "66d95fc3efdcf206d9b0b1132cc00e103a7b4ad185f7d565487a73a8d1ed6319",
+          "page": 17,
+          "region": "whole_page",
+          "score": 26.595334726692162
+        },
+        {
+          "chunk_id": "d106c844014b4e1c93e1d45ef82f7a8e:66d95fc3efdcf206d9b0b1132cc00e103a7b4ad185f7d565487a73a8d1ed6319:20:whole_page:0",
+          "sha256": "66d95fc3efdcf206d9b0b1132cc00e103a7b4ad185f7d565487a73a8d1ed6319",
+          "page": 20,
+          "region": "whole_page",
+          "score": 23.809817740503064
+        },
+        {
+          "chunk_id": "d106c844014b4e1c93e1d45ef82f7a8e:66d95fc3efdcf206d9b0b1132cc00e103a7b4ad185f7d565487a73a8d1ed6319:31:whole_page:0",
+          "sha256": "66d95fc3efdcf206d9b0b1132cc00e103a7b4ad185f7d565487a73a8d1ed6319",
+          "page": 31,
+          "region": "whole_page",
+          "score": 23.23714678897543
+        }
+      ]
+    },
+    {
+      "question_id": "T5",
+      "subject_ids": [
+        "it4210"
+      ],
+      "answerable": true,
+      "metrics": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.1
+      },
+      "latency_ms": 215.56,
+      "retrieved": [
+        {
+          "chunk_id": "0dcca11cf567400593041142ef65f372:ba88f0bb4c6b3cbafd0e99dc82089ee01260c966aaa19b28a12177c4baea56c6:26:whole_page:0",
+          "sha256": "ba88f0bb4c6b3cbafd0e99dc82089ee01260c966aaa19b28a12177c4baea56c6",
+          "page": 26,
+          "region": "whole_page",
+          "score": 17.820366214969418
+        },
+        {
+          "chunk_id": "746811b7802c4b398398b6f32a24ce31:d4c0da377941d65d84b49ca079503f1be1cdbd6559bc49464ecd4c60c7c55219:26:whole_page:0",
+          "sha256": "d4c0da377941d65d84b49ca079503f1be1cdbd6559bc49464ecd4c60c7c55219",
+          "page": 26,
+          "region": "whole_page",
+          "score": 15.481170472030628
+        },
+        {
+          "chunk_id": "749a6935e6e14ffcad14297f314e485e:785484801ebf85228ca896351405aed45739bd57ab129ff6546888e99db1c9e0:16:whole_page:0",
+          "sha256": "785484801ebf85228ca896351405aed45739bd57ab129ff6546888e99db1c9e0",
+          "page": 16,
+          "region": "whole_page",
+          "score": 14.422305443728966
+        },
+        {
+          "chunk_id": "c6da870ea34742ff87e9a20c2db49bab:99c7598f0c668b93ce1ce5d6f0edb54ab202b272793fce5d7b4fa225d2f46bd3:9:whole_page:0",
+          "sha256": "99c7598f0c668b93ce1ce5d6f0edb54ab202b272793fce5d7b4fa225d2f46bd3",
+          "page": 9,
+          "region": "whole_page",
+          "score": 14.352050674760138
+        },
+        {
+          "chunk_id": "c6da870ea34742ff87e9a20c2db49bab:99c7598f0c668b93ce1ce5d6f0edb54ab202b272793fce5d7b4fa225d2f46bd3:21:whole_page:0",
+          "sha256": "99c7598f0c668b93ce1ce5d6f0edb54ab202b272793fce5d7b4fa225d2f46bd3",
+          "page": 21,
+          "region": "whole_page",
+          "score": 13.734634761631957
+        },
+        {
+          "chunk_id": "749a6935e6e14ffcad14297f314e485e:785484801ebf85228ca896351405aed45739bd57ab129ff6546888e99db1c9e0:22:whole_page:0",
+          "sha256": "785484801ebf85228ca896351405aed45739bd57ab129ff6546888e99db1c9e0",
+          "page": 22,
+          "region": "whole_page",
+          "score": 12.906706854662776
+        },
+        {
+          "chunk_id": "c6da870ea34742ff87e9a20c2db49bab:99c7598f0c668b93ce1ce5d6f0edb54ab202b272793fce5d7b4fa225d2f46bd3:37:whole_page:0",
+          "sha256": "99c7598f0c668b93ce1ce5d6f0edb54ab202b272793fce5d7b4fa225d2f46bd3",
+          "page": 37,
+          "region": "whole_page",
+          "score": 12.884708824266763
+        },
+        {
+          "chunk_id": "749a6935e6e14ffcad14297f314e485e:785484801ebf85228ca896351405aed45739bd57ab129ff6546888e99db1c9e0:2:whole_page:0",
+          "sha256": "785484801ebf85228ca896351405aed45739bd57ab129ff6546888e99db1c9e0",
+          "page": 2,
+          "region": "whole_page",
+          "score": 12.833026209523238
+        },
+        {
+          "chunk_id": "749a6935e6e14ffcad14297f314e485e:785484801ebf85228ca896351405aed45739bd57ab129ff6546888e99db1c9e0:41:whole_page:0",
+          "sha256": "785484801ebf85228ca896351405aed45739bd57ab129ff6546888e99db1c9e0",
+          "page": 41,
+          "region": "whole_page",
+          "score": 12.690431948442672
+        },
+        {
+          "chunk_id": "749a6935e6e14ffcad14297f314e485e:785484801ebf85228ca896351405aed45739bd57ab129ff6546888e99db1c9e0:13:whole_page:0",
+          "sha256": "785484801ebf85228ca896351405aed45739bd57ab129ff6546888e99db1c9e0",
+          "page": 13,
+          "region": "whole_page",
+          "score": 12.453499048876344
+        }
+      ]
+    },
+    {
+      "question_id": "T6",
+      "subject_ids": [
+        "it4210"
+      ],
+      "answerable": true,
+      "metrics": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "latency_ms": 219.9,
+      "retrieved": [
+        {
+          "chunk_id": "749a6935e6e14ffcad14297f314e485e:785484801ebf85228ca896351405aed45739bd57ab129ff6546888e99db1c9e0:12:whole_page:0",
+          "sha256": "785484801ebf85228ca896351405aed45739bd57ab129ff6546888e99db1c9e0",
+          "page": 12,
+          "region": "whole_page",
+          "score": 23.911432566012895
+        },
+        {
+          "chunk_id": "5d2b118260d44315a00e3369f612e014:7bdebb048857a37db77de6a5aa9f1e122cf786a22fa88e2baa6bfd7dd6f14d03:1:whole_page:0",
+          "sha256": "7bdebb048857a37db77de6a5aa9f1e122cf786a22fa88e2baa6bfd7dd6f14d03",
+          "page": 1,
+          "region": "whole_page",
+          "score": 23.19760064809981
+        },
+        {
+          "chunk_id": "c6da870ea34742ff87e9a20c2db49bab:99c7598f0c668b93ce1ce5d6f0edb54ab202b272793fce5d7b4fa225d2f46bd3:21:whole_page:0",
+          "sha256": "99c7598f0c668b93ce1ce5d6f0edb54ab202b272793fce5d7b4fa225d2f46bd3",
+          "page": 21,
+          "region": "whole_page",
+          "score": 17.18739174029811
+        },
+        {
+          "chunk_id": "c01ce7c5d34f4e2889601d5b894208fb:6cbddc694b2fd00a1228f23f3c3a04d2245cb568602d78d77361bc839cd09b0a:2:whole_page:0",
+          "sha256": "6cbddc694b2fd00a1228f23f3c3a04d2245cb568602d78d77361bc839cd09b0a",
+          "page": 2,
+          "region": "whole_page",
+          "score": 16.94531369044882
+        },
+        {
+          "chunk_id": "c6da870ea34742ff87e9a20c2db49bab:99c7598f0c668b93ce1ce5d6f0edb54ab202b272793fce5d7b4fa225d2f46bd3:23:whole_page:0",
+          "sha256": "99c7598f0c668b93ce1ce5d6f0edb54ab202b272793fce5d7b4fa225d2f46bd3",
+          "page": 23,
+          "region": "whole_page",
+          "score": 16.876504996151954
+        },
+        {
+          "chunk_id": "749a6935e6e14ffcad14297f314e485e:785484801ebf85228ca896351405aed45739bd57ab129ff6546888e99db1c9e0:2:whole_page:0",
+          "sha256": "785484801ebf85228ca896351405aed45739bd57ab129ff6546888e99db1c9e0",
+          "page": 2,
+          "region": "whole_page",
+          "score": 16.06446244092111
+        },
+        {
+          "chunk_id": "c6da870ea34742ff87e9a20c2db49bab:99c7598f0c668b93ce1ce5d6f0edb54ab202b272793fce5d7b4fa225d2f46bd3:20:whole_page:0",
+          "sha256": "99c7598f0c668b93ce1ce5d6f0edb54ab202b272793fce5d7b4fa225d2f46bd3",
+          "page": 20,
+          "region": "whole_page",
+          "score": 15.580950140161494
+        },
+        {
+          "chunk_id": "c6da870ea34742ff87e9a20c2db49bab:99c7598f0c668b93ce1ce5d6f0edb54ab202b272793fce5d7b4fa225d2f46bd3:9:whole_page:0",
+          "sha256": "99c7598f0c668b93ce1ce5d6f0edb54ab202b272793fce5d7b4fa225d2f46bd3",
+          "page": 9,
+          "region": "whole_page",
+          "score": 15.410951470314245
+        },
+        {
+          "chunk_id": "749a6935e6e14ffcad14297f314e485e:785484801ebf85228ca896351405aed45739bd57ab129ff6546888e99db1c9e0:6:whole_page:0",
+          "sha256": "785484801ebf85228ca896351405aed45739bd57ab129ff6546888e99db1c9e0",
+          "page": 6,
+          "region": "whole_page",
+          "score": 15.280009413329326
+        },
+        {
+          "chunk_id": "b06ebebd11904baaa0c7fb17dac39e00:dd3ffa6b8a3feea81ae90a7305d70ee2bd660eccd46f08e8139bf0012a42961e:1:whole_page:0",
+          "sha256": "dd3ffa6b8a3feea81ae90a7305d70ee2bd660eccd46f08e8139bf0012a42961e",
+          "page": 1,
+          "region": "whole_page",
+          "score": 15.013724773363514
+        }
+      ]
+    },
+    {
+      "question_id": "T7",
+      "subject_ids": [
+        "it4931"
+      ],
+      "answerable": true,
+      "metrics": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "latency_ms": 178.77,
+      "retrieved": [
+        {
+          "chunk_id": "009f3c63f0ef4328aa3e5c7e029674be:9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc:25:whole_page:0",
+          "sha256": "9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc",
+          "page": 25,
+          "region": "whole_page",
+          "score": 5.675928372853011
+        },
+        {
+          "chunk_id": "009f3c63f0ef4328aa3e5c7e029674be:9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc:11:whole_page:0",
+          "sha256": "9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc",
+          "page": 11,
+          "region": "whole_page",
+          "score": 5.408895491666834
+        },
+        {
+          "chunk_id": "009f3c63f0ef4328aa3e5c7e029674be:9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc:42:whole_page:0",
+          "sha256": "9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc",
+          "page": 42,
+          "region": "whole_page",
+          "score": 5.168796066131717
+        },
+        {
+          "chunk_id": "009f3c63f0ef4328aa3e5c7e029674be:9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc:24:whole_page:0",
+          "sha256": "9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc",
+          "page": 24,
+          "region": "whole_page",
+          "score": 4.595165356990328
+        },
+        {
+          "chunk_id": "009f3c63f0ef4328aa3e5c7e029674be:9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc:44:whole_page:0",
+          "sha256": "9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc",
+          "page": 44,
+          "region": "whole_page",
+          "score": 3.7551445006510784
+        },
+        {
+          "chunk_id": "009f3c63f0ef4328aa3e5c7e029674be:9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc:12:whole_page:0",
+          "sha256": "9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc",
+          "page": 12,
+          "region": "whole_page",
+          "score": 3.7546292770435317
+        },
+        {
+          "chunk_id": "009f3c63f0ef4328aa3e5c7e029674be:9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc:9:whole_page:0",
+          "sha256": "9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc",
+          "page": 9,
+          "region": "whole_page",
+          "score": 3.7138537111909034
+        },
+        {
+          "chunk_id": "009f3c63f0ef4328aa3e5c7e029674be:9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc:41:whole_page:0",
+          "sha256": "9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc",
+          "page": 41,
+          "region": "whole_page",
+          "score": 3.471086744499769
+        },
+        {
+          "chunk_id": "009f3c63f0ef4328aa3e5c7e029674be:9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc:45:whole_page:0",
+          "sha256": "9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc",
+          "page": 45,
+          "region": "whole_page",
+          "score": 3.2428452239628616
+        },
+        {
+          "chunk_id": "009f3c63f0ef4328aa3e5c7e029674be:9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc:2:whole_page:0",
+          "sha256": "9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc",
+          "page": 2,
+          "region": "whole_page",
+          "score": 3.0167445498531653
+        }
+      ]
+    },
+    {
+      "question_id": "T8",
+      "subject_ids": [
+        "it4931"
+      ],
+      "answerable": true,
+      "metrics": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "latency_ms": 189.9,
+      "retrieved": [
+        {
+          "chunk_id": "64e783090f904800a81e17e38795e741:27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58:10:whole_page:0",
+          "sha256": "27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58",
+          "page": 10,
+          "region": "whole_page",
+          "score": 13.542454460921691
+        },
+        {
+          "chunk_id": "64e783090f904800a81e17e38795e741:27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58:38:whole_page:0",
+          "sha256": "27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58",
+          "page": 38,
+          "region": "whole_page",
+          "score": 6.991336310948398
+        },
+        {
+          "chunk_id": "64e783090f904800a81e17e38795e741:27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58:33:whole_page:0",
+          "sha256": "27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58",
+          "page": 33,
+          "region": "whole_page",
+          "score": 5.046993717288329
+        },
+        {
+          "chunk_id": "64e783090f904800a81e17e38795e741:27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58:32:whole_page:0",
+          "sha256": "27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58",
+          "page": 32,
+          "region": "whole_page",
+          "score": 4.81683275193956
+        },
+        {
+          "chunk_id": "64e783090f904800a81e17e38795e741:27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58:22:whole_page:0",
+          "sha256": "27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58",
+          "page": 22,
+          "region": "whole_page",
+          "score": 4.588176621805674
+        },
+        {
+          "chunk_id": "009f3c63f0ef4328aa3e5c7e029674be:9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc:44:whole_page:0",
+          "sha256": "9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc",
+          "page": 44,
+          "region": "whole_page",
+          "score": 4.21909621257037
+        },
+        {
+          "chunk_id": "64e783090f904800a81e17e38795e741:27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58:9:whole_page:0",
+          "sha256": "27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58",
+          "page": 9,
+          "region": "whole_page",
+          "score": 4.072983441879101
+        },
+        {
+          "chunk_id": "64e783090f904800a81e17e38795e741:27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58:18:whole_page:0",
+          "sha256": "27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58",
+          "page": 18,
+          "region": "whole_page",
+          "score": 3.9386109704771664
+        },
+        {
+          "chunk_id": "64e783090f904800a81e17e38795e741:27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58:3:whole_page:0",
+          "sha256": "27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58",
+          "page": 3,
+          "region": "whole_page",
+          "score": 3.091521276409542
+        },
+        {
+          "chunk_id": "64e783090f904800a81e17e38795e741:27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58:12:whole_page:0",
+          "sha256": "27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58",
+          "page": 12,
+          "region": "whole_page",
+          "score": 2.8484709853468577
+        }
+      ]
+    },
+    {
+      "question_id": "T9",
+      "subject_ids": [
+        "it3120"
+      ],
+      "answerable": true,
+      "metrics": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.25
+      },
+      "latency_ms": 225.63,
+      "retrieved": [
+        {
+          "chunk_id": "7f509e581827486583d69f1a495ee28d:16a10a5d729a4cf3dff20a610fb0559ab3d5002952cb28733f46e5be4c4c4bed:31:whole_page:0",
+          "sha256": "16a10a5d729a4cf3dff20a610fb0559ab3d5002952cb28733f46e5be4c4c4bed",
+          "page": 31,
+          "region": "whole_page",
+          "score": 39.19450272899432
+        },
+        {
+          "chunk_id": "7f509e581827486583d69f1a495ee28d:16a10a5d729a4cf3dff20a610fb0559ab3d5002952cb28733f46e5be4c4c4bed:5:whole_page:0",
+          "sha256": "16a10a5d729a4cf3dff20a610fb0559ab3d5002952cb28733f46e5be4c4c4bed",
+          "page": 5,
+          "region": "whole_page",
+          "score": 30.335434627534312
+        },
+        {
+          "chunk_id": "094f66ad6cea45088a464d444956c82e:ff5db98ceccf804be4ad6d3ba050939f88b52b66e82ea4a724d2642c2d914681:4:whole_page:0",
+          "sha256": "ff5db98ceccf804be4ad6d3ba050939f88b52b66e82ea4a724d2642c2d914681",
+          "page": 4,
+          "region": "whole_page",
+          "score": 30.042674795412516
+        },
+        {
+          "chunk_id": "7f509e581827486583d69f1a495ee28d:16a10a5d729a4cf3dff20a610fb0559ab3d5002952cb28733f46e5be4c4c4bed:11:whole_page:0",
+          "sha256": "16a10a5d729a4cf3dff20a610fb0559ab3d5002952cb28733f46e5be4c4c4bed",
+          "page": 11,
+          "region": "whole_page",
+          "score": 28.485791517679054
+        },
+        {
+          "chunk_id": "ec1942a7790545e6ae1ee9581f943b0d:8d26385d1060db0b3d8ff04646fdd005078462d5de4b0c6cb376fc9f72e371d6:4:whole_page:0",
+          "sha256": "8d26385d1060db0b3d8ff04646fdd005078462d5de4b0c6cb376fc9f72e371d6",
+          "page": 4,
+          "region": "whole_page",
+          "score": 28.31537377859369
+        },
+        {
+          "chunk_id": "7f509e581827486583d69f1a495ee28d:16a10a5d729a4cf3dff20a610fb0559ab3d5002952cb28733f46e5be4c4c4bed:8:whole_page:0",
+          "sha256": "16a10a5d729a4cf3dff20a610fb0559ab3d5002952cb28733f46e5be4c4c4bed",
+          "page": 8,
+          "region": "whole_page",
+          "score": 27.587204454472115
+        },
+        {
+          "chunk_id": "ec1942a7790545e6ae1ee9581f943b0d:8d26385d1060db0b3d8ff04646fdd005078462d5de4b0c6cb376fc9f72e371d6:15:whole_page:0",
+          "sha256": "8d26385d1060db0b3d8ff04646fdd005078462d5de4b0c6cb376fc9f72e371d6",
+          "page": 15,
+          "region": "whole_page",
+          "score": 23.00346648700295
+        },
+        {
+          "chunk_id": "ec1942a7790545e6ae1ee9581f943b0d:8d26385d1060db0b3d8ff04646fdd005078462d5de4b0c6cb376fc9f72e371d6:16:whole_page:0",
+          "sha256": "8d26385d1060db0b3d8ff04646fdd005078462d5de4b0c6cb376fc9f72e371d6",
+          "page": 16,
+          "region": "whole_page",
+          "score": 22.381767690385356
+        },
+        {
+          "chunk_id": "7f509e581827486583d69f1a495ee28d:16a10a5d729a4cf3dff20a610fb0559ab3d5002952cb28733f46e5be4c4c4bed:29:whole_page:0",
+          "sha256": "16a10a5d729a4cf3dff20a610fb0559ab3d5002952cb28733f46e5be4c4c4bed",
+          "page": 29,
+          "region": "whole_page",
+          "score": 22.275453643179418
+        },
+        {
+          "chunk_id": "aad891024cb7416d97ba37d318385a7e:1111bd7e2689165227b6f2610fb6e1fdb4598e2c294fdae06979cf980fe611ce:21:whole_page:0",
+          "sha256": "1111bd7e2689165227b6f2610fb6e1fdb4598e2c294fdae06979cf980fe611ce",
+          "page": 21,
+          "region": "whole_page",
+          "score": 21.50610307533457
+        }
+      ]
+    },
+    {
+      "question_id": "T10",
+      "subject_ids": [
+        "it3120"
+      ],
+      "answerable": true,
+      "metrics": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.16666666666666666
+      },
+      "latency_ms": 225.97,
+      "retrieved": [
+        {
+          "chunk_id": "7f509e581827486583d69f1a495ee28d:16a10a5d729a4cf3dff20a610fb0559ab3d5002952cb28733f46e5be4c4c4bed:31:whole_page:0",
+          "sha256": "16a10a5d729a4cf3dff20a610fb0559ab3d5002952cb28733f46e5be4c4c4bed",
+          "page": 31,
+          "region": "whole_page",
+          "score": 27.582821581607703
+        },
+        {
+          "chunk_id": "7f509e581827486583d69f1a495ee28d:16a10a5d729a4cf3dff20a610fb0559ab3d5002952cb28733f46e5be4c4c4bed:5:whole_page:0",
+          "sha256": "16a10a5d729a4cf3dff20a610fb0559ab3d5002952cb28733f46e5be4c4c4bed",
+          "page": 5,
+          "region": "whole_page",
+          "score": 26.16814956847488
+        },
+        {
+          "chunk_id": "ec1942a7790545e6ae1ee9581f943b0d:8d26385d1060db0b3d8ff04646fdd005078462d5de4b0c6cb376fc9f72e371d6:4:whole_page:0",
+          "sha256": "8d26385d1060db0b3d8ff04646fdd005078462d5de4b0c6cb376fc9f72e371d6",
+          "page": 4,
+          "region": "whole_page",
+          "score": 25.445526190099443
+        },
+        {
+          "chunk_id": "094f66ad6cea45088a464d444956c82e:ff5db98ceccf804be4ad6d3ba050939f88b52b66e82ea4a724d2642c2d914681:4:whole_page:0",
+          "sha256": "ff5db98ceccf804be4ad6d3ba050939f88b52b66e82ea4a724d2642c2d914681",
+          "page": 4,
+          "region": "whole_page",
+          "score": 25.11771829425605
+        },
+        {
+          "chunk_id": "ec1942a7790545e6ae1ee9581f943b0d:8d26385d1060db0b3d8ff04646fdd005078462d5de4b0c6cb376fc9f72e371d6:16:whole_page:0",
+          "sha256": "8d26385d1060db0b3d8ff04646fdd005078462d5de4b0c6cb376fc9f72e371d6",
+          "page": 16,
+          "region": "whole_page",
+          "score": 25.029273767920998
+        },
+        {
+          "chunk_id": "7f509e581827486583d69f1a495ee28d:16a10a5d729a4cf3dff20a610fb0559ab3d5002952cb28733f46e5be4c4c4bed:12:whole_page:0",
+          "sha256": "16a10a5d729a4cf3dff20a610fb0559ab3d5002952cb28733f46e5be4c4c4bed",
+          "page": 12,
+          "region": "whole_page",
+          "score": 21.06748296949474
+        },
+        {
+          "chunk_id": "ec1942a7790545e6ae1ee9581f943b0d:8d26385d1060db0b3d8ff04646fdd005078462d5de4b0c6cb376fc9f72e371d6:17:whole_page:0",
+          "sha256": "8d26385d1060db0b3d8ff04646fdd005078462d5de4b0c6cb376fc9f72e371d6",
+          "page": 17,
+          "region": "whole_page",
+          "score": 20.625148682438848
+        },
+        {
+          "chunk_id": "7f509e581827486583d69f1a495ee28d:16a10a5d729a4cf3dff20a610fb0559ab3d5002952cb28733f46e5be4c4c4bed:26:whole_page:0",
+          "sha256": "16a10a5d729a4cf3dff20a610fb0559ab3d5002952cb28733f46e5be4c4c4bed",
+          "page": 26,
+          "region": "whole_page",
+          "score": 19.83693346703551
+        },
+        {
+          "chunk_id": "7f509e581827486583d69f1a495ee28d:16a10a5d729a4cf3dff20a610fb0559ab3d5002952cb28733f46e5be4c4c4bed:29:whole_page:0",
+          "sha256": "16a10a5d729a4cf3dff20a610fb0559ab3d5002952cb28733f46e5be4c4c4bed",
+          "page": 29,
+          "region": "whole_page",
+          "score": 18.679926696850927
+        },
+        {
+          "chunk_id": "7f509e581827486583d69f1a495ee28d:16a10a5d729a4cf3dff20a610fb0559ab3d5002952cb28733f46e5be4c4c4bed:11:whole_page:0",
+          "sha256": "16a10a5d729a4cf3dff20a610fb0559ab3d5002952cb28733f46e5be4c4c4bed",
+          "page": 11,
+          "region": "whole_page",
+          "score": 16.692308003675343
+        }
+      ]
+    },
+    {
+      "question_id": "T11",
+      "subject_ids": [
+        "it4172"
+      ],
+      "answerable": true,
+      "metrics": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.3333333333333333
+      },
+      "latency_ms": 220.17,
+      "retrieved": [
+        {
+          "chunk_id": "b4067a50ae684b44ac7077b692bbcfa4:06780393d69530fb91a119739d2332e60de94a253847f5e39629ebe01f1da026:9:whole_page:0",
+          "sha256": "06780393d69530fb91a119739d2332e60de94a253847f5e39629ebe01f1da026",
+          "page": 9,
+          "region": "whole_page",
+          "score": 26.242658531840867
+        },
+        {
+          "chunk_id": "a555c16257c146fe9c78efae2bf9b2c1:87f9a0e4e82f4cb87bdcdf143687a823c04b593349ee3da91da79a490ea0d714:7:whole_page:0",
+          "sha256": "87f9a0e4e82f4cb87bdcdf143687a823c04b593349ee3da91da79a490ea0d714",
+          "page": 7,
+          "region": "whole_page",
+          "score": 25.07118138396271
+        },
+        {
+          "chunk_id": "43438635da4c450c885bdf07045e59f2:00c2ada888fb1f6eb8391e8b47b02bd116ebd4a8db0f28a35dc03f56278657f2:13:whole_page:0",
+          "sha256": "00c2ada888fb1f6eb8391e8b47b02bd116ebd4a8db0f28a35dc03f56278657f2",
+          "page": 13,
+          "region": "whole_page",
+          "score": 24.79789363380138
+        },
+        {
+          "chunk_id": "a555c16257c146fe9c78efae2bf9b2c1:87f9a0e4e82f4cb87bdcdf143687a823c04b593349ee3da91da79a490ea0d714:18:whole_page:0",
+          "sha256": "87f9a0e4e82f4cb87bdcdf143687a823c04b593349ee3da91da79a490ea0d714",
+          "page": 18,
+          "region": "whole_page",
+          "score": 20.607519588598393
+        },
+        {
+          "chunk_id": "a555c16257c146fe9c78efae2bf9b2c1:87f9a0e4e82f4cb87bdcdf143687a823c04b593349ee3da91da79a490ea0d714:14:whole_page:0",
+          "sha256": "87f9a0e4e82f4cb87bdcdf143687a823c04b593349ee3da91da79a490ea0d714",
+          "page": 14,
+          "region": "whole_page",
+          "score": 20.07131161305284
+        },
+        {
+          "chunk_id": "a555c16257c146fe9c78efae2bf9b2c1:87f9a0e4e82f4cb87bdcdf143687a823c04b593349ee3da91da79a490ea0d714:10:whole_page:0",
+          "sha256": "87f9a0e4e82f4cb87bdcdf143687a823c04b593349ee3da91da79a490ea0d714",
+          "page": 10,
+          "region": "whole_page",
+          "score": 17.722459690440022
+        },
+        {
+          "chunk_id": "b4067a50ae684b44ac7077b692bbcfa4:06780393d69530fb91a119739d2332e60de94a253847f5e39629ebe01f1da026:10:whole_page:0",
+          "sha256": "06780393d69530fb91a119739d2332e60de94a253847f5e39629ebe01f1da026",
+          "page": 10,
+          "region": "whole_page",
+          "score": 17.698323950531805
+        },
+        {
+          "chunk_id": "a555c16257c146fe9c78efae2bf9b2c1:87f9a0e4e82f4cb87bdcdf143687a823c04b593349ee3da91da79a490ea0d714:8:whole_page:0",
+          "sha256": "87f9a0e4e82f4cb87bdcdf143687a823c04b593349ee3da91da79a490ea0d714",
+          "page": 8,
+          "region": "whole_page",
+          "score": 13.81464881013008
+        },
+        {
+          "chunk_id": "29afbf39cf1b4044b9ab22c71df68193:a72638f0f7debab36d31aab8575704fcf259adb05119718e537fda71b7e444f0:15:whole_page:0",
+          "sha256": "a72638f0f7debab36d31aab8575704fcf259adb05119718e537fda71b7e444f0",
+          "page": 15,
+          "region": "whole_page",
+          "score": 13.589361064977378
+        },
+        {
+          "chunk_id": "6fe98ac4f15645399048d4d8ff2de9d1:4850797a7225e4f940ad71018d144bfb6f2f70d262bea55bbaebc5bd5abbfe8e:10:whole_page:0",
+          "sha256": "4850797a7225e4f940ad71018d144bfb6f2f70d262bea55bbaebc5bd5abbfe8e",
+          "page": 10,
+          "region": "whole_page",
+          "score": 12.586692424150586
+        }
+      ]
+    },
+    {
+      "question_id": "T12",
+      "subject_ids": [
+        "it4172"
+      ],
+      "answerable": true,
+      "metrics": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "latency_ms": 230.44,
+      "retrieved": [
+        {
+          "chunk_id": "88f66e7fa3b64097914e9b6c33df8dce:285aba4168628f82d79d594c6e781e8f7e407df32cf3bfc9efee68da189a3237:6:whole_page:0",
+          "sha256": "285aba4168628f82d79d594c6e781e8f7e407df32cf3bfc9efee68da189a3237",
+          "page": 6,
+          "region": "whole_page",
+          "score": 35.206305769890854
+        },
+        {
+          "chunk_id": "88f66e7fa3b64097914e9b6c33df8dce:285aba4168628f82d79d594c6e781e8f7e407df32cf3bfc9efee68da189a3237:3:whole_page:0",
+          "sha256": "285aba4168628f82d79d594c6e781e8f7e407df32cf3bfc9efee68da189a3237",
+          "page": 3,
+          "region": "whole_page",
+          "score": 23.911559812923546
+        },
+        {
+          "chunk_id": "88f66e7fa3b64097914e9b6c33df8dce:285aba4168628f82d79d594c6e781e8f7e407df32cf3bfc9efee68da189a3237:12:whole_page:0",
+          "sha256": "285aba4168628f82d79d594c6e781e8f7e407df32cf3bfc9efee68da189a3237",
+          "page": 12,
+          "region": "whole_page",
+          "score": 18.33534145682431
+        },
+        {
+          "chunk_id": "ac0bcb3b711b437ba5e42e61a62bed60:5c288cc45363ab0ca1d11221320de89136af1e012a5c6a8d98afff0c9ada5f32:6:whole_page:0",
+          "sha256": "5c288cc45363ab0ca1d11221320de89136af1e012a5c6a8d98afff0c9ada5f32",
+          "page": 6,
+          "region": "whole_page",
+          "score": 15.908704946692854
+        },
+        {
+          "chunk_id": "1dc0653081634b55850adde862342e8b:2a8f4bccb7621440b536bc67fcd875be90f1f5f4135d52bb0e499a1fa5bbc1eb:3:whole_page:0",
+          "sha256": "2a8f4bccb7621440b536bc67fcd875be90f1f5f4135d52bb0e499a1fa5bbc1eb",
+          "page": 3,
+          "region": "whole_page",
+          "score": 13.789606450508213
+        },
+        {
+          "chunk_id": "88f66e7fa3b64097914e9b6c33df8dce:285aba4168628f82d79d594c6e781e8f7e407df32cf3bfc9efee68da189a3237:17:whole_page:0",
+          "sha256": "285aba4168628f82d79d594c6e781e8f7e407df32cf3bfc9efee68da189a3237",
+          "page": 17,
+          "region": "whole_page",
+          "score": 13.76027413128866
+        },
+        {
+          "chunk_id": "b1143c9263474ad580137c44faadc849:def38936dc18ea4894c74d84cbd1f980253bb266d804fe1c63e35796fd122ec5:10:whole_page:0",
+          "sha256": "def38936dc18ea4894c74d84cbd1f980253bb266d804fe1c63e35796fd122ec5",
+          "page": 10,
+          "region": "whole_page",
+          "score": 13.715983239389052
+        },
+        {
+          "chunk_id": "3e52c65d259b4c5f834ff6f70abb2d17:d227a57f44f2045ad64fac2f94c49a989f9d44677c3756525cd2981467e8954d:18:whole_page:0",
+          "sha256": "d227a57f44f2045ad64fac2f94c49a989f9d44677c3756525cd2981467e8954d",
+          "page": 18,
+          "region": "whole_page",
+          "score": 12.691502051086783
+        },
+        {
+          "chunk_id": "986a07d9ad5d4b649ee70d89b8ab0dbd:80668f302e6c7c2740daa55cd2b4c3b2d355ee3646e0607f0e010ea256ae4da9:16:whole_page:0",
+          "sha256": "80668f302e6c7c2740daa55cd2b4c3b2d355ee3646e0607f0e010ea256ae4da9",
+          "page": 16,
+          "region": "whole_page",
+          "score": 11.982572703538034
+        },
+        {
+          "chunk_id": "1dc0653081634b55850adde862342e8b:2a8f4bccb7621440b536bc67fcd875be90f1f5f4135d52bb0e499a1fa5bbc1eb:13:whole_page:0",
+          "sha256": "2a8f4bccb7621440b536bc67fcd875be90f1f5f4135d52bb0e499a1fa5bbc1eb",
+          "page": 13,
+          "region": "whole_page",
+          "score": 11.540176955232408
+        }
+      ]
+    },
+    {
+      "question_id": "T13",
+      "subject_ids": [
+        "it4785"
+      ],
+      "answerable": true,
+      "metrics": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "latency_ms": 206.35,
+      "retrieved": [
+        {
+          "chunk_id": "869d0622c4124fd4b20807f1a7eb8bd9:d83be3656f9b903e1d0d37a87f64eede572f2e21782abd6d261747055e758e9a:9:whole_page:0",
+          "sha256": "d83be3656f9b903e1d0d37a87f64eede572f2e21782abd6d261747055e758e9a",
+          "page": 9,
+          "region": "whole_page",
+          "score": 9.831603050501915
+        },
+        {
+          "chunk_id": "b28f7a68da0d4c3fa561bab71b9304fb:bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a:27:whole_page:0",
+          "sha256": "bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a",
+          "page": 27,
+          "region": "whole_page",
+          "score": 9.578506693333685
+        },
+        {
+          "chunk_id": "b28f7a68da0d4c3fa561bab71b9304fb:bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a:26:whole_page:0",
+          "sha256": "bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a",
+          "page": 26,
+          "region": "whole_page",
+          "score": 8.976841822988794
+        },
+        {
+          "chunk_id": "b28f7a68da0d4c3fa561bab71b9304fb:bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a:47:whole_page:0",
+          "sha256": "bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a",
+          "page": 47,
+          "region": "whole_page",
+          "score": 7.453772574723875
+        },
+        {
+          "chunk_id": "869d0622c4124fd4b20807f1a7eb8bd9:d83be3656f9b903e1d0d37a87f64eede572f2e21782abd6d261747055e758e9a:2:whole_page:0",
+          "sha256": "d83be3656f9b903e1d0d37a87f64eede572f2e21782abd6d261747055e758e9a",
+          "page": 2,
+          "region": "whole_page",
+          "score": 7.400258554145525
+        },
+        {
+          "chunk_id": "b28f7a68da0d4c3fa561bab71b9304fb:bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a:18:whole_page:0",
+          "sha256": "bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a",
+          "page": 18,
+          "region": "whole_page",
+          "score": 6.27027739995285
+        },
+        {
+          "chunk_id": "b28f7a68da0d4c3fa561bab71b9304fb:bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a:40:whole_page:0",
+          "sha256": "bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a",
+          "page": 40,
+          "region": "whole_page",
+          "score": 6.079120615164585
+        },
+        {
+          "chunk_id": "b28f7a68da0d4c3fa561bab71b9304fb:bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a:12:whole_page:0",
+          "sha256": "bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a",
+          "page": 12,
+          "region": "whole_page",
+          "score": 5.933430043488853
+        },
+        {
+          "chunk_id": "b28f7a68da0d4c3fa561bab71b9304fb:bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a:25:whole_page:0",
+          "sha256": "bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a",
+          "page": 25,
+          "region": "whole_page",
+          "score": 5.562372565220013
+        },
+        {
+          "chunk_id": "b28f7a68da0d4c3fa561bab71b9304fb:bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a:10:whole_page:0",
+          "sha256": "bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a",
+          "page": 10,
+          "region": "whole_page",
+          "score": 5.35446147955656
+        }
+      ]
+    },
+    {
+      "question_id": "T14",
+      "subject_ids": [
+        "it4785"
+      ],
+      "answerable": true,
+      "metrics": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "latency_ms": 202.74,
+      "retrieved": [
+        {
+          "chunk_id": "ac035a9fb4bb4d728e937af06407d210:56789f30dd52ffa541a8a9469b61d7bce701d2b281c5021b61aa7a1b551b8e28:13:whole_page:0",
+          "sha256": "56789f30dd52ffa541a8a9469b61d7bce701d2b281c5021b61aa7a1b551b8e28",
+          "page": 13,
+          "region": "whole_page",
+          "score": 10.305549595882379
+        },
+        {
+          "chunk_id": "b28f7a68da0d4c3fa561bab71b9304fb:bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a:39:whole_page:0",
+          "sha256": "bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a",
+          "page": 39,
+          "region": "whole_page",
+          "score": 8.926993517684016
+        },
+        {
+          "chunk_id": "b28f7a68da0d4c3fa561bab71b9304fb:bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a:31:whole_page:0",
+          "sha256": "bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a",
+          "page": 31,
+          "region": "whole_page",
+          "score": 7.926966563642626
+        },
+        {
+          "chunk_id": "b28f7a68da0d4c3fa561bab71b9304fb:bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a:47:whole_page:0",
+          "sha256": "bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a",
+          "page": 47,
+          "region": "whole_page",
+          "score": 7.453772574723875
+        },
+        {
+          "chunk_id": "b28f7a68da0d4c3fa561bab71b9304fb:bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a:10:whole_page:0",
+          "sha256": "bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a",
+          "page": 10,
+          "region": "whole_page",
+          "score": 7.249618826870462
+        },
+        {
+          "chunk_id": "b28f7a68da0d4c3fa561bab71b9304fb:bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a:5:whole_page:0",
+          "sha256": "bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a",
+          "page": 5,
+          "region": "whole_page",
+          "score": 6.8824470126020625
+        },
+        {
+          "chunk_id": "869d0622c4124fd4b20807f1a7eb8bd9:d83be3656f9b903e1d0d37a87f64eede572f2e21782abd6d261747055e758e9a:9:whole_page:0",
+          "sha256": "d83be3656f9b903e1d0d37a87f64eede572f2e21782abd6d261747055e758e9a",
+          "page": 9,
+          "region": "whole_page",
+          "score": 6.783933939211405
+        },
+        {
+          "chunk_id": "b28f7a68da0d4c3fa561bab71b9304fb:bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a:18:whole_page:0",
+          "sha256": "bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a",
+          "page": 18,
+          "region": "whole_page",
+          "score": 6.471432118955546
+        },
+        {
+          "chunk_id": "b28f7a68da0d4c3fa561bab71b9304fb:bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a:12:whole_page:0",
+          "sha256": "bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a",
+          "page": 12,
+          "region": "whole_page",
+          "score": 6.057761649236683
+        },
+        {
+          "chunk_id": "b28f7a68da0d4c3fa561bab71b9304fb:bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a:32:whole_page:0",
+          "sha256": "bb364a5d1ced58a9c115388a91285123cf7a7e53426b39b43c982f874d14c24a",
+          "page": 32,
+          "region": "whole_page",
+          "score": 6.008193377652757
+        }
+      ]
+    },
+    {
+      "question_id": "T15",
+      "subject_ids": [
+        "it3080"
+      ],
+      "answerable": true,
+      "metrics": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "latency_ms": 216.76,
+      "retrieved": [
+        {
+          "chunk_id": "582e231d3a024533876a0f94b43a9bf1:a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc:100:whole_page:0",
+          "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc",
+          "page": 100,
+          "region": "whole_page",
+          "score": 34.51060702702234
+        },
+        {
+          "chunk_id": "582e231d3a024533876a0f94b43a9bf1:a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc:32:whole_page:150",
+          "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc",
+          "page": 32,
+          "region": "whole_page",
+          "score": 23.641146054621725
+        },
+        {
+          "chunk_id": "582e231d3a024533876a0f94b43a9bf1:a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc:95:whole_page:0",
+          "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc",
+          "page": 95,
+          "region": "whole_page",
+          "score": 22.95768038433663
+        },
+        {
+          "chunk_id": "582e231d3a024533876a0f94b43a9bf1:a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc:36:whole_page:150",
+          "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc",
+          "page": 36,
+          "region": "whole_page",
+          "score": 17.69667501024792
+        },
+        {
+          "chunk_id": "582e231d3a024533876a0f94b43a9bf1:a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc:22:whole_page:0",
+          "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc",
+          "page": 22,
+          "region": "whole_page",
+          "score": 17.678099932515085
+        },
+        {
+          "chunk_id": "582e231d3a024533876a0f94b43a9bf1:a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc:22:whole_page:150",
+          "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc",
+          "page": 22,
+          "region": "whole_page",
+          "score": 17.24534738240405
+        },
+        {
+          "chunk_id": "582e231d3a024533876a0f94b43a9bf1:a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc:33:whole_page:150",
+          "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc",
+          "page": 33,
+          "region": "whole_page",
+          "score": 16.661095602426713
+        },
+        {
+          "chunk_id": "582e231d3a024533876a0f94b43a9bf1:a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc:98:whole_page:0",
+          "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc",
+          "page": 98,
+          "region": "whole_page",
+          "score": 16.315153835787672
+        },
+        {
+          "chunk_id": "582e231d3a024533876a0f94b43a9bf1:a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc:80:whole_page:0",
+          "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc",
+          "page": 80,
+          "region": "whole_page",
+          "score": 15.442160515148466
+        },
+        {
+          "chunk_id": "582e231d3a024533876a0f94b43a9bf1:a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc:3:whole_page:0",
+          "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc",
+          "page": 3,
+          "region": "whole_page",
+          "score": 15.121228812634307
+        }
+      ]
+    },
+    {
+      "question_id": "T16",
+      "subject_ids": [
+        "it4931"
+      ],
+      "answerable": false,
+      "metrics": {
+        "recall_at_5": null,
+        "mrr_at_10": null
+      },
+      "latency_ms": 211.24,
+      "retrieved": [
+        {
+          "chunk_id": "64e783090f904800a81e17e38795e741:27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58:9:whole_page:0",
+          "sha256": "27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58",
+          "page": 9,
+          "region": "whole_page",
+          "score": 11.918708085159441
+        },
+        {
+          "chunk_id": "64e783090f904800a81e17e38795e741:27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58:10:whole_page:0",
+          "sha256": "27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58",
+          "page": 10,
+          "region": "whole_page",
+          "score": 11.782839473992953
+        },
+        {
+          "chunk_id": "009f3c63f0ef4328aa3e5c7e029674be:9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc:4:whole_page:0",
+          "sha256": "9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc",
+          "page": 4,
+          "region": "whole_page",
+          "score": 10.969562720273103
+        },
+        {
+          "chunk_id": "64e783090f904800a81e17e38795e741:27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58:38:whole_page:0",
+          "sha256": "27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58",
+          "page": 38,
+          "region": "whole_page",
+          "score": 9.236988119494464
+        },
+        {
+          "chunk_id": "64e783090f904800a81e17e38795e741:27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58:39:whole_page:0",
+          "sha256": "27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58",
+          "page": 39,
+          "region": "whole_page",
+          "score": 8.846201590026869
+        },
+        {
+          "chunk_id": "64e783090f904800a81e17e38795e741:27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58:4:whole_page:0",
+          "sha256": "27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58",
+          "page": 4,
+          "region": "whole_page",
+          "score": 7.4195382709639075
+        },
+        {
+          "chunk_id": "64e783090f904800a81e17e38795e741:27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58:18:whole_page:0",
+          "sha256": "27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58",
+          "page": 18,
+          "region": "whole_page",
+          "score": 7.299015086245087
+        },
+        {
+          "chunk_id": "64e783090f904800a81e17e38795e741:27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58:24:whole_page:0",
+          "sha256": "27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58",
+          "page": 24,
+          "region": "whole_page",
+          "score": 7.257377363074955
+        },
+        {
+          "chunk_id": "64e783090f904800a81e17e38795e741:27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58:20:whole_page:0",
+          "sha256": "27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58",
+          "page": 20,
+          "region": "whole_page",
+          "score": 7.252337677753049
+        },
+        {
+          "chunk_id": "64e783090f904800a81e17e38795e741:27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58:19:whole_page:0",
+          "sha256": "27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58",
+          "page": 19,
+          "region": "whole_page",
+          "score": 7.134687058672647
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-11-04T12:52:41.591066+00:00",
+  "dataset_sha256": "de89158da3aad1a260c28620223a1df5195c206140435d5760052b600aab5911"
+}
