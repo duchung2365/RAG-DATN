@@ -1,6 +1,8 @@
 ﻿# BÁO CÁO TIẾN ĐỘ VÀ HƯỚNG DẪN SỬ DỤNG
 
-Ngày cập nhật: **30/10/2026**.
+Ngày cập nhật: **05/11/2026**.
+
+**Sửa lỗi trước đánh giá test v2 (05/11/2026):** CLI `rag.py --provider` chọn cả provider lẫn model từ biến môi trường tương ứng (hoặc model mặc định của provider), tránh gửi model OpenAI sang DeepSeek và ngược lại. `Settings` mặc định đồng nhất OpenAI/gpt-4o-mini. Judge nhận JSON không phải object, nội dung rỗng hoặc response thiếu trường được ghi `judge_error` thay vì dừng cả lượt chấm. Kiểm tra lại: **45 test + 10 subtest**, Ruff check/format và `uv lock --locked` đạt; chưa thay corpus, nhãn hoặc retrieval.
 
 **Bộ test độc lập đầu tiên (30/10/2026, v2):** thêm `data/benchmark/test_independent.json` — **31 câu có nhãn phủ đủ 16 môn** có nguồn hoạt động trong snapshot (thêm 16 câu T17–T32 cho 8 môn chưa có: Toán Rời Rạc, CSDL, OOP, TTUD, Điện tử, Nhập môn CNTT, HĐH, Hệ phân tán) + 1 câu thiếu dữ kiện, `independent: true`, tách khỏi tập chỉnh dev. Với 3 môn đã có trong debug/dev (toan-roi-rac, it3090, it3100), câu test lấy **chương/trang khác** — đối chiếu tự động xác nhận **0 trang bằng chứng trùng** giữa test và debug/dev. Mỗi nhãn khớp chunk thật theo version+trang+vùng **kèm cụm `contains` bắt buộc**; nơi cùng một sự thật được nêu ở trang khác của cùng file, trang đó được thêm làm bằng chứng thay thế trong cùng nhóm. So sánh retrieval trên cùng bộ (bảng dưới): **dense tốt nhất (R@5 0,774 · MRR@10 0,714)**, hybrid (0,742/0,617), BM25 (0,613/0,473); dense dẫn ở cả macro-theo-môn (0,78) và 11/16 môn đạt R@5 = 1,00. Kết quả từng phương pháp ở `experiments/20261103_retrieval_test_v2_{bm25,dense,hybrid}.json`. Đây là đo độc lập, chưa dùng để chọn cấu hình hay tinh chỉnh.
 

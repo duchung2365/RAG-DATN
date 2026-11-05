@@ -11,16 +11,16 @@ ROOT = Path(__file__).resolve().parents[1]
 class Settings:
     database: Path
     runtime: Path
-    model: str = "deepseek-flash"
+    model: str = "gpt-4o-mini"
     context_tokens: int = 4000
     top_k: int = 5
     generation_provider: str = "openai"
     judge_model: str = "gpt-4o-mini"
 
     @classmethod
-    def from_env(cls):
+    def from_env(cls, provider=None):
         runtime = Path(os.environ.get("RAG_RUNTIME", str(ROOT / "runtime"))).resolve()
-        provider = os.environ.get("RAG_GENERATION_PROVIDER", "openai").strip().lower()
+        provider = (provider or os.environ.get("RAG_GENERATION_PROVIDER", "openai")).strip().lower()
         if provider == "deepseek":
             model = os.environ.get("DEEPSEEK_MODEL", "deepseek-flash")
         else:

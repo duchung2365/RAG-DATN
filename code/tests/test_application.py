@@ -282,6 +282,48 @@ class ApplicationTests(unittest.TestCase):
                 client(dict(status="answered", answer="x")),
             )
 
+    def test_cli_provider_selects_matching_default_or_configured_model(self):
+        for configured, selected, expected in (
+            ("openai", "deepseek", "deepseek-flash"),
+            ("deepseek", "openai", "gpt-4o-mini"),
+        ):
+            for custom in (False, True):
+                with self.subTest(configured=configured, selected=selected, custom=custom):
+                    env = {"RAG_GENERATION_PROVIDER": configured}
+                    if custom:
+                        env.update(OPENAI_MODEL="custom-openai", DEEPSEEK_MODEL="custom-deepseek")
+                    with (
+                        patch.dict(os.environ, env, clear=True),
+                        patch(
+                            "sys.argv", ["rag.py", "question", "--generate", "--provider", selected]
+                        ),
+                        patch.object(rag, "Storage"),
+                        patch.object(rag, "answer_question", return_value={}) as answer,
+                        patch("builtins.print"),
+                    ):
+                        rag.main()
+                    settings = answer.call_args.kwargs["settings"]
+                    self.assertEqual(settings.generation_provider, selected)
+                    self.assertEqual(settings.model, f"custom-{selected}" if custom else expected)
+
+    def test_judge_malformed_responses_are_grading_gaps(self):
+        for content in ("[]", "null", '"text"', "42", "{", None):
+            with self.subTest(content=content):
+                response = SimpleNamespace(
+                    choices=[SimpleNamespace(message=SimpleNamespace(content=content))]
+                )
+                client = SimpleNamespace(
+                    chat=SimpleNamespace(completions=SimpleNamespace(create=lambda **k: response))
+                )
+                grade = evaluate.judge_answer(
+                    dict(answerable=True, question="q"),
+                    dict(status="answered", answer="a", evidence=[]),
+                    self.settings,
+                    client=client,
+                )
+                self.assertFalse(grade["graded"])
+                self.assertEqual(grade["verdict"], "judge_error")
+
     def fake_model(self):
         def client(payload):
             response = SimpleNamespace(

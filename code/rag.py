@@ -201,8 +201,6 @@ def answer_question(
 
 
 def main():
-    from dataclasses import replace
-
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("query")
     parser.add_argument("--db", type=Path, default=Settings.from_env().database)
@@ -219,9 +217,7 @@ def main():
         help="Ghi dieu dich vu sinh duoc cau hinh bang RAG_GENERATION_PROVIDER",
     )
     args = parser.parse_args()
-    settings = Settings.from_env()
-    if args.provider:
-        settings = replace(settings, generation_provider=args.provider)
+    settings = Settings.from_env(provider=args.provider)
     with Storage(args.db) as store:
         result = answer_question(
             store, args.query, args.subject_id, args.method, args.generate, settings=settings

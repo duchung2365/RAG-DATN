@@ -109,8 +109,10 @@ def judge_answer(case, result, settings, client=None):
             client.close()
     try:
         payload = json.loads(response.choices[0].message.content)
-    except json.JSONDecodeError:
+    except (json.JSONDecodeError, TypeError, AttributeError, IndexError):
         return dict(graded=False, verdict="judge_error", reason="Judge tra ra JSON khong hop le")
+    if not isinstance(payload, dict):
+        return dict(graded=False, verdict="judge_error", reason="Judge phai tra ra JSON object")
     if payload.get("verdict") not in verdicts:
         return dict(
             graded=False,
