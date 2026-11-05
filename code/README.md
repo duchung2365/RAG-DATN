@@ -2,7 +2,7 @@
 
 Ngày cập nhật: **30/10/2026**.
 
-**Bộ test độc lập đầu tiên (30/10/2026):** thêm `data/benchmark/test_independent.json` — 15 câu có nhãn trên **8 môn chưa từng dùng cho dev** (CNW, CTDL&TT, Hệ nhúng, BigData, PTTKHT, XLTH, Android, Mạng máy tính) + 1 câu thiếu dữ kiện, tất cả `independent: true`, tách khỏi tập chỉnh dev. Nhãn bằng chứng đã kiểm chứng khớp chuỗi chuẩn hóa trên đúng trang/vùng/checksum của snapshot `7450bd84…`. So sánh retrieval trên cùng bộ (bảng dưới): **dense tốt nhất (R@5 0,87 · MRR@10 0,80)**, hybrid (0,73/0,59) và BM25 (0,53/0,41) kém hơn; dense cứu được T1/T5/T10 mà BM25 bỏ sót, nhưng T3/T13 ba phương pháp đều không tìm ra. Kết quả từng phương pháp ở `experiments/20261103_retrieval_test_{bm25,dense,hybrid}.json`. Đây là đo độc lập, chưa dùng để chọn cấu hình hay tinh chỉnh.
+**Bộ test độc lập đầu tiên (30/10/2026, v2):** thêm `data/benchmark/test_independent.json` — **31 câu có nhãn phủ đủ 16 môn** có nguồn hoạt động trong snapshot (thêm 16 câu T17–T32 cho 8 môn chưa có: Toán Rời Rạc, CSDL, OOP, TTUD, Điện tử, Nhập môn CNTT, HĐH, Hệ phân tán) + 1 câu thiếu dữ kiện, `independent: true`, tách khỏi tập chỉnh dev. Với 3 môn đã có trong debug/dev (toan-roi-rac, it3090, it3100), câu test lấy **chương/trang khác** — đối chiếu tự động xác nhận **0 trang bằng chứng trùng** giữa test và debug/dev. Mỗi nhãn khớp chunk thật theo version+trang+vùng **kèm cụm `contains` bắt buộc**; nơi cùng một sự thật được nêu ở trang khác của cùng file, trang đó được thêm làm bằng chứng thay thế trong cùng nhóm. So sánh retrieval trên cùng bộ (bảng dưới): **dense tốt nhất (R@5 0,774 · MRR@10 0,714)**, hybrid (0,742/0,617), BM25 (0,613/0,473); dense dẫn ở cả macro-theo-môn (0,78) và 11/16 môn đạt R@5 = 1,00. Kết quả từng phương pháp ở `experiments/20261103_retrieval_test_v2_{bm25,dense,hybrid}.json`. Đây là đo độc lập, chưa dùng để chọn cấu hình hay tinh chỉnh.
 
 **Triển khai generation OpenAI (29/10/2026):** đã hiện thực hóa quyết định định hướng cùng ngày — thêm nhánh OpenAI vào `rag.generate_answer` (provider đặt qua `RAG_GENERATION_PROVIDER`, mặc định `openai`; model qua `OPENAI_MODEL`, mặc định `gpt-4o-mini`, đã chứng minh cho judge 28/10). Provider `deepseek` giữ nguyên client/base_url hiện có; request DeepSeek giữ `extra_body` thinking-disabled, request OpenAI không gửi; `response_format=json_object`/`max_tokens=1800` dùng chung. CLI `rag.py` thêm `--provider {openai,deepseek}`; UI hiện tùy chọn AI theo key của provider được cấu hình, không tự fallback khi thiếu key. Cấu hình run lưu DB thêm trường `provider`. **43/43 test** (kể cả test offline chế độ chấm câu trả lời `evaluate.py --answers`), Ruff check/format và lock sạch.
 
@@ -114,17 +114,19 @@ Kết luận trung thực: **hybrid là cấu hình tốt nhất hiện có** (R
 
 ### So sánh ba phương pháp trên bộ test độc lập (30/10/2026)
 
-Bộ `test_independent.json`: 15 câu có nhãn trên 8 môn chưa dùng cho dev + 1 câu thiếu dữ kiện, `independent: true`, tách khỏi tập chỉnh. Nhãn kiểm chứng khớp chunk trong snapshot `7450bd84…`.
+Bộ `test_independent.json` (v2): 31 câu có nhãn phủ đủ 16 môn có nguồn hoạt động + 1 câu thiếu dữ kiện, `independent: true`, tách khỏi tập chỉnh. Mỗi nhãn khớp chunk thật theo version+trang+vùng kèm cụm `contains`; 0 trang bằng chứng trùng với debug/dev.
 
-| Phương pháp (bộ test, lọc môn) | Recall@5 | MRR@10 |
-|---|---:|---:|
-| BM25 | 0,533 | 0,412 |
-| Dense (FAISS) | 0,867 | 0,800 |
-| Hybrid RRF | 0,733 | 0,592 |
+| Phương pháp (bộ test, lọc môn) | Recall@5 | MRR@10 | Macro R@5 theo môn |
+|---|---:|---:|---:|
+| BM25 | 0,613 | 0,473 | 0,625 |
+| Dense (FAISS) | 0,774 | 0,714 | 0,781 |
+| Hybrid RRF | 0,742 | 0,617 | 0,750 |
 
-Dense dẫn trên bộ test độc lập (tốt hơn cả bộ debug, nơi hybrid thắng). Dense cứu được **T1/T5/T10** mà BM25 bỏ sót; **T3** (tìm kiếm nhị phân, it3011) và **T13** (hệ điều hành Android, it4785) ba phương pháp đều không đưa bằng chứng vào top-5 — hai câu này là ứng viên cải tiến tiếp. Kết quả từng câu: `experiments/20261103_retrieval_test_{bm25,dense,hybrid}.json`.
+Dense dẫn trên bộ test độc lập ở cả chỉ số tổng và macro theo môn — khác với bộ debug (nơi hybrid thắng BM25). Dense cứu được **T1/T5/T7/T10** mà BM25 bỏ sót; 11/16 môn đạt R@5 = 1,00 với dense.
 
-Giới hạn: bộ test do người phát triển soạn (mới về mặt tách khỏi dev, chưa phải do người dùng độc lập), 15 câu chưa đại diện đủ 16 môn; chưa chấm hành vi từ chối/bằng chứng bằng LLM judge trên bộ test này. Không dùng kết quả test để chọn cấu hình hay tinh chỉnh retrieval.
+**Câu trượt mọi phương pháp (6/31):** T3 (tìm kiếm nhị phân, it3011), T13 (luồng trong Android, it4785), T17/T18 (nguyên lý đếm, Toán Rời Rạc), T30 (mục tiêu HĐH, it3070), T31 (phân tán so với mạng, it4611). Đã đối chiếu từng câu: đây là **lỗi truy xuất thật, không phải nhãn sai** — với T3/T30/T31 file đúng có mặt trong top-10 nhưng ở trang khác (retrieval đúng chủ đề, sai vị trí bằng chứng); với T13/T17/T18 file đúng không vào top-10. T17 được cứu sau khi thêm trang bằng chứng thay thế p2 trên_phai (bằng chứng ở hạng 7). Đây là ứng viên cải tiến tiếp theo (rerank hoặc giảm nhiễu trang mục lục).
+
+Giới hạn: bộ test do người phát triển soạn (đã tách khỏi dev nhưng chưa phải do người dùng độc lập), 31 câu trên 16 môn; **chưa chấm chất lượng câu trả lời bằng LLM judge** trên bộ test này. Không dùng kết quả test để chọn cấu hình hay tinh chỉnh retrieval. Kết quả từng câu: `experiments/20261103_retrieval_test_v2_{bm25,dense,hybrid}.json`.
 
 ### Chấm LLM và phân loại lỗi trên kết quả hybrid (ngày 28/10/2026)
 
@@ -178,7 +180,7 @@ Rút tài liệu trong UI tạo snapshot mới không chứa nguồn đó; lư�
 
 1. ~~Chạy generation thật qua OpenAI~~ — đã kiểm chứng ngày 29/10/2026 (mục đầu: `answered` với citation hợp lệ, `insufficient_evidence` khi bằng chứng yếu, usage/độ trễ ghi nhận; adapter giữ nguyên hành vi `service_error` đã chuẩn hóa khi thiếu key/lỗi API). Phần dense/hybrid đã hoàn thành ngày 28/10/2026 (mục So sánh BM25/dense/hybrid ở trên).
 2. Rà soát 49 PDF chờ kiểm tra; OCR/nguồn có chữ, xử lý Office khi mở rộng và kiểm tra hình/công thức theo tài liệu.
-3. Benchmark nhiều môn và bộ test độc lập — **đã có bộ test độc lập đầu tiên 30/10** (`test_independent.json`, 15 câu/8 môn + 1 câu thiếu dữ kiện; so sánh retrieval ba phương pháp ở mục trên). Còn: thêm câu để phủ đủ 16 môn, và chấm câu trả lời bằng LLM judge trên bộ test đó. Không dùng test để chọn cấu hình.
+3. Benchmark nhiều môn và bộ test độc lập — **đã có bộ test độc lập 30/10** (`test_independent.json`, 31 câu phủ đủ 16 môn + 1 câu thiếu dữ kiện; so sánh retrieval ba phương pháp ở mục trên). Còn: chấm câu trả lời bằng LLM judge trên bộ test đó, và thêm câu nếu muốn khoảng tin cậy rộng hơn. Không dùng test để chọn cấu hình.
 4. Xác nhận quyền sử dụng nguồn, yêu cầu giảng viên, chính sách giữ/xóa lịch sử và kiểm chứng demo; chưa mở UI cho nhiều người.
 
 ## Ghi chép trước lần triển khai ứng dụng

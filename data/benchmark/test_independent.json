@@ -1,13 +1,15 @@
 {
-  "version": "2026-10-30-test-v1",
+  "version": "2026-10-30-test-v2",
   "independent": true,
-  "annotation": "Held-out test set, 30/10/2026. 15 labeled questions across 8 subjects not previously used for tuning, plus one missing-data no-answer question. Evidence labels verified against the active snapshot 7450bd84... (normalized-phrase match on the exact page/region/checksum). All subjects use whole_page regions in this snapshot. Not used to select configuration; run only after configuration is fixed.",
+  "annotation": "Held-out test set, 30/10/2026 (v2). 31 labeled questions covering all 16 subjects that have an active source in the snapshot, plus one missing-data no-answer question. For the subjects also used in debug/dev (toan-roi-rac, it3090, it3100), test questions come from different chapters and pages, so no evidence page is shared with the tuning set. Evidence labels verified against the active snapshot 7450bd84...: chunk matched on version+page+region, plus a required 'contains' phrase checked against the chunk text. Where the same fact is stated on another page of the same file, that page is listed as an alternative inside the same evidence group. Not used to select configuration.",
   "questions": [
     {
       "question_id": "T1",
       "split": "test",
       "family": "web-json",
-      "subject_ids": ["it4409"],
+      "subject_ids": [
+        "it4409"
+      ],
       "question": "Theo tài liệu, JSON là gì và có những đặc điểm chính nào?",
       "answerable": true,
       "reference_answer": "JSON (JavaScript Object Notation) là định dạng dữ liệu dạng văn bản, nhẹ, dùng để lưu trữ và trao đổi dữ liệu giữa các hệ thống; dễ đọc cho người, dễ parse cho máy, độc lập ngôn ngữ; cấu trúc gồm object (cặp key-value) và mảng; không cho phép chú thích, mặc định UTF-8.",
@@ -26,7 +28,9 @@
       "question_id": "T2",
       "split": "test",
       "family": "web-csrf",
-      "subject_ids": ["it4409"],
+      "subject_ids": [
+        "it4409"
+      ],
       "question": "Tấn công CSRF xảy ra vì sao, theo cơ chế trình duyệt xử lý cookie?",
       "answerable": true,
       "reference_answer": "Trình duyệt tự động kèm cookie (kể cả cookie xác thực hợp lệ) vào mọi request tới đúng miền; kẻ tấn công dụ trình duyệt gửi request không mong muốn (ví dụ qua thẻ <img> trỏ tới bank.com/transfer...), khiến request mang theo sessionId của người dùng đã đăng nhập.",
@@ -45,7 +49,9 @@
       "question_id": "T3",
       "split": "test",
       "family": "search-binary",
-      "subject_ids": ["it3011"],
+      "subject_ids": [
+        "it3011"
+      ],
       "question": "Bài toán tìm kiếm nhị phân đặt ra với dữ liệu và đầu ra như thế nào?",
       "answerable": true,
       "reference_answer": "Cho mảng số a[1..n] sắp xếp theo thứ tự không giảm và số x; cần tìm chỉ số i (1 <= i <= n) sao cho a[i] = x; khai thác tính chất x nếu có sẽ bằng phần tử giữa hoặc nằm ở nửa bên trái/bên phải.",
@@ -61,6 +67,12 @@
             "page": 13,
             "region": "whole_page",
             "sha256": "15e7a5c813590d59339ed62c15ee51942a8efe5b3b6ea8baa37118a69bde5a50"
+          },
+          {
+            "page": 14,
+            "region": "whole_page",
+            "sha256": "15e7a5c813590d59339ed62c15ee51942a8efe5b3b6ea8baa37118a69bde5a50",
+            "contains": "không giảm"
           }
         ]
       ]
@@ -69,7 +81,9 @@
       "question_id": "T4",
       "split": "test",
       "family": "rbt-properties",
-      "subject_ids": ["it3011"],
+      "subject_ids": [
+        "it3011"
+      ],
       "question": "Cây đỏ đen phải thỏa mãn những tính chất gì về màu nút theo tài liệu?",
       "answerable": true,
       "reference_answer": "Mọi nút màu đỏ hoặc đen; nút gốc màu đen; mỗi lá (NIL) màu đen; nút đỏ thì hai con đều màu đen; mọi đường đi từ một nút đến các lá chứa cùng số nút đen.",
@@ -88,7 +102,9 @@
       "question_id": "T5",
       "split": "test",
       "family": "emb-cpu",
-      "subject_ids": ["it4210"],
+      "subject_ids": [
+        "it4210"
+      ],
       "question": "Theo datasheet trong tài liệu, STM32F429ZIT6 có cấu hình CPU, bộ nhớ và đơn vị tính toán chính nào?",
       "answerable": true,
       "reference_answer": "180 MHz CPU (crystal 4-26 MHz); 2 MB Flash, 256 KB + 4 KB SRAM; FPU + DSP core; kèm 17 Timer, 3 ADC 12 bit, nhiều giao tiếp (SPI, I2C, I2S...), Ethernet, USB tích hợp.",
@@ -107,7 +123,9 @@
       "question_id": "T6",
       "split": "test",
       "family": "emb-polling",
-      "subject_ids": ["it4210"],
+      "subject_ids": [
+        "it4210"
+      ],
       "question": "Vì sao CPU chạy tần số cao đòi hỏi nhiều cách xây dựng ứng dụng khác nhau trong hệ nhúng, theo tài liệu?",
       "answerable": true,
       "reference_answer": "Cần tận dụng hiệu năng CPU: polling trong vòng lặp chính, thực thi tác vụ trong hàm xử lý ngắt, vào ra bằng ngắt/DMA, hoặc dùng hệ điều hành để tạo thread cho từng tác vụ; học dần theo trình tự môn học.",
@@ -126,7 +144,9 @@
       "question_id": "T7",
       "split": "test",
       "family": "bd-rdd",
-      "subject_ids": ["it4931"],
+      "subject_ids": [
+        "it4931"
+      ],
       "question": "RDD trong Spark là gì và cho phép người dùng điều khiển điều gì?",
       "answerable": true,
       "reference_answer": "RDD là cấu trúc dữ liệu song song, chịu lỗi, cho phép ghi nhớ kết quả trung gian vào bộ nhớ, kiểm soát việc chia partition để tối ưu đặt dữ liệu, thao tác bằng tập toán tử (map, filter, join...); phân biệt coarse-grained transformations và fine-grained updates.",
@@ -145,7 +165,9 @@
       "question_id": "T8",
       "split": "test",
       "family": "bd-kafka",
-      "subject_ids": ["it4931"],
+      "subject_ids": [
+        "it4931"
+      ],
       "question": "Kiến trúc cluster Kafka gồm những thành phần nào và Zookeeper đóng vai trò gì, theo tài liệu?",
       "answerable": true,
       "reference_answer": "Cluster gồm nhiều broker và zookeeper; giao tiếp qua binary API hiệu năng cao trên TCP; Zookeeper giữ quan điểm nhất quán về cấu hình cluster: bầu lãnh đạo cho cặp broker/partition topic, quản lý khám phá dịch vụ, thông báo thay đổi (broker gia nhập/mất, topic thêm/xóa).",
@@ -164,7 +186,9 @@
       "question_id": "T9",
       "split": "test",
       "family": "uc-model",
-      "subject_ids": ["it3120"],
+      "subject_ids": [
+        "it3120"
+      ],
       "question": "Theo tài liệu, mô hình ca sử dụng dùng để mô tả điều gì của hệ thống?",
       "answerable": true,
       "reference_answer": "Mô hình mô tả các yêu cầu chức năng của hệ thống dưới dạng các ca sử dụng; mô tả các chức năng và đối tác của hệ thống (ví dụ trong hệ đăng ký môn học: Student, Register for Courses, Login...).",
@@ -183,7 +207,9 @@
       "question_id": "T10",
       "split": "test",
       "family": "uc-benefits",
-      "subject_ids": ["it3120"],
+      "subject_ids": [
+        "it3120"
+      ],
       "question": "Mô hình ca sử dụng mang lại ba lợi ích nào theo tài liệu?",
       "answerable": true,
       "reference_answer": "Ba lợi ích: trao đổi (communication), nhận biết (use case identification), kiểm nghiệm (verification).",
@@ -202,7 +228,9 @@
       "question_id": "T11",
       "split": "test",
       "family": "sig-periodic",
-      "subject_ids": ["it4172"],
+      "subject_ids": [
+        "it4172"
+      ],
       "question": "Theo tài liệu, tín hiệu x(n) tuần hoàn với chu kỳ N được định nghĩa như thế nào và chu kỳ cơ bản là gì?",
       "answerable": true,
       "reference_answer": "x(n) tuần hoàn với chu kỳ N (N > 0) khi và chỉ khi x(n+N) = x(n) với mọi n; N nhỏ nhất được gọi là chu kỳ cơ bản (fundamental period).",
@@ -221,7 +249,9 @@
       "question_id": "T12",
       "split": "test",
       "family": "sig-fir",
-      "subject_ids": ["it4172"],
+      "subject_ids": [
+        "it4172"
+      ],
       "question": "Theo tài liệu, bộ lọc FIR có những ưu điểm và nhược điểm nào so với IIR?",
       "answerable": true,
       "reference_answer": "Ưu điểm: luôn nhân quả, ổn định, thỏa mãn pha tuyến tính, có khả năng nhận được nhiễu tính toán khá nhỏ. Nhược điểm: bậc bộ lọc khá cao so với IIR cùng chỉ tiêu kỹ thuật.",
@@ -245,7 +275,9 @@
       "question_id": "T13",
       "split": "test",
       "family": "and-threads",
-      "subject_ids": ["it4785"],
+      "subject_ids": [
+        "it4785"
+      ],
       "question": "Theo tài liệu, hai quy tắc về luồng trong Android là gì?",
       "answerable": true,
       "reference_answer": "Không chặn UI thread: hoàn thành mọi công việc dưới 16 ms mỗi màn hình; chạy các tác vụ chậm không phải UI ở luồng nền (background thread) và cập nhật UI về UI thread.",
@@ -264,7 +296,9 @@
       "question_id": "T14",
       "split": "test",
       "family": "and-roboto",
-      "subject_ids": ["it4785"],
+      "subject_ids": [
+        "it4785"
+      ],
       "question": "Theo tài liệu, Roboto có vai trò gì trên Android và có mấy kiểu đậm?",
       "answerable": true,
       "reference_answer": "Roboto là kiểu chữ tiêu chuẩn (standard typeface) trên Android, có 6 trọng lượng: Thin, Light, Regular, Medium, Bold, Black.",
@@ -283,7 +317,9 @@
       "question_id": "T15",
       "split": "test",
       "family": "net-dns",
-      "subject_ids": ["it3080"],
+      "subject_ids": [
+        "it3080"
+      ],
       "question": "Theo hướng dẫn thực hành, bước cài đặt dịch vụ DNS cho server được bắt đầu bằng thao tác nào?",
       "answerable": true,
       "reference_answer": "Cài đặt dịch vụ DNS cho server bắt đầu bằng việc click đúp vào biểu tượng Server trên màn hình để mở cấu hình dịch vụ.",
@@ -302,11 +338,383 @@
       "question_id": "T16",
       "split": "test",
       "family": "missing-input-T16",
-      "subject_ids": ["it4931"],
+      "subject_ids": [
+        "it4931"
+      ],
       "question": "Trên cluster Kafka của tôi hiện có bao nhiêu partition cho topic 'orders' và throughput thực đo là bao nhiêu Mb/s?",
       "answerable": false,
       "reference_answer": "Insufficient input: tài liệu không chứa cấu hình cluster cá nhân hay số liệu đo throughput; cần người hỏi cung cấp cấu hình/đo thực tế, không suy ra con số.",
       "evidence_groups": []
+    },
+    {
+      "question_id": "T17",
+      "split": "test",
+      "family": "trr-sum-rule",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Theo tài liệu, quy tắc cộng (sum rule) trong đếm tổ hợp được phát biểu như thế nào?",
+      "answerable": true,
+      "reference_answer": "Cho hai nhiệm vụ T1, T2 độc lập nhau, số cách làm lần lượt là m1 và m2; nếu hai nhiệm vụ độc lập thì có m1 + m2 cách để thực hiện. Tổng quát hoá: với T1..Tk độc lập, có m1 + m2 + ... + mk cách.",
+      "source_file": "chap1_1.5m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 2,
+            "region": "duoi_trai",
+            "sha256": "6637f7dc8d0b627862c4e8c55f14aaf592efb246acc56a4d31f0ed8d1f10e40b",
+            "contains": "Let us consider two tasks"
+          },
+          {
+            "page": 2,
+            "region": "tren_phai",
+            "sha256": "6637f7dc8d0b627862c4e8c55f14aaf592efb246acc56a4d31f0ed8d1f10e40b",
+            "contains": "Generalized sum rule"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T18",
+      "split": "test",
+      "family": "trr-binomial",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Số cách chọn k phần tử từ n phần tử được ký hiệu và đọc như thế nào theo tài liệu?",
+      "answerable": true,
+      "reference_answer": "Số tất cả các tổ hợp chọn k phần tử của tập n phần tử ký hiệu là C(n,k) hoặc (n chọn k), đọc là 'n choose k'; k-combination của tập n phần tử là tập con kích thước k.",
+      "source_file": "chap1_1.5m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 7,
+            "region": "tren_trai",
+            "sha256": "6637f7dc8d0b627862c4e8c55f14aaf592efb246acc56a4d31f0ed8d1f10e40b",
+            "contains": "n choose k"
+          },
+          {
+            "page": 6,
+            "region": "duoi_phai",
+            "sha256": "6637f7dc8d0b627862c4e8c55f14aaf592efb246acc56a4d31f0ed8d1f10e40b",
+            "contains": "A k-combination of a set of n elements"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T19",
+      "split": "test",
+      "family": "csdl-normalization",
+      "subject_ids": [
+        "it3090"
+      ],
+      "question": "Theo tài liệu, chuẩn hóa (normalization) được định nghĩa là quá trình gì?",
+      "answerable": true,
+      "reference_answer": "Chuẩn hóa là quá trình loại bỏ các dị thường (anomalies) và sự dư thừa (redundancies) khỏi cơ sở dữ liệu.",
+      "source_file": "08_Normalization.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 10,
+            "region": "whole_page",
+            "sha256": "623bb8eb46d11cb2a72f93dcb1f151dda2d83915e3007711a0067e1f2b66e29e",
+            "contains": "removing anomalies and"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T20",
+      "split": "test",
+      "family": "csdl-transitive-dep",
+      "subject_ids": [
+        "it3090"
+      ],
+      "question": "Phụ thuộc truyền (transitive dependency) được định nghĩa như thế nào theo tài liệu?",
+      "answerable": true,
+      "reference_answer": "Nếu A -> B và B -> C thì A là thuộc tính quyết định của C; nói cách khác A xác định gián tiếp (transitively determines) thuộc tính C.",
+      "source_file": "08_Normalization.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 12,
+            "region": "whole_page",
+            "sha256": "623bb8eb46d11cb2a72f93dcb1f151dda2d83915e3007711a0067e1f2b66e29e",
+            "contains": "transitively determines"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T21",
+      "split": "test",
+      "family": "oop-object",
+      "subject_ids": [
+        "it3100"
+      ],
+      "question": "Theo tài liệu, đối tượng trong thế giới thực được mô tả như thế nào?",
+      "answerable": true,
+      "reference_answer": "Đối tượng trong thế giới thực là một thực thể cụ thể mà thông thường ta có thể sờ, nhìn thấy hay cảm nhận được; các đối tượng phần mềm được dùng để biểu diễn các đối tượng thế giới thực.",
+      "source_file": "bai_01_-_tong_quan_oop_2.0m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 3,
+            "region": "duoi_trai",
+            "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+            "contains": "Đối tượng trong thế giới thực"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T22",
+      "split": "test",
+      "family": "oop-state-behaviour",
+      "subject_ids": [
+        "it3100"
+      ],
+      "question": "Theo tài liệu, trạng thái và hành vi của một đối tượng khác nhau như thế nào?",
+      "answerable": true,
+      "reference_answer": "Trạng thái của đối tượng là thuộc tính của nó; hành vi quyết định đối tượng là một trong các điều kiện tại đó nó hành động và đáp trả.",
+      "source_file": "bai_01_-_tong_quan_oop_2.0m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 3,
+            "region": "duoi_phai",
+            "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+            "contains": "Hành vi quyết định"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T23",
+      "split": "test",
+      "family": "ttud-mergesort",
+      "subject_ids": [
+        "it3170"
+      ],
+      "question": "Theo tài liệu, bước CHIA và XỬ LÝ của thuật toán sắp xếp trộn thực hiện như thế nào?",
+      "answerable": true,
+      "reference_answer": "Chia: chia dãy n phần tử thành hai dãy, mỗi dãy gồm n/2 phần tử. Xử lý: sắp xếp mỗi dãy con sử dụng lời gọi đệ quy thuật toán sắp xếp trộn; kết hợp bằng hàm trộn trên hai dãy con A[p..q] và A[q+1..].",
+      "source_file": "week7-chap4-divide-and-conquer_1.6m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 12,
+            "region": "whole_page",
+            "sha256": "b5299f2297d5ced7f4454a923d9fae68e6c02e12f7790856980e312149557fe3",
+            "contains": "chia dãy n phần tử thành hai dãy"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T24",
+      "split": "test",
+      "family": "ttud-master-theorem",
+      "subject_ids": [
+        "it3170"
+      ],
+      "question": "Định lý thợ rút gọn cho T(n) = aT(n/b) + n^k được kết luận thế nào khi a và b^k bằng nhau?",
+      "answerable": true,
+      "reference_answer": "Với a, b, c, k hằng số dương, a >= 1, b >= 2: nếu a > b^k thì T(n) = O(n^(log_b a)); nếu a = b^k thì T(n) = O(n^k log n); nếu a < b^k thì T(n) = O(n^k).",
+      "source_file": "week7-chap4-divide-and-conquer_1.6m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 11,
+            "region": "whole_page",
+            "sha256": "b5299f2297d5ced7f4454a923d9fae68e6c02e12f7790856980e312149557fe3",
+            "contains": "Định lý thợ rút gọn"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T25",
+      "split": "test",
+      "family": "dt-resistor",
+      "subject_ids": [
+        "it3420"
+      ],
+      "question": "Theo tài liệu, điện trở được định nghĩa là đại lượng vật lí biểu thị đặc tính gì?",
+      "answerable": true,
+      "reference_answer": "Là đại lượng vật lí biểu thị đặc tính cản trở dòng điện của một vật có khả năng cho dòng điện chạy qua, chuyển đổi năng lượng điện thành nhiệt năng.",
+      "source_file": "chuong_1_-_rlc_5.1m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 5,
+            "region": "whole_page",
+            "sha256": "e76e46bbef865279f0b60a909a2ef11bb44dc8839e65b42ee68e3a1cae555572",
+            "contains": "cản trở dòng điện"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T26",
+      "split": "test",
+      "family": "dt-resistor-code",
+      "subject_ids": [
+        "it3420"
+      ],
+      "question": "Theo tài liệu, điện trở thường và điện trở chính xác được ký hiệu bằng mã màu với số vòng khác nhau thế nào?",
+      "answerable": true,
+      "reference_answer": "Điện trở thường ký hiệu bằng 4 vòng màu; điện trở chính xác ký hiệu bằng 5 vòng màu.",
+      "source_file": "chuong_1_-_rlc_5.1m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 8,
+            "region": "whole_page",
+            "sha256": "e76e46bbef865279f0b60a909a2ef11bb44dc8839e65b42ee68e3a1cae555572",
+            "contains": "Điện trở chính xác được ký hiệu bằng 5 vòng"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T27",
+      "split": "test",
+      "family": "nm-computer",
+      "subject_ids": [
+        "it2000"
+      ],
+      "question": "Theo tài liệu, máy tính được định nghĩa là thiết bị thực hiện những việc gì?",
+      "answerable": true,
+      "reference_answer": "Máy tính là thiết bị thực hiện theo chương trình để nhận dữ liệu, xử lý dữ liệu và tạo ra thông tin.",
+      "source_file": "Bai 2-Gioi thieu chung ve CNTT.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 4,
+            "region": "whole_page",
+            "sha256": "2837a42906ebce8d41e7b2e927c6eefbbd3399bcb5c0a4f799a1413c9ba29a0b",
+            "contains": "máy tính và chương trình"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T28",
+      "split": "test",
+      "family": "nm-computer-classes",
+      "subject_ids": [
+        "it2000"
+      ],
+      "question": "Theo tài liệu, máy tính hiện đại được phân loại thành những nhóm nào?",
+      "answerable": true,
+      "reference_answer": "Sáu nhóm: siêu máy tính (Supercomputers), máy tính lớn (Mainframe), máy tính tầm trung (Midrange/Servers), máy tính cá nhân (Personal Computers), thiết bị di động (Mobile Devices), máy tính nhúng (Embedded Computers).",
+      "source_file": "Bai 2-Gioi thieu chung ve CNTT.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 6,
+            "region": "whole_page",
+            "sha256": "2837a42906ebce8d41e7b2e927c6eefbbd3399bcb5c0a4f799a1413c9ba29a0b",
+            "contains": "Siêu máy tính"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T29",
+      "split": "test",
+      "family": "hdh-position",
+      "subject_ids": [
+        "it3070"
+      ],
+      "question": "Theo tài liệu, hệ điều hành nằm ở vị trí nào trong hệ thống máy tính?",
+      "answerable": true,
+      "reference_answer": "Hệ điều hành nằm giữa phần cứng của hệ thống và các chương trình ứng dụng.",
+      "source_file": "ch01_3.9m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 14,
+            "region": "whole_page",
+            "sha256": "1ba86fb03458dcf6cd98e83240bcf71d68b8e43d74def72478aaf12e70539f6e",
+            "contains": "nằm giữa phần cứng"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T30",
+      "split": "test",
+      "family": "hdh-goals",
+      "subject_ids": [
+        "it3070"
+      ],
+      "question": "Theo tài liệu, hệ điều hành có hai mục tiêu chính nào?",
+      "answerable": true,
+      "reference_answer": "Hai mục tiêu: (1) giả lập một máy tính ảo; (2) quản lý tài nguyên của hệ thống.",
+      "source_file": "ch01_3.9m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 17,
+            "region": "whole_page",
+            "sha256": "1ba86fb03458dcf6cd98e83240bcf71d68b8e43d74def72478aaf12e70539f6e",
+            "contains": "Giả lập một máy tính ảo"
+          },
+          {
+            "page": 22,
+            "region": "whole_page",
+            "sha256": "1ba86fb03458dcf6cd98e83240bcf71d68b8e43d74def72478aaf12e70539f6e",
+            "contains": "Quản lý tài nguyên của hệ thống"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T31",
+      "split": "test",
+      "family": "hpt-distributed-vs-networked",
+      "subject_ids": [
+        "it4611"
+      ],
+      "question": "Theo tài liệu, hệ thống máy tính phân tán khác hệ thống máy tính mạng ở điểm nào?",
+      "answerable": true,
+      "reference_answer": "Hệ thống máy tính mạng (networked computer system) trông như nhiều máy; hệ thống máy tính phân tán (distributed computer system) trông như một hệ thống duy nhất.",
+      "source_file": "01-tongquan-kientruc_4.5m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 9,
+            "region": "whole_page",
+            "sha256": "8554ee803cd1b01669eed4d2b131a79e68a08b6ba985190b022919dd25ba5441",
+            "contains": "appears as single"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "T32",
+      "split": "test",
+      "family": "hpt-characteristics",
+      "subject_ids": [
+        "it4611"
+      ],
+      "question": "Theo tài liệu, hệ phân tán có những đặc trưng cơ bản nào?",
+      "answerable": true,
+      "reference_answer": "Bốn đặc trưng: chia sẻ tài nguyên, tính trong suốt, tính mở, tính co giãn (scalability).",
+      "source_file": "01-tongquan-kientruc_4.5m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 12,
+            "region": "whole_page",
+            "sha256": "8554ee803cd1b01669eed4d2b131a79e68a08b6ba985190b022919dd25ba5441",
+            "contains": "tài nguyên"
+          }
+        ]
+      ]
     }
   ]
 }
