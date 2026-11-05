@@ -138,6 +138,8 @@ def grade_answers(
     settings=None,
     model_client=None,
     judge_client=None,
+    rerank_model=None,
+    rerank_client=None,
 ):
     """Generate real answers with rag.answer_question, grade them with judge_answer, and aggregate.
 
@@ -145,6 +147,8 @@ def grade_answers(
     graded=False and not sent to the judge; it never counts as a good grade.
     """
     settings = settings or Settings.from_env()
+    if rerank_model and split not in ("debug", "dev"):
+        raise ValueError("Thu nghiem rerank chi dung debug/dev; giu nguyen test")
     if method not in ("bm25", "dense", "hybrid"):
         raise ValueError("Phuong phap cham khong hop le")
     cases = [q for q in dataset["questions"] if q["split"] == split]
@@ -163,6 +167,9 @@ def grade_answers(
             generate=True,
             settings=settings,
             model_client=model_client,
+            rerank_model=rerank_model,
+            rerank_client=rerank_client,
+            snapshot_id=snapshot["snapshot_id"],
         )
         entry = dict(
             question_id=case["question_id"],
@@ -173,7 +180,10 @@ def grade_answers(
             usage=result.get("usage", {}),
             model=result.get("model"),
             run_id=result.get("run_id"),
+            latency_ms=result.get("latency_ms"),
         )
+        if result.get("rerank"):
+            entry["rerank"] = result["rerank"]
         if result.get("validation_errors"):
             entry["validation_errors"] = result["validation_errors"]
         if case["answerable"]:
@@ -181,7 +191,9 @@ def grade_answers(
                 result.get("retrieval_results", []), case.get("evidence_groups", [])
             )
         if result["status"] in ("answered", "insufficient_evidence"):
+            judge_start = time.perf_counter()
             entry.update(judge_answer(case, result, settings, judge_client))
+            entry["judge_latency_ms"] = round((time.perf_counter() - judge_start) * 1000, 2)
         else:
             entry.update(
                 graded=False,
@@ -218,6 +230,12 @@ def grade_answers(
         split=split,
         method=method,
         judge_model=settings.judge_model,
+        generation_provider=settings.generation_provider,
+        generation_model=settings.model,
+        top_k=settings.top_k,
+        context_tokens=settings.context_tokens,
+        prompt_version=rag.PROMPT_VERSION,
+        rerank_model=rerank_model,
         summary=summary,
         grades=graded,
     )
@@ -395,7 +413,7 @@ def main():
     parser.add_argument("--all-subjects", action="store_true")
     parser.add_argument(
         "--rerank-model",
-        help="Thu nghiem retrieval debug/dev: rerank top-10 qua OpenAI, co phi API",
+        help="Thu nghiem debug/dev: rerank top-10 qua OpenAI, co phi API",
     )
     parser.add_argument(
         "--answers",
@@ -404,14 +422,23 @@ def main():
     )
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    if args.rerank_model and (args.answers or args.split == "test"):
-        parser.error("--rerank-model chi dung retrieval debug/dev, khong dung --answers/test")
+    if args.rerank_model and args.split == "test":
+        parser.error("--rerank-model chi dung debug/dev, khong dung test")
+    if args.answers and (args.deduplicate or args.all_subjects):
+        parser.error("--answers chua ho tro --deduplicate/--all-subjects")
     raw = args.dataset.read_bytes()
     dataset = json.loads(raw.decode("utf-8"))
     settings = Settings.from_env()
     if args.answers:
         with Storage(args.db) as store:
-            report = grade_answers(store, dataset, args.split, args.method, settings=settings)
+            report = grade_answers(
+                store,
+                dataset,
+                args.split,
+                args.method,
+                settings=settings,
+                rerank_model=args.rerank_model,
+            )
         report["independent"] = dataset.get("independent", False)
     else:
         with Storage(args.db) as store:

@@ -1,0 +1,2073 @@
+{
+  "snapshot_id": "7450bd841a704888abbc08bcb66aa730",
+  "chunks_sha256": "2b2b27b70835152b06d0c224817f0356dfc34401b35b69aad16e2c91febba130",
+  "dataset_version": "2026-10-23-debug-v1",
+  "split": "debug",
+  "method": "hybrid",
+  "judge_model": "gpt-4o-mini",
+  "generation_provider": "openai",
+  "generation_model": "gpt-4o-mini",
+  "top_k": 5,
+  "context_tokens": 4000,
+  "prompt_version": "grounded-json-v1",
+  "rerank_model": "gpt-4o-mini",
+  "summary": {
+    "questions": 22,
+    "graded": 22,
+    "not_sent": 0,
+    "judge_errors": 0,
+    "verdicts": {
+      "grounded": 17,
+      "partially_grounded": 3,
+      "appropriate_refusal": 2
+    },
+    "grounded_rate": 0.85,
+    "appropriate_refusal_rate": 1.0,
+    "note": "LLM judge (gpt-4o-mini theo cau hinh) + doi chung thu cong; do tren cac cau debug/dev, khong phai do chinh xac tong quat."
+  },
+  "grades": [
+    {
+      "question_id": "Q01",
+      "split": "debug",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 101,
+        "prompt_tokens": 950,
+        "total_tokens": 1051,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "9dcc37bacfbf41e4aa9bdeca3949bb0c",
+      "latency_ms": 6217.4,
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 33,
+          "prompt_tokens": 1346,
+          "total_tokens": 1379,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          1,
+          4,
+          6,
+          7,
+          9,
+          10,
+          2,
+          3,
+          5,
+          8
+        ],
+        "latency_ms": 1089.18,
+        "candidate_chunk_ids": [
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:2:tren_trai:0",
+          "3435e71bada54d508d14590493b446cc:5b996540ce9e56a501c7991d183f546f94383051c818b24852ee2ac238e12b3e:1:tren_phai:0",
+          "ca598b5711d6429f9f2254efb14ccfc4:6b412aecd5689bb1ff2d7abe126aa49f1f1234a3cca224b7846d80d4bd78daea:1:tren_phai:0",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:2:duoi_trai:0",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:1:tren_phai:0",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:7:tren_phai:0",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:7:duoi_trai:0",
+          "ca598b5711d6429f9f2254efb14ccfc4:6b412aecd5689bb1ff2d7abe126aa49f1f1234a3cca224b7846d80d4bd78daea:5:tren_trai:0",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:10:tren_phai:0",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:9:duoi_phai:0"
+        ]
+      },
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng với nội dung của đáp án tham khảo và các phát biểu trong đoạn bằng chứng đều hỗ trợ cho các khái niệm được nêu ra.",
+      "citation_support": {
+        "E1": "supports",
+        "E2": "supports"
+      },
+      "judge_latency_ms": 1683.96
+    },
+    {
+      "question_id": "Q02",
+      "split": "debug",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 128,
+        "prompt_tokens": 796,
+        "total_tokens": 924,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "980045325a7a4a58bfda8aa210fd81d9",
+      "latency_ms": 3554.25,
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_tokens": 1576,
+          "total_tokens": 1599,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          1,
+          6,
+          7,
+          2,
+          3,
+          4,
+          5,
+          8,
+          9,
+          10
+        ],
+        "latency_ms": 907.17,
+        "candidate_chunk_ids": [
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:2:duoi_trai:0",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:10:tren_phai:0",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:9:duoi_phai:0",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:7:tren_trai:0",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:9:duoi_trai:0",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:3:tren_trai:0",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:7:tren_phai:0",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:9:tren_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:6:duoi_trai:0",
+          "ca598b5711d6429f9f2254efb14ccfc4:6b412aecd5689bb1ff2d7abe126aa49f1f1234a3cca224b7846d80d4bd78daea:5:duoi_phai:0"
+        ]
+      },
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đã nêu rõ hai yêu cầu cơ bản để đảm bảo thuật toán liệt kê đầy đủ và không bị trùng, và các phát biểu đều có nguồn hỗ trợ từ đoạn bằng chứng.",
+      "citation_support": {
+        "E1": "supports",
+        "E2": "supports"
+      },
+      "judge_latency_ms": 1589.55
+    },
+    {
+      "question_id": "Q03",
+      "split": "debug",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 94,
+        "prompt_tokens": 727,
+        "total_tokens": 821,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "fba7c8c1f7f6455eb23c92f54376bca2",
+      "latency_ms": 3470.62,
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_tokens": 1371,
+          "total_tokens": 1394,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          1,
+          8,
+          9,
+          4,
+          5,
+          6,
+          2,
+          10,
+          7,
+          3
+        ],
+        "latency_ms": 1341.21,
+        "candidate_chunk_ids": [
+          "75f47373cc684add89817664ce1b9c29:81eeec3ac7b051fcc4396d8b648ff5e70c87e47c2dbf6739e59e311c7ce9b62a:2:tren_trai:0",
+          "75f47373cc684add89817664ce1b9c29:81eeec3ac7b051fcc4396d8b648ff5e70c87e47c2dbf6739e59e311c7ce9b62a:6:duoi_trai:0",
+          "3435e71bada54d508d14590493b446cc:5b996540ce9e56a501c7991d183f546f94383051c818b24852ee2ac238e12b3e:7:duoi_trai:0",
+          "75f47373cc684add89817664ce1b9c29:81eeec3ac7b051fcc4396d8b648ff5e70c87e47c2dbf6739e59e311c7ce9b62a:2:tren_phai:0",
+          "75f47373cc684add89817664ce1b9c29:81eeec3ac7b051fcc4396d8b648ff5e70c87e47c2dbf6739e59e311c7ce9b62a:1:duoi_phai:0",
+          "75f47373cc684add89817664ce1b9c29:81eeec3ac7b051fcc4396d8b648ff5e70c87e47c2dbf6739e59e311c7ce9b62a:3:duoi_trai:0",
+          "75f47373cc684add89817664ce1b9c29:81eeec3ac7b051fcc4396d8b648ff5e70c87e47c2dbf6739e59e311c7ce9b62a:6:tren_trai:0",
+          "75f47373cc684add89817664ce1b9c29:81eeec3ac7b051fcc4396d8b648ff5e70c87e47c2dbf6739e59e311c7ce9b62a:2:duoi_phai:0",
+          "75f47373cc684add89817664ce1b9c29:81eeec3ac7b051fcc4396d8b648ff5e70c87e47c2dbf6739e59e311c7ce9b62a:2:duoi_trai:0",
+          "75f47373cc684add89817664ce1b9c29:81eeec3ac7b051fcc4396d8b648ff5e70c87e47c2dbf6739e59e311c7ce9b62a:4:tren_trai:0"
+        ]
+      },
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng ý đáp án tham khảo và các phát biểu được trích dẫn đều có trong đoạn bằng chứng tương ứng.",
+      "citation_support": {
+        "E1": "supports"
+      },
+      "judge_latency_ms": 1465.32
+    },
+    {
+      "question_id": "Q04",
+      "split": "debug",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 84,
+        "prompt_tokens": 923,
+        "total_tokens": 1007,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "06eaadc992d1493ba4c1606f8039a4f2",
+      "latency_ms": 3147.31,
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 33,
+          "prompt_tokens": 1440,
+          "total_tokens": 1473,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 1408,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          1,
+          2,
+          6,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10
+        ],
+        "latency_ms": 986.1,
+        "candidate_chunk_ids": [
+          "75f47373cc684add89817664ce1b9c29:81eeec3ac7b051fcc4396d8b648ff5e70c87e47c2dbf6739e59e311c7ce9b62a:2:duoi_phai:0",
+          "75f47373cc684add89817664ce1b9c29:81eeec3ac7b051fcc4396d8b648ff5e70c87e47c2dbf6739e59e311c7ce9b62a:3:tren_phai:0",
+          "75f47373cc684add89817664ce1b9c29:81eeec3ac7b051fcc4396d8b648ff5e70c87e47c2dbf6739e59e311c7ce9b62a:2:tren_trai:0",
+          "cc81ad5ed9bf4bb3830f30531fd54ade:868c66b0838e964c07161e8d5616ae7734fd602264d8ceb0ea7e30462b09d66f:6:tren_phai:0",
+          "82be079afbe64cbeaf9642c65ec1b06c:af15760975dc3523cedaf2215e94b99d24fafe52581f75c271f65f301a9b179e:9:duoi_trai:0",
+          "75f47373cc684add89817664ce1b9c29:81eeec3ac7b051fcc4396d8b648ff5e70c87e47c2dbf6739e59e311c7ce9b62a:2:duoi_trai:0",
+          "82be079afbe64cbeaf9642c65ec1b06c:af15760975dc3523cedaf2215e94b99d24fafe52581f75c271f65f301a9b179e:8:tren_phai:0",
+          "cc81ad5ed9bf4bb3830f30531fd54ade:868c66b0838e964c07161e8d5616ae7734fd602264d8ceb0ea7e30462b09d66f:4:tren_trai:0",
+          "cc81ad5ed9bf4bb3830f30531fd54ade:868c66b0838e964c07161e8d5616ae7734fd602264d8ceb0ea7e30462b09d66f:5:tren_phai:0",
+          "82be079afbe64cbeaf9642c65ec1b06c:af15760975dc3523cedaf2215e94b99d24fafe52581f75c271f65f301a9b179e:8:duoi_phai:0"
+        ]
+      },
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng với định nghĩa cây khung và được hỗ trợ bởi đoạn bằng chứng E1.",
+      "citation_support": {
+        "E1": "supports"
+      },
+      "judge_latency_ms": 1438.15
+    },
+    {
+      "question_id": "Q05",
+      "split": "debug",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 931,
+        "total_tokens": 990,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "c86c5108de0d46f0904681161de38c13",
+      "latency_ms": 2779.01,
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_tokens": 1394,
+          "total_tokens": 1417,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          2,
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "latency_ms": 997.49,
+        "candidate_chunk_ids": [
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:6:duoi_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:7:tren_trai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:7:tren_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:5:duoi_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:1:duoi_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:6:tren_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:5:tren_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:10:duoi_trai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:3:tren_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:7:duoi_phai:0"
+        ]
+      },
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng với yêu cầu của thuật toán Dijkstra về trọng số không âm và có đủ bằng chứng hỗ trợ từ các đoạn trích dẫn.",
+      "citation_support": {
+        "E1": "supports",
+        "E2": "supports",
+        "E3": "none",
+        "E4": "none",
+        "E5": "none"
+      },
+      "judge_latency_ms": 1994.19
+    },
+    {
+      "question_id": "Q06",
+      "split": "debug",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 36,
+        "prompt_tokens": 1036,
+        "total_tokens": 1072,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "cd8bcbe6057c4f60b7006bc1a83bde3c",
+      "latency_ms": 2535.56,
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_tokens": 1869,
+          "total_tokens": 1892,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          1,
+          2,
+          3,
+          5,
+          4,
+          6,
+          9,
+          10,
+          7,
+          8
+        ],
+        "latency_ms": 785.51,
+        "candidate_chunk_ids": [
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:7:tren_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:5:tren_trai:0",
+          "cc81ad5ed9bf4bb3830f30531fd54ade:868c66b0838e964c07161e8d5616ae7734fd602264d8ceb0ea7e30462b09d66f:4:tren_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:4:duoi_trai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:7:duoi_trai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:4:tren_trai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:8:duoi_phai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:8:tren_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:4:tren_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:5:duoi_phai:0"
+        ]
+      },
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời của hệ thống hoàn toàn đúng với đáp án tham khảo và được hỗ trợ bởi đoạn bằng chứng E1.",
+      "citation_support": {
+        "E1": "supports"
+      },
+      "judge_latency_ms": 1471.32
+    },
+    {
+      "question_id": "Q07",
+      "split": "debug",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 1091,
+        "total_tokens": 1147,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "8f1df9daecb34caf9d6514c741342a34",
+      "latency_ms": 3070.38,
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 33,
+          "prompt_tokens": 2212,
+          "total_tokens": 2245,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          1,
+          5,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "latency_ms": 1097.95,
+        "candidate_chunk_ids": [
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:2:tren_trai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:2:duoi_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:2:duoi_trai:0",
+          "3435e71bada54d508d14590493b446cc:5b996540ce9e56a501c7991d183f546f94383051c818b24852ee2ac238e12b3e:2:tren_trai:0",
+          "82be079afbe64cbeaf9642c65ec1b06c:af15760975dc3523cedaf2215e94b99d24fafe52581f75c271f65f301a9b179e:5:duoi_trai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:3:duoi_trai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:9:tren_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:9:duoi_phai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:2:tren_phai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:2:duoi_trai:0"
+        ]
+      },
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng với ý của đáp án tham khảo và được hỗ trợ bởi đoạn bằng chứng E1.",
+      "citation_support": {
+        "E1": "supports"
+      },
+      "judge_latency_ms": 1472.59
+    },
+    {
+      "question_id": "Q08",
+      "split": "debug",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 106,
+        "prompt_tokens": 1266,
+        "total_tokens": 1372,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1152,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "06d59d2bd17c475a9403a8de0de94e39",
+      "latency_ms": 3156.45,
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 33,
+          "prompt_tokens": 2239,
+          "total_tokens": 2272,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "latency_ms": 961.91,
+        "candidate_chunk_ids": [
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:2:duoi_trai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:2:tren_phai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:2:duoi_phai:0",
+          "82be079afbe64cbeaf9642c65ec1b06c:af15760975dc3523cedaf2215e94b99d24fafe52581f75c271f65f301a9b179e:7:tren_trai:0",
+          "3435e71bada54d508d14590493b446cc:5b996540ce9e56a501c7991d183f546f94383051c818b24852ee2ac238e12b3e:3:duoi_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:9:duoi_trai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:7:duoi_phai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:5:duoi_phai:0",
+          "3435e71bada54d508d14590493b446cc:5b996540ce9e56a501c7991d183f546f94383051c818b24852ee2ac238e12b3e:2:tren_trai:0",
+          "3435e71bada54d508d14590493b446cc:5b996540ce9e56a501c7991d183f546f94383051c818b24852ee2ac238e12b3e:5:duoi_phai:0"
+        ]
+      },
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời của hệ thống hoàn toàn đúng với đáp án tham khảo và các phát biểu được trích dẫn đều có trong đoạn bằng chứng tương ứng.",
+      "citation_support": {
+        "E1": "supports",
+        "E2": "supports"
+      },
+      "judge_latency_ms": 1354.16
+    },
+    {
+      "question_id": "P01",
+      "split": "debug",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 891,
+        "total_tokens": 932,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "6df98c2a91aa4a43993afde86e0f61af",
+      "latency_ms": 2488.34,
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 33,
+          "prompt_tokens": 1294,
+          "total_tokens": 1327,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          2,
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "latency_ms": 817.57,
+        "candidate_chunk_ids": [
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:2:duoi_trai:0",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:2:tren_trai:0",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:3:tren_trai:0",
+          "ca598b5711d6429f9f2254efb14ccfc4:6b412aecd5689bb1ff2d7abe126aa49f1f1234a3cca224b7846d80d4bd78daea:5:tren_trai:0",
+          "ca598b5711d6429f9f2254efb14ccfc4:6b412aecd5689bb1ff2d7abe126aa49f1f1234a3cca224b7846d80d4bd78daea:2:duoi_trai:0",
+          "50d54ab653cc40529eb9a3f5e21ac1a1:1cbad6526645c863abc3d8cd19ed2462b394bdce5f6f1e0e8eb824db5f24465f:9:tren_trai:0",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:2:duoi_phai:0",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:3:tren_phai:0",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:4:tren_phai:0",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:5:duoi_phai:0"
+        ]
+      },
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng với ý của đáp án tham khảo và được hỗ trợ bởi bằng chứng trong đoạn [E1].",
+      "citation_support": {
+        "E1": "supports"
+      },
+      "judge_latency_ms": 1534.74
+    },
+    {
+      "question_id": "P02",
+      "split": "debug",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 1018,
+        "total_tokens": 1069,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "ebce27455dc948ee9b5f8d7125d69e47",
+      "latency_ms": 2768.15,
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 33,
+          "prompt_tokens": 1861,
+          "total_tokens": 1894,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          1,
+          2,
+          4,
+          3,
+          7,
+          6,
+          9,
+          5,
+          10,
+          8
+        ],
+        "latency_ms": 934.12,
+        "candidate_chunk_ids": [
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:2:duoi_trai:0",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:2:tren_trai:0",
+          "ca598b5711d6429f9f2254efb14ccfc4:6b412aecd5689bb1ff2d7abe126aa49f1f1234a3cca224b7846d80d4bd78daea:5:duoi_phai:0",
+          "3435e71bada54d508d14590493b446cc:5b996540ce9e56a501c7991d183f546f94383051c818b24852ee2ac238e12b3e:2:tren_trai:0",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:8:duoi_phai:150",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:3:duoi_trai:0",
+          "3435e71bada54d508d14590493b446cc:5b996540ce9e56a501c7991d183f546f94383051c818b24852ee2ac238e12b3e:2:tren_trai:150",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:6:duoi_trai:0",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:8:duoi_trai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:8:tren_phai:0"
+        ]
+      },
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng ý đáp án tham khảo và được hỗ trợ bởi đoạn bằng chứng E1.",
+      "citation_support": {
+        "E1": "supports"
+      },
+      "judge_latency_ms": 1379.21
+    },
+    {
+      "question_id": "P03",
+      "split": "debug",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 128,
+        "prompt_tokens": 947,
+        "total_tokens": 1075,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "753b49cfbe894f5e9f437f50650f5327",
+      "latency_ms": 6064.06,
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_tokens": 1459,
+          "total_tokens": 1482,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          2,
+          1,
+          5,
+          9,
+          10,
+          3,
+          4,
+          6,
+          7,
+          8
+        ],
+        "latency_ms": 3359.71,
+        "candidate_chunk_ids": [
+          "75f47373cc684add89817664ce1b9c29:81eeec3ac7b051fcc4396d8b648ff5e70c87e47c2dbf6739e59e311c7ce9b62a:2:duoi_trai:0",
+          "75f47373cc684add89817664ce1b9c29:81eeec3ac7b051fcc4396d8b648ff5e70c87e47c2dbf6739e59e311c7ce9b62a:2:tren_trai:0",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:8:tren_phai:150",
+          "ca598b5711d6429f9f2254efb14ccfc4:6b412aecd5689bb1ff2d7abe126aa49f1f1234a3cca224b7846d80d4bd78daea:8:duoi_phai:0",
+          "82be079afbe64cbeaf9642c65ec1b06c:af15760975dc3523cedaf2215e94b99d24fafe52581f75c271f65f301a9b179e:8:tren_trai:0",
+          "3435e71bada54d508d14590493b446cc:5b996540ce9e56a501c7991d183f546f94383051c818b24852ee2ac238e12b3e:7:duoi_phai:0",
+          "50d54ab653cc40529eb9a3f5e21ac1a1:1cbad6526645c863abc3d8cd19ed2462b394bdce5f6f1e0e8eb824db5f24465f:7:duoi_phai:0",
+          "3435e71bada54d508d14590493b446cc:5b996540ce9e56a501c7991d183f546f94383051c818b24852ee2ac238e12b3e:7:tren_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:3:tren_trai:0",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:2:duoi_trai:0"
+        ]
+      },
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng ý đáp án tham khảo và các phát biểu được trích dẫn từ [E1] và [E2] đều có trong đoạn bằng chứng tương ứng.",
+      "citation_support": {
+        "E1": "supports",
+        "E2": "supports",
+        "E3": "none",
+        "E4": "none",
+        "E5": "none"
+      },
+      "judge_latency_ms": 1895.4
+    },
+    {
+      "question_id": "P04",
+      "split": "debug",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 863,
+        "total_tokens": 909,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "42814ab0e9bf49759accb802720bb4f4",
+      "latency_ms": 2786.19,
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 33,
+          "prompt_tokens": 1517,
+          "total_tokens": 1550,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          3,
+          1,
+          2,
+          5,
+          10,
+          9,
+          6,
+          4,
+          8,
+          7
+        ],
+        "latency_ms": 1030.91,
+        "candidate_chunk_ids": [
+          "75f47373cc684add89817664ce1b9c29:81eeec3ac7b051fcc4396d8b648ff5e70c87e47c2dbf6739e59e311c7ce9b62a:2:duoi_trai:0",
+          "75f47373cc684add89817664ce1b9c29:81eeec3ac7b051fcc4396d8b648ff5e70c87e47c2dbf6739e59e311c7ce9b62a:6:duoi_trai:0",
+          "75f47373cc684add89817664ce1b9c29:81eeec3ac7b051fcc4396d8b648ff5e70c87e47c2dbf6739e59e311c7ce9b62a:2:tren_trai:0",
+          "3435e71bada54d508d14590493b446cc:5b996540ce9e56a501c7991d183f546f94383051c818b24852ee2ac238e12b3e:7:duoi_trai:0",
+          "82be079afbe64cbeaf9642c65ec1b06c:af15760975dc3523cedaf2215e94b99d24fafe52581f75c271f65f301a9b179e:9:tren_trai:0",
+          "cc81ad5ed9bf4bb3830f30531fd54ade:868c66b0838e964c07161e8d5616ae7734fd602264d8ceb0ea7e30462b09d66f:6:tren_phai:0",
+          "cc81ad5ed9bf4bb3830f30531fd54ade:868c66b0838e964c07161e8d5616ae7734fd602264d8ceb0ea7e30462b09d66f:5:tren_trai:150",
+          "3435e71bada54d508d14590493b446cc:5b996540ce9e56a501c7991d183f546f94383051c818b24852ee2ac238e12b3e:7:duoi_phai:0",
+          "75f47373cc684add89817664ce1b9c29:81eeec3ac7b051fcc4396d8b648ff5e70c87e47c2dbf6739e59e311c7ce9b62a:4:duoi_phai:0",
+          "75f47373cc684add89817664ce1b9c29:81eeec3ac7b051fcc4396d8b648ff5e70c87e47c2dbf6739e59e311c7ce9b62a:4:tren_trai:0"
+        ]
+      },
+      "retrieval": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "graded": true,
+      "verdict": "partially_grounded",
+      "reason": "Câu trả lời đúng về khái niệm cây nhưng thiếu chính xác trong việc mô tả cấu trúc cây theo định nghĩa trong đáp án tham khảo.",
+      "citation_support": {
+        "E1": "supports",
+        "E2": "weak",
+        "E3": "weak",
+        "E4": "none",
+        "E5": "none"
+      },
+      "judge_latency_ms": 1818.05
+    },
+    {
+      "question_id": "P05",
+      "split": "debug",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 1043,
+        "total_tokens": 1089,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "b21cb8b71ac34248bf25b70873b82741",
+      "latency_ms": 3398.47,
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 33,
+          "prompt_tokens": 1747,
+          "total_tokens": 1780,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          6,
+          1,
+          4,
+          8,
+          5,
+          2,
+          3,
+          7,
+          9,
+          10
+        ],
+        "latency_ms": 986.9,
+        "candidate_chunk_ids": [
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:6:duoi_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:11:duoi_trai:0",
+          "cc81ad5ed9bf4bb3830f30531fd54ade:868c66b0838e964c07161e8d5616ae7734fd602264d8ceb0ea7e30462b09d66f:5:tren_trai:150",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:7:tren_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:5:tren_trai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:2:tren_trai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:7:tren_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:3:tren_trai:0",
+          "cc81ad5ed9bf4bb3830f30531fd54ade:868c66b0838e964c07161e8d5616ae7734fd602264d8ceb0ea7e30462b09d66f:5:tren_trai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:8:tren_trai:0"
+        ]
+      },
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.5
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng với yêu cầu của câu hỏi và được hỗ trợ bởi bằng chứng từ [E2], nêu rõ rằng trọng số của các cạnh phải không âm để áp dụng thuật toán Dijkstra.",
+      "citation_support": {
+        "E1": "none",
+        "E2": "supports",
+        "E3": "none",
+        "E4": "none",
+        "E5": "none"
+      },
+      "judge_latency_ms": 1760.98
+    },
+    {
+      "question_id": "P06",
+      "split": "debug",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 60,
+        "prompt_tokens": 1123,
+        "total_tokens": 1183,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "8b4fab3cbe584f4a8d4634d6943f522a",
+      "latency_ms": 2768.52,
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 33,
+          "prompt_tokens": 1861,
+          "total_tokens": 1894,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          2,
+          1,
+          3,
+          9,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10
+        ],
+        "latency_ms": 1020.7,
+        "candidate_chunk_ids": [
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:6:duoi_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:7:tren_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:7:duoi_trai:0",
+          "82be079afbe64cbeaf9642c65ec1b06c:af15760975dc3523cedaf2215e94b99d24fafe52581f75c271f65f301a9b179e:7:duoi_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:8:tren_phai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:8:tren_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:1:duoi_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:6:tren_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:9:duoi_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:3:tren_phai:0"
+        ]
+      },
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng với ý của đáp án tham khảo và các phát biểu đều có nguồn hỗ trợ rõ ràng từ các đoạn bằng chứng.",
+      "citation_support": {
+        "E1": "supports",
+        "E2": "supports",
+        "E3": "supports"
+      },
+      "judge_latency_ms": 2598.86
+    },
+    {
+      "question_id": "P07",
+      "split": "debug",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 89,
+        "prompt_tokens": 1483,
+        "total_tokens": 1572,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "7c1bd70ed5e94e3c85741527b16a159f",
+      "latency_ms": 3484.08,
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 33,
+          "prompt_tokens": 2543,
+          "total_tokens": 2576,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          6,
+          1,
+          2,
+          5,
+          3,
+          4,
+          7,
+          8,
+          9,
+          10
+        ],
+        "latency_ms": 1486.03,
+        "candidate_chunk_ids": [
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:2:duoi_trai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:2:tren_phai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:4:tren_phai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:2:duoi_phai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:6:duoi_phai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:2:tren_trai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:3:tren_trai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:6:duoi_trai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:9:tren_phai:0",
+          "3435e71bada54d508d14590493b446cc:5b996540ce9e56a501c7991d183f546f94383051c818b24852ee2ac238e12b3e:7:duoi_trai:0"
+        ]
+      },
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng ý đáp án tham khảo và được hỗ trợ bởi đoạn bằng chứng E1.",
+      "citation_support": {
+        "E1": "supports"
+      },
+      "judge_latency_ms": 1319.25
+    },
+    {
+      "question_id": "P08",
+      "split": "debug",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 150,
+        "prompt_tokens": 1507,
+        "total_tokens": 1657,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "6520b9eafa8840209c54b56bf0479baa",
+      "latency_ms": 3671.79,
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 33,
+          "prompt_tokens": 2362,
+          "total_tokens": 2395,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          2,
+          3,
+          1,
+          10,
+          7,
+          4,
+          5,
+          6,
+          8,
+          9
+        ],
+        "latency_ms": 934.57,
+        "candidate_chunk_ids": [
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:4:tren_phai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:2:duoi_trai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:2:tren_phai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:6:duoi_trai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:5:duoi_phai:0",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:2:duoi_trai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:6:duoi_phai:0",
+          "ca598b5711d6429f9f2254efb14ccfc4:6b412aecd5689bb1ff2d7abe126aa49f1f1234a3cca224b7846d80d4bd78daea:5:tren_trai:0",
+          "ed8882f4cea341f9ab44705e318f32e6:bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a:2:tren_trai:0",
+          "d43cbe0283c5461c9dc95a099ddb887e:9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9:4:duoi_trai:0"
+        ]
+      },
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đã nêu đúng các điều kiện cần thiết để tạo thành luồng hợp lệ và được hỗ trợ bởi đoạn bằng chứng E1.",
+      "citation_support": {
+        "E1": "supports",
+        "E2": "none",
+        "E3": "none",
+        "E4": "none",
+        "E5": "none"
+      },
+      "judge_latency_ms": 1817.0
+    },
+    {
+      "question_id": "Q09",
+      "split": "debug",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "answerable": false,
+      "answer_status": "insufficient_evidence",
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 1046,
+        "total_tokens": 1063,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "380d705cd5064f03aaf2f58a051b05be",
+      "latency_ms": 2611.25,
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_tokens": 1597,
+          "total_tokens": 1620,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          1,
+          2,
+          4,
+          3,
+          10,
+          7,
+          5,
+          6,
+          8,
+          9
+        ],
+        "latency_ms": 889.0,
+        "candidate_chunk_ids": [
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:7:tren_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:9:duoi_phai:0",
+          "cc81ad5ed9bf4bb3830f30531fd54ade:868c66b0838e964c07161e8d5616ae7734fd602264d8ceb0ea7e30462b09d66f:4:tren_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:5:tren_trai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:1:duoi_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:5:tren_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:5:duoi_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:10:duoi_trai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:6:tren_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:8:tren_trai:0"
+        ]
+      },
+      "graded": true,
+      "verdict": "appropriate_refusal",
+      "reason": "Hệ thống đã nhận ra thiếu dữ kiện và yêu cầu bổ sung thông tin để có thể trả lời.",
+      "judge_latency_ms": 1661.59
+    },
+    {
+      "question_id": "Q10",
+      "split": "debug",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "answerable": false,
+      "answer_status": "insufficient_evidence",
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 1062,
+        "total_tokens": 1079,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "b606ad75a7f848a7b06dc0d9712c64fa",
+      "latency_ms": 3468.51,
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_tokens": 1536,
+          "total_tokens": 1559,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          1,
+          10,
+          9,
+          8,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "latency_ms": 873.6,
+        "candidate_chunk_ids": [
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:6:duoi_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:7:duoi_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:3:tren_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:6:tren_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:5:tren_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:10:duoi_trai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:1:duoi_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:6:tren_trai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:5:duoi_phai:0",
+          "1f4fe354258d471e9b1a22758027a953:d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905:7:tren_phai:0"
+        ]
+      },
+      "graded": true,
+      "verdict": "appropriate_refusal",
+      "reason": "Hệ thống đã nhận ra rằng không có đủ thông tin để so sánh thời gian chạy của Dijkstra và Bellman-Ford trên máy tính của bạn.",
+      "judge_latency_ms": 1178.47
+    },
+    {
+      "question_id": "C01",
+      "split": "debug",
+      "subject_ids": [
+        "it3090"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 82,
+        "prompt_tokens": 712,
+        "total_tokens": 794,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "294bec3e04bc4828844d0c912f48d89f",
+      "latency_ms": 3067.2,
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 33,
+          "prompt_tokens": 1121,
+          "total_tokens": 1154,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          1,
+          5,
+          7,
+          3,
+          9,
+          10,
+          2,
+          4,
+          6,
+          8
+        ],
+        "latency_ms": 898.07,
+        "candidate_chunk_ids": [
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:14:whole_page:0",
+          "3705345e488a43a695dbabfa1d93e66e:98d222efab794e999eeb90848a9d71c320560998333b977c84f00ec89dc095c0:20:whole_page:0",
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:22:whole_page:0",
+          "3705345e488a43a695dbabfa1d93e66e:98d222efab794e999eeb90848a9d71c320560998333b977c84f00ec89dc095c0:19:whole_page:0",
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:5:whole_page:0",
+          "3705345e488a43a695dbabfa1d93e66e:98d222efab794e999eeb90848a9d71c320560998333b977c84f00ec89dc095c0:31:whole_page:0",
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:19:whole_page:0",
+          "8e79f635ee444f8cad3eaa337de40e0d:623bb8eb46d11cb2a72f93dcb1f151dda2d83915e3007711a0067e1f2b66e29e:6:whole_page:0",
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:32:whole_page:0",
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:31:whole_page:0"
+        ]
+      },
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng ý và các phát biểu được trích dẫn đều có trong đoạn bằng chứng tương ứng.",
+      "citation_support": {
+        "E1": "supports",
+        "E2": "supports"
+      },
+      "judge_latency_ms": 1401.47
+    },
+    {
+      "question_id": "C02",
+      "split": "debug",
+      "subject_ids": [
+        "it3090"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 113,
+        "prompt_tokens": 703,
+        "total_tokens": 816,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "da972f731ab043d5a8029b4a2496acf4",
+      "latency_ms": 3411.89,
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_tokens": 1089,
+          "total_tokens": 1112,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          1,
+          6,
+          3,
+          2,
+          5,
+          4,
+          10,
+          9,
+          7,
+          8
+        ],
+        "latency_ms": 899.35,
+        "candidate_chunk_ids": [
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:19:whole_page:0",
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:20:whole_page:0",
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:21:whole_page:0",
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:34:whole_page:0",
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:22:whole_page:0",
+          "b5ebd6f1b4b24a7e9d20cb4f9335f1c4:f390e1702d38591bc68c88501baef97f49afba830dcc6424dded03971ad0b8b0:6:whole_page:0",
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:12:whole_page:0",
+          "8e79f635ee444f8cad3eaa337de40e0d:623bb8eb46d11cb2a72f93dcb1f151dda2d83915e3007711a0067e1f2b66e29e:29:whole_page:0",
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:26:whole_page:0",
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:4:whole_page:0"
+        ]
+      },
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời của hệ thống hoàn toàn đúng với nội dung của đáp án tham khảo và tất cả các phát biểu đều có nguồn hỗ trợ từ các đoạn bằng chứng.",
+      "citation_support": {
+        "E1": "supports",
+        "E2": "supports",
+        "E3": "supports"
+      },
+      "judge_latency_ms": 1463.15
+    },
+    {
+      "question_id": "C03",
+      "split": "debug",
+      "subject_ids": [
+        "it3090"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 89,
+        "prompt_tokens": 594,
+        "total_tokens": 683,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "f9cc67d6c58247e88d864d378212b27b",
+      "latency_ms": 3169.88,
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_tokens": 1036,
+          "total_tokens": 1059,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          1,
+          2,
+          4,
+          6,
+          8,
+          3,
+          5,
+          9,
+          10,
+          7
+        ],
+        "latency_ms": 989.98,
+        "candidate_chunk_ids": [
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:28:whole_page:0",
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:26:whole_page:0",
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:27:whole_page:0",
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:4:whole_page:0",
+          "3705345e488a43a695dbabfa1d93e66e:98d222efab794e999eeb90848a9d71c320560998333b977c84f00ec89dc095c0:16:whole_page:0",
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:34:whole_page:0",
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:20:whole_page:0",
+          "8e79f635ee444f8cad3eaa337de40e0d:623bb8eb46d11cb2a72f93dcb1f151dda2d83915e3007711a0067e1f2b66e29e:6:whole_page:0",
+          "3705345e488a43a695dbabfa1d93e66e:98d222efab794e999eeb90848a9d71c320560998333b977c84f00ec89dc095c0:17:whole_page:0",
+          "3705345e488a43a695dbabfa1d93e66e:98d222efab794e999eeb90848a9d71c320560998333b977c84f00ec89dc095c0:13:whole_page:0"
+        ]
+      },
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "partially_grounded",
+      "reason": "Câu trả lời đúng về các hạn chế của phương pháp quản lý tệp nhưng có thêm thông tin về năng suất lập trình viên thấp mà không có trong đáp án tham khảo.",
+      "citation_support": {
+        "E1": "supports"
+      },
+      "judge_latency_ms": 2065.91
+    },
+    {
+      "question_id": "C04",
+      "split": "debug",
+      "subject_ids": [
+        "it3090"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 228,
+        "prompt_tokens": 663,
+        "total_tokens": 891,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "d8a88225adb845d8bb8dd9c20b928441",
+      "latency_ms": 4862.63,
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 33,
+          "prompt_tokens": 1074,
+          "total_tokens": 1107,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          3,
+          4,
+          5,
+          1,
+          2,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "latency_ms": 1220.68,
+        "candidate_chunk_ids": [
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:34:whole_page:0",
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:26:whole_page:0",
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:31:whole_page:0",
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:32:whole_page:0",
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:30:whole_page:0",
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:22:whole_page:0",
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:28:whole_page:0",
+          "8e79f635ee444f8cad3eaa337de40e0d:623bb8eb46d11cb2a72f93dcb1f151dda2d83915e3007711a0067e1f2b66e29e:6:whole_page:0",
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:4:whole_page:0",
+          "0a4671d6bb9944bb9a317079fa14f381:7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060:20:whole_page:0"
+        ]
+      },
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.3333333333333333
+      },
+      "graded": true,
+      "verdict": "partially_grounded",
+      "reason": "Câu trả lời có nhiều thông tin đúng và được hỗ trợ bởi bằng chứng, nhưng thiếu một số lợi ích như kiểm soát dư thừa và bảo mật, không được nêu rõ trong câu trả lời.",
+      "citation_support": {
+        "E1": "supports",
+        "E2": "supports",
+        "E3": "supports"
+      },
+      "judge_latency_ms": 1931.12
+    }
+  ],
+  "independent": false,
+  "created_at": "2026-11-05T17:39:59.164503+00:00",
+  "dataset_sha256": "797b1b4ab8b88584d094b0bb3163664274fbf2c07816345269895ebd9f647de8"
+}

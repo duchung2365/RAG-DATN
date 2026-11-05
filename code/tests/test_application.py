@@ -247,6 +247,89 @@ class ApplicationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "debug/dev"):
             evaluate.evaluate(self.store, dataset, split="test", rerank_model="gpt-4o-mini")
 
+    def test_rag_reranks_ten_candidates_before_topk_context_and_persists_config(self):
+        from dataclasses import replace
+
+        self.publish()
+        row = retrieval.retrieve(self.store, "Dijkstra", ["a"])[0]
+        rows = [dict(row, chunk_id=str(i), text=f"Candidate {i}") for i in range(1, 11)]
+        response = SimpleNamespace(
+            choices=[
+                SimpleNamespace(message=SimpleNamespace(content='{"order":[6,1,2,3,4,5,7,8,9,10]}'))
+            ],
+            model="rerank-version",
+            usage=None,
+        )
+        rerank_client = SimpleNamespace(
+            chat=SimpleNamespace(completions=SimpleNamespace(create=lambda **kw: response))
+        )
+        with patch.object(retrieval, "retrieve", return_value=rows) as get_rows:
+            result = rag.answer_question(
+                self.store,
+                "Dijkstra",
+                ["a"],
+                generate=True,
+                settings=replace(self.settings, top_k=2),
+                rerank_model="gpt-4o-mini",
+                rerank_client=rerank_client,
+                model_client=self.fake_model()(dict(status="answered", answer="Answer [E1]")),
+            )
+        self.assertEqual(get_rows.call_args.args[4], 10)
+        self.assertEqual(result["status"], "answered")
+        self.assertEqual([r["chunk_id"] for r in result["retrieval_results"]], ["6", "1"])
+        self.assertEqual(result["evidence"][0]["evidence_id"], "E1")
+        self.assertEqual(result["evidence"][0]["text"], "Candidate 6")
+        self.assertLessEqual(result["context_tokens"], self.settings.context_tokens)
+        saved = self.store.get_run(result["run_id"])
+        self.assertEqual(json.loads(saved["config_json"])["rerank_candidates"], 10)
+        self.assertEqual(
+            saved["result"]["rerank"]["candidate_chunk_ids"], [str(i) for i in range(1, 11)]
+        )
+
+    def test_failed_rag_rerank_stops_generation_instead_of_falling_back(self):
+        self.publish()
+        with (
+            patch.object(retrieval, "rerank", side_effect=ValueError("Invalid permutation")),
+            patch.object(rag, "generate_answer") as generate,
+        ):
+            result = rag.answer_question(
+                self.store, "Dijkstra", ["a"], generate=True, rerank_model="gpt-4o-mini"
+            )
+        generate.assert_not_called()
+        self.assertEqual(result["status"], "service_error")
+        self.assertEqual(result["citations"], [])
+
+    def test_answer_rerank_grading_records_latency_and_rejects_test_split(self):
+        self.publish()
+        case = dict(
+            question_id="D",
+            split="debug",
+            question="Dijkstra",
+            subject_ids=["a"],
+            answerable=True,
+            reference_answer="Nonnegative",
+            evidence_groups=[],
+        )
+        report = evaluate.grade_answers(
+            self.store,
+            dict(version="fixture", questions=[case]),
+            settings=self.settings,
+            model_client=self.fake_model()(dict(status="answered", answer="Nonnegative [E1]")),
+            judge_client=self.fake_judge([]),
+            rerank_model="gpt-4o-mini",
+        )
+        grade = report["grades"][0]
+        self.assertEqual(grade["verdict"], "grounded")
+        self.assertTrue(grade["rerank"]["skipped"])
+        self.assertGreaterEqual(grade["latency_ms"], 0)
+        self.assertGreaterEqual(grade["judge_latency_ms"], 0)
+        self.assertEqual(report["rerank_model"], "gpt-4o-mini")
+        self.assertEqual(report["prompt_version"], rag.PROMPT_VERSION)
+        with self.assertRaisesRegex(ValueError, "debug/dev"):
+            evaluate.grade_answers(
+                self.store, dict(questions=[case]), split="test", rerank_model="gpt-4o-mini"
+            )
+
     def test_dense_and_hybrid_use_same_snapshot_and_scope(self):
         first = self.publish()
         second = self.ingest(self.pdf("b.pdf", "Graph tree algorithm"), "b")

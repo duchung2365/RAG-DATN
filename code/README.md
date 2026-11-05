@@ -2,6 +2,32 @@
 
 Ngày cập nhật: **06/11/2026**.
 
+**So sánh câu trả lời trước/sau rerank (06/11/2026):** mở tùy chọn `--answers --rerank-model gpt-4o-mini` trên debug/dev. Dùng chung `rag.answer_question`: lấy 10 ứng viên, rerank, chọn top-5 rồi mới dựng context/cấp mã E# và sinh trả lời. Rerank tắt mặc định, UI/CLI hỏi đáp thông thường chưa bật; split test tiếp tục bị chặn khi yêu cầu rerank. Lỗi rerank dừng lượt hỏi dưới dạng `service_error`, không tự dùng baseline. Mỗi run lưu cấu hình rerank, ID ứng viên trước xếp hạng, hoán vị, usage và latency riêng; báo cáo chấm lưu latency hỏi đáp và latency judge riêng.
+
+Đã chạy **52 lượt hỏi mới**: baseline và rerank cho cùng 22 debug + 4 dev, OpenAI `gpt-4o-mini` cho generation/judge/rerank; model generation thực tế `gpt-4o-mini-2024-07-18`. Cùng snapshot `7450bd84…`, prompt `grounded-json-v1`, context 4.000 token, top-k 5, lọc môn, không gộp trùng. Đã kiểm tra từng cặp: baseline top-5 đúng bằng 5 ứng viên đầu trước rerank, candidate lấy đúng 5 ID đầu của hoán vị; không có đáp án/nhãn trong đầu vào reranker. Snapshot được ghim trong toàn lượt đánh giá; generation giữ tham số sampling hiện có (không đặt temperature/seed), judge và rerank temperature 0.
+
+| Bộ / nhánh | Grounded / toàn bộ câu có đáp án | Partial | Wrong/ungrounded | Bị chặn citation | Từ chối đúng câu thiếu dữ kiện |
+|---|---:|---:|---:|---:|---:|
+| Debug / baseline | 15/20 (75%) | 3 | 1 | 1 | 2/2 |
+| Debug / rerank | 17/20 (85%) | 3 | 0 | 0 | 2/2 |
+| Dev / baseline | 4/4 (100%) | 0 | 0 | 0 | — |
+| Dev / rerank | 3/4 (75%) | 0 | 0 | 1 | — |
+
+Không có judge error trong 4 lượt đánh giá. JSON `grounded_rate` chỉ chia trên câu có đáp án đã chấm: debug baseline 15/19 (78,9%), debug rerank 17/20 (85%); dev baseline 4/4 và dev rerank 3/3 đều là 100%. **Không dùng 3/3 để bỏ qua O02 bị chặn**; bảng trên giữ mẫu số 4 và báo 3/4. Kết quả mới lưu riêng ở `experiments/20261106_answer_hybrid_{baseline,rerank}_{debug,dev}.json`, không ghi đè các phép đo 29/10 hoặc test v2.
+
+| Bộ | Trung vị hỏi đáp baseline → rerank | Trung vị bao gồm cả chấm judge |
+|---|---:|---:|
+| Debug (22 câu) | 2,131 → 3,163 giây | 3,682 → 4,788 giây |
+| Dev (4 câu) | 2,600 → 3,744 giây | 4,241 → 5,238 giây |
+
+Thời gian hỏi đáp tính từ đầu `answer_question` qua retrieval/context/generation (và rerank khi bật), trước ghi DB; judge là bước đánh giá offline, không phải thời gian chờ trên UI. Đây là trung vị theo từng split trong một lần chạy, không phải SLA hoặc khoảng tin cậy.
+
+**Đối chiếu các trường hợp thay đổi:** P07 baseline từ chối khi nguồn chuẩn nằm ngoài top-5; rerank đưa định nghĩa mạng lên E1 và sinh đúng điều kiện đỉnh phát không có cung đi vào/đỉnh thu không có cung đi ra, khớp đoạn trích. P05 vẫn grounded ở cả hai dù nguồn đúng đổi từ E1 sang E2. Q04 baseline bị chặn `missing_citation` + `uncited_paragraph`; rerank trả lời định nghĩa cây khung có E1 hỗ trợ (top-5 có thay đổi), nhưng chưa thể quy hết cải thiện cho rerank vì generation chỉ chạy một lần mỗi nhánh. P04/C03/C04 vẫn partial, không được cứu chỉ nhờ đổi thứ tự. Dev O02 baseline grounded, nhánh rerank bị chặn cũng bởi `missing_citation` + `uncited_paragraph`; đối chiếu DB cho thấy **top-5, thứ tự và toàn bộ evidence/context của O02 giống hệt nhau** (hoán vị 1..10), nên không có bằng chứng quy lỗi này cho suy giảm retrieval. Metadata của response bị chặn vẫn lưu đúng model/token theo cập nhật log 06/11.
+
+Kết luận: đã thấy P07 cải thiện thực tế ở câu trả lời, debug tăng 2 câu đạt đầy đủ, nhưng dev quan sát giảm 1 câu do lỗi citation và pipeline tăng khoảng 1 giây. Phép đo gồm một lần generation + LLM judge mỗi nhánh, có biến động ngay cả với context giống nhau; không kết luận reranker cải thiện tổng quát hoặc là nguyên nhân duy nhất của chênh lệch. **Giữ tắt mặc định**, chưa triển khai trên UI và chưa chạy test v2/câu mới. Muốn quyết định bật cần phép đo lặp có kiểm soát trên dev trước. Không sửa prompt, nhãn hay điểm từ kết quả này. Đã kiểm chứng **53 test + 35 subtest**, Ruff check/format, lock và diff check đạt; checksum benchmark không đổi, DB chỉ thêm đúng 52 query run được tham chiếu bởi 4 experiment, snapshot hoạt động giữ nguyên, SQLite integrity `ok`.
+
+CLI tái lập: `.\.venv\Scripts\python.exe -B -X utf8 evaluate.py --answers --method hybrid --split debug` và cùng lệnh thêm `--rerank-model gpt-4o-mini` (đổi `--split dev` cho dev). Các lệnh có phí API, ghi run vào DB và tạo đầu ra mới. `--answers` từ chối `--deduplicate`/`--all-subjects` vì luồng chấm hiện chưa hỗ trợ hai tùy chọn này, tránh báo sai cấu hình thực chạy.
+
 **Thử reranker cho hybrid (06/11/2026):** thêm `retrieval.rerank` và tùy chọn `evaluate.py --rerank-model gpt-4o-mini`, chỉ cho retrieval debug/dev. Reranker OpenAI listwise dùng prompt `listwise-permutation-v1`, temperature 0, nhận câu hỏi và **10 đoạn ứng viên hybrid**, không nhận đáp án, nhãn, điểm hoặc kết quả judge. Chỉ chấp nhận hoán vị đầy đủ các ID được cấp; không thêm/bỏ đoạn, không tự fallback khi lỗi API/JSON/hoán vị. Snapshot `7450bd84…`, nhãn, phạm vi lọc môn và corpus không đổi. Thứ hạng baseline và sau rerank được lưu trong **cùng lần truy xuất**, cùng tập ứng viên, kèm latency/model/usage; trường `score` vẫn là điểm retriever ban đầu, không phải điểm reranker. UI/RAG và retrieval mặc định chưa bật reranker.
 
 | Bộ đánh giá | Hybrid trước: R@5 / MRR@10 | Sau rerank: R@5 / MRR@10 | Trung vị thời gian trước → sau |

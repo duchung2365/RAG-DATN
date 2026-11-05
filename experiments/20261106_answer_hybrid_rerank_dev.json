@@ -1,0 +1,400 @@
+{
+  "snapshot_id": "7450bd841a704888abbc08bcb66aa730",
+  "chunks_sha256": "2b2b27b70835152b06d0c224817f0356dfc34401b35b69aad16e2c91febba130",
+  "dataset_version": "2026-10-23-debug-v1",
+  "split": "dev",
+  "method": "hybrid",
+  "judge_model": "gpt-4o-mini",
+  "generation_provider": "openai",
+  "generation_model": "gpt-4o-mini",
+  "top_k": 5,
+  "context_tokens": 4000,
+  "prompt_version": "grounded-json-v1",
+  "rerank_model": "gpt-4o-mini",
+  "summary": {
+    "questions": 4,
+    "graded": 3,
+    "not_sent": 1,
+    "judge_errors": 0,
+    "verdicts": {
+      "grounded": 3
+    },
+    "grounded_rate": 1.0,
+    "appropriate_refusal_rate": null,
+    "note": "LLM judge (gpt-4o-mini theo cau hinh) + doi chung thu cong; do tren cac cau debug/dev, khong phai do chinh xac tong quat."
+  },
+  "grades": [
+    {
+      "question_id": "O01",
+      "split": "dev",
+      "subject_ids": [
+        "it3100"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 73,
+        "prompt_tokens": 790,
+        "total_tokens": 863,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "ac72366c6c4b46a5a83099a710de5404",
+      "latency_ms": 5250.34,
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_tokens": 1193,
+          "total_tokens": 1216,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          1,
+          3,
+          2,
+          5,
+          9,
+          6,
+          4,
+          8,
+          10,
+          7
+        ],
+        "latency_ms": 874.77,
+        "candidate_chunk_ids": [
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:duoi_trai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:duoi_phai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_phai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_trai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_trai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:9:tren_phai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:tren_trai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_trai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:tren_trai:0"
+        ]
+      },
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng ý đáp án tham khảo và được hỗ trợ bởi đoạn bằng chứng E1.",
+      "citation_support": {
+        "E1": "supports"
+      },
+      "judge_latency_ms": 1262.16
+    },
+    {
+      "question_id": "O02",
+      "split": "dev",
+      "subject_ids": [
+        "it3100"
+      ],
+      "answerable": true,
+      "answer_status": "service_error",
+      "usage": {
+        "completion_tokens": 57,
+        "prompt_tokens": 851,
+        "total_tokens": 908,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "af340d5ea3a64b12a96bf84f7db26560",
+      "latency_ms": 2743.07,
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_tokens": 1323,
+          "total_tokens": 1346,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "latency_ms": 850.57,
+        "candidate_chunk_ids": [
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_trai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_phai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_phai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_trai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_phai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_phai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:9:tren_phai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:8:tren_trai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:11:tren_trai:0"
+        ]
+      },
+      "validation_errors": [
+        "missing_citation",
+        "uncited_paragraph"
+      ],
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": false,
+      "verdict": null,
+      "reason": "Chua du bang chung hoac loi dich vu; khong gui cham"
+    },
+    {
+      "question_id": "O03",
+      "split": "dev",
+      "subject_ids": [
+        "it3100"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 156,
+        "prompt_tokens": 858,
+        "total_tokens": 1014,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "2bb0612154984d6e85cfdeac48c8bea7",
+      "latency_ms": 3831.88,
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_tokens": 1416,
+          "total_tokens": 1439,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          10,
+          7,
+          8,
+          9
+        ],
+        "latency_ms": 779.38,
+        "candidate_chunk_ids": [
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:duoi_trai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_trai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_trai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_phai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_phai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:tren_trai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:1:duoi_phai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:tren_phai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:1:tren_phai:0"
+        ]
+      },
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng ý đáp án tham khảo và các phát biểu đều được trích dẫn từ đoạn bằng chứng tương ứng.",
+      "citation_support": {
+        "E1": "supports"
+      },
+      "judge_latency_ms": 1555.57
+    },
+    {
+      "question_id": "O04",
+      "split": "dev",
+      "subject_ids": [
+        "it3100"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 123,
+        "prompt_tokens": 929,
+        "total_tokens": 1052,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "3e9e06ea256a4dc280177fe3a672183d",
+      "latency_ms": 3655.22,
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 33,
+          "prompt_tokens": 1363,
+          "total_tokens": 1396,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          1,
+          4,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "latency_ms": 865.08,
+        "candidate_chunk_ids": [
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_trai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_phai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:duoi_trai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_trai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_trai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_phai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_phai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_phai:0",
+          "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:tren_trai:0"
+        ]
+      },
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng ý đáp án tham khảo và các phát biểu được trích dẫn đều có trong đoạn bằng chứng tương ứng.",
+      "citation_support": {
+        "E1": "supports",
+        "E3": "supports"
+      },
+      "judge_latency_ms": 1432.67
+    }
+  ],
+  "independent": false,
+  "created_at": "2026-11-05T17:40:37.531407+00:00",
+  "dataset_sha256": "797b1b4ab8b88584d094b0bb3163664274fbf2c07816345269895ebd9f647de8"
+}

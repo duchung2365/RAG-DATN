@@ -160,11 +160,14 @@ def answer_question(
     model_client=None,
     embedding_client=None,
     deduplicate=False,
+    rerank_model=None,
+    rerank_client=None,
+    snapshot_id=None,
 ):
     if not query.strip():
         raise ValueError("Cau hoi khong duoc rong")
     settings = settings or Settings.from_env()
-    snapshot_id = store.active_snapshot_id()
+    snapshot_id = snapshot_id or store.active_snapshot_id()
     start = time.perf_counter()
     config = dict(
         method=method,
@@ -174,6 +177,8 @@ def answer_question(
         provider=settings.generation_provider if generate else None,
         model=settings.model if generate else None,
         deduplicate=deduplicate,
+        rerank_model=rerank_model,
+        rerank_candidates=max(10, settings.top_k) if rerank_model else None,
     )
     result = dict(
         status="no_evidence",
@@ -190,11 +195,21 @@ def answer_question(
                 query,
                 subject_ids,
                 method,
-                settings.top_k,
+                max(10, settings.top_k) if rerank_model else settings.top_k,
                 snapshot_id,
                 embedding_client,
                 deduplicate,
             )
+            if rerank_model:
+                candidate_ids = [r["chunk_id"] for r in rows]
+                rerank_start = time.perf_counter()
+                rows, info = retrieval.rerank(query, rows, rerank_model, rerank_client)
+                info.update(
+                    latency_ms=round((time.perf_counter() - rerank_start) * 1000, 2),
+                    candidate_chunk_ids=candidate_ids,
+                )
+                result["rerank"] = info
+                rows = rows[: settings.top_k]
             result["retrieval_results"] = rows
             context, evidence, used = build_context(rows, settings.context_tokens)
             result.update(evidence=evidence, context_tokens=used)
