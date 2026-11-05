@@ -172,7 +172,10 @@ def grade_answers(
             answer_status=result["status"],
             usage=result.get("usage", {}),
             model=result.get("model"),
+            run_id=result.get("run_id"),
         )
+        if result.get("validation_errors"):
+            entry["validation_errors"] = result["validation_errors"]
         if case["answerable"]:
             entry["retrieval"] = score_retrieval(
                 result.get("retrieval_results", []), case.get("evidence_groups", [])

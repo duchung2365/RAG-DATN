@@ -225,6 +225,92 @@ class ApplicationTests(unittest.TestCase):
         )
         self.assertNotIn("SECRET_KEY", json.dumps(result))
 
+    def test_blocked_citations_log_reasons_and_usage_without_rejected_text(self):
+        from dataclasses import replace
+
+        self.publish()
+        cases = (
+            ("REJECTED_TEXT", ["missing_citation", "uncited_paragraph"]),
+            ("REJECTED_TEXT [E99]", ["unknown_citation"]),
+            ("  ", ["empty_answer", "missing_citation"]),
+            ("Valid [E1]\n\nREJECTED_TEXT", ["uncited_paragraph"]),
+            ("REJECTED_TEXT https://example.test [E1]", ["forbidden_link"]),
+            ("REJECTED_TEXT file:private [E1]", ["forbidden_link"]),
+            ("REJECTED_TEXT C:\\private [E1]", ["forbidden_link"]),
+            ("REJECTED_TEXT https://example.test [E99]", ["unknown_citation", "forbidden_link"]),
+        )
+        usage = dict(prompt_tokens=25, completion_tokens=10, total_tokens=35)
+        for provider in ("openai", "deepseek"):
+            for answer, errors in cases:
+                with self.subTest(provider=provider, errors=errors, answer=answer):
+                    response = SimpleNamespace(
+                        choices=[
+                            SimpleNamespace(
+                                message=SimpleNamespace(
+                                    content=json.dumps(dict(status="answered", answer=answer))
+                                )
+                            )
+                        ],
+                        usage=SimpleNamespace(model_dump=lambda: usage.copy()),
+                        model="returned-model-version",
+                    )
+                    client = SimpleNamespace(
+                        chat=SimpleNamespace(
+                            completions=SimpleNamespace(create=lambda **kwargs: response)
+                        )
+                    )
+                    result = rag.answer_question(
+                        self.store,
+                        "Dijkstra",
+                        ["a"],
+                        generate=True,
+                        settings=replace(self.settings, generation_provider=provider),
+                        model_client=client,
+                    )
+                    saved = self.store.get_run(result["run_id"])["result"]
+                    for value in (result, saved):
+                        self.assertEqual(value["status"], "service_error")
+                        self.assertEqual(value["validation_errors"], errors)
+                        self.assertEqual(value["usage"], usage)
+                        self.assertEqual(value["model"], "returned-model-version")
+                        self.assertEqual(value["citations"], [])
+                        self.assertNotIn("REJECTED_TEXT", json.dumps(value))
+                        self.assertNotIn("example.test", json.dumps(value))
+
+    def test_answer_evaluation_preserves_block_diagnostics_and_skips_judge(self):
+        self.publish()
+        dataset = dict(
+            version="debug-fixture",
+            questions=[
+                dict(
+                    question_id="D1",
+                    split="debug",
+                    question="Dijkstra",
+                    subject_ids=["a"],
+                    answerable=True,
+                    evidence_groups=[[dict(sha256="sha", page=1)]],
+                )
+            ],
+        )
+        with patch.object(evaluate, "judge_answer") as judge:
+            report = evaluate.grade_answers(
+                self.store,
+                dataset,
+                settings=self.settings,
+                model_client=self.fake_model()(dict(status="answered", answer="Rejected [E99]")),
+            )
+        judge.assert_not_called()
+        entry = report["grades"][0]
+        self.assertEqual(entry["validation_errors"], ["unknown_citation"])
+        self.assertEqual(entry["model"], "fake-gen")
+        self.assertEqual(entry["usage"], {})
+        self.assertEqual(
+            self.store.get_run(entry["run_id"])["result"]["validation_errors"], ["unknown_citation"]
+        )
+        self.assertFalse(entry["graded"])
+        self.assertEqual(report["summary"]["not_sent"], 1)
+        self.assertIsNone(report["summary"]["grounded_rate"])
+
     def test_generation_provider_uses_matching_client_kwargs_and_key(self):
         from dataclasses import replace
 

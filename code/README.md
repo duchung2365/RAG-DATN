@@ -1,6 +1,18 @@
 ﻿# BÁO CÁO TIẾN ĐỘ VÀ HƯỚNG DẪN SỬ DỤNG
 
-Ngày cập nhật: **05/11/2026**.
+Ngày cập nhật: **06/11/2026**.
+
+**Log citation bị chặn (06/11/2026):** giữ nguyên điều kiện kiểm tra, trạng thái `service_error`, thông báo chung và không hiển thị câu trả lời bị loại. `rag.generate_answer` nay trả kèm `validation_errors` (danh sách mã lỗi, có thể nhiều mã cùng lúc), model thực tế và usage do API trả về; `save_run` lưu cùng kết quả trong SQLite, không cần đổi schema. Không lưu câu trả lời thô hoặc URL/mã nguồn không hợp lệ trong log. `evaluate.py --answers` ghi thêm `run_id`, `validation_errors` cùng model/usage; lượt bị chặn vẫn là `not_sent`, không gửi judge và không được tính là câu đạt.
+
+| Mã trong `validation_errors` | Ý nghĩa |
+|---|---|
+| `empty_answer` | Câu trả lời rỗng sau khi bỏ khoảng trắng |
+| `missing_citation` | Không có mã nguồn dạng [E#] |
+| `unknown_citation` | Có mã nguồn không thuộc tập bằng chứng backend đã cấp |
+| `uncited_paragraph` | Có đoạn văn không chứa mã nguồn |
+| `forbidden_link` | Câu trả lời có URL hoặc đường dẫn thuộc quy tắc chặn hiện tại |
+
+Đã kiểm tra offline trên fixture split debug: 8 tình huống bị chặn × 2 provider OpenAI/DeepSeek (kể cả nhiều lỗi đồng thời); xác nhận DB giữ mã lỗi/model/token, không giữ nội dung bị loại, và đầu ra đánh giá giữ run ID/diagnostics nhưng không gọi judge. **47 test + 26 subtest**, Ruff check/format, `uv lock --locked` và diff check đạt. Không gọi API thật hay chạy lại bộ test v2, không đổi prompt/retrieval/corpus/nhãn. Các lượt lỗi lịch sử 05/11 vẫn thiếu metadata và không được điền bù từ suy đoán. Lần cập nhật chỉ bổ sung chẩn đoán các response có cấu trúc hợp lệ nhưng bị chặn citation; không cam kết khôi phục usage của lỗi kết nối hoặc response sai cấu trúc. Kiểm tra mã citation cũng chưa chứng minh phát biểu được nguồn hỗ trợ về ngữ nghĩa (như T5).
 
 **Đối chiếu chi tiết test v2 (05/11/2026, sau lần chấm):** rà đúng T5/T29/T30 ở cả ba phương pháp (9 câu trả lời), 5 lượt bị chặn citation và 2 lỗi judge. Đọc DB bằng SQLite `mode=ro`; đối chiếu checksum và xem ảnh render 7 trang nguồn: tài liệu Hệ nhúng `embedded_system-2024.2-chap3_4.0m.pdf` trang 13/17, HĐH `ch01_3.9m.pdf` trang 14/15/16/17/22. Số trang là trang PDF, bắt đầu từ 1. Không gọi API, chạy lại generation/judge, sửa code hoặc thay điểm/nhãn trong lần đối chiếu này.
 

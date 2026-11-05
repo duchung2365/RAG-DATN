@@ -110,29 +110,43 @@ def generate_answer(query, context, evidence, settings, client=None):
     ):
         raise ValueError("Model tra cau truc khong hop le")
     answer = payload["answer"].strip()
+    metadata = dict(
+        usage=response.usage.model_dump() if getattr(response, "usage", None) else {},
+        model=getattr(response, "model", settings.model),
+    )
     cited = set(re.findall(r"\[(E\d+)\]", answer))
     allowed = {r["evidence_id"] for r in evidence}
     if payload["status"] == "answered":
         paragraphs = [p.strip() for p in answer.split("\n\n") if p.strip()]
-        if (
-            not cited
-            or not cited <= allowed
-            or not paragraphs
-            or any(not re.search(r"\[E\d+\]", p) for p in paragraphs)
-            or re.search(r"(?:https?://|file:|[A-Z]:\\)", answer, re.I)
-        ):
-            raise ValueError("Citation khong hop le; khong hien cau tra loi chua kiem chung")
+        errors = []
+        if not paragraphs:
+            errors.append("empty_answer")
+        if not cited:
+            errors.append("missing_citation")
+        if not cited <= allowed:
+            errors.append("unknown_citation")
+        if any(not re.search(r"\[E\d+\]", p) for p in paragraphs):
+            errors.append("uncited_paragraph")
+        if re.search(r"(?:https?://|file:|[A-Z]:\\)", answer, re.I):
+            errors.append("forbidden_link")
+        if errors:
+            # Keep response accounting and diagnostic codes, never the rejected text.
+            return dict(
+                status="service_error",
+                answer="Citation khong hop le; khong hien cau tra loi chua kiem chung",
+                citations=[],
+                validation_errors=errors,
+                **metadata,
+            )
     else:
         # Do not display an ungrounded model essay in the refusal channel.
         answer = "Chưa đủ bằng chứng để trả lời trong phạm vi đã chọn. Hãy bổ sung ngữ cảnh hoặc tài liệu."
         cited = set()
-    usage = response.usage.model_dump() if getattr(response, "usage", None) else {}
     return dict(
         status=payload["status"],
         answer=answer,
         citations=[r for r in evidence if r["evidence_id"] in cited],
-        usage=usage,
-        model=getattr(response, "model", settings.model),
+        **metadata,
     )
 
 
