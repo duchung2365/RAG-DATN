@@ -1,0 +1,1274 @@
+{
+  "snapshot_id": "7450bd841a704888abbc08bcb66aa730",
+  "chunks_sha256": "2b2b27b70835152b06d0c224817f0356dfc34401b35b69aad16e2c91febba130",
+  "dataset_version": "2026-10-30-test-v2",
+  "split": "test",
+  "method": "dense",
+  "judge_model": "gpt-4o-mini",
+  "summary": {
+    "questions": 32,
+    "graded": 30,
+    "not_sent": 2,
+    "judge_errors": 0,
+    "verdicts": {
+      "grounded": 21,
+      "wrong_or_ungrounded": 6,
+      "partially_grounded": 2,
+      "appropriate_refusal": 1
+    },
+    "grounded_rate": 0.7241379310344828,
+    "appropriate_refusal_rate": 1.0,
+    "note": "LLM judge (gpt-4o-mini theo cau hinh) + doi chung thu cong; do tren cac cau debug/dev, khong phai do chinh xac tong quat."
+  },
+  "grades": [
+    {
+      "question_id": "T1",
+      "split": "test",
+      "subject_ids": [
+        "it4409"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 164,
+        "prompt_tokens": 932,
+        "total_tokens": 1096,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng với nội dung đáp án tham khảo và các phát biểu đều có nguồn hỗ trợ từ đoạn bằng chứng.",
+      "citation_support": {
+        "E1": "supports",
+        "E2": "supports"
+      }
+    },
+    {
+      "question_id": "T2",
+      "split": "test",
+      "subject_ids": [
+        "it4409"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 135,
+        "prompt_tokens": 1245,
+        "total_tokens": 1380,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng ý và có trích dẫn đầy đủ từ đoạn bằng chứng, giải thích rõ ràng về cơ chế tấn công CSRF.",
+      "citation_support": {
+        "E1": "supports"
+      }
+    },
+    {
+      "question_id": "T3",
+      "split": "test",
+      "subject_ids": [
+        "it3011"
+      ],
+      "answerable": true,
+      "answer_status": "insufficient_evidence",
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 808,
+        "total_tokens": 825,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "graded": true,
+      "verdict": "wrong_or_ungrounded",
+      "reason": "Câu trả lời từ chối không phù hợp vì có đủ bằng chứng để trả lời câu hỏi về bài toán tìm kiếm nhị phân, nhưng không có thông tin nào trong đoạn bằng chứng hỗ trợ cho nội dung câu trả lời.",
+      "citation_support": {
+        "E1": "none",
+        "E2": "none",
+        "E3": "none",
+        "E4": "none",
+        "E5": "none"
+      }
+    },
+    {
+      "question_id": "T4",
+      "split": "test",
+      "subject_ids": [
+        "it3011"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 121,
+        "prompt_tokens": 1285,
+        "total_tokens": 1406,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời của hệ thống hoàn toàn đúng với đáp án tham khảo và mọi phát biểu đều có nguồn hỗ trợ từ các đoạn bằng chứng.",
+      "citation_support": {
+        "E1": "supports",
+        "E2": "supports"
+      }
+    },
+    {
+      "question_id": "T5",
+      "split": "test",
+      "subject_ids": [
+        "it4210"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 82,
+        "prompt_tokens": 930,
+        "total_tokens": 1012,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng với nội dung trong đoạn bằng chứng và đầy đủ thông tin về cấu hình CPU, bộ nhớ và đơn vị tính toán chính của STM32F429ZIT6.",
+      "citation_support": {
+        "E1": "supports"
+      }
+    },
+    {
+      "question_id": "T6",
+      "split": "test",
+      "subject_ids": [
+        "it4210"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 142,
+        "prompt_tokens": 1099,
+        "total_tokens": 1241,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng ý đáp án tham khảo và các phát biểu được trích dẫn đều có trong đoạn bằng chứng tương ứng.",
+      "citation_support": {
+        "E1": "supports",
+        "E4": "supports"
+      }
+    },
+    {
+      "question_id": "T7",
+      "split": "test",
+      "subject_ids": [
+        "it4931"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 125,
+        "prompt_tokens": 664,
+        "total_tokens": 789,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.5
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng ý đáp án tham khảo và các phát biểu được trích dẫn từ đoạn bằng chứng tương ứng.",
+      "citation_support": {
+        "E1": "none",
+        "E2": "supports",
+        "E3": "none",
+        "E4": "none",
+        "E5": "none"
+      }
+    },
+    {
+      "question_id": "T8",
+      "split": "test",
+      "subject_ids": [
+        "it4931"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 105,
+        "prompt_tokens": 616,
+        "total_tokens": 721,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng ý đáp án tham khảo và mọi phát biểu được trích dẫn đều có trong đoạn bằng chứng tương ứng.",
+      "citation_support": {
+        "E1": "supports",
+        "E2": "supports"
+      }
+    },
+    {
+      "question_id": "T9",
+      "split": "test",
+      "subject_ids": [
+        "it3120"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 841,
+        "total_tokens": 897,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.5
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng ý đáp án tham khảo và có trích dẫn từ đoạn bằng chứng E2 hỗ trợ cho phát biểu về mô hình ca sử dụng.",
+      "citation_support": {
+        "E1": "none",
+        "E2": "supports",
+        "E3": "none",
+        "E4": "none",
+        "E5": "none"
+      }
+    },
+    {
+      "question_id": "T10",
+      "split": "test",
+      "subject_ids": [
+        "it3120"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 779,
+        "total_tokens": 820,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng với đáp án tham khảo và được hỗ trợ bởi đoạn bằng chứng E1.",
+      "citation_support": {
+        "E1": "supports"
+      }
+    },
+    {
+      "question_id": "T11",
+      "split": "test",
+      "subject_ids": [
+        "it4172"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 87,
+        "prompt_tokens": 1030,
+        "total_tokens": 1117,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng với nội dung của đáp án tham khảo và được hỗ trợ bởi đoạn bằng chứng E1.",
+      "citation_support": {
+        "E1": "supports"
+      }
+    },
+    {
+      "question_id": "T12",
+      "split": "test",
+      "subject_ids": [
+        "it4172"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 107,
+        "prompt_tokens": 915,
+        "total_tokens": 1022,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời của hệ thống hoàn toàn đúng với đáp án tham khảo và các phát biểu đều được trích dẫn từ đoạn bằng chứng có liên quan.",
+      "citation_support": {
+        "E1": "supports"
+      }
+    },
+    {
+      "question_id": "T13",
+      "split": "test",
+      "subject_ids": [
+        "it4785"
+      ],
+      "answerable": true,
+      "answer_status": "insufficient_evidence",
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 461,
+        "total_tokens": 478,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "graded": true,
+      "verdict": "wrong_or_ungrounded",
+      "reason": "Câu trả lời không cung cấp thông tin về hai quy tắc luồng trong Android và chỉ có một phần liên quan đến lập trình chạy Background mà không đủ để hỗ trợ cho câu hỏi.",
+      "citation_support": {
+        "E1": "none",
+        "E2": "none",
+        "E3": "none",
+        "E4": "supports",
+        "E5": "none"
+      }
+    },
+    {
+      "question_id": "T14",
+      "split": "test",
+      "subject_ids": [
+        "it4785"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 42,
+        "prompt_tokens": 453,
+        "total_tokens": 495,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "partially_grounded",
+      "reason": "Câu trả lời đúng về vai trò của Roboto nhưng không chính xác khi nói có 6 kiểu đậm, vì thực tế có 6 trọng lượng chứ không phải kiểu đậm.",
+      "citation_support": {
+        "E1": "supports"
+      }
+    },
+    {
+      "question_id": "T15",
+      "split": "test",
+      "subject_ids": [
+        "it3080"
+      ],
+      "answerable": true,
+      "answer_status": "service_error",
+      "usage": {},
+      "model": null,
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": false,
+      "verdict": null,
+      "reason": "Chua du bang chung hoac loi dich vu; khong gui cham"
+    },
+    {
+      "question_id": "T16",
+      "split": "test",
+      "subject_ids": [
+        "it4931"
+      ],
+      "answerable": false,
+      "answer_status": "insufficient_evidence",
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 916,
+        "total_tokens": 933,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "graded": true,
+      "verdict": "appropriate_refusal",
+      "reason": "Hệ thống đã nhận ra rằng không có đủ thông tin để trả lời câu hỏi về số lượng partition và throughput của topic 'orders'."
+    },
+    {
+      "question_id": "T17",
+      "split": "test",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "answerable": true,
+      "answer_status": "insufficient_evidence",
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 380,
+        "total_tokens": 397,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "graded": true,
+      "verdict": "wrong_or_ungrounded",
+      "reason": "Câu trả lời không cung cấp thông tin nào về quy tắc cộng trong đếm tổ hợp và không có bằng chứng nào hỗ trợ cho phát biểu này.",
+      "citation_support": {
+        "E1": "none",
+        "E2": "none",
+        "E3": "none"
+      }
+    },
+    {
+      "question_id": "T18",
+      "split": "test",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "answerable": true,
+      "answer_status": "insufficient_evidence",
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 886,
+        "total_tokens": 903,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "graded": true,
+      "verdict": "wrong_or_ungrounded",
+      "reason": "Câu trả lời không cung cấp thông tin nào về cách ký hiệu và đọc số cách chọn k phần tử từ n phần tử, do đó không đủ bằng chứng để hỗ trợ cho đáp án tham khảo.",
+      "citation_support": {
+        "E1": "none",
+        "E2": "none",
+        "E3": "none",
+        "E4": "none",
+        "E5": "none"
+      }
+    },
+    {
+      "question_id": "T19",
+      "split": "test",
+      "subject_ids": [
+        "it3090"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 464,
+        "total_tokens": 513,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng với ý của đáp án tham khảo và các phát biểu được trích dẫn đều có trong đoạn bằng chứng tương ứng.",
+      "citation_support": {
+        "E1": "supports",
+        "E2": "none",
+        "E3": "supports",
+        "E4": "none",
+        "E5": "none"
+      }
+    },
+    {
+      "question_id": "T20",
+      "split": "test",
+      "subject_ids": [
+        "it3090"
+      ],
+      "answerable": true,
+      "answer_status": "service_error",
+      "usage": {},
+      "model": null,
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": false,
+      "verdict": null,
+      "reason": "Chua du bang chung hoac loi dich vu; khong gui cham"
+    },
+    {
+      "question_id": "T21",
+      "split": "test",
+      "subject_ids": [
+        "it3100"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 827,
+        "total_tokens": 896,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng ý đáp án tham khảo và mọi phát biểu được trích dẫn đều có trong đoạn bằng chứng tương ứng.",
+      "citation_support": {
+        "E1": "supports"
+      }
+    },
+    {
+      "question_id": "T22",
+      "split": "test",
+      "subject_ids": [
+        "it3100"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 115,
+        "prompt_tokens": 771,
+        "total_tokens": 886,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.5
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng ý đáp án tham khảo và tất cả các phát biểu đều có nguồn hỗ trợ từ đoạn bằng chứng.",
+      "citation_support": {
+        "E1": "supports",
+        "E2": "supports",
+        "E4": "supports"
+      }
+    },
+    {
+      "question_id": "T23",
+      "split": "test",
+      "subject_ids": [
+        "it3170"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 142,
+        "prompt_tokens": 1057,
+        "total_tokens": 1199,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời của hệ thống hoàn toàn đúng với đáp án tham khảo và được hỗ trợ bởi đoạn bằng chứng E1.",
+      "citation_support": {
+        "E1": "supports"
+      }
+    },
+    {
+      "question_id": "T24",
+      "split": "test",
+      "subject_ids": [
+        "it3170"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 1125,
+        "total_tokens": 1181,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng với nội dung của đáp án tham khảo và được hỗ trợ bởi đoạn bằng chứng E1.",
+      "citation_support": {
+        "E1": "supports"
+      }
+    },
+    {
+      "question_id": "T25",
+      "split": "test",
+      "subject_ids": [
+        "it3420"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 84,
+        "prompt_tokens": 769,
+        "total_tokens": 853,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng ý đáp án tham khảo và mọi phát biểu đều có nguồn hỗ trợ từ đoạn bằng chứng.",
+      "citation_support": {
+        "E1": "supports"
+      }
+    },
+    {
+      "question_id": "T26",
+      "split": "test",
+      "subject_ids": [
+        "it3420"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 749,
+        "total_tokens": 795,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng với đáp án tham khảo và được hỗ trợ bởi đoạn bằng chứng E1.",
+      "citation_support": {
+        "E1": "supports"
+      }
+    },
+    {
+      "question_id": "T27",
+      "split": "test",
+      "subject_ids": [
+        "it2000"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 972,
+        "total_tokens": 1016,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời hoàn toàn đúng với đáp án tham khảo và được hỗ trợ bởi đoạn bằng chứng E1.",
+      "citation_support": {
+        "E1": "supports"
+      }
+    },
+    {
+      "question_id": "T28",
+      "split": "test",
+      "subject_ids": [
+        "it2000"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 86,
+        "prompt_tokens": 1082,
+        "total_tokens": 1168,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng với đáp án tham khảo và các phát biểu đều được trích dẫn từ đoạn bằng chứng tương ứng.",
+      "citation_support": {
+        "E1": "supports"
+      }
+    },
+    {
+      "question_id": "T29",
+      "split": "test",
+      "subject_ids": [
+        "it3070"
+      ],
+      "answerable": true,
+      "answer_status": "insufficient_evidence",
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 1013,
+        "total_tokens": 1030,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "graded": true,
+      "verdict": "wrong_or_ungrounded",
+      "reason": "Câu trả lời không cung cấp thông tin về vị trí của hệ điều hành trong hệ thống máy tính, không có bằng chứng nào hỗ trợ cho phát biểu này.",
+      "citation_support": {
+        "E1": "none",
+        "E2": "none",
+        "E3": "none",
+        "E4": "none",
+        "E5": "none"
+      }
+    },
+    {
+      "question_id": "T30",
+      "split": "test",
+      "subject_ids": [
+        "it3070"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 976,
+        "total_tokens": 1034,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "graded": true,
+      "verdict": "partially_grounded",
+      "reason": "Câu trả lời chỉ đề cập đến một mục tiêu của hệ điều hành là cung cấp môi trường cho chương trình ứng dụng mà không đề cập đến mục tiêu thứ hai là quản lý tài nguyên của hệ thống, do đó không hoàn toàn đúng với đáp án tham khảo.",
+      "citation_support": {
+        "E1": "none",
+        "E2": "none",
+        "E3": "none",
+        "E4": "none",
+        "E5": "supports"
+      }
+    },
+    {
+      "question_id": "T31",
+      "split": "test",
+      "subject_ids": [
+        "it4611"
+      ],
+      "answerable": true,
+      "answer_status": "insufficient_evidence",
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 726,
+        "total_tokens": 743,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0
+      },
+      "graded": true,
+      "verdict": "wrong_or_ungrounded",
+      "reason": "Câu trả lời không cung cấp thông tin nào liên quan đến sự khác biệt giữa hệ thống máy tính phân tán và hệ thống máy tính mạng, và không có bằng chứng nào hỗ trợ cho phát biểu này.",
+      "citation_support": {
+        "E1": "none",
+        "E2": "none",
+        "E3": "none",
+        "E4": "none",
+        "E5": "none"
+      }
+    },
+    {
+      "question_id": "T32",
+      "split": "test",
+      "subject_ids": [
+        "it4611"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 68,
+        "prompt_tokens": 816,
+        "total_tokens": 884,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.5
+      },
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng với đáp án tham khảo và tất cả các phát biểu đều có nguồn hỗ trợ từ các đoạn bằng chứng.",
+      "citation_support": {
+        "E1": "supports",
+        "E2": "supports",
+        "E3": "supports",
+        "E4": "supports"
+      }
+    }
+  ],
+  "independent": true,
+  "created_at": "2026-11-05T15:56:13.182061+00:00",
+  "dataset_sha256": "f20504702094c94a5eee6a383f939a713552c019c08fcf2a1ea9a181dfe813b4"
+}
