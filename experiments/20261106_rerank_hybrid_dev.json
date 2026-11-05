@@ -1,0 +1,826 @@
+{
+  "snapshot_id": "7450bd841a704888abbc08bcb66aa730",
+  "chunks_sha256": "2b2b27b70835152b06d0c224817f0356dfc34401b35b69aad16e2c91febba130",
+  "dataset_version": "2026-10-23-debug-v1",
+  "split": "dev",
+  "method": "hybrid",
+  "deduplicate": false,
+  "subject_scope": true,
+  "independent": false,
+  "rerank_model": "gpt-4o-mini",
+  "summary": {
+    "questions": 4,
+    "recall_at_5": 1.0,
+    "mrr_at_10": 1.0
+  },
+  "per_subject": {
+    "it3100": {
+      "questions": 4,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0
+    }
+  },
+  "macro_subject_recall_at_5": 1.0,
+  "no_answer_questions": 0,
+  "note": "No-answer cases have no retrieval-recall denominator; refusal/generation needs separate grading.",
+  "runs": [
+    {
+      "question_id": "O01",
+      "subject_ids": [
+        "it3100"
+      ],
+      "answerable": true,
+      "metrics": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "latency_ms": 3054.52,
+      "retrieved": [
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:duoi_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 6,
+          "region": "duoi_trai",
+          "score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:duoi_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 6,
+          "region": "duoi_phai",
+          "score": 0.03200204813108039
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 7,
+          "region": "tren_phai",
+          "score": 0.03200204813108039
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 5,
+          "region": "tren_trai",
+          "score": 0.028790389395194696
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 4,
+          "region": "duoi_trai",
+          "score": 0.02854251012145749
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 3,
+          "region": "duoi_trai",
+          "score": 0.02817460317460317
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:9:tren_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 9,
+          "region": "tren_phai",
+          "score": 0.028006267136701922
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:tren_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 6,
+          "region": "tren_trai",
+          "score": 0.027809742999616416
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 4,
+          "region": "tren_trai",
+          "score": 0.027425373134328357
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:tren_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 2,
+          "region": "tren_trai",
+          "score": 0.027071520029266508
+        }
+      ],
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_tokens": 1193,
+          "total_tokens": 1216,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "latency_ms": 863.06
+      },
+      "baseline_latency_ms": 2191.43,
+      "baseline_metrics": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "baseline_retrieved": [
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:duoi_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 6,
+          "region": "duoi_trai",
+          "score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:duoi_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 6,
+          "region": "duoi_phai",
+          "score": 0.03200204813108039
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 7,
+          "region": "tren_phai",
+          "score": 0.03200204813108039
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 5,
+          "region": "tren_trai",
+          "score": 0.028790389395194696
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 4,
+          "region": "duoi_trai",
+          "score": 0.02854251012145749
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 3,
+          "region": "duoi_trai",
+          "score": 0.02817460317460317
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:9:tren_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 9,
+          "region": "tren_phai",
+          "score": 0.028006267136701922
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:tren_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 6,
+          "region": "tren_trai",
+          "score": 0.027809742999616416
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 4,
+          "region": "tren_trai",
+          "score": 0.027425373134328357
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:tren_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 2,
+          "region": "tren_trai",
+          "score": 0.027071520029266508
+        }
+      ]
+    },
+    {
+      "question_id": "O02",
+      "subject_ids": [
+        "it3100"
+      ],
+      "answerable": true,
+      "metrics": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "latency_ms": 1668.91,
+      "retrieved": [
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 7,
+          "region": "tren_trai",
+          "score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 5,
+          "region": "tren_phai",
+          "score": 0.03076923076923077
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 7,
+          "region": "tren_phai",
+          "score": 0.029418126757516764
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 3,
+          "region": "duoi_trai",
+          "score": 0.02786377708978328
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 4,
+          "region": "duoi_trai",
+          "score": 0.02782608695652174
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 4,
+          "region": "tren_phai",
+          "score": 0.027673192771084338
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 3,
+          "region": "duoi_phai",
+          "score": 0.02736498731424429
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:9:tren_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 9,
+          "region": "tren_phai",
+          "score": 0.026515151515151516
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:8:tren_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 8,
+          "region": "tren_trai",
+          "score": 0.02607709750566893
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:11:tren_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 11,
+          "region": "tren_trai",
+          "score": 0.02604430914933198
+        }
+      ],
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_tokens": 1323,
+          "total_tokens": 1346,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "latency_ms": 975.7
+      },
+      "baseline_latency_ms": 693.14,
+      "baseline_metrics": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "baseline_retrieved": [
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 7,
+          "region": "tren_trai",
+          "score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 5,
+          "region": "tren_phai",
+          "score": 0.03076923076923077
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 7,
+          "region": "tren_phai",
+          "score": 0.029418126757516764
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 3,
+          "region": "duoi_trai",
+          "score": 0.02786377708978328
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 4,
+          "region": "duoi_trai",
+          "score": 0.02782608695652174
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 4,
+          "region": "tren_phai",
+          "score": 0.027673192771084338
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 3,
+          "region": "duoi_phai",
+          "score": 0.02736498731424429
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:9:tren_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 9,
+          "region": "tren_phai",
+          "score": 0.026515151515151516
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:8:tren_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 8,
+          "region": "tren_trai",
+          "score": 0.02607709750566893
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:11:tren_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 11,
+          "region": "tren_trai",
+          "score": 0.02604430914933198
+        }
+      ]
+    },
+    {
+      "question_id": "O03",
+      "subject_ids": [
+        "it3100"
+      ],
+      "answerable": true,
+      "metrics": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "latency_ms": 1497.96,
+      "retrieved": [
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:duoi_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 7,
+          "region": "duoi_trai",
+          "score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 5,
+          "region": "duoi_trai",
+          "score": 0.02919863597612958
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 4,
+          "region": "tren_trai",
+          "score": 0.029083245521601686
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 3,
+          "region": "duoi_phai",
+          "score": 0.028531243721117136
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 4,
+          "region": "tren_phai",
+          "score": 0.027598020555767037
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 4,
+          "region": "duoi_trai",
+          "score": 0.027479766610201392
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:1:tren_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 1,
+          "region": "tren_phai",
+          "score": 0.026830135039090264
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:tren_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 2,
+          "region": "tren_trai",
+          "score": 0.027402402402402402
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:1:duoi_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 1,
+          "region": "duoi_phai",
+          "score": 0.026988636363636364
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:tren_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 3,
+          "region": "tren_phai",
+          "score": 0.026984126984126985
+        }
+      ],
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_tokens": 1416,
+          "total_tokens": 1439,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          10,
+          7,
+          8,
+          9
+        ],
+        "latency_ms": 858.06
+      },
+      "baseline_latency_ms": 639.8,
+      "baseline_metrics": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "baseline_retrieved": [
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:duoi_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 7,
+          "region": "duoi_trai",
+          "score": 0.03278688524590164
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 5,
+          "region": "duoi_trai",
+          "score": 0.02919863597612958
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 4,
+          "region": "tren_trai",
+          "score": 0.029083245521601686
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 3,
+          "region": "duoi_phai",
+          "score": 0.028531243721117136
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 4,
+          "region": "tren_phai",
+          "score": 0.027598020555767037
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 4,
+          "region": "duoi_trai",
+          "score": 0.027479766610201392
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:tren_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 2,
+          "region": "tren_trai",
+          "score": 0.027402402402402402
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:1:duoi_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 1,
+          "region": "duoi_phai",
+          "score": 0.026988636363636364
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:tren_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 3,
+          "region": "tren_phai",
+          "score": 0.026984126984126985
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:1:tren_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 1,
+          "region": "tren_phai",
+          "score": 0.026830135039090264
+        }
+      ]
+    },
+    {
+      "question_id": "O04",
+      "subject_ids": [
+        "it3100"
+      ],
+      "answerable": true,
+      "metrics": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "latency_ms": 1619.74,
+      "retrieved": [
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 5,
+          "region": "duoi_trai",
+          "score": 0.03252247488101534
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 5,
+          "region": "tren_trai",
+          "score": 0.030798389007344232
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 5,
+          "region": "tren_phai",
+          "score": 0.032018442622950824
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:duoi_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 7,
+          "region": "duoi_trai",
+          "score": 0.031754032258064516
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 4,
+          "region": "duoi_trai",
+          "score": 0.03036576949620428
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 4,
+          "region": "tren_trai",
+          "score": 0.02946912242686891
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 3,
+          "region": "duoi_phai",
+          "score": 0.029437229437229435
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 4,
+          "region": "tren_phai",
+          "score": 0.028594771241830064
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 5,
+          "region": "duoi_phai",
+          "score": 0.027912386121341344
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:tren_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 3,
+          "region": "tren_trai",
+          "score": 0.027598020555767037
+        }
+      ],
+      "rerank": {
+        "skipped": false,
+        "prompt_version": "listwise-permutation-v1",
+        "requested_model": "gpt-4o-mini",
+        "model": "gpt-4o-mini-2024-07-18",
+        "usage": {
+          "completion_tokens": 33,
+          "prompt_tokens": 1363,
+          "total_tokens": 1396,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "order": [
+          1,
+          4,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "latency_ms": 1023.07
+      },
+      "baseline_latency_ms": 596.61,
+      "baseline_metrics": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "baseline_retrieved": [
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 5,
+          "region": "duoi_trai",
+          "score": 0.03252247488101534
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 5,
+          "region": "tren_phai",
+          "score": 0.032018442622950824
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:duoi_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 7,
+          "region": "duoi_trai",
+          "score": 0.031754032258064516
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 5,
+          "region": "tren_trai",
+          "score": 0.030798389007344232
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 4,
+          "region": "duoi_trai",
+          "score": 0.03036576949620428
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 4,
+          "region": "tren_trai",
+          "score": 0.02946912242686891
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 3,
+          "region": "duoi_phai",
+          "score": 0.029437229437229435
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 4,
+          "region": "tren_phai",
+          "score": 0.028594771241830064
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_phai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 5,
+          "region": "duoi_phai",
+          "score": 0.027912386121341344
+        },
+        {
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:tren_trai:0",
+          "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+          "page": 3,
+          "region": "tren_trai",
+          "score": 0.027598020555767037
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-11-05T17:29:23.303488+00:00",
+  "dataset_sha256": "797b1b4ab8b88584d094b0bb3163664274fbf2c07816345269895ebd9f647de8"
+}

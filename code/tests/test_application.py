@@ -134,6 +134,119 @@ class ApplicationTests(unittest.TestCase):
         self.assertEqual([r["chunk_id"] for r in result], ["a", "b"])
         self.assertAlmostEqual(result[0]["score"], 1 / 61 + 1 / 62)
 
+    def test_rerank_reorders_only_supplied_candidates_and_keeps_accounting(self):
+        rows = [
+            dict(chunk_id="a", text="Index", score=0.9),
+            dict(chunk_id="b", text="Direct evidence", score=0.5),
+        ]
+        calls = []
+        response = SimpleNamespace(
+            choices=[SimpleNamespace(message=SimpleNamespace(content='{"order":[2,1]}'))],
+            model="rerank-version",
+            usage=SimpleNamespace(model_dump=lambda: dict(total_tokens=50)),
+        )
+        client = SimpleNamespace(
+            chat=SimpleNamespace(
+                completions=SimpleNamespace(create=lambda **kw: (calls.append(kw), response)[1])
+            )
+        )
+        ranked, info = retrieval.rerank("question", rows, client=client)
+        self.assertEqual([r["chunk_id"] for r in ranked], ["b", "a"])
+        self.assertIs(ranked[0], rows[1])
+        self.assertEqual([r["chunk_id"] for r in rows], ["a", "b"])
+        self.assertEqual(info["model"], "rerank-version")
+        self.assertEqual(info["usage"], dict(total_tokens=50))
+        data = json.loads(calls[0]["messages"][1]["content"])
+        self.assertEqual(set(data), {"question", "candidates"})
+        self.assertEqual(
+            data["candidates"], [dict(id=1, text="Index"), dict(id=2, text="Direct evidence")]
+        )
+
+    def test_rerank_rejects_bad_permutations_and_sanitizes_api_failure(self):
+        rows = [dict(chunk_id="a", text="a"), dict(chunk_id="b", text="b")]
+        for content in (
+            '{"order":[1,1]}',
+            '{"order":[1]}',
+            '{"order":[1,3]}',
+            '{"order":[true,2]}',
+            '{"order":["1",2]}',
+            "[]",
+            "null",
+            "{",
+            None,
+        ):
+            with self.subTest(content=content):
+                response = SimpleNamespace(
+                    choices=[SimpleNamespace(message=SimpleNamespace(content=content))]
+                )
+                client = SimpleNamespace(
+                    chat=SimpleNamespace(completions=SimpleNamespace(create=lambda **kw: response))
+                )
+                with self.assertRaisesRegex(ValueError, "hoan vi"):
+                    retrieval.rerank("q", rows, client=client)
+
+        def fail(**kwargs):
+            raise RuntimeError("SECRET_KEY raw API body")
+
+        client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=fail)))
+        with self.assertRaises(RuntimeError) as error:
+            retrieval.rerank("q", rows, client=client)
+        self.assertNotIn("SECRET_KEY", str(error.exception))
+        self.assertTrue(retrieval.rerank("q", [], client=client)[1]["skipped"])
+        self.assertEqual(retrieval.rerank("q", rows[:1], client=client)[0], rows[:1])
+
+    def test_rerank_evaluation_pairs_baseline_and_candidate_without_labels_in_prompt(self):
+        self.publish()
+        row = retrieval.retrieve(self.store, "Dijkstra", ["a"])[0]
+        rows = [dict(row, chunk_id=str(i), page=i, text=f"Candidate {i}") for i in range(1, 11)]
+        dataset = dict(
+            version="debug-fixture",
+            questions=[
+                dict(
+                    question_id="P",
+                    split="debug",
+                    question="Dijkstra",
+                    subject_ids=["a"],
+                    answerable=True,
+                    reference_answer="SECRET_REFERENCE",
+                    evidence_groups=[[dict(sha256=row["version"], page=6)]],
+                )
+            ],
+        )
+        calls = []
+        response = SimpleNamespace(
+            choices=[
+                SimpleNamespace(message=SimpleNamespace(content='{"order":[6,1,2,3,4,5,7,8,9,10]}'))
+            ],
+            model="fake-rerank",
+            usage=None,
+        )
+        client = SimpleNamespace(
+            chat=SimpleNamespace(
+                completions=SimpleNamespace(create=lambda **kw: (calls.append(kw), response)[1])
+            )
+        )
+        with patch.object(evaluate, "retrieve", return_value=rows):
+            report = evaluate.evaluate(
+                self.store,
+                dataset,
+                method="hybrid",
+                rerank_model="gpt-4o-mini",
+                rerank_client=client,
+            )
+        run = report["runs"][0]
+        self.assertEqual(run["baseline_metrics"]["recall_at_5"], 0)
+        self.assertAlmostEqual(run["baseline_metrics"]["mrr_at_10"], 1 / 6)
+        self.assertEqual(run["metrics"]["recall_at_5"], 1)
+        self.assertEqual(run["metrics"]["mrr_at_10"], 1)
+        self.assertEqual([r["page"] for r in run["baseline_retrieved"]], list(range(1, 11)))
+        self.assertEqual({r["chunk_id"] for r in run["retrieved"]}, {r["chunk_id"] for r in rows})
+        self.assertNotIn("SECRET_REFERENCE", json.dumps(calls))
+        self.assertIn("baseline_latency_ms", run)
+        self.assertIn("latency_ms", run["rerank"])
+        with self.assertRaisesRegex(ValueError, "debug/dev"):
+            evaluate.evaluate(self.store, dataset, split="test", rerank_model="gpt-4o-mini")
+
     def test_dense_and_hybrid_use_same_snapshot_and_scope(self):
         first = self.publish()
         second = self.ingest(self.pdf("b.pdf", "Graph tree algorithm"), "b")

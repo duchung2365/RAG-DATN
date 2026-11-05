@@ -2,6 +2,21 @@
 
 Ngày cập nhật: **06/11/2026**.
 
+**Thử reranker cho hybrid (06/11/2026):** thêm `retrieval.rerank` và tùy chọn `evaluate.py --rerank-model gpt-4o-mini`, chỉ cho retrieval debug/dev. Reranker OpenAI listwise dùng prompt `listwise-permutation-v1`, temperature 0, nhận câu hỏi và **10 đoạn ứng viên hybrid**, không nhận đáp án, nhãn, điểm hoặc kết quả judge. Chỉ chấp nhận hoán vị đầy đủ các ID được cấp; không thêm/bỏ đoạn, không tự fallback khi lỗi API/JSON/hoán vị. Snapshot `7450bd84…`, nhãn, phạm vi lọc môn và corpus không đổi. Thứ hạng baseline và sau rerank được lưu trong **cùng lần truy xuất**, cùng tập ứng viên, kèm latency/model/usage; trường `score` vẫn là điểm retriever ban đầu, không phải điểm reranker. UI/RAG và retrieval mặc định chưa bật reranker.
+
+| Bộ đánh giá | Hybrid trước: R@5 / MRR@10 | Sau rerank: R@5 / MRR@10 | Trung vị thời gian trước → sau |
+|---|---:|---:|---:|
+| Debug, 20 câu có nhãn | 0,900 / 0,7933 | **0,950 / 0,8917** | 0,741 → 1,776 giây |
+| Dev, 4 câu OOP | 1,000 / 1,000 | 1,000 / 1,000 | 0,666 → 1,644 giây |
+
+Latency tính trên mọi câu trong từng split (22 debug gồm 2 câu thiếu dữ kiện, 4 dev); bước rerank riêng có trung vị 1,022 giây/debug và 0,919 giây/dev. Đã gọi 26 lượt rerank thật, model trả `gpt-4o-mini-2024-07-18`, tổng **40.839 token vào + 728 token ra = 41.567 token** (riêng reranker; không gồm embedding câu hỏi). Không quy đổi thành phí khi chưa đối chiếu đơn giá/hóa đơn. Kết quả tại `experiments/20261106_rerank_hybrid_{debug,dev}.json`: đã kiểm tra checksum dataset, tính lại chỉ số và xác nhận mọi danh sách sau rerank là hoán vị đúng của baseline.
+
+**Theo từng câu:** P07 từ hạng **6 → 1**, đưa đúng định nghĩa đỉnh phát/thu (`chap10_1.5m.pdf` trang 2, trên trái) vào top-5. P03/P06/P08 từ 2→1, C04 từ 5→3. Có suy giảm **P05 từ 1→2**: reranker đưa định nghĩa đường đi ngắn nhất lên trước đoạn nêu điều kiện trọng số không âm của Dijkstra. Không câu nào mất bằng chứng khỏi top-5 so với baseline trong lần chạy này. P04 vẫn không có bằng chứng chuẩn trong cả 10 ứng viên nên bước chỉ đổi thứ tự không cứu được. Đã đọc các đoạn top đầu của P07/P05 để đối chiếu, không chỉ dựa trên số đo.
+
+Kết luận: ứng viên cải thiện thứ hạng trên debug và không đổi chỉ số dev trong **một lần chạy**, nhưng dev chỉ có 4 câu cùng môn và thêm khoảng 1 giây/lượt. Chưa chấm câu trả lời sau rerank hoặc đo trên câu mới; không suy ra chất lượng generation hay cải thiện toàn bộ môn. Giữ ở chế độ thử nghiệm, chưa bật mặc định, không chạy lại test v2 và không chọn tham số từ test. Kiểm tra offline: **50 test + 35 subtest**, Ruff check/format và lock đạt; test bao gồm giữ nguyên ứng viên/metadata, từ chối JSON/hoán vị sai, lỗi API được ẩn nội dung nhạy cảm, so baseline và candidate trên cùng dữ liệu, chặn chạy thử với split test.
+
+CLI tái lập (có phí OpenAI, đầu ra mới tự sinh tên): `.\.venv\Scripts\python.exe -B -X utf8 evaluate.py --method hybrid --split debug --rerank-model gpt-4o-mini` (đổi `--split dev` để đo dev). Không nạp lại corpus hoặc dựng embedding index. Không có query run mới (mới nhất vẫn 05/11); DB có hash file thay đổi do mở `Storage` khởi tạo, đã kiểm tra chỉ hai bộ đếm header SQLite tăng 2, nội dung còn lại khớp hash trước đó khi chuẩn hóa bộ đếm. Snapshot hoạt động giữ nguyên, SQLite integrity `ok`, checksum hai benchmark không đổi.
+
 **Log citation bị chặn (06/11/2026):** giữ nguyên điều kiện kiểm tra, trạng thái `service_error`, thông báo chung và không hiển thị câu trả lời bị loại. `rag.generate_answer` nay trả kèm `validation_errors` (danh sách mã lỗi, có thể nhiều mã cùng lúc), model thực tế và usage do API trả về; `save_run` lưu cùng kết quả trong SQLite, không cần đổi schema. Không lưu câu trả lời thô hoặc URL/mã nguồn không hợp lệ trong log. `evaluate.py --answers` ghi thêm `run_id`, `validation_errors` cùng model/usage; lượt bị chặn vẫn là `not_sent`, không gửi judge và không được tính là câu đạt.
 
 | Mã trong `validation_errors` | Ý nghĩa |

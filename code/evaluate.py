@@ -12,7 +12,7 @@ import uuid
 
 import rag
 from config import ROOT, Settings
-from retrieval import retrieve
+from retrieval import rerank, retrieve
 from storage import Storage
 
 
@@ -249,8 +249,18 @@ def score_retrieval(rows, groups):
 
 
 def evaluate(
-    store, dataset, split="debug", method="bm25", deduplicate=False, subject_scope=True, client=None
+    store,
+    dataset,
+    split="debug",
+    method="bm25",
+    deduplicate=False,
+    subject_scope=True,
+    client=None,
+    rerank_model=None,
+    rerank_client=None,
 ):
+    if rerank_model and split not in ("debug", "dev"):
+        raise ValueError("Thu nghiem rerank chi dung debug/dev; giu nguyen test")
     all_cases = dataset["questions"]
     if len({q["question_id"] for q in all_cases}) != len(all_cases):
         raise ValueError("question_id trung trong benchmark")
@@ -290,16 +300,40 @@ def evaluate(
             client,
             deduplicate,
         )
-        runs.append(
-            dict(
-                question_id=case["question_id"],
-                subject_ids=case["subject_ids"],
-                answerable=case["answerable"],
-                metrics=score_retrieval(rows, labels)
+        retrieval_ms = round((time.perf_counter() - start) * 1000, 2)
+        baseline_rows = rows
+        rerank_info = None
+        if rerank_model:
+            rerank_start = time.perf_counter()
+            rows, rerank_info = rerank(case["question"], rows, rerank_model, rerank_client)
+            rerank_info["latency_ms"] = round((time.perf_counter() - rerank_start) * 1000, 2)
+        entry = dict(
+            question_id=case["question_id"],
+            subject_ids=case["subject_ids"],
+            answerable=case["answerable"],
+            metrics=score_retrieval(rows, labels)
+            if case["answerable"]
+            else score_retrieval([], []),
+            latency_ms=round((time.perf_counter() - start) * 1000, 2),
+            retrieved=[
+                dict(
+                    chunk_id=r["chunk_id"],
+                    sha256=r["version"],
+                    page=r["page"],
+                    region=r["region"],
+                    score=r["score"],
+                )
+                for r in rows
+            ],
+        )
+        if rerank_info is not None:
+            entry.update(
+                rerank=rerank_info,
+                baseline_latency_ms=retrieval_ms,
+                baseline_metrics=score_retrieval(baseline_rows, labels)
                 if case["answerable"]
                 else score_retrieval([], []),
-                latency_ms=round((time.perf_counter() - start) * 1000, 2),
-                retrieved=[
+                baseline_retrieved=[
                     dict(
                         chunk_id=r["chunk_id"],
                         sha256=r["version"],
@@ -307,10 +341,10 @@ def evaluate(
                         region=r["region"],
                         score=r["score"],
                     )
-                    for r in rows
+                    for r in baseline_rows
                 ],
             )
-        )
+        runs.append(entry)
     scored = [r for r in runs if r["answerable"]]
     by_subject = defaultdict(list)
     for r in scored:
@@ -338,6 +372,7 @@ def evaluate(
         deduplicate=deduplicate,
         subject_scope=subject_scope,
         independent=dataset.get("independent", False),
+        rerank_model=rerank_model,
         summary=aggregate(scored),
         per_subject=per_subject,
         macro_subject_recall_at_5=sum(v["recall_at_5"] for v in per_subject.values())
@@ -359,12 +394,18 @@ def main():
     parser.add_argument("--deduplicate", action="store_true")
     parser.add_argument("--all-subjects", action="store_true")
     parser.add_argument(
+        "--rerank-model",
+        help="Thu nghiem retrieval debug/dev: rerank top-10 qua OpenAI, co phi API",
+    )
+    parser.add_argument(
         "--answers",
         action="store_true",
         help="Cham cau tra loi (generation + citation + tu choi) bang LLM judge; co phi API",
     )
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    if args.rerank_model and (args.answers or args.split == "test"):
+        parser.error("--rerank-model chi dung retrieval debug/dev, khong dung --answers/test")
     raw = args.dataset.read_bytes()
     dataset = json.loads(raw.decode("utf-8"))
     settings = Settings.from_env()
@@ -375,7 +416,13 @@ def main():
     else:
         with Storage(args.db) as store:
             report = evaluate(
-                store, dataset, args.split, args.method, args.deduplicate, not args.all_subjects
+                store,
+                dataset,
+                args.split,
+                args.method,
+                args.deduplicate,
+                not args.all_subjects,
+                rerank_model=args.rerank_model,
             )
     report.update(
         created_at=datetime.now(timezone.utc).isoformat(),
