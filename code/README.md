@@ -2,6 +2,76 @@
 
 Ngày cập nhật: **06/11/2026**.
 
+**Rà 49 PDF đang chờ duyệt (06/11/2026):** kiểm tra đúng 49 version `needs_review` trong DB bằng SQLite `mode=ro`; không mở `Storage` để tránh khởi tạo/ghi schema. Tất cả có artifact, bố cục `page-text`, tổng **2.124 trang / 2.034 chunk chưa công bố**, thuộc **11 môn** (Android 19, BigData 11, Hệ phân tán 5, TTUD 5, CTDL&TT 3, mỗi môn CNW/Hệ nhúng/IoT/KTLT/Nhập môn CNTT/Điện tử 1). Đã đọc summary, lý do review và stream regions của đúng 49 artifact; không nạp toàn chunks JSONL hoặc quét backup/cache. Đối chiếu SHA-256 của cả nguồn gốc và bản nguồn bất biến: **49/49 khớp checksum DB**.
+
+Đã kiểm tra lớp chữ trên **toàn bộ 2.124 trang**: **635 trang dưới 40 ký tự chữ/số**, khớp chính xác số giữ lại bởi gate cũ; trong đó **93 trang không có ký tự chữ/số**, không đồng nghĩa trang trắng. Cả 49 đều vượt ngưỡng 15% trang ít chữ; KTLT còn không có chunk. Chưa thay ngưỡng hoặc tự duyệt lại. Có 57 trang có ít nhất 5 ký tự Unicode riêng/thay thế, tập trung ở 2 file Hệ phân tán; các mã thường gặp là glyph bullet/biểu tượng, không đủ để kết luận toàn bộ văn bản hỏng font.
+
+**Đối chiếu hình ảnh:** render và xem 2 trang/file (một trang ít chữ, một trang nhiều chữ), cộng xem thêm các trang rủi ro ở Presto/KTLT và đủ 4 trang bài tập HTML/CSS: **106 trang phân biệt đã xem**, 108 lượt render (2 trang lặp). Đây là phân loại kỹ thuật từng file và lấy mẫu nội dung, **chưa đọc hiểu/xác minh từng trang, mọi công thức hoặc sơ đồ**. Tỷ lệ diện tích ảnh không dùng để kết luận scan: nhiều slide có ảnh nền phủ trang nhưng vẫn có lớp chữ đúng.
+
+Ưu tiên xử lý: (1) **KTLT** là PDF ảnh không có lớp chữ ở 49/49 trang, nên cần OCR hoặc bản slide có chữ; (2) **Presto** có 25/52 trang không có lớp chữ, trong đó mẫu p19 và p43 có nội dung sơ đồ/so sánh, cần phục hồi nội dung ảnh có kiểm chứng; (3) các file còn lại dùng native text kết hợp rà/OCR chọn lọc vùng ảnh, mã và bảng theo nhu cầu, không OCR đại trà. **IoT có 255/349 trang đạt ngưỡng chữ**, không phải toàn bộ 349 trang mất chữ. Với công thức, đồ thị, mạch và quan hệ mũi tên, OCR nhãn đơn thuần không chứng minh đã hiểu đúng cấu trúc. Bài tập HTML/CSS chủ yếu là nhiệm vụ và đường dẫn, chưa phải nội dung học liệu ở các trang web được dẫn; không tự tải các nguồn ngoài.
+
+<details>
+<summary>Chi tiết từng PDF và trang đã xem</summary>
+
+Số trang bắt đầu từ 1, tính theo PDF. Các nhận xét là hướng xử lý, **không phải quyết định duyệt**. Ngoài hai trang trong bảng: Presto xem thêm p1/19/43; KTLT p8/24/40; HTML/CSS p3/4.
+
+| # | Môn | PDF | Trang ít chữ / tổng | Chunk hiện có | Trang đã xem | Nhận xét / hướng xử lý |
+|---|---|---|---:|---:|---|---|
+| 1 | it4785 | `Chapter 0 -Introduction.pdf` | 7/16 | 16 | 14, 16 | Ảnh ví dụ ứng dụng; chữ mục tiêu môn đọc được. |
+| 2 | it4785 | `Chapter 1.1 - Android Introduction.pdf` | 6/32 | 32 | 26, 28 | Trang chuyển mục; kiểm tra các trang ít chữ còn lại. |
+| 3 | it4785 | `Chapter 1.2 - Build Your First App.pdf` | 8/29 | 29 | 5, 16 | Trang chuyển mục và hướng dẫn có ảnh thiết bị. |
+| 4 | it4785 | `Chapter 1.3 - ConstraintLayout-Lab.pdf` | 7/17 | 16 | 16, 3 | Ảnh giao diện chứa chữ; cần đối chiếu/OCR vùng ảnh. |
+| 5 | it4785 | `Chapter 1.3 - Layout.pdf` | 18/67 | 67 | 66, 33 | Ảnh XML/IDE chứa mã; ưu tiên trích mã từ nguồn chữ hoặc OCR chọn lọc. |
+| 6 | it4785 | `Chapter 1.4 - Text and Scrolling View.pdf` | 6/24 | 24 | 21, 9 | Ảnh giao diện; phần mô tả thuộc tính có chữ. |
+| 7 | it4785 | `Chapter 2.1. Activities and Intent.pdf` | 9/51 | 51 | 8, 26 | Ảnh ứng dụng và sơ đồ luồng Activity. |
+| 8 | it4785 | `Chapter 2.2. Activity life cycle and state.pdf` | 7/40 | 40 | 7, 21 | Sơ đồ vòng đời dạng ảnh; cần giữ quan hệ và nhãn. |
+| 9 | it4785 | `Chapter 2.3. Implicit Intent.pdf` | 7/36 | 36 | 34, 30 | Trang Learn more ít chữ; nội dung Intent đọc được. |
+| 10 | it4785 | `Chapter 3.1 The Android Studio debugger.pdf` | 7/29 | 29 | 19, 24 | Ảnh debugger chứa thao tác; OCR vùng ảnh nếu cần hỏi chi tiết. |
+| 11 | it4785 | `Chapter 4.2. Input Control.pdf` | 9/35 | 35 | 33, 25 | Trang END ít chữ; rà ảnh input ở các trang khác. |
+| 12 | it4785 | `Chapter 4.3. Menu and Picker.pdf` | 12/60 | 60 | 6, 30 | Trang Overview ít chữ; rà các ảnh Menu/Picker. |
+| 13 | it4785 | `Chapter 4.4. User Navigation.pdf` | 9/41 | 41 | 24, 23 | Ảnh navigation; có hướng dẫn triển khai bằng chữ. |
+| 14 | it4785 | `Chapter 4.5. View model.pdf` | 9/23 | 23 | 9, 18 | Mã XML nằm trong ảnh; ưu tiên nguồn code hoặc OCR chọn lọc. |
+| 15 | it4785 | `Chapter 4.6. Recycle View.pdf` | 6/29 | 29 | 8, 7 | Sơ đồ RecyclerView; cần đối chiếu nhãn và mũi tên. |
+| 16 | it4785 | `Chapter 4.7. Fragment.pdf` | 5/16 | 16 | 11, 5 | Sơ đồ lifecycle bị thiếu chữ native; kiểm tra ảnh quan hệ. |
+| 17 | it4785 | `Chapter 7.2. Internet Connection.pdf` | 10/39 | 39 | 14, 30 | Trang Create URI ít chữ; có mã OkHttp đọc được. |
+| 18 | it4785 | `Chapter 8. Advance Location.pdf` | 9/47 | 47 | 5, 45 | Trang Overview; kiểm tra code và ký hiệu ở trang nội dung. |
+| 19 | it4785 | `Chapter 9. Share Preference.pdf` | 4/24 | 24 | 3, 7 | Trang chuyển mục; phần so sánh Shared Preferences đọc được. |
+| 20 | it4931 | `10_big_data_analysis_1.4m.pdf` | 4/10 | 9 | 8, 3 | Trang Demo ít chữ; cần xem trang không có chữ trước duyệt. |
+| 21 | it4931 | `1_introduction_to_big_data_management_and_processing_14.6m.pdf` | 16/42 | 43 | 31, 40 | Infographic chứa chữ; chưa thể trả lời đầy đủ từ native text. |
+| 22 | it4931 | `2_hadoop_ecosystem_4.2m.pdf` | 12/41 | 40 | 21, 4 | Sơ đồ Word Count; cần mô tả quan hệ, không chỉ OCR nhãn. |
+| 23 | it4931 | `3.1_file_systems_1.9m.pdf` | 5/19 | 18 | 3, 14 | Ảnh logo và ví dụ; phần ngữ nghĩa chia sẻ file có chữ. |
+| 24 | it4931 | `3.3_hdfs_4.6m.pdf` | 10/32 | 31 | 17, 29 | Bảng lệnh HDFS trong ảnh; ưu tiên phục hồi bảng/code có cấu trúc. |
+| 25 | it4931 | `4.1_intro_nosql_9.1m.pdf` | 12/45 | 44 | 5, 44 | Sơ đồ OLTP/OLAP dạng ảnh; phần mô tả native còn. |
+| 26 | it4931 | `4.2_cap_theorem_4.3m.pdf` | 4/24 | 23 | 10, 9 | Sơ đồ CAP chứa chữ trong ảnh; đối chiếu các điều kiện. |
+| 27 | it4931 | `4.3_amazon_dynamodb_1.5m.pdf` | 3/18 | 17 | 2, 15 | Trang chuyển mục; bảng technical summary đọc được. |
+| 28 | it4931 | `4.6_presto_4.4m.pdf` | 34/52 | 27 | 42, 36 | Ưu tiên cao: 25/52 trang không có chữ; mẫu p19/43 có sơ đồ, không phải trang trắng. |
+| 29 | it4931 | `8_spark_streaming_22.2m.pdf` | 21/48 | 47 | 41, 3 | Ảnh kết quả chương trình; chữ trong ảnh chưa có trong native text. |
+| 30 | it4931 | `9_lambda_data_processing_architecture_3.2m.pdf` | 10/14 | 14 | 9, 10 | Sơ đồ Spark/Lambda; cần mô tả đường đi dữ liệu. |
+| 31 | it4409 | `ex1._html,_css_.6m.pdf` | 1/4 | 4 | 1, 2 | Đã xem đủ 4 trang: giao nhiệm vụ và URL; không tự thu thập nội dung ngoài link. |
+| 32 | it3011 | `IT3011_week02_chapter2_dequy_dequy_co_nho_2.7m.pdf` | 4/26 | 25 | 16, 9 | Ảnh mã Tháp Hà Nội; cần nguồn code hoặc OCR có kiểm tra cú pháp. |
+| 33 | it3011 | `IT3011_week04_chapter2_nhanh_va_can_1.9m.pdf` | 3/13 | 12 | 2, 8 | Trang chuyển mục; nội dung bài toán có công thức cần kiểm tra. |
+| 34 | it3011 | `IT3011_week06_dynamic_programming_2.0m.pdf` | 4/24 | 22 | 7, 9 | Mã giả DP nằm trong ảnh; giữ thụt dòng và điều kiện khi phục hồi. |
+| 35 | it4210 | `embedded_system-2024.2-chap1_1.3m.pdf` | 6/31 | 31 | 11, 27 | Ảnh ví dụ thiết bị; phần khái niệm có chữ. |
+| 36 | it4611 | `02-tientrinh-traodoithongtin_4.2m.pdf` | 28/118 | 118 | 11, 42 | Ảnh mã chương trình; có ký tự font đặc biệt, cần phân biệt bullet và toán tử. |
+| 37 | it4611 | `03-dinhdanh_2.7m.pdf` | 32/82 | 82 | 79, 65 | Sơ đồ hash và bảng DNS; kiểm tra nhãn/bố cục, ký tự font đặc biệt. |
+| 38 | it4611 | `04-dongbohoa-vie_9.1m.pdf` | 25/53 | 53 | 47, 21 | Sơ đồ RING/Lamport; OCR nhãn chưa đủ khôi phục quan hệ. |
+| 39 | it4611 | `05-nhanban-nhatquan_3.4m.pdf` | 19/74 | 74 | 3, 73 | Ảnh minh họa nhân bản; có chữ mô tả quorum. |
+| 40 | it4611 | `07-cloudcomputing-eng_4.9m.pdf` | 8/33 | 33 | 11, 28 | Sơ đồ phân lớp; phần mô tả provisioning có chữ. |
+| 41 | it4735 | `it4735_iot_va_ung_dung_v2025_16.1m.pdf` | 94/349 | 349 | 19, 165 | Có chữ native ở 255/349 trang đạt ngưỡng; rà sơ đồ/ảnh code chọn lọc, chưa OCR cả file. |
+| 42 | it3040 | `lec1._ktlt_9.7m.pdf` | 49/49 | 0 | 47, 1 | Ưu tiên cao: 49/49 trang không có chữ, 0 chunk; cần OCR hoặc bản slide có text. |
+| 43 | it2000 | `Bai 14-Demo quan tri du an.pdf` | 8/33 | 33 | 32, 24 | Ảnh minh họa quản trị; nội dung hướng dẫn báo cáo đọc được. |
+| 44 | it3170 | `week10-chap5-graph-algorithms_DFS_3.7m.pdf` | 30/50 | 49 | 37, 5 | Đồ thị DFS và bảng kết quả trong ảnh; cần mô tả cấu trúc. |
+| 45 | it3170 | `week11-chap5-graph-algorithms_sum_path_on_tree_1.6m.pdf` | 3/14 | 13 | 2, 11 | Trang chuyển mục; công thức và giả mã cần kiểm tra. |
+| 46 | it3170 | `week12-chap5-MaxFlow-max-matching-Hungarian_3.5m.pdf` | 12/38 | 37 | 31, 24 | Đồ thị/công thức matching trong ảnh; không suy cạnh/trọng số từ text thiếu. |
+| 47 | it3170 | `week2-chap2-advanced-data-structures_1.6m.pdf` | 3/15 | 14 | 2, 12 | Trang chuyển mục; đối chiếu mã thuật toán và ký hiệu. |
+| 48 | it3170 | `week5-chap3-recursion-branch-and-bound-cvrp_1.8m.pdf` | 6/28 | 27 | 2, 11 | Trang chuyển mục; kiểm tra mã và sơ đồ định tuyến. |
+| 49 | it3420 | `chuong_2_-_diode_5.9m.pdf` | 14/90 | 91 | 61, 69 | Sơ đồ mạch, đồ thị và công thức; cần kiểm tra kỹ thuật, OCR thuần chưa đủ. |
+
+</details>
+
+Không chạy ingestion, OCR hoặc API trong lần rà này; không sửa PDF, artifact, nhãn benchmark, trạng thái review hoặc snapshot. Kiểm tra cuối: hash DB không đổi, 49/49 nguồn gốc và bản bất biến vẫn đúng hash, trạng thái vẫn 143 processed/49 needs_review, snapshot hoạt động vẫn `7450bd84…`, SQLite integrity `ok`. Chưa kiểm tra lại Office vì đây là đợt rà PDF; pipeline Office vẫn chưa triển khai. Bước nhỏ tiếp theo được đề xuất là **thử OCR vài trang KTLT vào đầu ra mới, đối chiếu thủ công trước khi mở rộng**, chưa tự thực hiện trong lần rà. Hình và dữ liệu trung gian chỉ dùng tạm để kiểm tra, không sinh báo cáo/script song song với README.
+
+
 **So sánh câu trả lời trước/sau rerank (06/11/2026):** mở tùy chọn `--answers --rerank-model gpt-4o-mini` trên debug/dev. Dùng chung `rag.answer_question`: lấy 10 ứng viên, rerank, chọn top-5 rồi mới dựng context/cấp mã E# và sinh trả lời. Rerank tắt mặc định, UI/CLI hỏi đáp thông thường chưa bật; split test tiếp tục bị chặn khi yêu cầu rerank. Lỗi rerank dừng lượt hỏi dưới dạng `service_error`, không tự dùng baseline. Mỗi run lưu cấu hình rerank, ID ứng viên trước xếp hạng, hoán vị, usage và latency riêng; báo cáo chấm lưu latency hỏi đáp và latency judge riêng.
 
 Đã chạy **52 lượt hỏi mới**: baseline và rerank cho cùng 22 debug + 4 dev, OpenAI `gpt-4o-mini` cho generation/judge/rerank; model generation thực tế `gpt-4o-mini-2024-07-18`. Cùng snapshot `7450bd84…`, prompt `grounded-json-v1`, context 4.000 token, top-k 5, lọc môn, không gộp trùng. Đã kiểm tra từng cặp: baseline top-5 đúng bằng 5 ứng viên đầu trước rerank, candidate lấy đúng 5 ID đầu của hoán vị; không có đáp án/nhãn trong đầu vào reranker. Snapshot được ghim trong toàn lượt đánh giá; generation giữ tham số sampling hiện có (không đặt temperature/seed), judge và rerank temperature 0.
@@ -268,7 +338,7 @@ Rút tài liệu trong UI tạo snapshot mới không chứa nguồn đó; lư�
 ### Phần còn phải hoàn tất trước nghiệm thu
 
 1. ~~Chạy generation thật qua OpenAI~~ — đã kiểm chứng ngày 29/10/2026 (mục đầu: `answered` với citation hợp lệ, `insufficient_evidence` khi bằng chứng yếu, usage/độ trễ ghi nhận; adapter giữ nguyên hành vi `service_error` đã chuẩn hóa khi thiếu key/lỗi API). Phần dense/hybrid đã hoàn thành ngày 28/10/2026 (mục So sánh BM25/dense/hybrid ở trên).
-2. Rà soát 49 PDF chờ kiểm tra; OCR/nguồn có chữ, xử lý Office khi mở rộng và kiểm tra hình/công thức theo tài liệu.
+2. Đã rà kỹ thuật và lấy mẫu hình ảnh của đúng 49 PDF ngày 06/11 (bảng chi tiết đầu README); cả 49 vẫn chờ duyệt. Còn phục hồi chữ cho KTLT/Presto, kiểm tra vùng hình/code/công thức và quyết định duyệt theo tài liệu; xử lý Office khi mở rộng. Không coi lần phân loại này là đã nghiệm thu nội dung hoặc hoàn tất OCR.
 3. Benchmark nhiều môn và bộ test độc lập — **đã có bộ test độc lập 30/10** (`test_independent.json`, 31 câu phủ đủ 16 môn + 1 câu thiếu dữ kiện; so sánh retrieval ba phương pháp ở mục trên). Còn: chấm câu trả lời bằng LLM judge trên bộ test đó, và thêm câu nếu muốn khoảng tin cậy rộng hơn. Không dùng test để chọn cấu hình.
 4. Xác nhận quyền sử dụng nguồn, yêu cầu giảng viên, chính sách giữ/xóa lịch sử và kiểm chứng demo; chưa mở UI cho nhiều người.
 
