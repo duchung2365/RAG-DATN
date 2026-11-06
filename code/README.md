@@ -2,6 +2,21 @@
 
 Ngày cập nhật: **06/11/2026**.
 
+**Demo trực tiếp trên giao diện (06/11/2026):** chạy Streamlit cục bộ tại `http://127.0.0.1:8501/`, thao tác Chrome thật và đối chiếu log SQLite bằng `mode=ro`. Hoàn tất **4 lượt tra cứu mới trên 3 môn**, không chạy lại benchmark hoặc dùng reranker:
+
+| Phạm vi / câu hỏi | Cấu hình | Kết quả đã quan sát |
+|---|---|---|
+| CSDL — `database management system` | BM25, không AI | `retrieved`; kết quả đầu là trang tổng kết 34, chưa phải đoạn định nghĩa tốt. |
+| CSDL — `DBMS là gì?` | Hybrid + OpenAI gpt-4o-mini | `answered`, trích [E1] trang 19 và [E2] trang 21. Đã mở liên kết [E1], xác nhận URL `#page=19`, ô số trang của trình xem là 19 và ảnh trang chứa định nghĩa DBMS khớp nguồn. |
+| OOP — `Đóng gói là gì?` | Hybrid + OpenAI gpt-4o-mini | `answered`, nội dung khớp đoạn bằng chứng hiển thị [E1], `bai_01_-_tong_quan_oop_2.0m.pdf`, trang PDF 7 (slide 25). Chưa mở riêng PDF OOP để kiểm chứng bằng mắt. |
+| Toán Rời Rạc — tính Dijkstra từ A đến B nhưng chưa cung cấp đồ thị/trọng số | Hybrid + OpenAI gpt-4o-mini | `insufficient_evidence`, UI yêu cầu bổ sung ngữ cảnh/tài liệu, không tự đưa đường đi hoặc khoảng cách. |
+
+Run ID lần lượt: `21dc9bf5aa4b4389b6ac10f9bec7dbf3`, `72051e5ac13f46c28bc216b28fb3bc80`, `5e68db55beba4c19a7937dbeb7846dc9`, `40a06d6e6465441cbbbf715f77a87bce` (rowid 264–267). Phép thử BM25 và Hybrid dùng câu hỏi khác nhau, **không phải so sánh hiệu quả hai phương pháp**. Đây là kiểm tra luồng trên vài ví dụ, không phải số đo chất lượng toàn hệ thống.
+
+Đã gửi đúng **1 góp ý mô phỏng**, có nhãn `[DEMO 2026-11-06]`, gắn với lượt DBMS AI; bằng chứng ghi việc mở PDF trang 19. Sau đó duyệt ngay trên trang Quản lý, có lý do nêu rõ không tính vào phản hồi người dùng thật hoặc benchmark. UI hiện “Đã chấp nhận” và không còn góp ý chờ duyệt; DB xác nhận feedback `46d5a892a44949539be384448c34a318` là `accepted`. Không đưa góp ý này vào corpus hoặc đáp án chuẩn.
+
+Kiểm tra cuối: query_runs 263→267, feedback 1→2; vẫn **143 processed / 49 needs_review**, **3 snapshot**, snapshot hoạt động `7450bd841a704888abbc08bcb66aa730`; SQLite integrity `ok`. Cả 4 log đều `rerank_model=null`. Không sửa code ứng dụng/dependency, duyệt tài liệu hoặc công bố snapshot; không chạy lại test/Ruff cho cập nhật tài liệu. Chưa kiểm tra DeepSeek, Office hay truy cập nhiều người. Công cụ điều khiển bị gián đoạn một lần khi xác định URL lúc mở tab PDF; lần tiếp tục đã kiểm chứng được tab PDF thật và hoàn tất luồng góp ý.
+
 **Kiểm chứng OCR trên 6 trang KTLT mới (06/11/2026):** cố định trang **5, 12, 20, 28, 35, 44**, không trùng 5 trang đã dùng chọn cấu hình (8/16/24/40/47). Render và xem trang gốc, chép tay **7 vùng chữ + 1 vùng Assembly** rồi đóng băng reference/ROI **trước khi chạy cả hai nhánh OCR**, hash `87d74ca93322a223f1e0750a650191f7319133f24493d29061a8097a9fa7fb70`. Không đổi reference, vùng chấm hoặc tham số sau khi xem đầu ra. Đây là trang mới trong cùng một PDF do người phát triển chọn/gán nhãn, chưa đại diện mọi tài liệu hay người dùng độc lập.
 
 Hai nhánh: baseline toàn trang RGB và cấu hình đã chốt (crop `[0.04,0.04,0.99,0.94]` + kênh đỏ + autocontrast cutoff 0), cùng PyMuPDF/MuPDF 1.28.2, 300 DPI, `vie+eng`, model `tessdata_fast` đã pin. Mỗi nhánh chạy một lần cho 6 trang (12 lượt OCR), cùng API Pixmap OCR và cách quy bbox về PDF gốc. Không thử lại để chọn điểm tốt hoặc chỉnh thêm cấu hình trên nhóm này. Đã xem cả 6 ảnh sau tiền xử lý, đối chiếu text, mã và sơ đồ với bản gốc.
