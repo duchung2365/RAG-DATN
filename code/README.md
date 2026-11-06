@@ -2,6 +2,31 @@
 
 Ngày cập nhật: **06/11/2026**.
 
+**Chuẩn bị trình bày sau demo (06/11/2026):** checkpoint demo là commit `cbcb8df`. Đã đối chiếu nội dung PPT ngày 30/10 với hiện trạng. **Chưa tạo PPT cập nhật**: môi trường không có `@oai/artifact-tool`, không có công cụ `load_workspace_dependencies` hoặc phiên tài liệu slide kết nối để thực hiện quy trình xuất/kiểm tra theo skill Presentations. Bản PPT gốc giữ nguyên. Nội dung sửa và lời dẫn dùng ngay được ghi dưới đây, không tạo thêm báo cáo song song.
+
+Nội dung dự kiến cập nhật trên bố cục hiện có:
+
+| Slide | Nội dung cập nhật |
+|---|---|
+| 1 — Trang đầu | Đổi ngày báo cáo thành 06/11/2026. |
+| 3 — Dữ liệu | Giữ 143 PDF / 5.843 chunk / 16 môn hoạt động. Phân biệt 7.877 chunk toàn artifact với số chunk công bố. 49 PDF vẫn chờ kiểm tra, đã rà kỹ thuật và lấy mẫu 106 trang. |
+| 4 — Công nghệ | Cập nhật kiểm chứng gần nhất thành 53 test + 35 subtest. DeepSeek có adapter nhưng chưa kiểm chứng API. |
+| 6 — Truy xuất | Đưa kết quả test v2 lên phần chính: BM25 R@5 0,613 / MRR@10 0,473, dense 0,774 / 0,714, hybrid 0,742 / 0,617. 31 câu có đáp án, phủ 16 môn, cùng snapshot và lọc môn. Chú thích R@5 là tỷ lệ thu hồi nhóm bằng chứng chuẩn trong top-5, MRR@10 là trung bình nghịch đảo hạng của bằng chứng đúng đầu tiên trong top-10. Dense dẫn ở phép đo retrieval này. Giữ số debug/dev trong ghi chú với đúng nhãn tập. |
+| 7 — Câu trả lời | Test v2: grounded BM25 19/31 (61,3%), dense 21/31 (67,7%), hybrid 22/31 (71,0%). Giữ lượt lỗi trong mẫu số 31. T16 từ chối đúng 1/1 ở mỗi phương pháp. Chú thích LLM judge, một lần sinh, đã thấy trường hợp judge/citation cần đối chứng thủ công. Bộ test tách khỏi debug/dev nhưng người phát triển vẫn tự soạn nhãn, chưa phải khảo sát người dùng bên ngoài. |
+| 8 — Hiện trạng / hạn chế | Bỏ phát biểu test độc lập 0 câu. Reranker đã thử: debug retrieval R@5 0,90 lên 0,95, P07 hạng 6 lên 1. Generation debug 15/20 lên 17/20 nhưng dev 4/4 xuống 3/4, thêm khoảng 1 giây, tiếp tục tắt mặc định. OCR trên 6 trang mới: CER chữ RGB 7,95% so với crop+đỏ 7,84%, CER Assembly 4,41% so với 26,47%. Chưa áp dụng đồng loạt hoặc công bố PDF chờ duyệt. Office, quyền dùng nguồn và chính sách lịch sử vẫn cần xử lý. |
+| 9 mới — Demo ứng dụng | Tóm tắt 4 run trên 3 môn, PDF CSDL mở đúng trang 19, từ chối thiếu dữ kiện và một góp ý DEMO đã duyệt. Nêu rõ đây là kiểm tra luồng, chưa chứng minh chất lượng toàn hệ thống. Đặt trước slide cảm ơn hiện có. |
+
+**Kịch bản demo khoảng 4 phút:**
+
+1. **0:00–0:30 — Phạm vi:** giới thiệu kho 143 PDF hoạt động và chọn riêng môn CSDL. Chọn tìm kiếm Kết hợp, bật AI OpenAI đang cấu hình. Nêu câu trả lời dựa trên học liệu trong phạm vi môn đã chọn.
+2. **0:30–1:30 — Hỏi và mở nguồn:** nhập `DBMS là gì?`, tìm kiếm, đọc ngắn câu trả lời rồi mở nguồn [E1]. Kiểm tra tên tài liệu, số trang trong kết quả và số trang thật trong trình xem PDF. Lần đã kiểm chứng là trang 19. Lần chạy mới có thể thay thứ tự hoặc cách diễn đạt, cần kiểm tra nguồn thực tế trước khi kết luận.
+3. **1:30–2:00 — Đổi môn:** chỉ chọn Lập trình hướng đối tượng, hỏi `Đóng gói là gì?`. Chỉ ra việc lọc phạm vi môn và trích dẫn. Kết quả đã kiểm chứng dùng trang PDF 7, trong khi số slide in trên tài liệu là 25.
+4. **2:00–2:45 — Thiếu dữ kiện:** chỉ chọn Toán Rời Rạc, hỏi tính Dijkstra từ A đến B khi chưa cung cấp đồ thị/trọng số. Kết quả mong đợi là yêu cầu bổ sung dữ kiện, không đưa đường đi tự suy đoán. Nếu lần demo mới lỗi hoặc trả khác, trình bày đúng kết quả quan sát, không gọi lại liên tiếp để chọn lần đẹp.
+5. **2:45–3:30 — Góp ý có duyệt:** giới thiệu popover Góp ý và chuyển sang Quản lý để xem phản hồi nhãn DEMO đã chấp nhận. Luồng gửi/duyệt thật đã chạy ngày 06/11. Trong buổi trình bày có thể xem phản hồi đã lưu để tránh tạo thêm bản trùng. Nhấn mạnh feedback không tự vào corpus và không tính phản hồi mô phỏng là người dùng thật.
+6. **3:30–4:00 — Giới hạn:** test v2 có 31 câu trả lời được + 1 câu thiếu dữ kiện. Dẫn riêng kết quả retrieval và generation. Nêu OCR còn hỏng ký hiệu/code, reranker chưa bật mặc định và quyền dùng nguồn chưa xác nhận đầy đủ.
+
+Trước buổi trình bày, mở app cục bộ và giữ sẵn tab PDF đã kiểm chứng. Nếu mạng/API không sẵn sàng, giới thiệu log cùng phản hồi DEMO đã lưu và nói rõ đó là lần chạy trước. Không công khai key hoặc mở dịch vụ ra mạng trong bước chuẩn bị này.
+
 **Demo trực tiếp trên giao diện (06/11/2026):** chạy Streamlit cục bộ tại `http://127.0.0.1:8501/`, thao tác Chrome thật và đối chiếu log SQLite bằng `mode=ro`. Hoàn tất **4 lượt tra cứu mới trên 3 môn**, không chạy lại benchmark hoặc dùng reranker:
 
 | Phạm vi / câu hỏi | Cấu hình | Kết quả đã quan sát |
