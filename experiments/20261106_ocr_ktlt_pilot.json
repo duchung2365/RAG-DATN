@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "kind": "local_ocr_pilot",
+  "timing_scope": "Successful OCR calls only; excludes downloads, page rendering and an initial page-8 TextPage extraction attempt that failed because a temporary Page reference expired. The successful retry retained the Page object.",
+  "source_sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+  "pages": [
+    8,
+    16,
+    24,
+    40,
+    47
+  ],
+  "engine": "PyMuPDF bundled MuPDF/Tesseract OCR",
+  "language": "vie+eng",
+  "dpi": 300,
+  "full_page": true,
+  "output_directory": "runtime/ocr_trials/ktlt_20261106",
+  "model_manifest": "runtime/ocr_models/tessdata_fast/manifest.json",
+  "annotation": "Five manually transcribed regions selected for inspection after viewing OCR and page renders. Not an independent OCR benchmark; no whole-page or diagram accuracy claim.",
+  "normalization": "Unicode NFC, casefold, map non-alphanumeric characters to spaces, collapse whitespace; retain Vietnamese diacritics. CER includes normalized spaces; WER splits on normalized spaces. OCR words selected by center inside the specified PDF-relative ROI.",
+  "samples": [
+    {
+      "page": 8,
+      "region_name": "heading_and_body",
+      "roi_fraction": [
+        0.05,
+        0.04,
+        0.99,
+        0.54
+      ],
+      "reference": "Hoạt động của chương trình máy tính\nBắt đầu mỗi chu trình lệnh, CPU nhận lệnh từ bộ nhớ chính.\nPC (Program Counter): thanh ghi giữ địa chỉ của lệnh sẽ được nhận\nLệnh được nạp vào thanh ghi lệnh IR (Instruction Register)\nSau khi lệnh được nhận vào, nội dung PC tự động tăng để trỏ sang lệnh kế tiếp",
+      "ocr_text": "n ? ` z z Hoạt động của chương trình máy tính ¢ Bat đầu mỗi chu trình lệnh, CPU nhận lệnh từbộnhớchính. « PC (Program Counter): thanh ghi giữđịa chỉcủa lệnh sé được nhận © Lệnh được nạp vào thanh ghi lệnh IR (Instruction Register) ¢ Sau khi lệnh được nhận vào, nội dung PC tựđộng tăng dé trỏsang lệnh kếtiếp",
+      "reference_normalized": "hoạt động của chương trình máy tính bắt đầu mỗi chu trình lệnh cpu nhận lệnh từ bộ nhớ chính pc program counter thanh ghi giữ địa chỉ của lệnh sẽ được nhận lệnh được nạp vào thanh ghi lệnh ir instruction register sau khi lệnh được nhận vào nội dung pc tự động tăng để trỏ sang lệnh kế tiếp",
+      "ocr_normalized": "n z z hoạt động của chương trình máy tính bat đầu mỗi chu trình lệnh cpu nhận lệnh từbộnhớchính pc program counter thanh ghi giữđịa chỉcủa lệnh sé được nhận lệnh được nạp vào thanh ghi lệnh ir instruction register sau khi lệnh được nhận vào nội dung pc tựđộng tăng dé trỏsang lệnh kếtiếp",
+      "char_edits": 18,
+      "reference_chars": 289,
+      "word_edits": 20,
+      "reference_words": 61,
+      "cer": 0.06228373702422145,
+      "wer": 0.32786885245901637
+    },
+    {
+      "page": 16,
+      "region_name": "bilingual_heading",
+      "roi_fraction": [
+        0.05,
+        0.5,
+        0.95,
+        0.72
+      ],
+      "reference": "Các mô thức lập trình\nProgramming paradigm",
+      "ocr_text": "Cac mo thưc lập trình Programming paradigm",
+      "reference_normalized": "các mô thức lập trình programming paradigm",
+      "ocr_normalized": "cac mo thưc lập trình programming paradigm",
+      "char_edits": 3,
+      "reference_chars": 42,
+      "word_edits": 3,
+      "reference_words": 7,
+      "cer": 0.07142857142857142,
+      "wer": 0.42857142857142855
+    },
+    {
+      "page": 24,
+      "region_name": "heading_and_first_bullet",
+      "roi_fraction": [
+        0.04,
+        0.005,
+        0.99,
+        0.33
+      ],
+      "reference": "Object-oriented paradigm – hướng đối tượng\nCác đối tượng tương tác với nhau qua việc truyền thông điệp, đó là phép ẩn dụ cho việc thực hiện các thao tác trên 1 đối tượng",
+      "ocr_text": "Object-oriented paradigm — hướng đổi tượng ¢ Các đối tượng tương tác với nhau qua việc truyền thông điệp, đó là phép ẩn dụcho việc thực hiện các thao tác trên 1 đối tượng",
+      "reference_normalized": "object oriented paradigm hướng đối tượng các đối tượng tương tác với nhau qua việc truyền thông điệp đó là phép ẩn dụ cho việc thực hiện các thao tác trên 1 đối tượng",
+      "ocr_normalized": "object oriented paradigm hướng đổi tượng các đối tượng tương tác với nhau qua việc truyền thông điệp đó là phép ẩn dụcho việc thực hiện các thao tác trên 1 đối tượng",
+      "char_edits": 2,
+      "reference_chars": 166,
+      "word_edits": 3,
+      "reference_words": 34,
+      "cer": 0.012048192771084338,
+      "wer": 0.08823529411764706
+    },
+    {
+      "page": 40,
+      "region_name": "heading_and_body_above_diagram",
+      "roi_fraction": [
+        0.05,
+        0.04,
+        0.98,
+        0.35
+      ],
+      "reference": "Step 2 – Design Solution\nSơ đồ phân cấp chức năng- hierarchy chart?\nTrực quan hóa các modules chương trình\nCòn gọi là sơ đồ cấu trúc",
+      "ocr_text": "Step 2 — Design Solution ¢ Sơ đô phân cấp chức nang- hierarchy chart? >_ Trực quan hóa các modules chương trình > Còn gọi là sơ đồcấu trúc",
+      "reference_normalized": "step 2 design solution sơ đồ phân cấp chức năng hierarchy chart trực quan hóa các modules chương trình còn gọi là sơ đồ cấu trúc",
+      "ocr_normalized": "step 2 design solution sơ đô phân cấp chức nang hierarchy chart trực quan hóa các modules chương trình còn gọi là sơ đồcấu trúc",
+      "char_edits": 3,
+      "reference_chars": 128,
+      "word_edits": 4,
+      "reference_words": 26,
+      "cer": 0.0234375,
+      "wer": 0.15384615384615385
+    },
+    {
+      "page": 47,
+      "region_name": "debugging_box",
+      "roi_fraction": [
+        0.52,
+        0.3,
+        0.95,
+        0.46
+      ],
+      "reference": "Debugging—Tìm và sửa các lỗi\nsyntax và logic errors",
+      "ocr_text": "—Tìm va sửa các lỗi syntax va logic errors",
+      "reference_normalized": "debugging tìm và sửa các lỗi syntax và logic errors",
+      "ocr_normalized": "tìm va sửa các lỗi syntax va logic errors",
+      "char_edits": 12,
+      "reference_chars": 51,
+      "word_edits": 3,
+      "reference_words": 10,
+      "cer": 0.23529411764705882,
+      "wer": 0.3
+    }
+  ],
+  "created_at": "2026-11-06T06:48:33.871838+00:00",
+  "pymupdf_version": "1.28.2",
+  "mupdf_version": "1.28.2",
+  "models": {
+    "repository": "https://github.com/tesseract-ocr/tessdata_fast",
+    "commit": "87416418657359cb625c412a48b6e1d6d41c29bd",
+    "models": [
+      {
+        "language": "vie",
+        "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/vie.traineddata",
+        "sha256": "79df64caf7bcfb2a27df5042ecb6121e196eada34da774956995747636d5bfa1",
+        "bytes": 531275
+      },
+      {
+        "language": "eng",
+        "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/eng.traineddata",
+        "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+        "bytes": 4113088
+      }
+    ]
+  },
+  "page_results": [
+    {
+      "page": 8,
+      "native_alnum": 0,
+      "ocr_alnum": 318,
+      "elapsed_s": 0.733,
+      "artifact": "runtime/ocr_trials/ktlt_20261106/page_08.json",
+      "sha256": "71dc3dd9f7fa1739afee38949bd3121aaf9994d95f66bdfda23c55aa74fefc60",
+      "image_artifact": "runtime/ocr_trials/ktlt_20261106/page_08.png",
+      "image_sha256": "fd13eab627b1f3efe2be79e8053448fd1a7596bbdc5c235b67a1f407cfea37fd"
+    },
+    {
+      "page": 16,
+      "native_alnum": 0,
+      "ocr_alnum": 100,
+      "elapsed_s": 0.478,
+      "artifact": "runtime/ocr_trials/ktlt_20261106/page_16.json",
+      "sha256": "af9f6a6891b49f007407a9efb72154d8d4cd7156854105f9a5ec9eb6025bfd2f",
+      "image_artifact": "runtime/ocr_trials/ktlt_20261106/page_16.png",
+      "image_sha256": "492373f877537978c33cfaf2ee9cecaef6861f684b2aa0754a4a91d836ac55f6"
+    },
+    {
+      "page": 24,
+      "native_alnum": 0,
+      "ocr_alnum": 409,
+      "elapsed_s": 0.686,
+      "artifact": "runtime/ocr_trials/ktlt_20261106/page_24.json",
+      "sha256": "acb7d02dc003b5a35d3dd74e5457a1c6d156e1eddc51192efc102b852d616ec3",
+      "image_artifact": "runtime/ocr_trials/ktlt_20261106/page_24.png",
+      "image_sha256": "5069acfe274530905423419d55ed1d849a64cd6033fb8f260f25b45bd04ea463"
+    },
+    {
+      "page": 40,
+      "native_alnum": 0,
+      "ocr_alnum": 326,
+      "elapsed_s": 0.741,
+      "artifact": "runtime/ocr_trials/ktlt_20261106/page_40.json",
+      "sha256": "bb8c0e50efa6601643cb9dfdda9e5fedfb4ce318e7ef24fd0f0b866feb9099b2",
+      "image_artifact": "runtime/ocr_trials/ktlt_20261106/page_40.png",
+      "image_sha256": "afc3a543ae5b51096abba4f5cf7924babefa4714a5f17505ee8cc4336e3b5a33"
+    },
+    {
+      "page": 47,
+      "native_alnum": 0,
+      "ocr_alnum": 215,
+      "elapsed_s": 0.767,
+      "artifact": "runtime/ocr_trials/ktlt_20261106/page_47.json",
+      "sha256": "c1312f046a3caf725e7923d934f84107717e0b4308e78880fbc89a16ed58f125",
+      "image_artifact": "runtime/ocr_trials/ktlt_20261106/page_47.png",
+      "image_sha256": "ff53d93e12fd36ce7f07d83c29c885d883c2fd0090881e0591b99c439c6ecc49"
+    }
+  ],
+  "summary": {
+    "pages": 5,
+    "total_s": 3.405,
+    "median_s": 0.733,
+    "sample_cer": 0.05621301775147929,
+    "sample_wer": 0.2391304347826087,
+    "approved": false,
+    "published": false
+  },
+  "verification": {
+    "db_sha256_before": "c4730435f9ec332a6cd5e4597bcb822751960552d970774788a171f674adfbaf",
+    "db_sha256_after": "c4730435f9ec332a6cd5e4597bcb822751960552d970774788a171f674adfbaf",
+    "original_source": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\datamonhoc\\KTLT\\lec1._ktlt_9.7m.pdf",
+    "source_version_id": "06268541a6754b418223a376acbbb638",
+    "source_status": "needs_review",
+    "active_snapshot": "7450bd841a704888abbc08bcb66aa730"
+  }
+}

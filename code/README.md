@@ -2,6 +2,28 @@
 
 Ngày cập nhật: **06/11/2026**.
 
+**OCR mẫu KTLT (06/11/2026):** đã thử đúng **5 trang PDF: 8, 16, 24, 40, 47** của `lec1._ktlt_9.7m.pdf` (nguồn SHA-256 `bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801`). Trang mẫu gồm văn bản Việt/Anh, tiêu đề, sơ đồ CPU, sơ đồ phân cấp và chữ trên nền màu; chưa có mẫu mã chương trình để kết luận về OCR code. Dùng PyMuPDF/MuPDF **1.28.2**, OCR full-page 300 DPI, `vie+eng`, qua engine OCR đi kèm MuPDF. Máy không có `tesseract.exe` và OCR Windows chỉ có English; lần thử này chạy được bằng cách cung cấp trực tiếp 2 model ngôn ngữ, không cài ứng dụng hệ thống hay đổi dependency/lock của dự án.
+
+Model từ [kho chính thức tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast), pin commit `87416418657359cb625c412a48b6e1d6d41c29bd`: `vie.traineddata` 531.275 byte và `eng.traineddata` 4.113.088 byte, lưu ở `runtime/ocr_models/tessdata_fast/` cùng manifest nguồn/hash. Tham khảo [dữ liệu ngôn ngữ Tesseract](https://tesseract-ocr.github.io/tessdoc/Data-Files) và [API OCR của PyMuPDF](https://pymupdf.readthedocs.io/en/latest/page.html#Page.get_textpage_ocr). Việc tải model chỉ tải dữ liệu nhận dạng; **không gửi PDF/nội dung học liệu lên mạng, không gọi API trả phí**.
+
+| Trang PDF | Chữ/số native → sau OCR | Thời gian OCR thành công | CER / WER trên vùng chép tay |
+|---|---:|---:|---:|
+| 8 — CPU/PC/IR | 0 → 318 | 0,733 giây | 6,23% / 32,79% |
+| 16 — tiêu đề song ngữ | 0 → 100 | 0,478 giây | 7,14% / 42,86% |
+| 24 — hướng đối tượng | 0 → 409 | 0,686 giây | 1,20% / 8,82% |
+| 40 — sơ đồ phân cấp | 0 → 326 | 0,741 giây | 2,34% / 15,38% |
+| 47 — kiểm thử | 0 → 215 | 0,767 giây | 23,53% / 30,00% |
+
+Đã render và xem toàn bộ 5 trang mẫu rồi đối chiếu chữ OCR. Tổng thu **1.368 ký tự chữ/số**, cả 5 vượt ngưỡng 40 nhưng **chưa đủ điều kiện coi nội dung đạt**. Thời gian trên chỉ tính 5 lượt OCR thành công (tổng 3,405 giây, trung vị 0,733 giây), không tính tải model/render và lần lấy TextPage đầu tiên lỗi do Page tạm hết vòng đời; lần chạy lại giữ đối tượng Page trong suốt bước trích xuất. Không sửa PDF để chèn lớp chữ hoặc thay thế bản gốc.
+
+**Đo lỗi có giới hạn:** tự chép tay 5 vùng (đầu trang/nội dung/ô Debugging) sau khi xem ảnh và OCR; tổng **676 ký tự chuẩn, 138 từ chuẩn** sau chuẩn hóa. Unicode NFC + casefold, đổi ký tự không phải chữ/số thành khoảng trắng, gộp whitespace; giữ nguyên dấu tiếng Việt. Chọn từ OCR bằng tâm bbox nằm trong ROI đã ghi; CER gồm cả khoảng trắng đã chuẩn hóa, WER theo từ cách trắng. Tổng 38 phép sửa ký tự / 676 = **CER 5,62%**; 33 phép sửa từ / 138 = **WER 23,91%**. Đây là mẫu nhỏ được chọn sau khi xem kết quả, không phải benchmark độc lập hoặc độ lỗi toàn bộ 5 trang/49 trang. Không chuyển thành tuyên bố “độ chính xác OCR 94,38%”.
+
+Lỗi quan sát: mất dấu (`Các mô thức` thành `Cac mo thưc`), dính từ (`từbộnhớchính`), nhận sai dấu ở `đối tượng`, nhận nhiễu đường viền/logo. Trang 40 mất nhãn **MAIN** trong text và không bảo toàn cây quan hệ cha-con; trang 47 mất từ **Debugging** trên nền màu. Bbox từ được lưu để đối chiếu không gian, nhưng chưa có suy luận cấu trúc sơ đồ. Chưa OCR công thức/code và chưa thử cải thiện ảnh hoặc cấu hình khác; không kết luận model tốt nhất.
+
+Kết quả máy đọc tại `experiments/20261106_ocr_ktlt_pilot.json`: tham số, nguồn/model pin + SHA-256, thời gian, ROI, bản chép tay và số lỗi. Chữ OCR nguyên bản + bbox ở `runtime/ocr_trials/ktlt_20261106/page_*.json`, ảnh trang mẫu `page_*.png`; các artifact runtime có hash tham chiếu trong experiment, không đưa model/ảnh/PDF vào Git. Giữ dữ liệu riêng của pilot, **chưa tích hợp OCR vào ingestion**, chưa tạo chunk/embedding mới và chưa duyệt tài liệu. DB hash không đổi, KTLT vẫn `needs_review`, trạng thái vẫn 143 processed/49 needs_review, snapshot vẫn `7450bd84…`, nguồn gốc/bản bất biến đúng hash, SQLite integrity `ok`.
+
+Kết luận: OCR cục bộ phục hồi được chữ ở cả 5 mẫu, song chất lượng dấu, tách từ và vùng hình chưa đủ để tự công bố. Bước nhỏ hợp lý sau pilot là cải thiện/đối chiếu các vùng chữ và nền màu trên cùng mẫu trước khi cân nhắc OCR đủ 49 trang; chưa tự mở rộng sang Presto hay Office. Lần này không sửa code ứng dụng, nên không chạy lại bộ test/Ruff/API chỉ để lập báo cáo; đã kiểm tra JSON, số đo, provenance/hash và diff.
+
 **Rà 49 PDF đang chờ duyệt (06/11/2026):** kiểm tra đúng 49 version `needs_review` trong DB bằng SQLite `mode=ro`; không mở `Storage` để tránh khởi tạo/ghi schema. Tất cả có artifact, bố cục `page-text`, tổng **2.124 trang / 2.034 chunk chưa công bố**, thuộc **11 môn** (Android 19, BigData 11, Hệ phân tán 5, TTUD 5, CTDL&TT 3, mỗi môn CNW/Hệ nhúng/IoT/KTLT/Nhập môn CNTT/Điện tử 1). Đã đọc summary, lý do review và stream regions của đúng 49 artifact; không nạp toàn chunks JSONL hoặc quét backup/cache. Đối chiếu SHA-256 của cả nguồn gốc và bản nguồn bất biến: **49/49 khớp checksum DB**.
 
 Đã kiểm tra lớp chữ trên **toàn bộ 2.124 trang**: **635 trang dưới 40 ký tự chữ/số**, khớp chính xác số giữ lại bởi gate cũ; trong đó **93 trang không có ký tự chữ/số**, không đồng nghĩa trang trắng. Cả 49 đều vượt ngưỡng 15% trang ít chữ; KTLT còn không có chunk. Chưa thay ngưỡng hoặc tự duyệt lại. Có 57 trang có ít nhất 5 ký tự Unicode riêng/thay thế, tập trung ở 2 file Hệ phân tán; các mã thường gặp là glyph bullet/biểu tượng, không đủ để kết luận toàn bộ văn bản hỏng font.
