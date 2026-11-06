@@ -1,0 +1,634 @@
+{
+  "schema": 1,
+  "kind": "local_ocr_frozen_preprocessing_new_pages_validation",
+  "source_sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+  "pages": [
+    5,
+    12,
+    20,
+    28,
+    35,
+    44
+  ],
+  "output_directory": "runtime/ocr_trials/ktlt_validation_20261106",
+  "selection_artifact": "runtime/ocr_trials/ktlt_validation_20261106/selection.json",
+  "reference_annotation": "Transcribed from source page renders before either OCR arm; fixed ROIs and references will not be changed after observing outputs. New pages within the same document, developer authored, not a broad independent benchmark.",
+  "reference_regions": [
+    {
+      "sample_id": "p05_heading",
+      "page": 5,
+      "roi_fraction": [
+        0.05,
+        0.46,
+        0.98,
+        0.74
+      ],
+      "reference": "Tổng quan về lập trình\nHoạt động của chương trình máy tính và ngôn ngữ lập trình"
+    },
+    {
+      "sample_id": "p12_heading_body",
+      "page": 12,
+      "roi_fraction": [
+        0.05,
+        0.04,
+        0.98,
+        0.43
+      ],
+      "reference": "Hợp ngữ - Assembly\nLà bước đầu tiên của việc xây dựng cơ chế viết chương trình tiện lợi hơn thông qua các ký hiệu, từ khóa và cả mã máy.\nTất nhiên, để chạy được các chương trình này thì phải chuyển thành machine code."
+    },
+    {
+      "sample_id": "p20_left_explanation",
+      "page": 20,
+      "roi_fraction": [
+        0.05,
+        0.14,
+        0.29,
+        0.64
+      ],
+      "reference": "Ví dụ đoạn chương trình tìm đường đi trên đồ thị cho bởi danh sách kề bằng ngôn ngữ lập trình hàm Racket"
+    },
+    {
+      "sample_id": "p28_heading_body",
+      "page": 28,
+      "roi_fraction": [
+        0.05,
+        0.04,
+        0.96,
+        0.29
+      ],
+      "reference": "Biên dịch chương trình C/C++\nLà quá trình chuyển đổi từ mã nguồn (do người viết) thành chương trình ở dạng mã máy để có thể thực thi được"
+    },
+    {
+      "sample_id": "p35_heading_urls",
+      "page": 35,
+      "roi_fraction": [
+        0.05,
+        0.04,
+        0.98,
+        0.34
+      ],
+      "reference": "IDE lập trình\nCodeblock: http://www.codeblocks.org/downloads/26\nLink download: https://www.fosshub.com/Code-Blocks.html?dwl=codeblocks-17.12mingw-setup.exe"
+    },
+    {
+      "sample_id": "p44_heading_summary",
+      "page": 44,
+      "roi_fraction": [
+        0.05,
+        0.04,
+        0.98,
+        0.3
+      ],
+      "reference": "Step 2 — Design Solution\nCấu trúc lặp\nCho phép CT thực hiện 1 hay nhiều actions lặp đi lặp lại"
+    },
+    {
+      "sample_id": "p44_loop_conditions",
+      "page": 44,
+      "roi_fraction": [
+        0.12,
+        0.31,
+        0.43,
+        0.73
+      ],
+      "reference": "Do-while control structure—lặp khi điều kiện còn đúng\nDo-until control structure—Lặp cho đến khi điều kiện đúng"
+    }
+  ],
+  "code_regions": [
+    {
+      "sample_id": "p12_assembly_first_four_lines",
+      "page": 12,
+      "roi_fraction": [
+        0.075,
+        0.49,
+        0.5,
+        0.658
+      ],
+      "reference": "loop: lw $t3, 0($t0)\nlw $t4, 4($t0)\nadd $t2, $t3, $t4\nsw $t2, 8($t0)",
+      "normalization": "Unicode NFC, collapse whitespace only; preserve case and punctuation. Measure character errors separately from lexical CER/WER; no claim of executable code correctness."
+    }
+  ],
+  "configuration": {
+    "dpi": 300,
+    "language": "vie+eng",
+    "model_commit": "87416418657359cb625c412a48b6e1d6d41c29bd",
+    "baseline": "full page RGB",
+    "candidate": "crop [0.04,0.04,0.99,0.94], red channel, PIL autocontrast cutoff=0, convert RGB",
+    "normalization": "Unicode NFC, casefold, map non-alphanumeric characters to spaces, collapse whitespace; retain Vietnamese diacritics. Lexical CER includes spaces; WER splits on spaces.",
+    "parameter_tuning_allowed": false
+  },
+  "approved": false,
+  "published": false,
+  "completed_at": "2026-11-06T07:17:10.300943+00:00",
+  "selection": {
+    "selected_at": "2026-11-06T07:12:24.128026+00:00",
+    "pages": [
+      5,
+      12,
+      20,
+      28,
+      35,
+      44
+    ],
+    "selection_rule": "Six fixed pages spread through the document, chosen before OCR; no overlap with original 5-page tuning set.",
+    "source_sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+    "db_sha256": "c4730435f9ec332a6cd5e4597bcb822751960552d970774788a171f674adfbaf",
+    "preprocess_experiment_sha256": "7486ac98180010b3d856cbb6e5ddf5511bd030dcdb45b4d1989f9f8bee0789ea",
+    "crop_fraction": [
+      0.04,
+      0.04,
+      0.99,
+      0.94
+    ],
+    "language": "vie+eng",
+    "dpi": 300,
+    "model_commit": "87416418657359cb625c412a48b6e1d6d41c29bd"
+  },
+  "reference_freeze": {
+    "sha256": "87d74ca93322a223f1e0750a650191f7319133f24493d29061a8097a9fa7fb70",
+    "frozen_before_ocr_at": "2026-11-06T07:14:56.145124+00:00"
+  },
+  "reference_artifact": "runtime/ocr_trials/ktlt_validation_20261106/references_frozen.json",
+  "models": {
+    "repository": "https://github.com/tesseract-ocr/tessdata_fast",
+    "commit": "87416418657359cb625c412a48b6e1d6d41c29bd",
+    "models": [
+      {
+        "language": "vie",
+        "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/vie.traineddata",
+        "sha256": "79df64caf7bcfb2a27df5042ecb6121e196eada34da774956995747636d5bfa1",
+        "bytes": 531275
+      },
+      {
+        "language": "eng",
+        "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/eng.traineddata",
+        "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+        "bytes": 4113088
+      }
+    ]
+  },
+  "pymupdf_version": "1.28.2",
+  "mupdf_version": "1.28.2",
+  "pillow_version": "13.0.0",
+  "original_renders": [
+    {
+      "page": 5,
+      "path": "runtime/ocr_trials/ktlt_validation_20261106/original_05.png",
+      "sha256": "089a4c4c483dc23ab98606629556c7ca83c132ed023c0006b43cccbca0cc63bd"
+    },
+    {
+      "page": 12,
+      "path": "runtime/ocr_trials/ktlt_validation_20261106/original_12.png",
+      "sha256": "34a23536ed09eac699fd77499b05b128b00ac4fb0b0026010d0e4db27f9a15a9"
+    },
+    {
+      "page": 20,
+      "path": "runtime/ocr_trials/ktlt_validation_20261106/original_20.png",
+      "sha256": "18ff0d76702d076ee626e15208db010fd47a1d11d41ff1317e255b1af79d2f75"
+    },
+    {
+      "page": 28,
+      "path": "runtime/ocr_trials/ktlt_validation_20261106/original_28.png",
+      "sha256": "24d339cc68d837a20e2d122aefa57b959fb71862d63c7a66a230bd40f487ebcf"
+    },
+    {
+      "page": 35,
+      "path": "runtime/ocr_trials/ktlt_validation_20261106/original_35.png",
+      "sha256": "575d3a1fe10d8ac5506b85f38430aca26be15c11dbe404fa79720805828c4e67"
+    },
+    {
+      "page": 44,
+      "path": "runtime/ocr_trials/ktlt_validation_20261106/original_44.png",
+      "sha256": "6544d3d38c5de3cfcb3746a9307c905c44cd567914dbf0f5bf1cfefbeb742870"
+    }
+  ],
+  "results": [
+    {
+      "arm": "baseline",
+      "samples": [
+        {
+          "sample_id": "p05_heading",
+          "page": 5,
+          "kind": "lexical",
+          "ocr_text": "Nn A n ` Tong quan ve lập trình Hoạt động cua chương trình máy tính va ngôn ngữlập trình",
+          "reference_chars": 80,
+          "char_edits": 12,
+          "cer": 0.15,
+          "reference_words": 17,
+          "word_edits": 9,
+          "wer": 0.5294117647058824
+        },
+        {
+          "sample_id": "p12_heading_body",
+          "page": 12,
+          "kind": "lexical",
+          "ocr_text": "Hợp ngữ- Assembly Là bước đầu tiên của việc xây dựng cơ chếviết chương trình tiện lợi hơn thông qua các ký hiệu, từkhóa và cảmã máy. Tất nhiên, đểchạy được các chương trình này thì phải chuyển thành machine code.",
+          "reference_chars": 211,
+          "char_edits": 4,
+          "cer": 0.018957345971563982,
+          "reference_words": 45,
+          "word_edits": 8,
+          "wer": 0.17777777777777778
+        },
+        {
+          "sample_id": "p20_left_explanation",
+          "page": 20,
+          "kind": "lexical",
+          "ocr_text": "r Ví dụđoạn ——— ` chương trình tim đường di ^ ‘nA . trên do thị >. 4 VÀ È sach kê bã ng A ~ A ngon ngu lap ` h h ` trin am Racket",
+          "reference_chars": 104,
+          "char_edits": 39,
+          "cer": 0.375,
+          "reference_words": 23,
+          "word_edits": 23,
+          "wer": 1.0
+        },
+        {
+          "sample_id": "p28_heading_body",
+          "page": 28,
+          "kind": "lexical",
+          "ocr_text": "Biên dịch chương trình C/C++ ¢ Là quá trình chuyển đổi từmã nguồn (do người viết) thành chương trình ởdạng mã máy đểcó thểthực thi được",
+          "reference_chars": 133,
+          "char_edits": 4,
+          "cer": 0.03007518796992481,
+          "reference_words": 30,
+          "word_edits": 8,
+          "wer": 0.26666666666666666
+        },
+        {
+          "sample_id": "p35_heading_urls",
+          "page": 35,
+          "kind": "lexical",
+          "ocr_text": "IDE lập trình ¢ Codeblock: http://www.codeblocks.org/downloads/26 ¢ Link download: https://www.fosshub.com/Code- Blocks.html?dwl=codeblocks-17.12mingw-setup.exe",
+          "reference_chars": 149,
+          "char_edits": 0,
+          "cer": 0.0,
+          "reference_words": 25,
+          "word_edits": 0,
+          "wer": 0.0
+        },
+        {
+          "sample_id": "p44_heading_summary",
+          "page": 44,
+          "kind": "lexical",
+          "ocr_text": "Step 2 — Design Solution ¢ Cấu trúc lặp > Cho phép CT thực hiện 1 hay nhiều actions lặp di lặp lại",
+          "reference_chars": 92,
+          "char_edits": 1,
+          "cer": 0.010869565217391304,
+          "reference_words": 20,
+          "word_edits": 1,
+          "wer": 0.05
+        },
+        {
+          "sample_id": "p44_loop_conditions",
+          "page": 44,
+          "kind": "lexical",
+          "ocr_text": "Do-while control structure—lap khi diéu kién con dung Do-until control structure—Lap cho đến khi điêu kiện đú ng",
+          "reference_chars": 111,
+          "char_edits": 10,
+          "cer": 0.09009009009009009,
+          "reference_words": 21,
+          "word_edits": 9,
+          "wer": 0.42857142857142855
+        },
+        {
+          "sample_id": "p12_assembly_first_four_lines",
+          "page": 12,
+          "kind": "code",
+          "ocr_text": "loop: lw $t3, 0($t0) lw $t4, 4($t0) _- add $t2, $t3, $t4 sw $t2, 8($t0)",
+          "reference_chars": 68,
+          "char_edits": 3,
+          "cer": 0.04411764705882353,
+          "reference_words": 14,
+          "word_edits": 1,
+          "wer": 0.07142857142857142
+        }
+      ],
+      "summary": {
+        "lexical_reference_chars": 880,
+        "lexical_char_edits": 70,
+        "lexical_cer": 0.07954545454545454,
+        "lexical_reference_words": 181,
+        "lexical_word_edits": 58,
+        "lexical_wer": 0.32044198895027626,
+        "code_reference_chars": 68,
+        "code_char_edits": 3,
+        "code_cer": 0.04411764705882353
+      },
+      "artifacts": [
+        {
+          "page": 5,
+          "arm": "baseline",
+          "artifact": "runtime/ocr_trials/ktlt_validation_20261106/baseline/page_05.json",
+          "sha256": "39dd42025ff9f9375e815bba118fdb18258643a8450e7099ef79e1b71d8ad857",
+          "image": "runtime/ocr_trials/ktlt_validation_20261106/baseline/page_05.png",
+          "image_sha256": "a03c88cb3b855bc2d777ddb8926058587aac04b7ca941b6cfb9e724e811ce3f4",
+          "ocr_only_s": 0.408,
+          "total_processing_s": 0.711
+        },
+        {
+          "page": 12,
+          "arm": "baseline",
+          "artifact": "runtime/ocr_trials/ktlt_validation_20261106/baseline/page_12.json",
+          "sha256": "7547fa9819822917e398b1413bd9bcc226a8113d84fb4a810af2b00ce5e30cb4",
+          "image": "runtime/ocr_trials/ktlt_validation_20261106/baseline/page_12.png",
+          "image_sha256": "8806609798b939800bfba2e6f9af31aea312384fb411ce0eb20bd87504b7494c",
+          "ocr_only_s": 0.746,
+          "total_processing_s": 1.179
+        },
+        {
+          "page": 20,
+          "arm": "baseline",
+          "artifact": "runtime/ocr_trials/ktlt_validation_20261106/baseline/page_20.json",
+          "sha256": "38c77935c7b14634f5439866cfa4b1fbcbb4cabfed5704302e829947b2fbcab9",
+          "image": "runtime/ocr_trials/ktlt_validation_20261106/baseline/page_20.png",
+          "image_sha256": "1fbad233ef66fef9ee2defeffc37644c4f5334d13fc2a46a18ec10a54a2b13dc",
+          "ocr_only_s": 1.52,
+          "total_processing_s": 1.992
+        },
+        {
+          "page": 28,
+          "arm": "baseline",
+          "artifact": "runtime/ocr_trials/ktlt_validation_20261106/baseline/page_28.json",
+          "sha256": "7a50d73f7e4af39e31f8c72d84d87b4f12f425c6334e32119d8ea1cb221b16cc",
+          "image": "runtime/ocr_trials/ktlt_validation_20261106/baseline/page_28.png",
+          "image_sha256": "0d3e1403835ab54898a9808caaf2b520d091bc781e8b73f73606e74b60ee7c37",
+          "ocr_only_s": 0.53,
+          "total_processing_s": 0.852
+        },
+        {
+          "page": 35,
+          "arm": "baseline",
+          "artifact": "runtime/ocr_trials/ktlt_validation_20261106/baseline/page_35.json",
+          "sha256": "f7b2ab9663fb21a17e05b0629c000949a50ad70a73ba5da9e2ea3d0f56dc680d",
+          "image": "runtime/ocr_trials/ktlt_validation_20261106/baseline/page_35.png",
+          "image_sha256": "67ce49edf680383c07d12dce0187b7f848b25b2924d06308d15bc71266592fbd",
+          "ocr_only_s": 0.314,
+          "total_processing_s": 0.586
+        },
+        {
+          "page": 44,
+          "arm": "baseline",
+          "artifact": "runtime/ocr_trials/ktlt_validation_20261106/baseline/page_44.json",
+          "sha256": "029fc00f0913401ee258abc7b89de0185f05851ffc3879a7379d6b2018f8ee00",
+          "image": "runtime/ocr_trials/ktlt_validation_20261106/baseline/page_44.png",
+          "image_sha256": "e109c5cbff7e34278ca0f6f44343b327579cf85719da24dd17fe77c8ae38397d",
+          "ocr_only_s": 0.625,
+          "total_processing_s": 0.988
+        }
+      ],
+      "code_fragment_checks": [
+        {
+          "fragment": "$t3",
+          "present": true
+        },
+        {
+          "fragment": "$t4",
+          "present": true
+        },
+        {
+          "fragment": "$t2",
+          "present": true
+        },
+        {
+          "fragment": "0($t0)",
+          "present": true
+        },
+        {
+          "fragment": "4($t0)",
+          "present": true
+        },
+        {
+          "fragment": "8($t0)",
+          "present": true
+        }
+      ],
+      "diagram_caveat": "No edge/branch recovery was evaluated. Page 44 fails to preserve all True/False/Action/Condition labels; page 28 filenames and arrows remain unreliable."
+    },
+    {
+      "arm": "red_autocontrast",
+      "samples": [
+        {
+          "sample_id": "p05_heading",
+          "page": 5,
+          "kind": "lexical",
+          "ocr_text": "Nn A n ` Tong quan ve lập trình Hoạt động cua chương trình máy tính va ngôn ngữlập trình",
+          "reference_chars": 80,
+          "char_edits": 12,
+          "cer": 0.15,
+          "reference_words": 17,
+          "word_edits": 9,
+          "wer": 0.5294117647058824
+        },
+        {
+          "sample_id": "p12_heading_body",
+          "page": 12,
+          "kind": "lexical",
+          "ocr_text": "Hợp ngữ- Assembly Là bước đầu tiên của việc xây dựng cơ chếviết chương trình tiện lợi hơn thông qua các ký hiệu, từkhóa và cảmã máy. Tất nhiên, đểchạy được các chương trình này thì phải chuyển thành machine code.",
+          "reference_chars": 211,
+          "char_edits": 4,
+          "cer": 0.018957345971563982,
+          "reference_words": 45,
+          "word_edits": 8,
+          "wer": 0.17777777777777778
+        },
+        {
+          "sample_id": "p20_left_explanation",
+          "page": 20,
+          "kind": "lexical",
+          "ocr_text": "r Vi du doan h ` h tìm đường di ^ „` H trén do thi 22 cho boi danh ⁄Z VÀ uv sách kê bã ng A ~ A ngon ngu lap ` ` trình hàm Racket",
+          "reference_chars": 104,
+          "char_edits": 44,
+          "cer": 0.4230769230769231,
+          "reference_words": 23,
+          "word_edits": 24,
+          "wer": 1.0434782608695652
+        },
+        {
+          "sample_id": "p28_heading_body",
+          "page": 28,
+          "kind": "lexical",
+          "ocr_text": "Biên dịch chương trình C/C++ ¢ Là quá trình chuyển đổi từmã nguồn (do người viết) thành chương trình ởdạng mã máy đểcó thểthực thi được",
+          "reference_chars": 133,
+          "char_edits": 4,
+          "cer": 0.03007518796992481,
+          "reference_words": 30,
+          "word_edits": 8,
+          "wer": 0.26666666666666666
+        },
+        {
+          "sample_id": "p35_heading_urls",
+          "page": 35,
+          "kind": "lexical",
+          "ocr_text": "IDE lập trình ¢ Codeblock: http://www.codeblocks.org/downloads/26 ¢ Link download: https://www.fosshub.com/Code- Blocks.html?dwl=codeblocks-17.12mingw-setup.exe",
+          "reference_chars": 149,
+          "char_edits": 0,
+          "cer": 0.0,
+          "reference_words": 25,
+          "word_edits": 0,
+          "wer": 0.0
+        },
+        {
+          "sample_id": "p44_heading_summary",
+          "page": 44,
+          "kind": "lexical",
+          "ocr_text": "Step 2 — Design Solution ¢ Cấu trúc lặp Cho phép CT thực hiện 1 hay nhiều actions lặp đi lặp lại",
+          "reference_chars": 92,
+          "char_edits": 0,
+          "cer": 0.0,
+          "reference_words": 20,
+          "word_edits": 0,
+          "wer": 0.0
+        },
+        {
+          "sample_id": "p44_loop_conditions",
+          "page": 44,
+          "kind": "lexical",
+          "ocr_text": "Do-while control structure— lặp khi điều kiện còn đúng . Do-until control structure—Lap cho dén khi diéu kiện đúng",
+          "reference_chars": 111,
+          "char_edits": 5,
+          "cer": 0.04504504504504504,
+          "reference_words": 21,
+          "word_edits": 3,
+          "wer": 0.14285714285714285
+        },
+        {
+          "sample_id": "p12_assembly_first_four_lines",
+          "page": 12,
+          "kind": "code",
+          "ocr_text": "loop: lw $3, 0($t0) lw $14, 4($L0) add -$t?, SL \"-...ˆ sự $b2, 8(2C0)",
+          "reference_chars": 68,
+          "char_edits": 18,
+          "cer": 0.2647058823529412,
+          "reference_words": 14,
+          "word_edits": 9,
+          "wer": 0.6428571428571429
+        }
+      ],
+      "summary": {
+        "lexical_reference_chars": 880,
+        "lexical_char_edits": 69,
+        "lexical_cer": 0.07840909090909091,
+        "lexical_reference_words": 181,
+        "lexical_word_edits": 52,
+        "lexical_wer": 0.287292817679558,
+        "code_reference_chars": 68,
+        "code_char_edits": 18,
+        "code_cer": 0.2647058823529412
+      },
+      "artifacts": [
+        {
+          "page": 5,
+          "arm": "red_autocontrast",
+          "artifact": "runtime/ocr_trials/ktlt_validation_20261106/red_autocontrast/page_05.json",
+          "sha256": "6ab39843333b85ef3eeb2a9c1657c61c34737e1a284bb5f9ba1b124a0afa33a6",
+          "image": "runtime/ocr_trials/ktlt_validation_20261106/red_autocontrast/page_05.png",
+          "image_sha256": "f8000568ab6670d8a8f35c6907e151d4a88598a6ff970de13c341d8093bb2863",
+          "ocr_only_s": 0.185,
+          "total_processing_s": 0.388
+        },
+        {
+          "page": 12,
+          "arm": "red_autocontrast",
+          "artifact": "runtime/ocr_trials/ktlt_validation_20261106/red_autocontrast/page_12.json",
+          "sha256": "178e23ae5f941cf4d8d7afcd94a5ed2e9ac10d5898d9a614e4885671e9e97350",
+          "image": "runtime/ocr_trials/ktlt_validation_20261106/red_autocontrast/page_12.png",
+          "image_sha256": "3979a6c990f7a3b6e3fdee5ba20a09d9e03de3bb0fe30082b094e2c398ac46c1",
+          "ocr_only_s": 0.411,
+          "total_processing_s": 0.745
+        },
+        {
+          "page": 20,
+          "arm": "red_autocontrast",
+          "artifact": "runtime/ocr_trials/ktlt_validation_20261106/red_autocontrast/page_20.json",
+          "sha256": "f9198b42816a275bd13da0c2235ec1642ff0cb2ea6b38382ac742a6922455941",
+          "image": "runtime/ocr_trials/ktlt_validation_20261106/red_autocontrast/page_20.png",
+          "image_sha256": "e8624f31cd70369877f83dd11403eb63d031b4e3d46599a0f559b2e0344e2cc9",
+          "ocr_only_s": 0.877,
+          "total_processing_s": 1.249
+        },
+        {
+          "page": 28,
+          "arm": "red_autocontrast",
+          "artifact": "runtime/ocr_trials/ktlt_validation_20261106/red_autocontrast/page_28.json",
+          "sha256": "998b413c5fd9a9f75bcd3d0e45471c0d1e7e7ccc3259c813fb3a5554485374d2",
+          "image": "runtime/ocr_trials/ktlt_validation_20261106/red_autocontrast/page_28.png",
+          "image_sha256": "f7d9ffce1266938b0719f9e94303a7cff0c813a9847c6751d235819c9dfdce1c",
+          "ocr_only_s": 0.304,
+          "total_processing_s": 0.552
+        },
+        {
+          "page": 35,
+          "arm": "red_autocontrast",
+          "artifact": "runtime/ocr_trials/ktlt_validation_20261106/red_autocontrast/page_35.json",
+          "sha256": "524724e272650fd0be71776ee9f66ef961e9344765331d44e57daac2c7c2984b",
+          "image": "runtime/ocr_trials/ktlt_validation_20261106/red_autocontrast/page_35.png",
+          "image_sha256": "ad8afdf4f102fcbe07c9e0a7c37b990788de89c9cc77456f5e4a9418c00a5ff8",
+          "ocr_only_s": 0.212,
+          "total_processing_s": 0.416
+        },
+        {
+          "page": 44,
+          "arm": "red_autocontrast",
+          "artifact": "runtime/ocr_trials/ktlt_validation_20261106/red_autocontrast/page_44.json",
+          "sha256": "7e53a5dd91a81052ab2d0c6369244bf7f77695c70caa7f778d5a1c3e1e07f449",
+          "image": "runtime/ocr_trials/ktlt_validation_20261106/red_autocontrast/page_44.png",
+          "image_sha256": "cf405054d1b3b9aa041d021ae381bfa22edc466f311e9a5c54c59b58a22ebf7d",
+          "ocr_only_s": 0.273,
+          "total_processing_s": 0.557
+        }
+      ],
+      "code_fragment_checks": [
+        {
+          "fragment": "$t3",
+          "present": false
+        },
+        {
+          "fragment": "$t4",
+          "present": false
+        },
+        {
+          "fragment": "$t2",
+          "present": false
+        },
+        {
+          "fragment": "0($t0)",
+          "present": true
+        },
+        {
+          "fragment": "4($t0)",
+          "present": false
+        },
+        {
+          "fragment": "8($t0)",
+          "present": false
+        }
+      ],
+      "diagram_caveat": "No edge/branch recovery was evaluated. Page 44 fails to preserve all True/False/Action/Condition labels; page 28 filenames and arrows remain unreliable."
+    }
+  ],
+  "conclusion": "Frozen red preprocessing gives only a small lexical aggregate improvement on six new pages and substantially worsens the prespecified Assembly region. Do not apply uniformly to all KTLT pages; no production ingestion or approval.",
+  "limitations": [
+    "Seven lexical ROIs and one four-line Assembly ROI, not whole-page character accuracy.",
+    "Only six new pages in the same developer-selected document; not a broad independent dataset.",
+    "Lexical normalization discards punctuation, so code is reported separately with punctuation and case retained.",
+    "No post-OCR reference correction, parameter tuning or retries to select better scores.",
+    "Racket code and diagram semantics were inspected qualitatively, not validated as executable code or reconstructed graphs."
+  ],
+  "verification": {
+    "db_hash_unchanged": true,
+    "db_sha256": "c4730435f9ec332a6cd5e4597bcb822751960552d970774788a171f674adfbaf",
+    "original_and_immutable_source_hashes_match": true,
+    "preprocess_experiment_unchanged": true,
+    "active_snapshot": "7450bd841a704888abbc08bcb66aa730",
+    "source_status": "needs_review",
+    "status_counts": [
+      [
+        "needs_review",
+        49
+      ],
+      [
+        "processed",
+        143
+      ]
+    ],
+    "integrity": "ok"
+  }
+}

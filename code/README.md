@@ -2,6 +2,24 @@
 
 Ngày cập nhật: **06/11/2026**.
 
+**Kiểm chứng OCR trên 6 trang KTLT mới (06/11/2026):** cố định trang **5, 12, 20, 28, 35, 44**, không trùng 5 trang đã dùng chọn cấu hình (8/16/24/40/47). Render và xem trang gốc, chép tay **7 vùng chữ + 1 vùng Assembly** rồi đóng băng reference/ROI **trước khi chạy cả hai nhánh OCR**, hash `87d74ca93322a223f1e0750a650191f7319133f24493d29061a8097a9fa7fb70`. Không đổi reference, vùng chấm hoặc tham số sau khi xem đầu ra. Đây là trang mới trong cùng một PDF do người phát triển chọn/gán nhãn, chưa đại diện mọi tài liệu hay người dùng độc lập.
+
+Hai nhánh: baseline toàn trang RGB và cấu hình đã chốt (crop `[0.04,0.04,0.99,0.94]` + kênh đỏ + autocontrast cutoff 0), cùng PyMuPDF/MuPDF 1.28.2, 300 DPI, `vie+eng`, model `tessdata_fast` đã pin. Mỗi nhánh chạy một lần cho 6 trang (12 lượt OCR), cùng API Pixmap OCR và cách quy bbox về PDF gốc. Không thử lại để chọn điểm tốt hoặc chỉnh thêm cấu hình trên nhóm này. Đã xem cả 6 ảnh sau tiền xử lý, đối chiếu text, mã và sơ đồ với bản gốc.
+
+| Chỉ số trên reference cố định | RGB gốc | Crop + kênh đỏ |
+|---|---:|---:|
+| CER từ ngữ: số sửa / 880 ký tự | 70/880 (**7,95%**) | 69/880 (**7,84%**) |
+| WER từ ngữ: số sửa / 181 từ | 58/181 (**32,04%**) | 52/181 (**28,73%**) |
+| CER mã Assembly: số sửa / 68 ký tự | 3/68 (**4,41%**) | 18/68 (**26,47%**) |
+
+CER/WER từ ngữ dùng đúng chuẩn hóa của pilot: NFC + casefold, bỏ dấu câu thành khoảng trắng, gộp whitespace, giữ dấu tiếng Việt. Vùng Assembly gồm **4 dòng mã**, chấm riêng bằng NFC + gộp whitespace, **giữ chữ hoa/thường và dấu cú pháp**; không trộn với CER từ ngữ hoặc tuyên bố mã chạy được. Reference và text/hypothesis nằm trong experiment để kiểm tra lại. Các mẫu code/URL/sơ đồ ngoài ROI chưa được chấm lỗi đầy đủ; CER từ ngữ bằng 0 ở vùng URL trang 35 không chứng minh chuỗi URL nguyên vẹn hay đường dẫn hoạt động. Không mở/tải link trong PDF.
+
+**Theo mẫu:** trang 5/12/28/35 không đổi lỗi từ ngữ; hai vùng trang 44 giảm tổng số sửa ký tự 11→5 nhưng đoạn giải thích Racket trang 20 tăng 39→44. Assembly trang 12 có 6 fragment quan trọng được kiểm tra nguyên dạng (`$t3`, `$t4`, `$t2`, `0($t0)`, `4($t0)`, `8($t0)`): baseline giữ đủ 6, nhánh đỏ chỉ giữ `0($t0)`. Ví dụ `$t3` thành `$3`, `$t4` thành `$14`; ảnh kênh đỏ làm chữ thanh ghi màu đỏ nhạt đi trên nền xám. Đây là suy giảm đáng kể về nội dung kỹ thuật dù tổng CER từ ngữ giảm rất ít. Mã Racket còn vỡ token/dấu ngoặc ở cả hai nhánh; chưa thể sử dụng như mã nguồn chuẩn. Trang 28/44 còn lỗi tên file, nhãn True/False/Action/Condition và không khôi phục được quan hệ mũi tên; đọc được vài từ không đủ xác nhận sơ đồ đúng.
+
+Không so thẳng CER 7,84% của nhóm mới với 3,70% trên 5 vùng cũ để kết luận hệ thống giảm theo thời gian: **khác trang và reference**. Phép so kiểm soát ở nhóm mới là 7,95%→7,84% và code 4,41%→26,47%. Vì mức lợi trên chữ rất nhỏ nhưng code bị hỏng, **chưa áp dụng kênh đỏ đồng loạt hoặc OCR đủ 49 trang để công bố**. Nếu tiếp tục cần phân biệt vùng văn bản/nền màu/code và kiểm chứng riêng, không tự thay chuẩn hoặc chỉnh tham số bằng nhóm kiểm chứng này.
+
+Artifact: `experiments/20261106_ocr_ktlt_validation.json` ghi lựa chọn trang, hash đóng băng reference trước OCR, bản chép tay, hai nhánh, bbox/ảnh tham chiếu và các giới hạn. Dữ liệu cục bộ ở `runtime/ocr_trials/ktlt_validation_20261106/`, gồm selection, reference đã đóng băng và text+bbox/ảnh của từng nhánh. Đã kiểm tra hash model, 12 JSON OCR + 12 ảnh, nguồn gốc/bản bất biến và experiment tiền xử lý cũ. DB hash không đổi, KTLT vẫn needs_review, 143 processed/49 needs_review, snapshot vẫn `7450bd84…`, SQLite integrity `ok`. Chưa duyệt/nạp/embedding/API hoặc sửa code ứng dụng; không chạy lại test/Ruff cho cập nhật chỉ gồm experiment/tài liệu.
+
 **Thử tiền xử lý OCR trên cùng 5 trang KTLT (06/11/2026):** giữ nguyên trang 8/16/24/40/47, engine PyMuPDF/MuPDF, model `tessdata_fast` đã pin, 300 DPI, `vie+eng` và **5 vùng/bản chép tay/chuẩn hóa của pilot** (676 ký tự, 138 từ). Không sửa chữ theo đáp án và không thêm từ điển/LLM. Chỉ thay ảnh đầu vào: cắt khung `[0,04; 0,04; 0,99; 0,94]` theo tỷ lệ trang (trái/trên/phải/dưới), sau đó giữ RGB hoặc chuyển ảnh xám/kênh đỏ và dùng `PIL.ImageOps.autocontrast(cutoff=0)`. Bbox OCR được đưa về tọa độ PDF gốc bằng vị trí pixel bắt đầu crop trước khi chấm cùng ROI. Đã chạy 15 lượt OCR (3 biến thể × 5 trang), không mở rộng số trang.
 
 | Cách xử lý | Sửa ký tự / 676 (CER) | Sửa từ / 138 (WER) | Nhãn MAIN / Debugging |
