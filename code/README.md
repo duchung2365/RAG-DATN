@@ -2,6 +2,23 @@
 
 Ngày cập nhật: **06/11/2026**.
 
+**Thử tiền xử lý OCR trên cùng 5 trang KTLT (06/11/2026):** giữ nguyên trang 8/16/24/40/47, engine PyMuPDF/MuPDF, model `tessdata_fast` đã pin, 300 DPI, `vie+eng` và **5 vùng/bản chép tay/chuẩn hóa của pilot** (676 ký tự, 138 từ). Không sửa chữ theo đáp án và không thêm từ điển/LLM. Chỉ thay ảnh đầu vào: cắt khung `[0,04; 0,04; 0,99; 0,94]` theo tỷ lệ trang (trái/trên/phải/dưới), sau đó giữ RGB hoặc chuyển ảnh xám/kênh đỏ và dùng `PIL.ImageOps.autocontrast(cutoff=0)`. Bbox OCR được đưa về tọa độ PDF gốc bằng vị trí pixel bắt đầu crop trước khi chấm cùng ROI. Đã chạy 15 lượt OCR (3 biến thể × 5 trang), không mở rộng số trang.
+
+| Cách xử lý | Sửa ký tự / 676 (CER) | Sửa từ / 138 (WER) | Nhãn MAIN / Debugging |
+|---|---:|---:|---|
+| Pilot cũ, toàn trang màu | 38 (5,62%) | 33 (23,91%) | Cả hai chưa nhận được |
+| Cắt lề/đầu-cuối trang | 36 (5,33%) | 31 (22,46%) | Cả hai chưa nhận được |
+| Cắt + ảnh xám/cân bằng tương phản | 36 (5,33%) | 31 (22,46%) | Cả hai chưa nhận được |
+| Cắt + kênh đỏ/cân bằng tương phản | **25 (3,70%)** | **29 (21,01%)** | Đã nhận được cả hai |
+
+Cải thiện chủ yếu ở trang 16 (tiêu đề còn sai `mö`) và vùng nền màu trang 47: CER vùng Debugging từ 23,53% → 1,96%, WER 30% → 10%; đã phục hồi từ **Debugging** nhưng còn `Tìm` thành `Tim`. Nhãn **MAIN** ở trang 40 được nhận lại, song **nằm ngoài 5 vùng chấm CER/WER**, được ghi là kiểm tra bổ sung chứ không cộng vào mẫu số. Các vùng chấm ở trang 8/24/40 giữ nguyên lỗi: dính từ, sai dấu và nhiễu gần tiêu đề chưa được giải quyết bởi tương phản.
+
+**Giới hạn quan sát:** đã xem ảnh tiền xử lý của cả 5 trang ở biến thể kênh đỏ và vùng sơ đồ rủi ro ở ảnh xám. OCR trang 40 vẫn làm vỡ nhiều nhãn nhỏ (ví dụ `Regular Time` bị đọc `Requiar Time` ở kênh đỏ); một số nhãn đọc xấu hơn pilot cũ. Engine báo “Image too small to scale”/“Line cannot be recognized” cho thành phần nhỏ ở trang 40 ảnh xám/kênh đỏ. Không vì nhận được MAIN mà coi cây phân cấp/quan hệ cha-con đã được phục hồi. Cắt lề cố định còn có thể bỏ nội dung sát mép ở trang khác; chưa được kiểm chứng cho toàn tài liệu.
+
+Kênh đỏ tốt nhất **trên đúng mẫu phát triển này**, chưa phải cấu hình được xác nhận trên trang mới hoặc toàn bộ 49 trang. Đây không phải phép đo độc lập; giữ nguyên pilot cũ, không cập nhật ngược điểm cũ và chưa duyệt tài liệu. Chưa đổi engine/ngôn ngữ/DPI, chưa thử OCR code/công thức, chưa tích hợp vào ingestion hoặc tạo chunk/embedding. Không có cơ sở bật tiền xử lý cố định cho mọi PDF. Các thời gian `elapsed_s` của biến thể chỉ tính OCR/trích chữ, chưa tính render/tiền xử lý/lưu ảnh; **không so trực tiếp tốc độ với pilot cũ**, vốn tính cả render trang.
+
+Experiment: `experiments/20261106_ocr_ktlt_preprocess.json` ghi tham số, hash pilot/model, cả 3 biến thể, chữ trong ROI, lỗi, kiểm tra từ khóa và các cảnh báo. Ảnh/text+bbox nguyên bản nằm ở `runtime/ocr_trials/ktlt_preprocess_20261106/{crop,gray_autocontrast,red_autocontrast}/`, có hash tham chiếu. Kiểm tra cuối: hash DB và experiment pilot cũ không đổi, nguồn gốc/bản bất biến vẫn đúng checksum, KTLT vẫn needs_review, 143 processed/49 needs_review, snapshot `7450bd84…`, integrity `ok`. Không gọi API hoặc đổi dependency/code ứng dụng. Chỉ kiểm tra artifact, số đo, ảnh đối chiếu và diff; không chạy lại bộ test/Ruff vì không sửa code.
+
 **OCR mẫu KTLT (06/11/2026):** đã thử đúng **5 trang PDF: 8, 16, 24, 40, 47** của `lec1._ktlt_9.7m.pdf` (nguồn SHA-256 `bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801`). Trang mẫu gồm văn bản Việt/Anh, tiêu đề, sơ đồ CPU, sơ đồ phân cấp và chữ trên nền màu; chưa có mẫu mã chương trình để kết luận về OCR code. Dùng PyMuPDF/MuPDF **1.28.2**, OCR full-page 300 DPI, `vie+eng`, qua engine OCR đi kèm MuPDF. Máy không có `tesseract.exe` và OCR Windows chỉ có English; lần thử này chạy được bằng cách cung cấp trực tiếp 2 model ngôn ngữ, không cài ứng dụng hệ thống hay đổi dependency/lock của dự án.
 
 Model từ [kho chính thức tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast), pin commit `87416418657359cb625c412a48b6e1d6d41c29bd`: `vie.traineddata` 531.275 byte và `eng.traineddata` 4.113.088 byte, lưu ở `runtime/ocr_models/tessdata_fast/` cùng manifest nguồn/hash. Tham khảo [dữ liệu ngôn ngữ Tesseract](https://tesseract-ocr.github.io/tessdoc/Data-Files) và [API OCR của PyMuPDF](https://pymupdf.readthedocs.io/en/latest/page.html#Page.get_textpage_ocr). Việc tải model chỉ tải dữ liệu nhận dạng; **không gửi PDF/nội dung học liệu lên mạng, không gọi API trả phí**.

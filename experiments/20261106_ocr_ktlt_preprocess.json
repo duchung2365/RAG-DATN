@@ -1,0 +1,612 @@
+{
+  "schema": 1,
+  "kind": "local_ocr_preprocessing_comparison",
+  "created_at": "2026-11-06T07:04:34.865722+00:00",
+  "baseline_experiment": "experiments/20261106_ocr_ktlt_pilot.json",
+  "baseline_sha256": "43586b3921978586a4363ed34c66000af3d7d91e2558d55a1332342c0012bfdb",
+  "source_sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+  "pages": [
+    8,
+    16,
+    24,
+    40,
+    47
+  ],
+  "engine": "PyMuPDF bundled MuPDF/Tesseract OCR",
+  "pymupdf_version": "1.28.2",
+  "pillow_version": "13.0.0",
+  "language": "vie+eng",
+  "dpi": 300,
+  "model_commit": "87416418657359cb625c412a48b6e1d6d41c29bd",
+  "model_manifest": "runtime/ocr_models/tessdata_fast/manifest.json",
+  "crop_fraction": [
+    0.04,
+    0.04,
+    0.99,
+    0.94
+  ],
+  "preprocessing": {
+    "crop": "crop only, retain RGB",
+    "gray_autocontrast": "crop, PIL.ImageOps.grayscale, autocontrast(cutoff=0), RGB",
+    "red_autocontrast": "crop, red channel, autocontrast(cutoff=0), RGB"
+  },
+  "coordinate_mapping": "OCR word boxes mapped to original PDF points by rendered pixmap origin (pixel x/y * 72/300); evaluation uses original fractional ROI centers.",
+  "normalization": "Unicode NFC, casefold, map non-alphanumeric characters to spaces, collapse whitespace; retain Vietnamese diacritics. CER includes normalized spaces; WER splits on normalized spaces. OCR words selected by center inside the specified PDF-relative ROI.",
+  "reference_regions": [
+    {
+      "page": 8,
+      "region_name": "heading_and_body",
+      "roi_fraction": [
+        0.05,
+        0.04,
+        0.99,
+        0.54
+      ],
+      "reference": "Hoạt động của chương trình máy tính\nBắt đầu mỗi chu trình lệnh, CPU nhận lệnh từ bộ nhớ chính.\nPC (Program Counter): thanh ghi giữ địa chỉ của lệnh sẽ được nhận\nLệnh được nạp vào thanh ghi lệnh IR (Instruction Register)\nSau khi lệnh được nhận vào, nội dung PC tự động tăng để trỏ sang lệnh kế tiếp",
+      "reference_chars": 289,
+      "reference_words": 61
+    },
+    {
+      "page": 16,
+      "region_name": "bilingual_heading",
+      "roi_fraction": [
+        0.05,
+        0.5,
+        0.95,
+        0.72
+      ],
+      "reference": "Các mô thức lập trình\nProgramming paradigm",
+      "reference_chars": 42,
+      "reference_words": 7
+    },
+    {
+      "page": 24,
+      "region_name": "heading_and_first_bullet",
+      "roi_fraction": [
+        0.04,
+        0.005,
+        0.99,
+        0.33
+      ],
+      "reference": "Object-oriented paradigm – hướng đối tượng\nCác đối tượng tương tác với nhau qua việc truyền thông điệp, đó là phép ẩn dụ cho việc thực hiện các thao tác trên 1 đối tượng",
+      "reference_chars": 166,
+      "reference_words": 34
+    },
+    {
+      "page": 40,
+      "region_name": "heading_and_body_above_diagram",
+      "roi_fraction": [
+        0.05,
+        0.04,
+        0.98,
+        0.35
+      ],
+      "reference": "Step 2 – Design Solution\nSơ đồ phân cấp chức năng- hierarchy chart?\nTrực quan hóa các modules chương trình\nCòn gọi là sơ đồ cấu trúc",
+      "reference_chars": 128,
+      "reference_words": 26
+    },
+    {
+      "page": 47,
+      "region_name": "debugging_box",
+      "roi_fraction": [
+        0.52,
+        0.3,
+        0.95,
+        0.46
+      ],
+      "reference": "Debugging—Tìm và sửa các lỗi\nsyntax và logic errors",
+      "reference_chars": 51,
+      "reference_words": 10
+    }
+  ],
+  "reference_total_chars": 676,
+  "reference_total_words": 138,
+  "baseline_summary": {
+    "pages": 5,
+    "total_s": 3.405,
+    "median_s": 0.733,
+    "sample_cer": 0.05621301775147929,
+    "sample_wer": 0.2391304347826087,
+    "approved": false,
+    "published": false
+  },
+  "variants": [
+    {
+      "variant": "crop",
+      "samples": [
+        {
+          "page": 8,
+          "roi_fraction": [
+            0.05,
+            0.04,
+            0.99,
+            0.54
+          ],
+          "ocr_text": "n ? ` z z Hoạt động của chương trình máy tính ¢ Bat đầu mỗi chu trình lệnh, CPU nhận lệnh từbộnhớchính. « PC (Program Counter): thanh ghi giữđịa chỉcủa lệnh sé được nhận © Lệnh được nạp vào thanh ghi lệnh IR (Instruction Register) ¢ Sau khi lệnh được nhận vào, nội dung PC tựđộng tăng dé trỏsang lệnh kếtiếp",
+          "char_edits": 18,
+          "reference_chars": 289,
+          "word_edits": 20,
+          "reference_words": 61,
+          "cer": 0.06228373702422145,
+          "wer": 0.32786885245901637
+        },
+        {
+          "page": 16,
+          "roi_fraction": [
+            0.05,
+            0.5,
+            0.95,
+            0.72
+          ],
+          "ocr_text": "Các mö thức lập trình Programming paradigm",
+          "char_edits": 1,
+          "reference_chars": 42,
+          "word_edits": 1,
+          "reference_words": 7,
+          "cer": 0.023809523809523808,
+          "wer": 0.14285714285714285
+        },
+        {
+          "page": 24,
+          "roi_fraction": [
+            0.04,
+            0.005,
+            0.99,
+            0.33
+          ],
+          "ocr_text": "Object-oriented paradigm — hướng đổi tượng ¢ Các đối tượng tương tác với nhau qua việc truyền thông điệp, đó là phép ẩn dụcho việc thực hiện các thao tác trên 1 đối tượng",
+          "char_edits": 2,
+          "reference_chars": 166,
+          "word_edits": 3,
+          "reference_words": 34,
+          "cer": 0.012048192771084338,
+          "wer": 0.08823529411764706
+        },
+        {
+          "page": 40,
+          "roi_fraction": [
+            0.05,
+            0.04,
+            0.98,
+            0.35
+          ],
+          "ocr_text": "Step 2 — Design Solution ¢ Sơ đô phân cấp chức nang- hierarchy chart? >_ Trực quan hóa các modules chương trình > Còn gọi là sơ đồcấu trúc",
+          "char_edits": 3,
+          "reference_chars": 128,
+          "word_edits": 4,
+          "reference_words": 26,
+          "cer": 0.0234375,
+          "wer": 0.15384615384615385
+        },
+        {
+          "page": 47,
+          "roi_fraction": [
+            0.52,
+            0.3,
+            0.95,
+            0.46
+          ],
+          "ocr_text": "—Tìm va sửa các lỗi syntax va logic errors",
+          "char_edits": 12,
+          "reference_chars": 51,
+          "word_edits": 3,
+          "reference_words": 10,
+          "cer": 0.23529411764705882,
+          "wer": 0.3
+        }
+      ],
+      "summary": {
+        "char_edits": 36,
+        "word_edits": 31,
+        "cer": 0.05325443786982249,
+        "wer": 0.2246376811594203
+      },
+      "artifacts": [
+        {
+          "page": 8,
+          "variant": "crop",
+          "artifact": "runtime/ocr_trials/ktlt_preprocess_20261106/crop/page_08.json",
+          "sha256": "6f639a8a77556286f0c70f415708a9d775b55bba1a44a061439ca37fac8133d7",
+          "image": "runtime/ocr_trials/ktlt_preprocess_20261106/crop/page_08.png",
+          "image_sha256": "c41bfe6dfeade7b7a59cb35405382e509bad62ec8287c48b2839873d435bffb8",
+          "elapsed_s": 0.382
+        },
+        {
+          "page": 16,
+          "variant": "crop",
+          "artifact": "runtime/ocr_trials/ktlt_preprocess_20261106/crop/page_16.json",
+          "sha256": "a4bfe650e7730b2b71d34cfc9ac814d8189343fa2f840a1e94638ff1fed09cc8",
+          "image": "runtime/ocr_trials/ktlt_preprocess_20261106/crop/page_16.png",
+          "image_sha256": "4df3a668ae0ea521735d15f811078086f95195a22a74339d3cfd9e82ffa8f31b",
+          "elapsed_s": 0.123
+        },
+        {
+          "page": 24,
+          "variant": "crop",
+          "artifact": "runtime/ocr_trials/ktlt_preprocess_20261106/crop/page_24.json",
+          "sha256": "8a7330c5e2f705507848b1d992f3173f12f6637e1bafa88459ccba0668e7cc27",
+          "image": "runtime/ocr_trials/ktlt_preprocess_20261106/crop/page_24.png",
+          "image_sha256": "28e65991962794078ca443e244230d264527bc92adf38bd658de5fe1be10709a",
+          "elapsed_s": 0.461
+        },
+        {
+          "page": 40,
+          "variant": "crop",
+          "artifact": "runtime/ocr_trials/ktlt_preprocess_20261106/crop/page_40.json",
+          "sha256": "e1a580d8e5c25e47780ebb7d9012ed94730094b6f6d66eafb695a43921dd6687",
+          "image": "runtime/ocr_trials/ktlt_preprocess_20261106/crop/page_40.png",
+          "image_sha256": "6a6ebb70606b46380d74b944484922fffd54f9f7ab12fc62d4de87bf31064c68",
+          "elapsed_s": 0.295
+        },
+        {
+          "page": 47,
+          "variant": "crop",
+          "artifact": "runtime/ocr_trials/ktlt_preprocess_20261106/crop/page_47.json",
+          "sha256": "dd319170595182eb8c84ef42f77b135d947f00b0ae6b748280002f789c6d1ec6",
+          "image": "runtime/ocr_trials/ktlt_preprocess_20261106/crop/page_47.png",
+          "image_sha256": "d8d1b0d33129eadc0d75b1bf8bc580c4dfbf72f0c655162b6186d1364a74f767",
+          "elapsed_s": 0.314
+        }
+      ],
+      "keyword_checks": [
+        {
+          "page": 40,
+          "word": "MAIN",
+          "found": false
+        },
+        {
+          "page": 47,
+          "word": "Debugging",
+          "found": false
+        }
+      ]
+    },
+    {
+      "variant": "gray_autocontrast",
+      "samples": [
+        {
+          "page": 8,
+          "roi_fraction": [
+            0.05,
+            0.04,
+            0.99,
+            0.54
+          ],
+          "ocr_text": "n ? ` z z Hoạt động của chương trình máy tính ¢ Bat đầu mỗi chu trình lệnh, CPU nhận lệnh từbộnhớchính. « PC (Program Counter): thanh ghi giữđịa chỉcủa lệnh sé được nhận © Lệnh được nạp vào thanh ghi lệnh IR (Instruction Register) ¢ Sau khi lệnh được nhận vào, nội dung PC tựđộng tăng dé trỏsang lệnh kếtiếp",
+          "char_edits": 18,
+          "reference_chars": 289,
+          "word_edits": 20,
+          "reference_words": 61,
+          "cer": 0.06228373702422145,
+          "wer": 0.32786885245901637
+        },
+        {
+          "page": 16,
+          "roi_fraction": [
+            0.05,
+            0.5,
+            0.95,
+            0.72
+          ],
+          "ocr_text": "Các mö thức lập trình Programming paradigm",
+          "char_edits": 1,
+          "reference_chars": 42,
+          "word_edits": 1,
+          "reference_words": 7,
+          "cer": 0.023809523809523808,
+          "wer": 0.14285714285714285
+        },
+        {
+          "page": 24,
+          "roi_fraction": [
+            0.04,
+            0.005,
+            0.99,
+            0.33
+          ],
+          "ocr_text": "Object-oriented paradigm — hướng đổi tượng ¢ Các đối tượng tương tác với nhau qua việc truyền thông điệp, đó là phép ẩn dụcho việc thực hiện các thao tác trên 1 đối tượng",
+          "char_edits": 2,
+          "reference_chars": 166,
+          "word_edits": 3,
+          "reference_words": 34,
+          "cer": 0.012048192771084338,
+          "wer": 0.08823529411764706
+        },
+        {
+          "page": 40,
+          "roi_fraction": [
+            0.05,
+            0.04,
+            0.98,
+            0.35
+          ],
+          "ocr_text": "Step 2 — Design Solution ¢ Sơ đô phân cấp chức nang- hierarchy chart? >_ Trực quan hóa các modules chương trình > Còn gọi là sơ đồcấu trúc",
+          "char_edits": 3,
+          "reference_chars": 128,
+          "word_edits": 4,
+          "reference_words": 26,
+          "cer": 0.0234375,
+          "wer": 0.15384615384615385
+        },
+        {
+          "page": 47,
+          "roi_fraction": [
+            0.52,
+            0.3,
+            0.95,
+            0.46
+          ],
+          "ocr_text": ">—Tìm va sửa các lỗi syntax va logic errors",
+          "char_edits": 12,
+          "reference_chars": 51,
+          "word_edits": 3,
+          "reference_words": 10,
+          "cer": 0.23529411764705882,
+          "wer": 0.3
+        }
+      ],
+      "summary": {
+        "char_edits": 36,
+        "word_edits": 31,
+        "cer": 0.05325443786982249,
+        "wer": 0.2246376811594203
+      },
+      "artifacts": [
+        {
+          "page": 8,
+          "variant": "gray_autocontrast",
+          "artifact": "runtime/ocr_trials/ktlt_preprocess_20261106/gray_autocontrast/page_08.json",
+          "sha256": "2dfd0450b22b2d5a14761b244bfbbefa4a19c5fa1296f0560487498830e47c8b",
+          "image": "runtime/ocr_trials/ktlt_preprocess_20261106/gray_autocontrast/page_08.png",
+          "image_sha256": "cf8aac014cfc27cf71da710c1c829bccba086843e460484b02dfc56997075ec2",
+          "elapsed_s": 0.376
+        },
+        {
+          "page": 16,
+          "variant": "gray_autocontrast",
+          "artifact": "runtime/ocr_trials/ktlt_preprocess_20261106/gray_autocontrast/page_16.json",
+          "sha256": "a43963bc982762aedb6a54afd5df05a1962005b0523bfdf3641797ae56eed9d3",
+          "image": "runtime/ocr_trials/ktlt_preprocess_20261106/gray_autocontrast/page_16.png",
+          "image_sha256": "128c4389808ce240636b07ab297c8692e9f72276ed73216f3e31d9082d02eff7",
+          "elapsed_s": 0.124
+        },
+        {
+          "page": 24,
+          "variant": "gray_autocontrast",
+          "artifact": "runtime/ocr_trials/ktlt_preprocess_20261106/gray_autocontrast/page_24.json",
+          "sha256": "069107c1e3a23647acc30fef47110e595fe1d35d89aea38648f6f4c376ef96ef",
+          "image": "runtime/ocr_trials/ktlt_preprocess_20261106/gray_autocontrast/page_24.png",
+          "image_sha256": "358ff32f4d6a6df94a7daa6a1e568d5f18271703cab32495c1f163ace081e131",
+          "elapsed_s": 0.464
+        },
+        {
+          "page": 40,
+          "variant": "gray_autocontrast",
+          "artifact": "runtime/ocr_trials/ktlt_preprocess_20261106/gray_autocontrast/page_40.json",
+          "sha256": "391135c0f397d60eaea7fed64a4a2f1691878df7abd2646732012114b660d81f",
+          "image": "runtime/ocr_trials/ktlt_preprocess_20261106/gray_autocontrast/page_40.png",
+          "image_sha256": "63705ffffc2fdd00d0d19f469cac8e43590e0b0015d97ad71c980fa258f5c004",
+          "elapsed_s": 0.349
+        },
+        {
+          "page": 47,
+          "variant": "gray_autocontrast",
+          "artifact": "runtime/ocr_trials/ktlt_preprocess_20261106/gray_autocontrast/page_47.json",
+          "sha256": "7b523922fbc6b32d33c329fee196033945ed02529ef5e956227fd0ca974b31aa",
+          "image": "runtime/ocr_trials/ktlt_preprocess_20261106/gray_autocontrast/page_47.png",
+          "image_sha256": "df03cc6e5ae7f67673e1c7993e2c216f2a9823eb75d108576a90002fb8b03e85",
+          "elapsed_s": 0.316
+        }
+      ],
+      "keyword_checks": [
+        {
+          "page": 40,
+          "word": "MAIN",
+          "found": false
+        },
+        {
+          "page": 47,
+          "word": "Debugging",
+          "found": false
+        }
+      ]
+    },
+    {
+      "variant": "red_autocontrast",
+      "samples": [
+        {
+          "page": 8,
+          "roi_fraction": [
+            0.05,
+            0.04,
+            0.99,
+            0.54
+          ],
+          "ocr_text": "n ? ` z z Hoạt động của chương trình máy tính ¢ Bat đầu mỗi chu trình lệnh, CPU nhận lệnh từbộnhớchính. « PC (Program Counter): thanh ghi giữđịa chỉcủa lệnh sé được nhận © Lệnh được nạp vào thanh ghi lệnh IR (Instruction Register) ¢ Sau khi lệnh được nhận vào, nội dung PC tựđộng tăng dé trỏsang lệnh kếtiếp",
+          "char_edits": 18,
+          "reference_chars": 289,
+          "word_edits": 20,
+          "reference_words": 61,
+          "cer": 0.06228373702422145,
+          "wer": 0.32786885245901637
+        },
+        {
+          "page": 16,
+          "roi_fraction": [
+            0.05,
+            0.5,
+            0.95,
+            0.72
+          ],
+          "ocr_text": "Các mö thức lập trình Programming paradigm",
+          "char_edits": 1,
+          "reference_chars": 42,
+          "word_edits": 1,
+          "reference_words": 7,
+          "cer": 0.023809523809523808,
+          "wer": 0.14285714285714285
+        },
+        {
+          "page": 24,
+          "roi_fraction": [
+            0.04,
+            0.005,
+            0.99,
+            0.33
+          ],
+          "ocr_text": "Object-oriented paradigm — hướng đổi tượng ¢ Các đối tượng tương tác với nhau qua việc truyền thông điệp, đó là phép ẩn dụcho việc thực hiện các thao tác trên 1 đối tượng",
+          "char_edits": 2,
+          "reference_chars": 166,
+          "word_edits": 3,
+          "reference_words": 34,
+          "cer": 0.012048192771084338,
+          "wer": 0.08823529411764706
+        },
+        {
+          "page": 40,
+          "roi_fraction": [
+            0.05,
+            0.04,
+            0.98,
+            0.35
+          ],
+          "ocr_text": "Step 2 — Design Solution ¢ Sơ đô phân cấp chức nang- hierarchy chart? Trực quan hóa các modules chương trình Còn gọi là sơ đồcấu trúc",
+          "char_edits": 3,
+          "reference_chars": 128,
+          "word_edits": 4,
+          "reference_words": 26,
+          "cer": 0.0234375,
+          "wer": 0.15384615384615385
+        },
+        {
+          "page": 47,
+          "roi_fraction": [
+            0.52,
+            0.3,
+            0.95,
+            0.46
+          ],
+          "ocr_text": "Debugging—Tim và sửa các lỗi syntax và logic errors",
+          "char_edits": 1,
+          "reference_chars": 51,
+          "word_edits": 1,
+          "reference_words": 10,
+          "cer": 0.0196078431372549,
+          "wer": 0.1
+        }
+      ],
+      "summary": {
+        "char_edits": 25,
+        "word_edits": 29,
+        "cer": 0.03698224852071006,
+        "wer": 0.21014492753623187
+      },
+      "artifacts": [
+        {
+          "page": 8,
+          "variant": "red_autocontrast",
+          "artifact": "runtime/ocr_trials/ktlt_preprocess_20261106/red_autocontrast/page_08.json",
+          "sha256": "22fd295817a1a54ade12e31d4cb7998fc9b909a2d59a87206bdb86a34695a531",
+          "image": "runtime/ocr_trials/ktlt_preprocess_20261106/red_autocontrast/page_08.png",
+          "image_sha256": "dad45e4f6e7223c84b5513d2841bb7f1f1ea30e168e3704a57395ecdf9f29f21",
+          "elapsed_s": 0.372
+        },
+        {
+          "page": 16,
+          "variant": "red_autocontrast",
+          "artifact": "runtime/ocr_trials/ktlt_preprocess_20261106/red_autocontrast/page_16.json",
+          "sha256": "0237ac3a75753c09f8f77f04563d6c29664fd4c92538a7f9a88b317c6a924b1f",
+          "image": "runtime/ocr_trials/ktlt_preprocess_20261106/red_autocontrast/page_16.png",
+          "image_sha256": "e38df28839d29c3c94e08ce697157ae4b8309c890a3973c77891b0886a63cd96",
+          "elapsed_s": 0.125
+        },
+        {
+          "page": 24,
+          "variant": "red_autocontrast",
+          "artifact": "runtime/ocr_trials/ktlt_preprocess_20261106/red_autocontrast/page_24.json",
+          "sha256": "d75959f2e78c4e3a78e3a58271c922883ac29aa9322206e1373194908d8d179f",
+          "image": "runtime/ocr_trials/ktlt_preprocess_20261106/red_autocontrast/page_24.png",
+          "image_sha256": "9ad0f650c8c710ed0ab1c224519992ce5ad3fd83134ff637c0c532b6f6018368",
+          "elapsed_s": 0.476
+        },
+        {
+          "page": 40,
+          "variant": "red_autocontrast",
+          "artifact": "runtime/ocr_trials/ktlt_preprocess_20261106/red_autocontrast/page_40.json",
+          "sha256": "b82a005419cf6fefdc0806066129e06aa7f8c2f4515761ff3d6d5b1e104314e2",
+          "image": "runtime/ocr_trials/ktlt_preprocess_20261106/red_autocontrast/page_40.png",
+          "image_sha256": "cbbe6d6d170737d4cbfba70b09511c5229e06bafaadd32924ff38a415cdad206",
+          "elapsed_s": 0.307
+        },
+        {
+          "page": 47,
+          "variant": "red_autocontrast",
+          "artifact": "runtime/ocr_trials/ktlt_preprocess_20261106/red_autocontrast/page_47.json",
+          "sha256": "0ab52e1836ea6be7a482daa4d9126b5bc0cdf5805af288d9a6cb776f987fc2f3",
+          "image": "runtime/ocr_trials/ktlt_preprocess_20261106/red_autocontrast/page_47.png",
+          "image_sha256": "5dea5d13a1616dd2f8bf1b511f4ced5c09444fbf7051b1516d3fb525719db6e3",
+          "elapsed_s": 0.338
+        }
+      ],
+      "keyword_checks": [
+        {
+          "page": 40,
+          "word": "MAIN",
+          "found": true
+        },
+        {
+          "page": 47,
+          "word": "Debugging",
+          "found": true
+        }
+      ]
+    }
+  ],
+  "selected_variant": "red_autocontrast",
+  "selection_scope": "Selected on the same five development regions; no independent validation and no claim about all pages/diagrams. References were never used to correct OCR text.",
+  "timing_scope": "Variant elapsed_s includes OCR and extraction only; excludes source rendering, preprocessing and image writes. Baseline timing also included source rendering, so timings are not directly comparable.",
+  "warnings": [
+    "MuPDF/Tesseract reported Image too small to scale (2x36 vs min width of 3) and Line cannot be recognized on page 40 gray/red variants.",
+    "Page 40 lower diagram labels remain garbled; finding MAIN does not recover node edges or validate diagram semantics.",
+    "No dictionary/LLM or reference-based text correction applied."
+  ],
+  "verification": {
+    "db_hash_unchanged": true,
+    "db_sha256": "c4730435f9ec332a6cd5e4597bcb822751960552d970774788a171f674adfbaf",
+    "baseline_experiment_unchanged": true,
+    "original_and_immutable_source_hashes_match": true,
+    "active_snapshot": "7450bd841a704888abbc08bcb66aa730",
+    "source_status": "needs_review",
+    "status_counts": [
+      [
+        "needs_review",
+        49
+      ],
+      [
+        "processed",
+        143
+      ]
+    ],
+    "integrity": "ok"
+  },
+  "approved": false,
+  "published": false,
+  "models": {
+    "repository": "https://github.com/tesseract-ocr/tessdata_fast",
+    "commit": "87416418657359cb625c412a48b6e1d6d41c29bd",
+    "models": [
+      {
+        "language": "vie",
+        "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/vie.traineddata",
+        "sha256": "79df64caf7bcfb2a27df5042ecb6121e196eada34da774956995747636d5bfa1",
+        "bytes": 531275
+      },
+      {
+        "language": "eng",
+        "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/eng.traineddata",
+        "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+        "bytes": 4113088
+      }
+    ]
+  }
+}
