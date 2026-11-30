@@ -1507,6 +1507,112 @@ class ApplicationTests(unittest.TestCase):
             self.assertEqual(len(app.chat_message), 4)
             self.assertEqual(len(app.exception), 0)
 
+    def test_streamlit_saving_mode_uses_w12_and_shows_recorded_steps(self):
+        from streamlit.testing.v1 import AppTest
+
+        self.publish()
+        trace = [
+            dict(stage="expand", usage=dict(total_tokens=100), latency_ms=500.0),
+            dict(stage="retrieve_focus", candidate_chunk_ids=["x", "y"], latency_ms=20.0),
+            dict(stage="generate", usage=dict(prompt_tokens=900, completion_tokens=50)),
+        ]
+        result = dict(
+            status="answered",
+            answer="Answer from source",
+            evidence=[],
+            run_id="mode-run",
+            trace=trace,
+            latency_ms=2100.0,
+        )
+        with (
+            patch.dict(
+                os.environ,
+                {
+                    "RAG_DATABASE": str(self.store.path),
+                    "RAG_RUNTIME": str(self.base),
+                    "RAG_GENERATION_PROVIDER": "openai",
+                    "OPENAI_API_KEY": "test-only-not-real",
+                },
+            ),
+            patch.object(rag, "answer_question", return_value=result) as answer,
+        ):
+            app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run(
+                timeout=30
+            )
+            mode = app.segmented_control(key="answer_mode")
+            self.assertEqual(mode.value, "Chuẩn")
+            self.assertFalse(mode.disabled)
+            app.chat_input(key="chat_prompt").set_value("Default question").run(timeout=30)
+            # The default mode keeps the reference call unchanged (policy C path).
+            self.assertNotIn("policy", answer.call_args.kwargs)
+            app.segmented_control(key="answer_mode").set_value("Tiết kiệm").run(timeout=30)
+            app.chat_input(key="chat_prompt").set_value("Saving question").run(timeout=30)
+            self.assertEqual(answer.call_args.kwargs["policy"], "W12")
+            self.assertEqual(answer.call_args.kwargs["mode"], "retry")
+            labels = [e.label for e in app.expander]
+            self.assertIn("Chế độ Chuẩn · 2 lần gọi AI · 1.050 token · 2,1 giây", labels)
+            self.assertIn("Chế độ Tiết kiệm · 2 lần gọi AI · 1.050 token · 2,1 giây", labels)
+            steps = [m.value for m in app.markdown]
+            self.assertIn(
+                "2. Tìm theo các cách hỏi và gộp kết quả — 2 đoạn ứng viên, 0,0 giây", steps
+            )
+            # Search-only turns are not answers, so they have no mode and no steps.
+            app.toggle(key="chat_ai_enabled").set_value(False).run(timeout=30)
+            self.assertTrue(app.segmented_control(key="answer_mode").disabled)
+            app.chat_input(key="chat_prompt").set_value("Search only").run(timeout=30)
+            self.assertNotIn("policy", answer.call_args.kwargs)
+            self.assertEqual(len(app.exception), 0)
+
+    def test_streamlit_integrity_failure_in_saving_mode_is_shown_not_raised(self):
+        from streamlit.testing.v1 import AppTest
+
+        from errors import IntegrityError
+
+        self.publish()
+        with (
+            patch.dict(
+                os.environ,
+                {
+                    "RAG_DATABASE": str(self.store.path),
+                    "RAG_RUNTIME": str(self.base),
+                    "RAG_GENERATION_PROVIDER": "openai",
+                    "OPENAI_API_KEY": "test-only-not-real",
+                },
+            ),
+            patch.object(rag, "answer_question", side_effect=IntegrityError("mismatch")),
+        ):
+            app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run(
+                timeout=30
+            )
+            app.segmented_control(key="answer_mode").set_value("Tiết kiệm").run(timeout=30)
+            app.chat_input(key="chat_prompt").set_value("Question").run(timeout=30)
+            self.assertEqual(len(app.exception), 0)
+            self.assertIn("không khớp phiên bản", app.error[0].value)
+
+    def test_streamlit_research_page_reads_saved_results_without_api(self):
+        from streamlit.testing.v1 import AppTest
+
+        with patch.dict(
+            os.environ,
+            {
+                "RAG_DATABASE": str(self.store.path),
+                "RAG_RUNTIME": str(self.base),
+                "OPENAI_API_KEY": "",
+                "DEEPSEEK_API_KEY": "",
+            },
+        ):
+            app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run(
+                timeout=30
+            )
+            app.radio(key="page").set_value("Nghiên cứu").run(timeout=30)
+            self.assertEqual(len(app.exception), 0)
+            self.assertEqual(app.title[0].value, "Kết quả nghiên cứu")
+            # Saved files in experiments/ drive the page; the held-out verdict must stay inconclusive.
+            if (Path(__file__).resolve().parents[2] / "experiments" / "m4_analysis.json").exists():
+                self.assertIn("chưa kết luận được", app.warning[0].value)
+                self.assertGreaterEqual(len(app.metric), 4)
+            self.assertGreaterEqual(len(app.dataframe), 2)
+
     def test_long_context_and_closed_book_baselines_bypass_retrieval(self):
         self.publish()
         info = self.ingest(self.pdf("b.pdf", "Bellman Ford handles negative weights"))

@@ -3,6 +3,7 @@
 import base64
 import json
 import hashlib
+import math
 from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -11,10 +12,13 @@ import threading
 import time
 import uuid
 
+import altair as alt
+import pandas as pd
 import streamlit as st
 
 from config import ROOT, Settings, has_key
 from ingestion import ingest_one, load_pymupdf, register_catalogue, validate_artifact
+from errors import IntegrityError
 from rag import answer_question
 from retrieval import publish_corpus
 from storage import Storage
@@ -74,6 +78,20 @@ FEEDBACK_LABELS = {
     "scope": "Sai phạm vi môn",
     "missing_document": "Thiếu tài liệu",
     "other": "Góp ý khác",
+}
+# Answer modes shown in the UI. "Chuẩn" is the default reference path (C); "Tiết kiệm" is the
+# research policy W12 (research/RAG_FINAL_RESEARCH_REPORT.md: cheaper, quality not proven equal).
+ANSWER_MODES = {"Chuẩn": None, "Tiết kiệm": "W12"}
+STEP_LABELS = {
+    "rewrite": "Diễn giải câu hỏi theo các câu trước",
+    "expand": "AI viết thêm 2 cách hỏi (tiếng Việt, tiếng Anh)",
+    "retrieve_focus": "Tìm theo các cách hỏi và gộp kết quả",
+    "select": "AI đọc và chọn tối đa 5 đoạn tốt nhất",
+    "coverage": "AI kiểm tra đã đủ thông tin chưa",
+    "retrieve_more": "Tìm bổ sung",
+    "generate": "AI viết câu trả lời có trích dẫn",
+    "repair": "AI viết lại vì trích dẫn chưa đạt",
+    "verify": "AI kiểm tra lại câu trả lời",
 }
 # How a chunk's text came to exist. AI-written or AI-edited text must never look like
 # verbatim lecture text, because citations point readers at it as the source.
@@ -361,8 +379,12 @@ def word_stream(text, seconds=1.0):
         time.sleep(delay)
 
 
-def render_results(store, settings, result, stream=False, question=None, can_generate=False):
+def render_results(
+    store, settings, result, stream=False, question=None, can_generate=False, answer_mode=None
+):
     status = result["status"]
+    if answer_mode:
+        render_steps(result, answer_mode)
     if status == "service_error":
         st.error(result["answer"])
         return
@@ -370,6 +392,8 @@ def render_results(store, settings, result, stream=False, question=None, can_gen
         st.warning(result["answer"] + " Bạn có thể hỏi lại hoặc mở các trang nguồn bên dưới.")
     if status in ("no_evidence", "insufficient_evidence"):
         st.info(result["answer"])
+    elif status == "budget_stop":
+        st.warning(result["answer"])
     elif status == "answered":
         if stream:
             st.write_stream(word_stream(result["answer"]))
@@ -403,6 +427,47 @@ def render_results(store, settings, result, stream=False, question=None, can_gen
             st.text(row["text"])
             st.divider()
     render_feedback(store, result)
+
+
+def step_tokens(step):
+    usage = step.get("usage") or {}
+    total = usage.get("total_tokens")
+    if type(total) is int:
+        return total
+    return sum(
+        v
+        for k, v in usage.items()
+        if k in ("prompt_tokens", "completion_tokens") and type(v) is int
+    )
+
+
+def render_steps(result, answer_mode):
+    """How this answer was found: a one-line summary and the steps the pipeline recorded."""
+    trace = result.get("trace")
+    if not trace:
+        return
+    calls = [step for step in trace if "usage" in step]
+    tokens = sum(step_tokens(step) for step in calls)
+    seconds = (result.get("latency_ms") or 0) / 1000
+    summary = f"Chế độ {answer_mode} · {len(calls)} lần gọi AI · {tokens:,} token".replace(",", ".")
+    summary += f" · {seconds:.1f} giây".replace(".", ",")
+    with st.expander(summary):
+        for number, step in enumerate(trace, 1):
+            stage = step.get("stage")
+            parts = []
+            if stage == "retrieve_focus":
+                parts.append(f"{len(step.get('candidate_chunk_ids', []))} đoạn ứng viên")
+            if stage == "select" and "selected" in step:
+                parts.append(f"giữ {len(step['selected'])} đoạn")
+            if stage == "retrieve_more":
+                parts.append(f"thêm {len(step.get('new_chunk_ids', []))} đoạn mới")
+            if "usage" in step:
+                parts.append(f"{step_tokens(step):,} token".replace(",", "."))
+            if step.get("latency_ms") is not None:
+                parts.append(f"{step['latency_ms'] / 1000:.1f} giây".replace(".", ","))
+            label = STEP_LABELS.get(stage, stage or "Bước khác")
+            st.markdown(f"{number}. {label}" + (f" — {', '.join(parts)}" if parts else ""))
+        st.caption(f"Đưa {len(result.get('evidence') or [])} đoạn cho AI đọc khi viết câu trả lời.")
 
 
 @st.cache_data(max_entries=512, show_spinner=False)
@@ -471,7 +536,7 @@ def render_search(store, settings, subjects, hero):
     turns = conversations.setdefault(chat_id, [])
     generation_ready = has_key("openai" if settings.generation_provider == "openai" else "deepseek")
     dense_ready = bool(snapshot and snapshot["config"]["dense"] and has_key("openai"))
-    with st.container(key="chat_tools"):
+    with st.container(key="chat_tools", horizontal=True, vertical_alignment="center", gap="medium"):
         if not generation_ready:
             st.session_state["chat_ai_enabled"] = False
         enabled = st.toggle(
@@ -485,8 +550,23 @@ def render_search(store, settings, subjects, hero):
                 else f"Chưa có khóa {settings.generation_provider.title()} trong môi trường chạy ứng dụng."
             ),
         )
+        mode_label = st.segmented_control(
+            "Chế độ trả lời",
+            list(ANSWER_MODES),
+            default="Chuẩn",
+            required=True,
+            key="answer_mode",
+            label_visibility="collapsed",
+            disabled=not (enabled and generation_ready),
+            help=(
+                "Chuẩn: tìm kỹ, AI chọn và kiểm tra tài liệu (mặc định). "
+                "Tiết kiệm: lấy thẳng 12 đoạn đầu, ít lần gọi AI hơn, khoảng 1/3 token; "
+                "chất lượng chưa được chứng minh ngang Chuẩn (xem trang Nghiên cứu)."
+            ),
+        )
     generate = bool(enabled and generation_ready)
     method = "hybrid" if generate and dense_ready else "bm25"
+    mode_label = (mode_label or "Chuẩn") if generate else None
     if not generation_ready:
         st.caption(
             f"AI chưa sẵn sàng: thiếu khóa {settings.generation_provider.title()}. Hiện chỉ tìm tài liệu."
@@ -522,6 +602,7 @@ def render_search(store, settings, subjects, hero):
                     turn["result"],
                     question=turn["question"],
                     can_generate=generation_ready,
+                    answer_mode=turn.get("answer_mode"),
                 )
         suggestions = st.empty()
         if not turns and ready:
@@ -560,17 +641,26 @@ def render_search(store, settings, subjects, hero):
             with st.chat_message("assistant"):
                 thinking = st.empty()
                 thinking.markdown(THINKING, unsafe_allow_html=True)
-                result = answer_question(
-                    store,
-                    question,
-                    selected or None,
-                    method,
-                    generate,
-                    settings,
+                options = dict(
                     mode="retry" if generate else "baseline",
                     history=list(reversed(recent)) if generate else (),
                     snapshot_id=snapshot["snapshot_id"],
                 )
+                policy = ANSWER_MODES.get(mode_label)
+                if policy:
+                    options["policy"] = policy
+                try:
+                    result = answer_question(
+                        store, question, selected or None, method, generate, settings, **options
+                    )
+                except IntegrityError:
+                    # Research policies fail closed on a source/version mismatch; say so plainly.
+                    result = dict(
+                        status="service_error",
+                        answer="Nguồn trích dẫn không khớp phiên bản tài liệu nên câu trả lời đã bị chặn.",
+                        evidence=[],
+                        run_id=None,
+                    )
                 thinking.empty()
                 render_results(
                     store,
@@ -579,8 +669,9 @@ def render_search(store, settings, subjects, hero):
                     stream=True,
                     question=question,
                     can_generate=generation_ready,
+                    answer_mode=mode_label,
                 )
-        turns.append(dict(question=question, result=result, scope=scope))
+        turns.append(dict(question=question, result=result, scope=scope, answer_mode=mode_label))
         conversations[chat_id] = conversations.pop(chat_id)
         st.session_state["result"] = result
     history = [(key, rows) for key, rows in reversed(list(conversations.items())) if rows]
@@ -1008,6 +1099,266 @@ def render_management(store, subjects):
         render_feedback_review(store)
 
 
+# Research results page: reads saved JSON only, never calls an API.
+RESEARCH_SCREENING = ROOT / "experiments" / "m3_screening.json"
+RESEARCH_HELDOUT = ROOT / "experiments" / "m4_analysis.json"
+CHART_INK = "#292b44"
+CHART_MUTED = "#6b6f86"
+CHART_MARK = "#257de0"  # categorical slot 1 of the dataviz reference palette
+
+POLICY_INFO = [
+    (
+        "C",
+        "Chuẩn (đang dùng)",
+        "Tìm → AI viết thêm 2 cách hỏi → AI chọn ≤5 đoạn → AI kiểm tra đủ chưa, thiếu thì tìm thêm",
+    ),
+    ("L", "Bỏ kiểm tra", "Như C nhưng bỏ bước kiểm tra đủ thông tin"),
+    ("W12", "Tiết kiệm", "Tìm → AI viết thêm 2 cách hỏi → lấy luôn 12 đoạn đầu, không chọn lọc"),
+    (
+        "K0_L / K0_W",
+        "Thích ứng",
+        "Trả lời nhanh trước; chỉ làm kỹ (như L hoặc W12) khi AI tự báo thiếu thông tin",
+    ),
+    ("F", "Nhanh nhất", "Lấy thẳng 5 đoạn đầu rồi trả lời (khối dựng của K0)"),
+]
+
+
+def load_result(path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def as_percent(value):
+    return None if value is None else round(value * 100, 1)
+
+
+def metric_rows(entries):
+    """entries: [(name, summary dict)] -> display frame."""
+    rows = []
+    for name, s in entries:
+        rows.append(
+            {
+                "Cách": name,
+                "Đúng có căn cứ (%)": as_percent(s["gc"]),
+                "Sai / không căn cứ (%)": as_percent(s["wrong_ungrounded_all"]),
+                "Từ chối nhầm (%)": as_percent(s["false_abstention"]),
+                "Token mỗi câu": round(s["prompt_tokens_mean"]),
+                # Replayed policies (K0) have no measured latency.
+                "Thời gian trung vị (giây)": (
+                    "—" if s.get("latency_p50") is None else round(s["latency_p50"] / 1000, 1)
+                ),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def interval_chart(rows, delta):
+    """Difference from C with its one-sided 95% bounds; the -delta rule is the allowed loss."""
+    frame = pd.DataFrame(rows)
+    base = alt.Chart(frame).encode(
+        y=alt.Y(
+            "label:N", sort=None, title=None, axis=alt.Axis(labelColor=CHART_INK, labelLimit=260)
+        )
+    )
+    tooltip = [
+        alt.Tooltip("label:N", title="Phép so"),
+        alt.Tooltip("diff:Q", title="Chênh lệch (điểm %)", format="+.1f"),
+        alt.Tooltip("lb:Q", title="Cận dưới", format="+.1f"),
+        alt.Tooltip("ub:Q", title="Cận trên", format="+.1f"),
+        alt.Tooltip("verdict:N", title="Kết quả"),
+    ]
+    bars = base.mark_rule(strokeWidth=2, color=CHART_MARK).encode(
+        x=alt.X(
+            "lb:Q",
+            title="Chênh lệch so với C (điểm phần trăm)",
+            axis=alt.Axis(gridColor="#e6e8f0", labelColor=CHART_MUTED, titleColor=CHART_MUTED),
+        ),
+        x2="ub:Q",
+        tooltip=tooltip,
+    )
+    points = base.mark_point(
+        filled=True, size=90, color=CHART_MARK, stroke="white", strokeWidth=2
+    ).encode(x="diff:Q", tooltip=tooltip)
+    zero = (
+        alt.Chart(pd.DataFrame({"x": [0]}))
+        .mark_rule(color=CHART_MUTED, strokeWidth=1)
+        .encode(x="x:Q")
+    )
+    limit = pd.DataFrame({"x": [-delta * 100], "text": [f"mức mất cho phép −{delta * 100:.0f}"]})
+    rule = (
+        alt.Chart(limit)
+        .mark_rule(color=CHART_INK, strokeDash=[4, 4], strokeWidth=1)
+        .encode(x="x:Q")
+    )
+    label = (
+        alt.Chart(limit)
+        .mark_text(align="left", dx=4, dy=-6, color=CHART_INK, fontSize=11)
+        .encode(x="x:Q", y=alt.value(0), text="text:N")
+    )
+    return (zero + rule + label + bars + points).properties(height=46 * len(rows) + 30)
+
+
+def cost_chart(entries):
+    """Token cost against grounded correctness on dev; one series, so names are direct labels."""
+    frame = pd.DataFrame(
+        [
+            {
+                "Cách": n,
+                "Token mỗi câu": s["prompt_tokens_mean"],
+                "Đúng có căn cứ (%)": s["gc"] * 100,
+            }
+            for n, s in entries
+        ]
+    )
+    base = alt.Chart(frame).encode(
+        x=alt.X(
+            "Token mỗi câu:Q",
+            scale=alt.Scale(zero=True),
+            axis=alt.Axis(gridColor="#e6e8f0", labelColor=CHART_MUTED, titleColor=CHART_MUTED),
+        ),
+        y=alt.Y(
+            "Đúng có căn cứ (%):Q",
+            scale=alt.Scale(zero=False, padding=12),
+            axis=alt.Axis(gridColor="#e6e8f0", labelColor=CHART_MUTED, titleColor=CHART_MUTED),
+        ),
+        tooltip=[
+            "Cách:N",
+            alt.Tooltip("Token mỗi câu:Q", format=",.0f"),
+            alt.Tooltip("Đúng có căn cứ (%):Q", format=".1f"),
+        ],
+    )
+    dots = base.mark_point(filled=True, size=110, color=CHART_MARK, stroke="white", strokeWidth=2)
+    names = base.mark_text(align="left", dx=9, dy=-7, color=CHART_INK, fontSize=12).encode(
+        text="Cách:N"
+    )
+    return (dots + names).properties(height=280)
+
+
+def signed(fraction):
+    """A proportion as signed percentage points with a Vietnamese decimal comma."""
+    return f"{fraction * 100:+.1f}".replace(".", ",")
+
+
+def ni_verdict(lb, ub, delta):
+    if lb > -delta:
+        return "không kém hơn quá ngưỡng"
+    if ub < -delta:
+        return "kém hơn quá ngưỡng"
+    return "chưa kết luận được"
+
+
+def render_research():
+    st.title("Kết quả nghiên cứu")
+    screening, heldout = load_result(RESEARCH_SCREENING), load_result(RESEARCH_HELDOUT)
+    if not screening:
+        st.info("Chưa có kết quả nghiên cứu (thiếu experiments/m3_screening.json).")
+        return
+    delta = screening["delta"]
+    st.markdown(
+        "Câu hỏi: chatbot có thể **tìm tài liệu bớt kỹ hơn** để rẻ và nhanh hơn mà vẫn trả lời "
+        f"đúng gần bằng cách hiện tại (C) không? Mức mất chất lượng tối đa chấp nhận: "
+        f"**{delta * 100:.0f} điểm phần trăm**. Chất lượng do mô hình `gpt-4o-mini` chấm tự động, "
+        "chưa đối chiếu với người chấm."
+    )
+    with st.expander("Các cách tìm tài liệu được so sánh", expanded=True):
+        st.dataframe(
+            pd.DataFrame(POLICY_INFO, columns=["Mã", "Tên gọi", "Cách làm"]),
+            hide_index=True,
+            use_container_width=True,
+        )
+
+    if heldout:
+        ref, cand, boot = heldout["reference"], heldout["summary"], heldout["bootstrap"]
+        name = heldout["candidate"]
+        st.subheader(f"Kết quả trên bộ câu hỏi giữ riêng: {name} so với C")
+        cols = st.columns(4)
+        cols[0].metric(
+            "Token mỗi câu",
+            f"{cand['prompt_tokens_mean']:,.0f}".replace(",", "."),
+            f"{(cand['prompt_tokens_mean'] / ref['prompt_tokens_mean'] - 1) * 100:+.0f}% so với C",
+            delta_color="inverse",
+        )
+        cols[1].metric(
+            "Thời gian trung vị",
+            f"{cand['latency_p50'] / 1000:.1f} giây".replace(".", ","),
+            f"{(cand['latency_p50'] / ref['latency_p50'] - 1) * 100:+.0f}% so với C",
+            delta_color="inverse",
+        )
+        cols[2].metric(
+            "Đúng có căn cứ",
+            f"{cand['gc'] * 100:.1f}%".replace(".", ","),
+            f"{boot['mean_difference'] * 100:+.1f} điểm so với C".replace(".", ","),
+        )
+        cols[3].metric("Câu trả lời sai / bịa", f"{cand['wrong_ungrounded_all'] * 100:.0f}%")
+        outcome = ni_verdict(boot["lb5"], boot["ub95"], delta)
+        st.warning(
+            f"**Kết luận: {outcome}.** Chênh lệch {signed(boot['mean_difference'])} điểm, "
+            f"khoảng [{signed(boot['lb5'])}; {signed(boot['ub95'])}] trên "
+            f"{boot['n_questions']} câu ({boot['n_clusters']} cụm). Khoảng này cắt qua mức "
+            f"−{delta * 100:.0f}, nên chưa nói được {name} giữ chất lượng ngang C, cũng chưa nói được "
+            f"là kém hơn. Cần khoảng {math.ceil(6.19 * heldout['p_d'] / delta**2)} câu. "
+            "Ứng dụng vẫn dùng C làm mặc định."
+        )
+        st.dataframe(
+            metric_rows([("C", ref), (name, cand)]), hide_index=True, use_container_width=True
+        )
+
+    st.subheader("Chênh lệch chất lượng so với C")
+    st.caption(
+        "Chấm tròn là chênh lệch đo được; vạch là khoảng tin cậy một phía 95%. "
+        "Cả vạch nằm bên phải đường đứt nét thì mới được coi là không kém hơn quá ngưỡng."
+    )
+    rows = []
+    for key in ("L", "W12", "K0_L", "K0_W"):
+        boot = screening["candidates"].get(key, {}).get("bootstrap")
+        if boot:
+            rows.append(
+                dict(
+                    label=f"{key} · bộ luyện tập",
+                    diff=boot["mean_difference"] * 100,
+                    lb=boot["lb5"] * 100,
+                    ub=boot["ub95"] * 100,
+                    verdict=ni_verdict(boot["lb5"], boot["ub95"], delta),
+                )
+            )
+    if heldout:
+        boot = heldout["bootstrap"]
+        rows.append(
+            dict(
+                label=f"{heldout['candidate']} · bộ giữ riêng",
+                diff=boot["mean_difference"] * 100,
+                lb=boot["lb5"] * 100,
+                ub=boot["ub95"] * 100,
+                verdict=ni_verdict(boot["lb5"], boot["ub95"], delta),
+            )
+        )
+    st.altair_chart(interval_chart(rows, delta), use_container_width=True)
+
+    st.subheader("Chi phí và chất lượng trên bộ luyện tập")
+    entries = [("C", screening["reference"])] + [
+        (key, value["summary"]) for key, value in screening["candidates"].items()
+    ]
+    st.altair_chart(cost_chart(entries), use_container_width=True)
+    status = {
+        key: ("qua, được chọn" if key == screening["selected"] else "qua")
+        if value["status"] == "pass"
+        else "không qua"
+        for key, value in screening["candidates"].items()
+    }
+    table = metric_rows(entries)
+    table["Sàng lọc"] = [status.get(n, "đối chứng") for n, _ in entries]
+    st.dataframe(table, hide_index=True, use_container_width=True)
+    k0 = (screening["candidates"].get("K0_L") or {}).get("k0")
+    if k0:
+        st.caption(
+            "K0 không qua vì tín hiệu AI tự báo thiếu thông tin không đáng tin: chỉ phát hiện được "
+            f"{k0['sensitivity'] * 100:.0f}% trường hợp thiếu bằng chứng (yêu cầu ≥ 80%)."
+        )
+    st.caption("Chi tiết: research/RAG_FINAL_RESEARCH_REPORT.md.")
+
+
 def main():
     st.set_page_config(
         page_title="Tra cứu học liệu",
@@ -1023,7 +1374,12 @@ def main():
             unsafe_allow_html=True,
         )
         st.divider()
-        page = st.radio("Trang", ["Tra cứu", "Quản lý"], label_visibility="collapsed", key="page")
+        page = st.radio(
+            "Trang",
+            ["Tra cứu", "Quản lý", "Nghiên cứu"],
+            label_visibility="collapsed",
+            key="page",
+        )
     with Storage(settings.database) as store:
         subjects = store.list_subjects()
         if page == "Tra cứu":
@@ -1039,9 +1395,11 @@ def main():
                     )
                     st.title("Tra cứu học liệu")
             render_search(store, settings, subjects, hero)
-        else:
+        elif page == "Quản lý":
             st.title("Quản lý học liệu")
             render_management(store, subjects)
+        else:
+            render_research()
 
 
 if __name__ == "__main__":
