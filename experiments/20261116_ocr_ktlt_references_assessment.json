@@ -1,0 +1,365 @@
+{
+  "schema": 1,
+  "kind": "source_checked_bibliography_and_assessment_table",
+  "source_sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+  "output_directory": "runtime\\ocr_trials\\ktlt_references_assessment_20261116",
+  "summary": {
+    "new_source_checked_pages": [
+      3,
+      4
+    ],
+    "new_regions": 11,
+    "regions": 71,
+    "chunks": 71,
+    "pages_with_trial_regions": 47,
+    "page_status_counts": {
+      "excluded_non_learning": 2,
+      "main_text_source_checked": 32,
+      "partial_source_checked": 15,
+      "raw_only_held": 0
+    },
+    "held_pages": [
+      7,
+      11,
+      13,
+      14,
+      15,
+      28,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      46
+    ],
+    "source_notes_pages": [
+      33,
+      4
+    ],
+    "new_ocr_calls": 0,
+    "production_ready": false,
+    "document_approved": false
+  },
+  "validation": {
+    "errors": [],
+    "documents": 1,
+    "chunks": 71,
+    "chunks_by_version": {
+      "06268541a6754b418223a376acbbb638": 71
+    },
+    "no_text_regions": 0
+  },
+  "source_notes": [
+    {
+      "page": 33,
+      "literal_source_spelling": "isrtream",
+      "bbox_fraction": [
+        0.68,
+        0.15,
+        0.94,
+        0.23
+      ],
+      "image": "runtime\\ocr_trials\\ktlt_headers_20261116\\p33_prose_detail.png",
+      "image_sha256": "e0ad2142258a5e5eaa34b2d7aef0400a85d7a639883cf8ef6bb3441bef56a164",
+      "action": "Preserved source spelling and flagged for terminology review; no silent factual correction.",
+      "status": "source_transcribed_terminology_unverified"
+    },
+    {
+      "page": 4,
+      "status": "source_transcribed_interpretation_unresolved",
+      "issues": [
+        {
+          "kind": "weight_basis_not_explained",
+          "group_cell": "40%",
+          "child_cells": [
+            "10%",
+            "30%",
+            "30%"
+          ],
+          "action": "Preserve all printed cells; do not normalize, substitute or infer a final-grade formula."
+        },
+        {
+          "kind": "unexplained_asterisk",
+          "literal": "(*)",
+          "action": "Preserve marker; explanatory footnote is not present on this page."
+        }
+      ],
+      "blocks_grade_calculation": true,
+      "source_image": "runtime\\ocr_trials\\ktlt_references_assessment_20261116\\assessment_table.png",
+      "source_image_sha256": "de0d712e911921c872874d1d0d247567f7d14f075552207ca5b0d0bd1d43086b"
+    }
+  ],
+  "base_experiment": "experiments\\20261116_ocr_ktlt_prolog.json",
+  "base_experiment_sha256": "cad5b207733d42ae23173d643bac78b2e8c3550db03fffc987dc64a3f3581270",
+  "raw_ocr_inputs": {
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p03.json": "b2be4b5cc8a09bc0c02fd99b029a4fdf90c0d2891ad5349a1fb6d1486b809eea",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p04.json": "6c59d96eff137f239fcf7a69684d1c8d50de4446d4ed1eb271db70b996924817"
+  },
+  "retrieval_checks": [
+    {
+      "query": "Bài giảng trên lớp tài liệu học tập",
+      "expected": "p03_reference_01",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=3"
+    },
+    {
+      "query": "Trần Đan Thư 2014 Kỹ thuật lập trình",
+      "expected": "p03_reference_02",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=3"
+    },
+    {
+      "query": "Mcconnell Steve 2004 Code Complete",
+      "expected": "p03_reference_03",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=3"
+    },
+    {
+      "query": "Kernighan Plauger 1978 elements programming style",
+      "expected": "p03_reference_04",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=3"
+    },
+    {
+      "query": "Rob Pike 1999 Practice Programming",
+      "expected": "p03_reference_05",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=3"
+    },
+    {
+      "query": "Nicolai Josuttis Standard Library 2012",
+      "expected": "p03_reference_06",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=3"
+    },
+    {
+      "query": "Đánh giá quá trình 40%",
+      "expected": "p04_a1_group",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=4"
+    },
+    {
+      "query": "Bài tập về nhà M2.1 M2.2 10%",
+      "expected": "p04_a1_homework",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=4"
+    },
+    {
+      "query": "Bài tập nhóm Báo cáo M2.3 M1.4",
+      "expected": "p04_a1_team",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=4"
+    },
+    {
+      "query": "Thi giữa kỳ M2.1 M2.2 M2.3",
+      "expected": "p04_a1_midterm",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=4"
+    },
+    {
+      "query": "Thi cuối kỳ M1.2 M1.4 60%",
+      "expected": "p04_a2_final",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=4"
+    }
+  ],
+  "previous_rechecked": [
+    {
+      "query": "Prolog danh sách cạnh logic",
+      "expected": "p22_caption",
+      "rank": 1
+    },
+    {
+      "query": "dumb_path Start Finish edge",
+      "expected": "p22_prolog_code",
+      "rank": 1
+    },
+    {
+      "query": "smart_path Current Target Visited",
+      "expected": "p22_prolog_code",
+      "rank": 1
+    },
+    {
+      "query": "non_member Elt Hd Tl",
+      "expected": "p22_prolog_code",
+      "rank": 1
+    },
+    {
+      "query": "iostream cin cout cerr clog",
+      "expected": "p31_row_iostream",
+      "rank": 1
+    },
+    {
+      "query": "iomanip setw setprecision",
+      "expected": "p31_row_iomanip",
+      "rank": 1
+    },
+    {
+      "query": "fstream dịch vụ xử lý file người dùng",
+      "expected": "p31_row_fstream",
+      "rank": 1
+    },
+    {
+      "query": "cout ostream insertion operator",
+      "expected": "p32_prose_before_code",
+      "rank": 1
+    },
+    {
+      "query": "endl dòng mới tại cuối dòng",
+      "expected": "p32_prose_after_code",
+      "rank": 1
+    },
+    {
+      "query": "Xin chao C++ Gia tri cua str la",
+      "expected": "p32_cpp_code",
+      "rank": 1
+    },
+    {
+      "query": "cin bàn phím extraction operator",
+      "expected": "p33_prose_before_code",
+      "rank": 1
+    },
+    {
+      "query": "char ten 50 Nhap ten cua ban viet lien",
+      "expected": "p33_cpp_code",
+      "rank": 1
+    },
+    {
+      "query": "quản lý bộ nhớ kỹ thuật đệ quy",
+      "expected": "p02_main_text",
+      "rank": 1
+    },
+    {
+      "query": "ba thành phần mô thức cú pháp ngữ nghĩa",
+      "expected": "p10_main_text",
+      "rank": 1
+    },
+    {
+      "query": "biên dịch toàn bộ chương trình nguồn thành mã máy trước khi thực hiện",
+      "expected": "p14_main_text",
+      "rank": 1
+    },
+    {
+      "query": "dịch thực hiện từng dòng lệnh",
+      "expected": "p15_main_text",
+      "rank": 1
+    },
+    {
+      "query": "Declarative Assignment Program flow Module",
+      "expected": "p18_main_text",
+      "rank": 1
+    },
+    {
+      "query": "giá trị trả về không thể biến đổi",
+      "expected": "p19_main_text",
+      "rank": 1
+    },
+    {
+      "query": "axioms inference rules queries",
+      "expected": "p21_main_text",
+      "rank": 1
+    },
+    {
+      "query": "Dennis Ritchie HĐH Unix",
+      "expected": "p26_main_text",
+      "rank": 1
+    },
+    {
+      "query": "Bjarne Stroustrup template namespace",
+      "expected": "p27_main_text",
+      "rank": 1
+    },
+    {
+      "query": "cin ten tuoi",
+      "expected": "p34_main_text",
+      "rank": 1
+    },
+    {
+      "query": "IPO chart input output processing",
+      "expected": "p38_main_text",
+      "rank": 1
+    },
+    {
+      "query": "Desk check Structured walkthrough Test data",
+      "expected": "p45_main_text",
+      "rank": 1
+    },
+    {
+      "query": "Extreme programming XP coding testing",
+      "expected": "p46_main_text",
+      "rank": 1
+    },
+    {
+      "query": "dead code documentation",
+      "expected": "p48_main_text",
+      "rank": 1
+    }
+  ],
+  "before": {
+    "db_sha256": "5586317489a6f43abe055f0ce77d9a463c0169d8c3a136cbdb9132fec194a561",
+    "active_snapshot": "7450bd841a704888abbc08bcb66aa730",
+    "status_counts": [
+      [
+        "needs_review",
+        49
+      ],
+      [
+        "processed",
+        143
+      ]
+    ]
+  },
+  "after": {
+    "db_sha256": "5586317489a6f43abe055f0ce77d9a463c0169d8c3a136cbdb9132fec194a561",
+    "active_snapshot": "7450bd841a704888abbc08bcb66aa730",
+    "status_counts": [
+      [
+        "needs_review",
+        49
+      ],
+      [
+        "processed",
+        143
+      ]
+    ]
+  },
+  "protected_experiments": {
+    "experiments\\20261106_ocr_ktlt_pilot.json": "43586b3921978586a4363ed34c66000af3d7d91e2558d55a1332342c0012bfdb",
+    "experiments\\20261106_ocr_ktlt_preprocess.json": "7486ac98180010b3d856cbb6e5ddf5511bd030dcdb45b4d1989f9f8bee0789ea",
+    "experiments\\20261106_ocr_ktlt_validation.json": "67a2f1d60358551ebb88f4620c8af38751a499aeec30dbd9b8317addab323e95",
+    "experiments\\20261116_ocr_ktlt_full_review.json": "d07fdf72426bb0d2f95b35da764ae550a1c157383dacc1d97592f944103f450f",
+    "experiments\\20261116_ocr_ktlt_headers.json": "9f090fc68344d2639c1a99ce23921ec533f98a987c4f64b8d86155014f85836d",
+    "experiments\\20261116_ocr_ktlt_prolog.json": "cad5b207733d42ae23173d643bac78b2e8c3550db03fffc987dc64a3f3581270",
+    "experiments\\20261116_ocr_ktlt_recovery.json": "7211d52feacc6357842b0a356f050e461bd74a7fa5e93ae7d661cb07267a62fb",
+    "experiments\\20261116_ocr_ktlt_structured.json": "4c49b6a227ec83df9c17e53a2c8088636e14d856897380d554f9d982c76bec95"
+  },
+  "artifact_hashes": {
+    "runtime\\ocr_trials\\ktlt_references_assessment_20261116\\assessment_table.json": "5af0999fa0363ee2144a2805b8229a48aaa97b8d686fe6458cbd5d0d4e633fe3",
+    "runtime\\ocr_trials\\ktlt_references_assessment_20261116\\assessment_table.png": "de0d712e911921c872874d1d0d247567f7d14f075552207ca5b0d0bd1d43086b",
+    "runtime\\ocr_trials\\ktlt_references_assessment_20261116\\before.json": "24f34d7421497d741ef96462431ddf0d3fce2d4369e0ad4cd4fdc50c249bbce6",
+    "runtime\\ocr_trials\\ktlt_references_assessment_20261116\\bibliography_entries.json": "20da17fcbdda0fa7baa749e14697dd0161ecd3d37eab78050ecaea0dc5d6b79f",
+    "runtime\\ocr_trials\\ktlt_references_assessment_20261116\\original_03.png": "4167438c58d3c5da3272db004c06362f09a3f9c9359c31d4f3c372bdbc948121",
+    "runtime\\ocr_trials\\ktlt_references_assessment_20261116\\original_04.png": "772c163f23f2a38c9f239c42aabcaffd36af3f0cde4f9991785c26754d7cc828",
+    "runtime\\ocr_trials\\ktlt_references_assessment_20261116\\page_inventory.json": "52431b4c0fc9140a561d924ac8df1689bda2d3bb302b1dbb36f68f7df36f3939",
+    "runtime\\ocr_trials\\ktlt_references_assessment_20261116\\retrieval_checks.json": "4601cdc68015a475c4d206b6fee5d20c421838ee9601f3ef51d7d838edd06cbc",
+    "runtime\\ocr_trials\\ktlt_references_assessment_20261116\\reviews.json": "71eef43b142c819461b53c7b2dc3cbaa212af9d1be93ae43d1246ce604f45b4e",
+    "runtime\\ocr_trials\\ktlt_references_assessment_20261116\\source_annotations.json": "485b0396e4d00dcbda76e3352d4658898e98ae25e20db3619629d77122d493bc",
+    "runtime\\ocr_trials\\ktlt_references_assessment_20261116\\source_images.json": "993fdf2e6d361ea3e9b19292dbd80e198ff11f5d4907cdaf3d7ad6041d3b08e6",
+    "runtime\\ocr_trials\\ktlt_references_assessment_20261116\\source_notes.json": "389de9c57bc0952416e2664081f003e0a30842c0a64aa5f4ee77f1c1e7fab5c9",
+    "runtime\\ocr_trials\\ktlt_references_assessment_20261116\\artifact\\chunks.jsonl": "823d5e4375e8c221ad46d3a04d715e2584a3052a21a59998b0c8ba87bed26132",
+    "runtime\\ocr_trials\\ktlt_references_assessment_20261116\\artifact\\manifest.jsonl": "60c4b2f5e548daeedda1a272bb37cbf058853f20aa525a570586905f50518526",
+    "runtime\\ocr_trials\\ktlt_references_assessment_20261116\\artifact\\regions.jsonl": "22f9998b90be64680941f69ef9096fd60b5794e6b942d93fb804a86dd9f28e06",
+    "runtime\\ocr_trials\\ktlt_references_assessment_20261116\\artifact\\summary.json": "10c542df7de84cf1db3294c6d4080e0c6fa661e57a7c799aa0db6ead6a22d876"
+  },
+  "limitations": [
+    "Assistant source transcription, not independent human approval.",
+    "Bibliography copied from slide only; editions/authors/dates not externally verified, book contents not ingested.",
+    "Assessment percentages are literal cells with unresolved weight basis; no grade formula or current course-policy claim.",
+    "No semantic table-recognition benchmark or answer-generation evaluation.",
+    "Lexical retrieval probes do not validate grade calculation or bibliographic facts.",
+    "No new OCR, API, embedding, application code, DB, active snapshot, source PDF or historical experiment changes."
+  ]
+}

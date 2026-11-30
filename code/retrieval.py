@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from functools import lru_cache
 import json
 import hashlib
 import math
@@ -10,8 +11,12 @@ from pathlib import Path
 import re
 import sys
 import tempfile
+import time
 import unicodedata
 import uuid
+
+from errors import IntegrityError
+import telemetry
 
 EMBEDDING_MODEL = "text-embedding-3-small"
 EMBEDDING_DIMENSIONS = 1536
@@ -42,6 +47,7 @@ def rerank(query, rows, model="gpt-4o-mini", client=None):
         question=query,
         candidates=[dict(id=i, text=row["text"]) for i, row in enumerate(rows, 1)],
     )
+    started = time.perf_counter()
     try:
         try:
             response = client.chat.completions.create(
@@ -65,10 +71,19 @@ def rerank(query, rows, model="gpt-4o-mini", client=None):
                 ],
             )
         except Exception as error:
+            telemetry.record_call(
+                "rerank",
+                "openai",
+                model,
+                telemetry.classify_error(error),
+                started=started,
+                error_type=type(error).__name__,
+            )
             raise RuntimeError(f"Dich vu rerank that bai ({type(error).__name__})") from None
     finally:
         if owned:
             client.close()
+    raw_usage = telemetry.usage_dump(response)
     try:
         result = json.loads(response.choices[0].message.content)
         order = result.get("order") if isinstance(result, dict) else None
@@ -80,7 +95,19 @@ def rerank(query, rows, model="gpt-4o-mini", client=None):
         ):
             raise ValueError
     except (ValueError, TypeError, AttributeError, IndexError):
+        telemetry.record_call(
+            "rerank",
+            "openai",
+            model,
+            "parse_error",
+            raw_usage,
+            getattr(response, "model", None),
+            started,
+        )
         raise ValueError("Rerank phai tra hoan vi day du cac ID ung vien") from None
+    telemetry.record_call(
+        "rerank", "openai", model, "ok", raw_usage, getattr(response, "model", None), started
+    )
     return [rows[i - 1] for i in order], dict(
         skipped=False,
         prompt_version=RERANK_PROMPT_VERSION,
@@ -135,6 +162,14 @@ def embed_texts(texts, client=None):
         for text in texts
     ):
         raise ValueError("Input embedding rong hoac qua 8191 token.")
+    ledger = telemetry.active()
+    memo_key = None
+    if len(texts) == 1 and ledger is not None and ledger.memo is not None:
+        # Same exact text, model and dimensions within one request: reuse, do not resend.
+        memo_key = (texts[0], EMBEDDING_MODEL, EMBEDDING_DIMENSIONS)
+        cached = ledger.memo_get(memo_key)
+        if cached is not None:
+            return cached.copy()
     owned = client is None
     if owned:
         if not os.environ.get("OPENAI_API_KEY", "").strip():
@@ -151,6 +186,7 @@ def embed_texts(texts, client=None):
     try:
         for start in range(0, len(texts), 16):
             batch = texts[start : start + 16]
+            started = time.perf_counter()
             try:
                 response = client.embeddings.create(
                     model=EMBEDDING_MODEL,
@@ -159,11 +195,30 @@ def embed_texts(texts, client=None):
                     encoding_format="float",
                 )
             except Exception as error:
+                telemetry.record_call(
+                    "embedding",
+                    "openai",
+                    EMBEDDING_MODEL,
+                    telemetry.classify_error(error),
+                    started=started,
+                    n_texts=len(batch),
+                    error_type=type(error).__name__,
+                )
                 # Do not echo SDK error bodies, headers, API keys or document text.
                 raise RuntimeError(
                     f"Embedding API that bai ({type(error).__name__}); "
                     "kiem tra key, quota va ket noi. Khong tu retry."
                 ) from None
+            telemetry.record_call(
+                "embedding",
+                "openai",
+                EMBEDDING_MODEL,
+                "ok",
+                telemetry.usage_dump(response),
+                getattr(response, "model", None),
+                started,
+                len(batch),
+            )
             ordered = sorted(response.data, key=lambda row: row.index)
             if [r.index for r in ordered] != list(range(len(batch))):
                 raise ValueError("Embedding response thieu hoac trung index.")
@@ -179,6 +234,8 @@ def embed_texts(texts, client=None):
     ):
         raise ValueError("Embedding response sai so chieu hoac co vector khong hop le.")
     faiss.normalize_L2(matrix)
+    if memo_key is not None:
+        ledger.memo_put(memo_key, matrix.copy())
     return matrix
 
 
@@ -232,10 +289,10 @@ def dense_search(query, chunks_path, index_path, k=5, subjects=None, client=None
         or metadata.get("chunks_sha256") != digest
         or metadata.get("chunk_ids") != [r["chunk_id"] for r in chunks]
     ):
-        raise ValueError("Chi muc khong khop chunks/model/cau hinh; can tao lai.")
+        raise IntegrityError("Chi muc khong khop chunks/model/cau hinh; can tao lai.")
     payload = (Path(index_path) / "index.faiss").read_bytes()
     if hashlib.sha256(payload).hexdigest() != metadata.get("index_sha256"):
-        raise ValueError("File FAISS da thay doi hoac bi hong.")
+        raise IntegrityError("File FAISS da thay doi hoac bi hong.")
     faiss, np, _ = dense_dependencies()
     index = faiss.deserialize_index(np.frombuffer(payload, dtype="uint8").copy())
     if (
@@ -243,7 +300,7 @@ def dense_search(query, chunks_path, index_path, k=5, subjects=None, client=None
         or index.d != EMBEDDING_DIMENSIONS
         or index.ntotal != len(chunks)
     ):
-        raise ValueError("FAISS sai loai, so chieu hoac so vector.")
+        raise IntegrityError("FAISS sai loai, so chieu hoac so vector.")
     selected = set(subjects) if subjects is not None else None
     if not any(selected is None or r["subject"] in selected for r in chunks):
         return []
@@ -264,11 +321,46 @@ def dense_search(query, chunks_path, index_path, k=5, subjects=None, client=None
     return sorted(results, key=lambda row: (-row["score"], row["chunk_id"]))[:k]
 
 
+# legacy: exact syllables. vi-fold: as legacy, but a query typed without diacritics is
+# matched against diacritic-free text. vi-bigram: vi-fold plus adjacent-syllable bigrams.
+# A Vietnamese stopword list was tried on the diagnostic set and removed: it lost Q02,
+# where "không" carries meaning. Bigrams were neutral there (+1/-1), so not the default.
+BM25_ANALYZERS = ("legacy", "vi-fold", "vi-bigram")
+DEFAULT_BM25_ANALYZER = "vi-fold"
+
+
+def fold_marks(text):
+    """Remove Vietnamese diacritics, including đ -> d, for queries typed without them."""
+    decomposed = unicodedata.normalize("NFD", text.replace("đ", "d").replace("Đ", "D"))
+    return "".join(c for c in decomposed if unicodedata.category(c) != "Mn")
+
+
+def has_marks(text):
+    return fold_marks(text) != unicodedata.normalize("NFD", text)
+
+
 def tokens(text):
     return re.findall(r"[^\W_]+", unicodedata.normalize("NFC", text).lower())
 
 
-def search(query, chunks, k=5, subjects=None):
+@lru_cache(maxsize=60000)
+def analyze(text, analyzer=DEFAULT_BM25_ANALYZER, folded=False):
+    """Term counts for BM25; cached because snapshot chunk text is immutable per run."""
+    if analyzer not in BM25_ANALYZERS:
+        raise ValueError("Bo phan tich BM25 khong hop le")
+    words = tokens(text)
+    if analyzer == "legacy":
+        return Counter(words)
+    if folded:
+        words = [fold_marks(word) for word in words]
+    terms = list(words)
+    if analyzer == "vi-bigram":
+        # Adjacent-syllable bigrams approximate Vietnamese compound words ("khóa chính").
+        terms.extend(f"{a}_{b}" for a, b in zip(words, words[1:]))
+    return Counter(terms)
+
+
+def search(query, chunks, k=5, subjects=None, analyzer=DEFAULT_BM25_ANALYZER):
     if k < 1:
         raise ValueError("k phai >= 1")
     if subjects is not None:
@@ -276,14 +368,18 @@ def search(query, chunks, k=5, subjects=None):
         chunks = [chunk for chunk in chunks if chunk["subject"] in selected]
     if not chunks:
         return []
-    counts = [Counter(tokens(chunk["text"])) for chunk in chunks]
+    # A query typed without diacritics is matched against folded text; one typed with
+    # them keeps exact syllables so "khóa" and "khoa" stay different.
+    folded = analyzer != "legacy" and not has_marks(query)
+    counts = [analyze(chunk["text"], analyzer, folded) for chunk in chunks]
     lengths = [sum(count.values()) for count in counts]
     avg = sum(lengths) / len(counts) or 1
     df = Counter(term for count in counts for term in count)
+    query_terms = set(analyze(query, analyzer, folded))
     results = []
     for chunk, count, length in zip(chunks, counts, lengths):
         score = 0.0
-        for term in set(tokens(query)):
+        for term in query_terms:
             freq = count[term]
             if freq:
                 idf = math.log(1 + (len(chunks) - df[term] + 0.5) / (df[term] + 0.5))
@@ -414,10 +510,10 @@ def snapshot_chunks(store, snapshot_id=None, subject_ids=None):
     path = Path(snapshot["artifact_path"]) / "chunks.jsonl"
     chunks, digest = read_chunks(path)
     if digest != snapshot["chunks_sha256"]:
-        raise ValueError("Snapshot chunks da thay doi; dung tra cuu de tranh sai nguon")
+        raise IntegrityError("Snapshot chunks da thay doi; dung tra cuu de tranh sai nguon")
     allowed_versions = {r["version_id"] for r in snapshot["versions"]}
     if any(r.get("version_id") not in allowed_versions for r in chunks):
-        raise ValueError("Snapshot co phien ban khong nam trong manifest DB")
+        raise IntegrityError("Snapshot co phien ban khong nam trong manifest DB")
     if subject_ids is not None:
         selected = set(subject_ids)
         known = {s["subject_id"] for s in store.list_subjects()}
@@ -436,18 +532,22 @@ def retrieve(
     snapshot_id=None,
     client=None,
     deduplicate=False,
+    page=None,
+    analyzer=DEFAULT_BM25_ANALYZER,
 ):
     if not query.strip() or k < 1:
         raise ValueError("Can cau hoi khong rong va k duong")
     if method not in ("bm25", "dense", "hybrid"):
         raise ValueError("Phuong phap khong hop le")
     snapshot, chunks = snapshot_chunks(store, snapshot_id, subject_ids)
+    if page is not None:
+        chunks = [row for row in chunks if row["page"] == page]
     if not snapshot or not chunks:
         return []
     limit = max(k, 50) if method == "hybrid" else k
     if deduplicate:
         limit = len(chunks)
-    bm = search(query, chunks, limit) if method in ("bm25", "hybrid") else []
+    bm = search(query, chunks, limit, analyzer=analyzer) if method in ("bm25", "hybrid") else []
     dense = []
     if method in ("dense", "hybrid"):
         if not snapshot["config"]["dense"]:
@@ -468,7 +568,7 @@ def retrieve(
             or metadata.get("chunk_ids") != [r["chunk_id"] for r in all_chunks]
             or metadata.get("index_sha256") != hashlib.sha256(payload).hexdigest()
         ):
-            raise ValueError("Chi muc dense khong khop snapshot")
+            raise IntegrityError("Chi muc dense khong khop snapshot")
         faiss, np, _ = dense_dependencies()
         index = faiss.deserialize_index(np.frombuffer(payload, dtype="uint8").copy())
         if (
@@ -476,7 +576,7 @@ def retrieve(
             or index.ntotal != len(all_chunks)
             or index.d != EMBEDDING_DIMENSIONS
         ):
-            raise ValueError("Cau truc FAISS khong hop snapshot")
+            raise IntegrityError("Cau truc FAISS khong hop snapshot")
         eligible = {r["chunk_id"] for r in chunks}
         positions = [n for n, r in enumerate(all_chunks) if r["chunk_id"] in eligible]
         vectors = np.vstack([index.reconstruct(n) for n in positions])
@@ -495,6 +595,7 @@ def retrieve(
             key=lambda row: (-row["score"], row["chunk_id"]),
         )[:limit]
     results = reciprocal_rank_fusion([bm, dense], limit) if method == "hybrid" else (bm or dense)
+    telemetry.record_retrieval(method, k, page, bm, dense, results[:k])
     if deduplicate:
         seen, unique = set(), []
         for row in results:
@@ -504,6 +605,31 @@ def retrieve(
                 unique.append(row)
         results = unique
     return results[:k]
+
+
+def context_neighbors(rows, chunks):
+    """Append immediate siblings only, keeping ranked matches first."""
+
+    def region_key(row):
+        return row["version_id"], row["page"], row["region"]
+
+    regions = {}
+    for row in chunks:
+        regions.setdefault(region_key(row), []).append(row)
+    selected = {row["chunk_id"] for row in rows}
+    expanded = list(rows)
+    for anchor in rows:
+        siblings = sorted(regions.get(region_key(anchor), ()), key=lambda row: row["char_start"])
+        for index, row in enumerate(siblings):
+            if row["chunk_id"] != anchor["chunk_id"]:
+                continue
+            for neighbor in siblings[max(0, index - 1) : index] + siblings[index + 1 : index + 2]:
+                key = neighbor["chunk_id"]
+                if key not in selected:
+                    selected.add(key)
+                    expanded.append(dict(neighbor, context_neighbor=True))
+            break
+    return expanded
 
 
 def main():

@@ -1,0 +1,419 @@
+{
+  "schema": 1,
+  "kind": "reviewed_presto_import_and_dense_publication",
+  "source_sha256": "27a90351a5b91841cfd11481c38caa61f6c712efcb3c62743371e6114b5eed39",
+  "reason": "Assistant source-image review of all 52 Presto lecture pages for local development use. 48 indexed pages; retain native text and source-bound diagram descriptions; exclude covers/logos/closing, clipped full SQL on page42, unsupported arrow interpretation on page20 and unlabelled exact chart heights. Historical lecture claims, not independent OCR accuracy or current product documentation.",
+  "backup": {
+    "output": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\backups\\state_before_presto_release_20261116.zip",
+    "files": 980
+  },
+  "before": {
+    "active_snapshot": "ae92de7e17be436c9cdbda656b725f47",
+    "statuses": {
+      "processed": 144,
+      "needs_review": 48
+    }
+  },
+  "after": {
+    "active_snapshot": "6916b5ee0f4f455e80e66145eae6f421",
+    "statuses": {
+      "processed": 145,
+      "needs_review": 47
+    },
+    "config": {
+      "schema": 1,
+      "chunks": 5969,
+      "documents": 145,
+      "dense": true,
+      "embedding_model": "text-embedding-3-small",
+      "rrf_constant": 60
+    }
+  },
+  "imported": {
+    "version_id": "5b8a0568d61a49fe9c08943fccddd4dd",
+    "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\5b8a0568d61a49fe9c08943fccddd4dd\\e9d187e844ca4aa2be459a9394ab9566",
+    "summary": {
+      "extractor": "PyMuPDF",
+      "version": "1.28.2",
+      "layout": "reviewed-regions-v1",
+      "documents": 1,
+      "pages": 52,
+      "regions": 51,
+      "chunks": 51,
+      "chunk_size": 180,
+      "overlap": 30,
+      "chunk_unit": "whitespace_words",
+      "gap_ratio": null,
+      "no_text_regions": 0,
+      "low_text_regions": 0,
+      "extraction_config": {
+        "algorithm": "partial-ocr-v1",
+        "mode": "auto",
+        "dpi": 300,
+        "language": "vie+eng",
+        "engine": "1.28.2",
+        "models": {
+          "vie": "79df64caf7bcfb2a27df5042ecb6121e196eada34da774956995747636d5bfa1",
+          "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+        }
+      },
+      "extraction_config_sha256": "cd8a4024d19487821c1963588f7cf30988069309d6c29bc5eef14f6d03b92089",
+      "ocr_attempted_pages": 52,
+      "ocr_enabled": true,
+      "ocr_regions": 0,
+      "ocr_pending_regions": 0,
+      "ocr_pages": 52,
+      "individually_verified": false,
+      "reviewed_import": true,
+      "status": "needs_review",
+      "active": false,
+      "source_description_regions": 33,
+      "native_regions": 18,
+      "automatic_ocr_summary": {
+        "extractor": "PyMuPDF",
+        "version": "1.28.2",
+        "layout": "page-text",
+        "documents": 1,
+        "pages": 52,
+        "regions": 273,
+        "chunks": 248,
+        "chunk_size": 180,
+        "overlap": 30,
+        "chunk_unit": "whitespace_words",
+        "gap_ratio": null,
+        "no_text_regions": 25,
+        "low_text_regions": 33,
+        "extraction_config": {
+          "algorithm": "partial-ocr-v1",
+          "mode": "auto",
+          "dpi": 300,
+          "language": "vie+eng",
+          "engine": "1.28.2",
+          "models": {
+            "vie": "79df64caf7bcfb2a27df5042ecb6121e196eada34da774956995747636d5bfa1",
+            "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+          }
+        },
+        "extraction_config_sha256": "cd8a4024d19487821c1963588f7cf30988069309d6c29bc5eef14f6d03b92089",
+        "ocr_attempted_pages": 52,
+        "ocr_enabled": true,
+        "ocr_regions": 221,
+        "ocr_pending_regions": 211,
+        "ocr_pages": 52,
+        "individually_verified": false
+      },
+      "reviewed_pages": 52,
+      "indexed_pages": 48,
+      "review_method": "assistant_source_image_review_all_pages_with_explicit_exclusions"
+    }
+  },
+  "review_validation": {
+    "before": {
+      "active_snapshot": "ae92de7e17be436c9cdbda656b725f47",
+      "statuses": {
+        "processed": 144,
+        "needs_review": 48
+      }
+    },
+    "validation": {
+      "errors": [],
+      "documents": 1,
+      "chunks": 51,
+      "chunks_by_version": {
+        "5b8a0568d61a49fe9c08943fccddd4dd": 51
+      },
+      "no_text_regions": 0
+    },
+    "embedding_plan": {
+      "model": "text-embedding-3-small",
+      "dimensions": 1536,
+      "chunks": 51,
+      "input_tokens": 4929,
+      "max_chunk_tokens": 218
+    },
+    "indexed_pages": 48,
+    "source_description_regions": 33,
+    "native_regions": 18,
+    "excluded_pages": {
+      "1": "Institutional logo/cover only",
+      "2": "Chapter cover only",
+      "12": "Logo collage: no explicit explanatory learning text",
+      "52": "Closing/thank-you/photo page"
+    }
+  },
+  "vector_cache": {
+    "old_snapshot": "ae92de7e17be436c9cdbda656b725f47",
+    "old_chunks_reused": 5918,
+    "old_unique_texts_cached": 5762,
+    "model": "text-embedding-3-small",
+    "dimensions": 1536,
+    "duplicate_text_vector_max_difference": 0.0047414787113666534,
+    "reuse_identity": "chunk_id; preserve each old vector even for duplicate text"
+  },
+  "old_vector_max_abs_drift": 1.4901161193847656e-08,
+  "index_embedding_calls": [
+    {
+      "texts": 8,
+      "usage": {
+        "prompt_tokens": 532,
+        "total_tokens": 532
+      }
+    },
+    {
+      "texts": 16,
+      "usage": {
+        "prompt_tokens": 1382,
+        "total_tokens": 1382
+      }
+    },
+    {
+      "texts": 16,
+      "usage": {
+        "prompt_tokens": 1735,
+        "total_tokens": 1735
+      }
+    },
+    {
+      "texts": 11,
+      "usage": {
+        "prompt_tokens": 1280,
+        "total_tokens": 1280
+      }
+    }
+  ],
+  "all_embedding_calls": [
+    {
+      "texts": 8,
+      "usage": {
+        "prompt_tokens": 532,
+        "total_tokens": 532
+      }
+    },
+    {
+      "texts": 16,
+      "usage": {
+        "prompt_tokens": 1382,
+        "total_tokens": 1382
+      }
+    },
+    {
+      "texts": 16,
+      "usage": {
+        "prompt_tokens": 1735,
+        "total_tokens": 1735
+      }
+    },
+    {
+      "texts": 11,
+      "usage": {
+        "prompt_tokens": 1280,
+        "total_tokens": 1280
+      }
+    },
+    {
+      "texts": 1,
+      "usage": {
+        "prompt_tokens": 29,
+        "total_tokens": 29
+      }
+    },
+    {
+      "texts": 1,
+      "usage": {
+        "prompt_tokens": 39,
+        "total_tokens": 39
+      }
+    }
+  ],
+  "smoke": [
+    {
+      "query": "Workers run tasks in memory",
+      "expected_page": 19,
+      "rank": 1,
+      "retrieved": [
+        {
+          "page": 19,
+          "file": "4.6_presto_4.4m.pdf",
+          "version_id": "5b8a0568d61a49fe9c08943fccddd4dd"
+        },
+        {
+          "page": 44,
+          "file": "4.6_presto_4.4m.pdf",
+          "version_id": "5b8a0568d61a49fe9c08943fccddd4dd"
+        },
+        {
+          "page": 35,
+          "file": "4.6_presto_4.4m.pdf",
+          "version_id": "5b8a0568d61a49fe9c08943fccddd4dd"
+        },
+        {
+          "page": 32,
+          "file": "4.6_presto_4.4m.pdf",
+          "version_id": "5b8a0568d61a49fe9c08943fccddd4dd"
+        },
+        {
+          "page": 15,
+          "file": "7_apache_spark_9.3m.pdf",
+          "version_id": "e5305a2b3a0243ac9c1ccba598f2cbf3"
+        }
+      ]
+    },
+    {
+      "query": "SELECT name count impressions GROUP BY",
+      "expected_page": 30,
+      "rank": 1,
+      "retrieved": [
+        {
+          "page": 30,
+          "file": "4.6_presto_4.4m.pdf",
+          "version_id": "5b8a0568d61a49fe9c08943fccddd4dd"
+        },
+        {
+          "page": 37,
+          "file": "5_kafka_2.7m.pdf",
+          "version_id": "f5e7cb4b5a704dca87709d2581978121"
+        },
+        {
+          "page": 31,
+          "file": "7_apache_spark_9.3m.pdf",
+          "version_id": "e5305a2b3a0243ac9c1ccba598f2cbf3"
+        },
+        {
+          "page": 46,
+          "file": "4.6_presto_4.4m.pdf",
+          "version_id": "5b8a0568d61a49fe9c08943fccddd4dd"
+        },
+        {
+          "page": 34,
+          "file": "5_kafka_2.7m.pdf",
+          "version_id": "f5e7cb4b5a704dca87709d2581978121"
+        }
+      ]
+    },
+    {
+      "query": "Cloudera Single User 10 Users Presto/RCFile 555",
+      "expected_page": 49,
+      "rank": 1,
+      "retrieved": [
+        {
+          "page": 49,
+          "file": "4.6_presto_4.4m.pdf",
+          "version_id": "5b8a0568d61a49fe9c08943fccddd4dd"
+        },
+        {
+          "page": 48,
+          "file": "4.6_presto_4.4m.pdf",
+          "version_id": "5b8a0568d61a49fe9c08943fccddd4dd"
+        },
+        {
+          "page": 45,
+          "file": "4.6_presto_4.4m.pdf",
+          "version_id": "5b8a0568d61a49fe9c08943fccddd4dd"
+        },
+        {
+          "page": 10,
+          "file": "7_apache_spark_9.3m.pdf",
+          "version_id": "e5305a2b3a0243ac9c1ccba598f2cbf3"
+        },
+        {
+          "page": 34,
+          "file": "7_apache_spark_9.3m.pdf",
+          "version_id": "e5305a2b3a0243ac9c1ccba598f2cbf3"
+        }
+      ]
+    },
+    {
+      "query": "Presto connectors plugins written Java",
+      "expected_page": 22,
+      "rank": 1,
+      "retrieved": [
+        {
+          "page": 22,
+          "file": "4.6_presto_4.4m.pdf",
+          "version_id": "5b8a0568d61a49fe9c08943fccddd4dd"
+        },
+        {
+          "page": 26,
+          "file": "4.6_presto_4.4m.pdf",
+          "version_id": "5b8a0568d61a49fe9c08943fccddd4dd"
+        },
+        {
+          "page": 25,
+          "file": "4.6_presto_4.4m.pdf",
+          "version_id": "5b8a0568d61a49fe9c08943fccddd4dd"
+        },
+        {
+          "page": 8,
+          "file": "7_apache_spark_9.3m.pdf",
+          "version_id": "e5305a2b3a0243ac9c1ccba598f2cbf3"
+        },
+        {
+          "page": 36,
+          "file": "5_kafka_2.7m.pdf",
+          "version_id": "f5e7cb4b5a704dca87709d2581978121"
+        }
+      ]
+    }
+  ],
+  "live_generation_checks": [
+    {
+      "query": "Trong bài giảng Presto, ở bước 6 các Worker chạy task ở đâu?",
+      "run_id": "fc472ceff628470c99c2301ef338e120",
+      "status": "answered",
+      "answer": "Trong bài giảng Presto, ở bước 6, các Worker chạy task trong bộ nhớ (in memory) [E1].",
+      "usage": {
+        "completion_tokens": 42,
+        "prompt_tokens": 546,
+        "total_tokens": 588,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "citation_pages": [
+        19
+      ]
+    },
+    {
+      "query": "Chép nguyên văn đầy đủ câu SQL của ví dụ orders và lineitem ở trang 42 bài giảng Presto.",
+      "run_id": "37985f97a6674b1bb8fbb9fc212b82d3",
+      "status": "insufficient_evidence",
+      "answer": "Chưa đủ bằng chứng để trả lời trong phạm vi đã chọn. Hãy bổ sung ngữ cảnh hoặc tài liệu.",
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 838,
+        "total_tokens": 855,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "citation_pages": []
+    }
+  ],
+  "integrity": "ok",
+  "limitations": [
+    "Assistant source-image review with explicit exclusions, not independent OCR accuracy or a new benchmark.",
+    "Historical source claims; full clipped SQL and unlabelled exact chart heights not recovered."
+  ]
+}

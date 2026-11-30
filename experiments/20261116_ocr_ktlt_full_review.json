@@ -1,0 +1,353 @@
+{
+  "schema": 1,
+  "kind": "full_file_ocr_inventory_and_partial_source_correction",
+  "source_sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+  "output_directory": "runtime\\ocr_trials\\ktlt_full_review_20261116",
+  "summary": {
+    "raw_pages": 49,
+    "visually_inventoried_pages": 49,
+    "new_main_text_regions": 36,
+    "regions": 50,
+    "chunks": 50,
+    "pages_with_trial_regions": 41,
+    "page_status_counts": {
+      "excluded_non_learning": 2,
+      "main_text_source_checked": 26,
+      "partial_source_checked": 15,
+      "raw_only_held": 6
+    },
+    "document_approved": false,
+    "production_ready": false,
+    "held_pages": [
+      3,
+      4,
+      7,
+      11,
+      13,
+      14,
+      15,
+      22,
+      28,
+      31,
+      32,
+      33,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      46
+    ]
+  },
+  "raw_metrics": [
+    {
+      "page": 9,
+      "reference": "Ngôn ngữ lập trình\nNgôn ngữ lập trình là một hệ thống các ký hiệu dùng để liên lạc, trao đổi với máy tính nhằm thực thi một nhiệm vụ tính toán.\nCó rất nhiều ngôn ngữ lập trình (khoảng hơn 1000), phần lớn là các ngôn ngữ hàn lâm, có mục đích riêng hay phạm vi.",
+      "hypothesis": "Ngôn ngữlập trình ¢ Ngôn ngữlập trình là một hệthống các ký hiệu dùng đểliên lạc, trao đổi với máy tính nhằm thực thi một nhiệm vụtính toán. ¢ Có rất nhiều ngôn ngữlập trình (khoảng hơn 1000), phan lớn là các ngôn ngữhan lâm, có mục đích riêng hay phạm vi.",
+      "char_edits": 9,
+      "reference_chars": 252,
+      "word_edits": 15,
+      "reference_words": 57
+    },
+    {
+      "page": 18,
+      "reference": "Imperative paradigm – hướng mệnh lệnh\nfirst do this and next do that\nThành phần:\nDeclarative statements, các lệnh khai báo: cung cấp các tên cho biến. Các biến này có thể thay đổi giá trị trong quá trình thực hiện Chương trình.\nAssignment statements, lệnh gán: gán giá trị mới cho biến\nProgram flow control statements, các lệnh điều khiển cấu trúc chương trình: Xác định trình tự thực hiện các lệnh trong chương trình.\nModule: chia chương trình thành các chương trình con: Functions & Procedures",
+      "hypothesis": "cœtuuaăăœeeaae..-.-.-rtrtrtrererereaeaaaaưw Imperative paradigm — hướng mệnh lệnh first do this and next do that Thành phần: ¢ Declarative statements, các lệnh khai báo: cung cấp các tên cho biến. Các biến này có thểthay đổi giá trịtrong quá trình thực hiện Chương trình. ¢ Assigment statements, lệnh gan: gan giá trịmới cho biến ¢ Program flow control statements, các lệnh điều khiển cấu trúc chương trình: Xác định trình tựthực hiện các lệnh trong chương trình. ¢ Module: chia chương trình thành các chương trình con: Functions & Procedures",
+      "char_edits": 45,
+      "reference_chars": 479,
+      "word_edits": 13,
+      "reference_words": 86
+    },
+    {
+      "page": 27,
+      "reference": "Lịch sử ngôn ngữ C++\nRa đời năm 1979 bằng việc mở rộng ngôn ngữ C. Tác giả: Bjarne Stroustrup\nMục tiêu:\nThêm các tính năng mới\nKhắc phục một số nhược điểm của C\nBổ sung những tính năng mới so với C:\nLập trình hướng đối tượng (OOP)\nLập trình tổng quát (template)\nNhiều tính năng nhỏ giúp lập trình linh hoạt hơn nữa (thêm kiểu bool, khai báo biến bất kỳ ở đâu, kiểu mạnh, định nghĩa chồng hàm, namespace, xử lý ngoại lệ,...)",
+      "hypothesis": "Lịch sửngôn ngữC++ ¢ Ra đời năm 1979 bằng việc mởrộng ngôn ngữC. Tác giả: Bjarne Stroustrup ° Mục tiêu: ¢ Thêm các tính nang mới ¢ Khắc phục một sốnhược điểm của C ¢ Bổsung những tính năng mới so với C: ¢ Lập trình hướng đối tượng (OOP) ¢ Lập trình tổng quát (template) ¢ Nhiéu tính năng nhỏgiúp lập trình linh hoạt hơn nữa (thêm kiểu bool, khai báo biến bất kỳởđâu, kiểu mạnh, định nghĩa chồng ham, namespace, xửlý ngoại lệ,...)",
+      "char_edits": 13,
+      "reference_chars": 402,
+      "word_edits": 22,
+      "reference_words": 87
+    },
+    {
+      "page": 36,
+      "reference": "Chu trình phát triển phần mềm",
+      "hypothesis": "Chu trình phát triển phần mềm",
+      "char_edits": 0,
+      "reference_chars": 29,
+      "word_edits": 0,
+      "reference_words": 6
+    },
+    {
+      "page": 45,
+      "reference": "Desk check\nLTV dùng các dữ liệu\nthử nghiệm để kiểm tra\nchương trình",
+      "hypothesis": "LTV dùng các dữliệu thửnghiệm đểkiểm tra chương trình",
+      "char_edits": 14,
+      "reference_chars": 67,
+      "word_edits": 8,
+      "reference_words": 14
+    }
+  ],
+  "reference_sha256": "5e3cd6684ffb9225467017a6616154c99ac42d57a7008f431f30fb717a023b46",
+  "reference_normalization": "NFC + casefold + alphanumeric/whitespace only, collapse whitespace; code not evaluated",
+  "validation": {
+    "errors": [],
+    "documents": 1,
+    "chunks": 50,
+    "chunks_by_version": {
+      "06268541a6754b418223a376acbbb638": 50
+    },
+    "no_text_regions": 0
+  },
+  "retrieval_checks": [
+    {
+      "query": "quản lý bộ nhớ kỹ thuật đệ quy",
+      "expected": "p02_main_text",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=2"
+    },
+    {
+      "query": "ba thành phần mô thức cú pháp ngữ nghĩa",
+      "expected": "p10_main_text",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=10"
+    },
+    {
+      "query": "biên dịch toàn bộ chương trình nguồn thành mã máy trước khi thực hiện",
+      "expected": "p14_main_text",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=14"
+    },
+    {
+      "query": "dịch thực hiện từng dòng lệnh",
+      "expected": "p15_main_text",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=15"
+    },
+    {
+      "query": "Declarative Assignment Program flow Module",
+      "expected": "p18_main_text",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=18"
+    },
+    {
+      "query": "giá trị trả về không thể biến đổi",
+      "expected": "p19_main_text",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=19"
+    },
+    {
+      "query": "axioms inference rules queries",
+      "expected": "p21_main_text",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=21"
+    },
+    {
+      "query": "Dennis Ritchie HĐH Unix",
+      "expected": "p26_main_text",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=26"
+    },
+    {
+      "query": "Bjarne Stroustrup template namespace",
+      "expected": "p27_main_text",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=27"
+    },
+    {
+      "query": "cin ten tuoi",
+      "expected": "p34_main_text",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=34"
+    },
+    {
+      "query": "IPO chart input output processing",
+      "expected": "p38_main_text",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=38"
+    },
+    {
+      "query": "Desk check Structured walkthrough Test data",
+      "expected": "p45_main_text",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=45"
+    },
+    {
+      "query": "Extreme programming XP coding testing",
+      "expected": "p46_main_text",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=46"
+    },
+    {
+      "query": "dead code documentation",
+      "expected": "p48_main_text",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=48"
+    }
+  ],
+  "before": {
+    "db_sha256": "5586317489a6f43abe055f0ce77d9a463c0169d8c3a136cbdb9132fec194a561",
+    "active_snapshot": "7450bd841a704888abbc08bcb66aa730",
+    "status_counts": [
+      [
+        "needs_review",
+        49
+      ],
+      [
+        "processed",
+        143
+      ]
+    ]
+  },
+  "after": {
+    "db_sha256": "5586317489a6f43abe055f0ce77d9a463c0169d8c3a136cbdb9132fec194a561",
+    "active_snapshot": "7450bd841a704888abbc08bcb66aa730",
+    "status_counts": [
+      [
+        "needs_review",
+        49
+      ],
+      [
+        "processed",
+        143
+      ]
+    ]
+  },
+  "protected_experiments": {
+    "experiments\\20261106_ocr_ktlt_pilot.json": "43586b3921978586a4363ed34c66000af3d7d91e2558d55a1332342c0012bfdb",
+    "experiments\\20261106_ocr_ktlt_preprocess.json": "7486ac98180010b3d856cbb6e5ddf5511bd030dcdb45b4d1989f9f8bee0789ea",
+    "experiments\\20261106_ocr_ktlt_validation.json": "67a2f1d60358551ebb88f4620c8af38751a499aeec30dbd9b8317addab323e95",
+    "experiments\\20261116_ocr_ktlt_recovery.json": "7211d52feacc6357842b0a356f050e461bd74a7fa5e93ae7d661cb07267a62fb",
+    "experiments\\20261116_ocr_ktlt_structured.json": "4c49b6a227ec83df9c17e53a2c8088636e14d856897380d554f9d982c76bec95"
+  },
+  "artifact_hashes": {
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\before.json": "24f34d7421497d741ef96462431ddf0d3fce2d4369e0ad4cd4fdc50c249bbce6",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\contact_01.png": "8223de02022f73fbb4289d1771357bb161aa018605ea7f2d00599befb26b3f40",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\contact_13.png": "b89ca7e032d193135945c784290c99acbf40e109150e17edadc0a24924083786",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\contact_25.png": "3cb2623e201b9a31d4b1af76ac3c95057391c4b58cd281111539ca02423f3fd6",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\contact_37.png": "8dfc5fd1945543c80bcc65c761de246c72204bfeb1e8509cac4fa9112a0e889c",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\contact_49.png": "bbf19778686c4106b895826e3a52226a97267a78848a542ccd31405230ce2658",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\inventory_initial.json": "96a0401d3597ded58fc033e45d2223060bb66aed27e66d04d0b9777b40d4e936",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\page_inventory.json": "e06e761700efbc6d72f393aa8e7e2438133329bcecf3d7a3717d03d6ec581e6b",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\protected_experiments.json": "d545430a72162e9d65faeab3f6dd0b5bb80029f3b6b4cbb0372342ac4cfac208",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw_run.json": "87ce930d8ee029a20ef984059bc32a1dc7918a381332307eff860c18bc0147c5",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\reference_frozen.json": "5e3cd6684ffb9225467017a6616154c99ac42d57a7008f431f30fb717a023b46",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\retrieval_checks.json": "5af1ee48e2bcb7cfc16042b6d695c7b577cff9f60a7d5ac061e0ee97be87f177",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\reviews.json": "ac8204a767ba16b8eaf229e7ab78afe46e90daf29870c013b18420c227329ae3",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\source_images.json": "f704696f64f4cca4cda37e5f70a8f8a77cdb19edf27ccbbba9fea39c03b918e4",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\artifact\\chunks.jsonl": "806f73ca3d2847c7cd4d80704dba71dad1f78888164e747ae28ddb59aa7267ce",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\artifact\\manifest.jsonl": "60c4b2f5e548daeedda1a272bb37cbf058853f20aa525a570586905f50518526",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\artifact\\regions.jsonl": "222c64538799168640bb64fc0be0d8d2b6c63940ad8123b11b7b425a137029bd",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\artifact\\summary.json": "e571a213b174aeb5dc955d06945bc51f23dde2a870b6f296add8cad05a60f8c3",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p01.png": "05d95391d4f86c0ca7ed2a9e21de0fd113c48cdb488ff8e26ae0daed1b69e98b",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p02.png": "e0e13f619a289fa0d5abb5d55153c63ef768377e382899127be3a44874405ce0",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p03.png": "dd55c0ed06c8980622a4415146059b210b8bc30b9d084f3e08662632ecb0391d",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p04.png": "06bf503210aa37569c58c1176550915e327a2b25eb285681ece2bc342b04c415",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p05.png": "089a4c4c483dc23ab98606629556c7ca83c132ed023c0006b43cccbca0cc63bd",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p06.png": "e37db8f1309662cb3336b15a8fd5d1335d88d52ab3c3b130fd4f722aae3426e4",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p07.png": "f97ae1d18a5b7ed5b0c50dea0a0138cef4be12650f1725a9d6859a27ef41d136",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p08.png": "fd13eab627b1f3efe2be79e8053448fd1a7596bbdc5c235b67a1f407cfea37fd",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p09.png": "39554f13ed05316be0e8adde3966d027864d1add611be5b1ec703c8e74a0e1ca",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p10.png": "d83c639d35e5d2ea04282a1996a041507d96bd148aee43ea7a1eb76ee47f2c1f",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p11.png": "15749a5df4726bd25d33bc909176f4c6179ade8f4edd85ab4a9f3d588a68fe53",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p12.png": "34a23536ed09eac699fd77499b05b128b00ac4fb0b0026010d0e4db27f9a15a9",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p13.png": "b608a7f3b696c2dd7e8257f81a55a666ef4ad895abf4a9adef4ac86c018bad47",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p14.png": "6f6d886e7ad43aab3cd65b4de14000adaa1c018bd8cfbb3120a5800739201df5",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p15.png": "20e3a72ce528ab7018d80aa5768df11a420fbb9f4890314f2c8162e2a57a45d8",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p16.png": "492373f877537978c33cfaf2ee9cecaef6861f684b2aa0754a4a91d836ac55f6",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p17.png": "b01ecfbaae53053bb3d70022c87fb7957fc36c01d0d76970803b746c2001f1fd",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p18.png": "320c4a0c2ecd9a55c1914d100262b46952422f2bcd4fbca7f6cf645e6c37f0fc",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p19.png": "a136f0ca67228b71dc96d8f0c00367a17b1a210c624bd131e5886382ab179687",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p20.png": "18ff0d76702d076ee626e15208db010fd47a1d11d41ff1317e255b1af79d2f75",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p21.png": "78c7f8e553b8822de25c42e23ed82a89063382a571994c5a441895fab782c45a",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p22.png": "ec3db5dc5292821eafb57e5dea19e09572aa97fd4b6ebd4eec5001d51a831527",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p23.png": "2a51626dc49d6e4a9a8a08ba5d158a35e31da5bb2eefbd894ca6c76b1c46701d",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p24.png": "5069acfe274530905423419d55ed1d849a64cd6033fb8f260f25b45bd04ea463",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p25.png": "b00d36515ee26c6c67a26b996140fc85ebc0a94f9a848c047db6e911ab027b79",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p26.png": "9fea8c6499277101dea8a4bc372d430c1364ea3c0d7db1982e472c10588bb983",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p27.png": "cedc29c246a6e416fd88bc463d12e0c995551869886e47ece7271cb72f19f30e",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p28.png": "24d339cc68d837a20e2d122aefa57b959fb71862d63c7a66a230bd40f487ebcf",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p29.png": "1f6a8922db75348a3e65de93a976e4d6cfa3435188dde9717ed24179a1a9817b",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p30.png": "7bceeabcaa00f0e90d231e599eae921952b0885fd48079865e556e82403fe0d6",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p31.png": "b25f29d4c8412c5f6aa6f83de6537a80193527f608baf4c4e310ce4faf9ff39b",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p32.png": "f199bc1b60112f81df30741429b4bfe5e3518738ac54e2aac302e2ce1d370bc0",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p33.png": "1241fbb6106c9a1e1e99a85363893626e11c735008a09c74d4282894bb2f3266",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p34.png": "18bd88e5434f87a46ee2863c5e01f04e84f14124af3c7a75ac198f49b481394a",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p35.png": "575d3a1fe10d8ac5506b85f38430aca26be15c11dbe404fa79720805828c4e67",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p36.png": "a5bea9ea941ea52d3898f7e1216788ba2a17b2f6cbc6ec77c5fc4d82f9379bbd",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p37.png": "0af4a414e868ed5f3a4c0c37fa509ad95b86a4071b0db9f622c4da5d0d1454d4",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p38.png": "e683913a87ac6a5ed97b57d47e9b00d7d6fc9ca25fe698f9b6fd74c0ab30f431",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p39.png": "c811042e78744ab4f3403474de30906c7bf1be15396d9e3b80de727928c34a2f",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p40.png": "afc3a543ae5b51096abba4f5cf7924babefa4714a5f17505ee8cc4336e3b5a33",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p41.png": "0d902ddc89aeb48301e006e72f83b4ad1d3d3f5c4fb2d76e1220cf00c7c9f40e",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p42.png": "64ea327713eeacdfe37ff7fbc2a2dddb62433caa90905b36646914491474ebc4",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p43.png": "b37828deda9f836f9db0d921efd9d14730e9e1655145690d5d50c54682016cac",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p44.png": "6544d3d38c5de3cfcb3746a9307c905c44cd567914dbf0f5bf1cfefbeb742870",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p45.png": "96e51030749cb420a66eb99602141e25f6ff1eb0327c47b91038273330a7ed92",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p46.png": "ebd7b37daccf561e43bb0d926a5ff3e4724cc6105925ebbd17ad478695133d89",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p47.png": "ff53d93e12fd36ce7f07d83c29c885d883c2fd0090881e0591b99c439c6ecc49",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p48.png": "169fd6d10ddc89a7864c262388aa2be37ac2d61e2cf973fcde42310521dd4d9d",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\pages\\p49.png": "408210864c50f4c9d9e19a4701ac4a5e8ad215a3437361c55c4ae3cae9e21018",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p01.json": "b6bc8275390df429ccce2d205390a371170e54beb5276a2f5ef53181a66356b6",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p02.json": "e30811430b40ec85b375bb82eb53ea036146b41096d129ef633214f6808208d9",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p03.json": "b2be4b5cc8a09bc0c02fd99b029a4fdf90c0d2891ad5349a1fb6d1486b809eea",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p04.json": "6c59d96eff137f239fcf7a69684d1c8d50de4446d4ed1eb271db70b996924817",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p05.json": "299b052e10583f373fdf06376cecd6deb7fff936bf2a9a34ce38f3b4a5cc7aae",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p06.json": "4acc334ac88fa427349f770c61fc971f2baef1581a3343f379de61b3e4c8b425",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p07.json": "11672970bfce3dc11c8c8c9d4cd1ea49281a703571f99ad9b1da57d7fd8a825c",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p08.json": "267dc23873aa1464bcee58703cac285132e1bd93386564318402eb73602e5708",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p09.json": "5c0600bfa0fb143fa57429707293fce047211b1a3bd315b54a641bce62a15d66",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p10.json": "f68a69b8af829d379367e194f16ec6025b305c8be7a633b7659042d95f8f4f8a",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p11.json": "1584dd7cbeb768bf5edf591ddd3f067a42d139465813dbbf92a99ca3a82b5eaa",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p12.json": "9c442af09cd9b39b55f673ca5d9d6c52b1b01c8333decfa48e1fb03e94603b1f",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p13.json": "22aea81ca7773156e8228c414727ab841aafd7dedb17ef0458a051bbc11918aa",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p14.json": "a16e1238906e773a1701a4c7623777a24f0df0fbcd0f0a286cf1be1fe1d88a22",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p15.json": "03248452b683fd70ecd5ed0cb7924a0226ca28301be856cebac5af75ddddf529",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p16.json": "2f4f29e1456decee6748b010d7e00e7fab77b625c10640a67a714766aae1e466",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p17.json": "a7bc3d66e013c54d52b1e3d9773c8515071dc3e1eff57c1d531f1362233e48db",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p18.json": "9e23e53764a38da7d0f7bcb1462fa1742eb66e9c789d3b5a85b9eb41497f15b4",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p19.json": "a3679c5f46f1618652ac54f9f60dd8249ff4fade1b5e4fe9477404a0a989dce0",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p20.json": "acbb4550f08f8cd91e29d6595993bc9d2c2b45c1e045e99e62a94ac8e6ee5d95",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p21.json": "fbd0b6c22707cdd07ef0f0ba48e3f12c9ea771886034c5362f6a6704242afd16",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p22.json": "5c1be4f66340e041ce5de5eb31904b147844ad8ef5b521a1f54c613420773317",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p23.json": "fdb4272489cf17faa79d06406d2741ca59122b69a2d5a97c9c444fd6e00cf1d3",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p24.json": "3de57e52594b9866ffc4dc3c8fb10a64db99bfffe1d1ce0977b83b98e9c84c1c",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p25.json": "33a2200728062f56da48fbd83e529cc5f88a443b902e35c0f9685c120a6186f5",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p26.json": "7fc4508911e344893087566e492c3bf47b5c6e41bafd02097db0a8ebc1ff1e21",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p27.json": "427133cb1183ac82beb35c679452e245351a5746a408bc5f295d83e4722e4663",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p28.json": "9393f54c830d6f243b01469e368c27943cd32255d679ef04ab174503b034b856",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p29.json": "1207f912bd483e861cae4746d18217276ef5aeac2755b2a9bc6aeec4f8a381a5",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p30.json": "8c358463114c5e5db47ba3e62599f41e7b7f2ab8f4cbb4ee3c79d2d75e477a1c",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p31.json": "f1f80aa684db50be593f3370fc766f59ac07314d6df2dfd071e286a4d4499ba2",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p32.json": "2d7156303aff8933ec18ecb8ac9da1ae68300f1b31e150a8b2f15095d864b130",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p33.json": "df7de88aa955b2d398932f4d09b5b7af77045e28caf93e2b6b09b3b174b2d528",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p34.json": "858cb93b4f8dfba8c327344dae35a04dd4844f09d870ce920443c3338c20511d",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p35.json": "1a4814f9b099e5986174cb9d9281a780b43db1fc2bea21451efe65b8941af745",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p36.json": "69045a48d67ae176ddd63f007f817a9272df814db9e19851751a98d26b14535b",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p37.json": "e2fd7ad93f1ade376563612e351b17230ab2267b88cd6303bae44324137d9233",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p38.json": "d9e3cc84cf40e5868b5f39a6de181cf4091c858653d51a448d5b5f0a6085f601",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p39.json": "35bb461d718b3545b27e13eeefbeccd16b46e56716a1d83acc77cbaf018d3f3b",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p40.json": "8d8f1eaa94543704d2775135af5ef8b14cb5a9db19d7fade0468c6b93f3ca71b",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p41.json": "32225a87b4c6701e954d8e31e245aa4330b5ad6ae1be7c90ebd701c353356d8d",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p42.json": "cc0c4e9543eac77e412d5a53acba2736f1767ca3c96ff972306e5ef1af295fd1",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p43.json": "f516d06b548ed1e5e3e93125d700dea22199bcea0bbc3c0b99f6fc5148c52617",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p44.json": "628f3c6d32fa58c0326eec6967010db5ae6a7b59cafa58f0c6be3017df9f0ec7",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p45.json": "bc549a536e4d551e591951f21c5ddfa0d256bdccb20c1ee702799a4b2bd855fa",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p46.json": "a12d10cd961a9c3e3b7d55dbd93cd3134997cf75d5f917cb018a39a2d40d4d65",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p47.json": "44f8f0a4ca12940344934fdb97e2ec04670ba483b8d3c9b2d31911fb0de7ddfd",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p48.json": "8811b4e0833a4dd3b4cb01612c360143e61f865bb886c03dc97eb226d72f9266",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p49.json": "040c41f7149060a90efc874b0978b5b694cc16b2efd12bb6a703c7980d97124f"
+  },
+  "limitations": [
+    "Raw OCR 49 pages is not approved corpus coverage.",
+    "Main text source-checked by assistant; no independent human review.",
+    "Five reference ROIs from the same document, selected by developer; not a broad independent benchmark.",
+    "No parameter tuning after frozen-reference OCR; corrected text is not scored against its own source transcription.",
+    "Engine printed small-image/line-recognition warnings; not attributed to individual regions.",
+    "Some pages include held tables/code/diagram components; see page_inventory.json.",
+    "Main text and legacy code/diagram samples may overlap geometrically; texts are distinct, no raw full-page OCR is indexed.",
+    "Lexical probes are not benchmark improvements; no generation or PDF-viewer click-through tested.",
+    "No source PDF, registered artifact, DB, active snapshot, historical experiment, API or embedding changed."
+  ]
+}

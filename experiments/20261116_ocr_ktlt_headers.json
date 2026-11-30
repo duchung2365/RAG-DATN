@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "kind": "source_checked_cpp_headers_and_io_examples",
+  "source_sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+  "output_directory": "runtime\\ocr_trials\\ktlt_headers_20261116",
+  "summary": {
+    "new_source_checked_pages": [
+      31,
+      32,
+      33
+    ],
+    "new_regions": 8,
+    "regions": 58,
+    "chunks": 58,
+    "pages_with_trial_regions": 44,
+    "page_status_counts": {
+      "excluded_non_learning": 2,
+      "main_text_source_checked": 29,
+      "partial_source_checked": 15,
+      "raw_only_held": 3
+    },
+    "held_pages": [
+      3,
+      4,
+      7,
+      11,
+      13,
+      14,
+      15,
+      22,
+      28,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      46
+    ],
+    "source_spelling_notes": 1,
+    "new_ocr_calls": 0,
+    "production_ready": false,
+    "document_approved": false
+  },
+  "validation": {
+    "errors": [],
+    "documents": 1,
+    "chunks": 58,
+    "chunks_by_version": {
+      "06268541a6754b418223a376acbbb638": 58
+    },
+    "no_text_regions": 0
+  },
+  "code_checks": {
+    "32": {
+      "corrected_delimiters": {
+        "balanced": true,
+        "unclosed": [],
+        "unclosed_quote": null
+      },
+      "raw_delimiters": {
+        "balanced": false,
+        "unclosed": [
+          "{"
+        ],
+        "unclosed_quote": "\""
+      },
+      "raw_char_edits": 3,
+      "reference_chars": 131,
+      "normalization": "NFC + whitespace collapse only; case and syntax retained",
+      "executed": false,
+      "compiled": false
+    },
+    "33": {
+      "corrected_delimiters": {
+        "balanced": true,
+        "unclosed": [],
+        "unclosed_quote": null
+      },
+      "raw_delimiters": {
+        "balanced": false,
+        "unclosed": [
+          "{"
+        ],
+        "unclosed_quote": "\""
+      },
+      "raw_char_edits": 2,
+      "reference_chars": 162,
+      "normalization": "NFC + whitespace collapse only; case and syntax retained",
+      "executed": false,
+      "compiled": false
+    }
+  },
+  "source_notes": [
+    {
+      "page": 33,
+      "literal_source_spelling": "isrtream",
+      "bbox_fraction": [
+        0.68,
+        0.15,
+        0.94,
+        0.23
+      ],
+      "image": "runtime\\ocr_trials\\ktlt_headers_20261116\\p33_prose_detail.png",
+      "image_sha256": "e0ad2142258a5e5eaa34b2d7aef0400a85d7a639883cf8ef6bb3441bef56a164",
+      "action": "Preserved source spelling and flagged for terminology review; no silent factual correction.",
+      "status": "source_transcribed_terminology_unverified"
+    }
+  ],
+  "raw_ocr_inputs": {
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p31.json": "f1f80aa684db50be593f3370fc766f59ac07314d6df2dfd071e286a4d4499ba2",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p32.json": "2d7156303aff8933ec18ecb8ac9da1ae68300f1b31e150a8b2f15095d864b130",
+    "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p33.json": "df7de88aa955b2d398932f4d09b5b7af77045e28caf93e2b6b09b3b174b2d528"
+  },
+  "base_experiment": "experiments\\20261116_ocr_ktlt_full_review.json",
+  "base_experiment_sha256": "d07fdf72426bb0d2f95b35da764ae550a1c157383dacc1d97592f944103f450f",
+  "retrieval_checks": [
+    {
+      "query": "iostream cin cout cerr clog",
+      "expected": "p31_row_iostream",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=31",
+      "content_type": "table_row"
+    },
+    {
+      "query": "iomanip setw setprecision",
+      "expected": "p31_row_iomanip",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=31",
+      "content_type": "table_row"
+    },
+    {
+      "query": "fstream dịch vụ xử lý file người dùng",
+      "expected": "p31_row_fstream",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=31",
+      "content_type": "table_row"
+    },
+    {
+      "query": "cout ostream insertion operator",
+      "expected": "p32_prose_before_code",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=32",
+      "content_type": "text"
+    },
+    {
+      "query": "endl dòng mới tại cuối dòng",
+      "expected": "p32_prose_after_code",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=32",
+      "content_type": "text"
+    },
+    {
+      "query": "Xin chao C++ Gia tri cua str la",
+      "expected": "p32_cpp_code",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=32",
+      "content_type": "code"
+    },
+    {
+      "query": "cin bàn phím extraction operator",
+      "expected": "p33_prose_before_code",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=33",
+      "content_type": "text"
+    },
+    {
+      "query": "char ten 50 Nhap ten cua ban viet lien",
+      "expected": "p33_cpp_code",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=33",
+      "content_type": "code"
+    }
+  ],
+  "base_retrieval_rechecked": [
+    {
+      "query": "quản lý bộ nhớ kỹ thuật đệ quy",
+      "expected": "p02_main_text",
+      "old_rank": 1,
+      "new_rank": 1
+    },
+    {
+      "query": "ba thành phần mô thức cú pháp ngữ nghĩa",
+      "expected": "p10_main_text",
+      "old_rank": 1,
+      "new_rank": 1
+    },
+    {
+      "query": "biên dịch toàn bộ chương trình nguồn thành mã máy trước khi thực hiện",
+      "expected": "p14_main_text",
+      "old_rank": 1,
+      "new_rank": 1
+    },
+    {
+      "query": "dịch thực hiện từng dòng lệnh",
+      "expected": "p15_main_text",
+      "old_rank": 1,
+      "new_rank": 1
+    },
+    {
+      "query": "Declarative Assignment Program flow Module",
+      "expected": "p18_main_text",
+      "old_rank": 1,
+      "new_rank": 1
+    },
+    {
+      "query": "giá trị trả về không thể biến đổi",
+      "expected": "p19_main_text",
+      "old_rank": 1,
+      "new_rank": 1
+    },
+    {
+      "query": "axioms inference rules queries",
+      "expected": "p21_main_text",
+      "old_rank": 1,
+      "new_rank": 1
+    },
+    {
+      "query": "Dennis Ritchie HĐH Unix",
+      "expected": "p26_main_text",
+      "old_rank": 1,
+      "new_rank": 1
+    },
+    {
+      "query": "Bjarne Stroustrup template namespace",
+      "expected": "p27_main_text",
+      "old_rank": 1,
+      "new_rank": 1
+    },
+    {
+      "query": "cin ten tuoi",
+      "expected": "p34_main_text",
+      "old_rank": 1,
+      "new_rank": 1
+    },
+    {
+      "query": "IPO chart input output processing",
+      "expected": "p38_main_text",
+      "old_rank": 1,
+      "new_rank": 1
+    },
+    {
+      "query": "Desk check Structured walkthrough Test data",
+      "expected": "p45_main_text",
+      "old_rank": 1,
+      "new_rank": 1
+    },
+    {
+      "query": "Extreme programming XP coding testing",
+      "expected": "p46_main_text",
+      "old_rank": 1,
+      "new_rank": 1
+    },
+    {
+      "query": "dead code documentation",
+      "expected": "p48_main_text",
+      "old_rank": 1,
+      "new_rank": 1
+    }
+  ],
+  "before": {
+    "db_sha256": "5586317489a6f43abe055f0ce77d9a463c0169d8c3a136cbdb9132fec194a561",
+    "active_snapshot": "7450bd841a704888abbc08bcb66aa730",
+    "status_counts": [
+      [
+        "needs_review",
+        49
+      ],
+      [
+        "processed",
+        143
+      ]
+    ]
+  },
+  "after": {
+    "db_sha256": "5586317489a6f43abe055f0ce77d9a463c0169d8c3a136cbdb9132fec194a561",
+    "active_snapshot": "7450bd841a704888abbc08bcb66aa730",
+    "status_counts": [
+      [
+        "needs_review",
+        49
+      ],
+      [
+        "processed",
+        143
+      ]
+    ]
+  },
+  "protected_experiments": {
+    "experiments\\20261106_ocr_ktlt_pilot.json": "43586b3921978586a4363ed34c66000af3d7d91e2558d55a1332342c0012bfdb",
+    "experiments\\20261106_ocr_ktlt_preprocess.json": "7486ac98180010b3d856cbb6e5ddf5511bd030dcdb45b4d1989f9f8bee0789ea",
+    "experiments\\20261106_ocr_ktlt_validation.json": "67a2f1d60358551ebb88f4620c8af38751a499aeec30dbd9b8317addab323e95",
+    "experiments\\20261116_ocr_ktlt_full_review.json": "d07fdf72426bb0d2f95b35da764ae550a1c157383dacc1d97592f944103f450f",
+    "experiments\\20261116_ocr_ktlt_recovery.json": "7211d52feacc6357842b0a356f050e461bd74a7fa5e93ae7d661cb07267a62fb",
+    "experiments\\20261116_ocr_ktlt_structured.json": "4c49b6a227ec83df9c17e53a2c8088636e14d856897380d554f9d982c76bec95"
+  },
+  "artifact_hashes": {
+    "runtime\\ocr_trials\\ktlt_headers_20261116\\before.json": "24f34d7421497d741ef96462431ddf0d3fce2d4369e0ad4cd4fdc50c249bbce6",
+    "runtime\\ocr_trials\\ktlt_headers_20261116\\code_checks.json": "f2c34f53c40052caadfad39b067643675f1a6b3cf476d6388636a1f7e7c521b6",
+    "runtime\\ocr_trials\\ktlt_headers_20261116\\original_31.png": "11317413f815bb5bde99a37217a1bb22383401c6cbec07f473589b4aed9d9d54",
+    "runtime\\ocr_trials\\ktlt_headers_20261116\\original_32.png": "a8314b095a25e660c9d5ea3df6806382c887296d29b726f742a290a2e4acdd0c",
+    "runtime\\ocr_trials\\ktlt_headers_20261116\\original_33.png": "9634f67aefc7615225a001386f87d32a614e478e753854c5205b3269b2bcd50f",
+    "runtime\\ocr_trials\\ktlt_headers_20261116\\p32.cpp": "73759e50972a97ac6ce20ec41feaa118f622d8fcdc09aad4b93e11cac4c71c13",
+    "runtime\\ocr_trials\\ktlt_headers_20261116\\p33.cpp": "79c2eff35fc259ebafcdf68d1ea9d47ea60b4172a2aa39bed272a99f65affbc0",
+    "runtime\\ocr_trials\\ktlt_headers_20261116\\p33_prose_detail.png": "e0ad2142258a5e5eaa34b2d7aef0400a85d7a639883cf8ef6bb3441bef56a164",
+    "runtime\\ocr_trials\\ktlt_headers_20261116\\page_inventory.json": "131ef7110e3c4bd86d4ed5cdf295a4f054ca228f6ee1d64c52ae1b9ff1c78e33",
+    "runtime\\ocr_trials\\ktlt_headers_20261116\\retrieval_checks.json": "46ce0e7b6f2525983eee5a6f2895af1f9e3d54384dce9b955f1f1e862a51a606",
+    "runtime\\ocr_trials\\ktlt_headers_20261116\\reviews.json": "94629a018b15dc73a69db0099ba85d036e1bd4641c05d487220237d3eb046c32",
+    "runtime\\ocr_trials\\ktlt_headers_20261116\\source_annotations.json": "3c2e03c3dd4d0bea2b29bba1e8603924659701b0acbb69119f05bd090324ee76",
+    "runtime\\ocr_trials\\ktlt_headers_20261116\\source_images.json": "a553693bddd9e1546bc59329c2369e68db93465dc961fb96331cf138a665fa61",
+    "runtime\\ocr_trials\\ktlt_headers_20261116\\source_notes.json": "0a31006858a8d615dac307556f44b7cb2485948774c7a75ace3fa9680187dd29",
+    "runtime\\ocr_trials\\ktlt_headers_20261116\\table_rows.json": "7e6337e650c7c8ed6b586b3ba63beb398dddff2ef7a65068197f7d11ee918cdf",
+    "runtime\\ocr_trials\\ktlt_headers_20261116\\artifact\\chunks.jsonl": "d9c7a96ccf686013e3608152714e6ccc314efaa354f2f3d58cc0127e63af807e",
+    "runtime\\ocr_trials\\ktlt_headers_20261116\\artifact\\manifest.jsonl": "60c4b2f5e548daeedda1a272bb37cbf058853f20aa525a570586905f50518526",
+    "runtime\\ocr_trials\\ktlt_headers_20261116\\artifact\\regions.jsonl": "3fbe96e93a77fe806117220bee72448d3039e6a24fac8e4f29355b3ee3c76fb0",
+    "runtime\\ocr_trials\\ktlt_headers_20261116\\artifact\\summary.json": "fd9422f1c8ea9786fb698132e1e2a63f0c56e397acb53e277e43b70fcf21f423"
+  },
+  "limitations": [
+    "Assistant source transcription; no independent human approval.",
+    "Code lexical checks and source comparison only, no compilation/execution.",
+    "Table rows serialized with explicit column labels; no automatic table-recognition quality claim.",
+    "Literal source spelling isrtream preserved and flagged; no silent factual correction.",
+    "Lexical retrieval probes are not benchmark improvements or answer-quality measurements.",
+    "URI target/page verified programmatically, no PDF viewer click-through.",
+    "No new OCR, API, embedding, source PDF, registered artifact, DB, active snapshot or application code change."
+  ]
+}

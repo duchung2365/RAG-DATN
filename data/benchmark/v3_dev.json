@@ -1,0 +1,2666 @@
+{
+ "version": "2026-11-29-test-v3-draft-autovalidated-dev",
+ "independent": false,
+ "review_status": "automated_validated",
+ "snapshot_id": "6916b5ee0f4f455e80e66145eae6f421",
+ "chunks_sha256": "672d82724efa945cf7d987534e399d61dd85737b3f2cbc2e3a02adc86f7c2cae",
+ "annotation": "Bản nháp 156 câu (138 có đáp án, 18 không đáp án) cho 17 môn, do Claude soạn ngày 29/11/2026 khi đọc chunk của snapshot. Chưa được người duyệt: phải đối chiếu từng câu với PDF và sửa/loại trước khi dùng làm test. Câu được viết sau khi đọc đoạn bằng chứng nên có thể thiên lệch về phía trùng từ (lợi cho BM25) dù đã yêu cầu diễn đạt lại. Nhãn kiểm bằng code: sha256+page+region+contains có trong chunk, không trùng trang với debug/dev/test v2/chẩn đoán/hội thoại, không trang nào dùng cho hai câu, không lấy đoạn assistant_diagram_description. Câu không đáp án đã tìm từ khóa (có/không dấu, tiếng Anh) trong môn. Chưa dùng để chọn cấu hình.",
+ "source_dataset_sha256": "d6d9d695f2629faa1a32ad3cf1c34f24163041263c890b9d7f81cdbd6096d53d",
+ "audit_version": "auto-validation-v1.1",
+ "quarantined": [],
+ "split_of": "a61b20a3c3f2ece125c941e034932dc3432826831e19718be7b2dadd62020da1",
+ "split_strategy": "document_disjoint",
+ "split_seed": 20261130,
+ "questions": [
+  {
+   "question_id": "V3-it4409-8",
+   "split": "dev",
+   "family": "v3-it4409-8",
+   "subject_ids": [
+    "it4409"
+   ],
+   "question": "Stored XSS và Reflected XSS khác nhau ở chỗ nào về nơi mã độc tồn tại và cách nó đến được nạn nhân?",
+   "answerable": true,
+   "category": "comparison",
+   "reference_answer": "Với Stored XSS (persistent), mã độc được lưu cố định trên server (ví dụ qua bình luận, tin nhắn chưa được làm sạch) và chạy khi người dùng xem trang. Với Reflected XSS (non-persistent), dữ liệu độc được phản hồi ngay trong response của server, thường được gửi qua URL/tham số truy vấn trong một đường link mà nạn nhân bấm vào.",
+   "source_file": "lec_9-web_security_4.8m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "cac8191c7b55a9fc7b3833a1519e0b14a99928903ac2be2d63f855605c872b8a",
+      "page": 6,
+      "region": "whole_page",
+      "contains": "Malicious script is permanently stored on the server"
+     }
+    ],
+    [
+     {
+      "sha256": "cac8191c7b55a9fc7b3833a1519e0b14a99928903ac2be2d63f855605c872b8a",
+      "page": 7,
+      "region": "whole_page",
+      "contains": "Malicious input is immediately reflected"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "multi_passage",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document",
+     "support_unchecked_crosslingual"
+    ]
+   },
+   "cluster": "c008"
+  },
+  {
+   "question_id": "V3-it3420-1",
+   "split": "dev",
+   "family": "v3-it3420-1",
+   "subject_ids": [
+    "it3420"
+   ],
+   "question": "Tụ điện được cấu tạo từ những thành phần nào?",
+   "answerable": true,
+   "category": "lookup",
+   "reference_answer": "Tụ điện là linh kiện điện tử thụ động gồm hai bề mặt dẫn điện được ngăn cách bởi lớp điện môi; khi có chênh lệch điện thế, hai bề mặt tích điện tích cùng điện lượng nhưng trái dấu.",
+   "source_file": "chuong_1_-_rlc_5.1m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "e76e46bbef865279f0b60a909a2ef11bb44dc8839e65b42ee68e3a1cae555572",
+      "page": 22,
+      "region": "whole_page",
+      "contains": "điện được ngăn cách bởi điện môi"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c009"
+  },
+  {
+   "question_id": "V3-it3011-3",
+   "split": "dev",
+   "family": "v3-it3011-3",
+   "subject_ids": [
+    "it3011"
+   ],
+   "question": "Cây đỏ đen bổ sung thông tin gì cho mỗi nút so với cây nhị phân tìm kiếm thông thường, và chiều cao của nó luôn là bao nhiêu?",
+   "answerable": true,
+   "category": "multi",
+   "reference_answer": "Cây đỏ đen là cây nhị phân tìm kiếm có thêm một trường màu cho mỗi nút (đỏ hoặc đen). Chiều cao của cây đỏ đen luôn là O(log n), với n là số nút.",
+   "source_file": "IT3011_week12_red_black_trees_1.9m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "66d95fc3efdcf206d9b0b1132cc00e103a7b4ad185f7d565487a73a8d1ed6319",
+      "page": 7,
+      "region": "whole_page",
+      "contains": "sắc có thể là ĐỎhoặc ĐEN"
+     }
+    ],
+    [
+     {
+      "sha256": "66d95fc3efdcf206d9b0b1132cc00e103a7b4ad185f7d565487a73a8d1ed6319",
+      "page": 7,
+      "region": "whole_page",
+      "contains": "Chiều cao của cây Đỏ-Đen luôn là O(log n)"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_passage_multi_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "answer_in_question",
+     "seen_document"
+    ]
+   },
+   "cluster": "c018"
+  },
+  {
+   "question_id": "V3-it3011-5",
+   "split": "dev",
+   "family": "v3-it3011-5",
+   "subject_ids": [
+    "it3011"
+   ],
+   "question": "Muốn áp dụng tìm kiếm nhị phân thì dữ liệu cần thỏa mãn những điều kiện gì?",
+   "answerable": true,
+   "category": "explanation",
+   "reference_answer": "Mảng cần được sắp xếp, dữ liệu phải được lưu ở các vị trí bộ nhớ liền kề, và các phần tử phải so sánh được với nhau (có thứ tự).",
+   "source_file": "IT3011_Week11_searching_2.3m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "15e7a5c813590d59339ed62c15ee51942a8efe5b3b6ea8baa37118a69bde5a50",
+      "page": 22,
+      "region": "whole_page",
+      "contains": "Mảng nên được sắp xếp"
+     }
+    ],
+    [
+     {
+      "sha256": "15e7a5c813590d59339ed62c15ee51942a8efe5b3b6ea8baa37118a69bde5a50",
+      "page": 22,
+      "region": "whole_page",
+      "contains": "các vịtrí bộnhớliền kề"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_passage_multi_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c020"
+  },
+  {
+   "question_id": "V3-it4785-5",
+   "split": "dev",
+   "family": "v3-it4785-5",
+   "subject_ids": [
+    "it4785"
+   ],
+   "question": "Dùng downloadable fonts thay vì đóng gói font trong app mang lại lợi ích gì?",
+   "answerable": true,
+   "category": "explanation",
+   "reference_answer": "Font được tải từ ứng dụng nhà cung cấp, giúp giảm kích thước APK, tăng tỉ lệ cài đặt ứng dụng thành công và cải thiện sức khỏe hệ thống (tiết kiệm dữ liệu di động, bộ nhớ và dung lượng đĩa).",
+   "source_file": "Chapter 5.2. Material design.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "56789f30dd52ffa541a8a9469b61d7bce701d2b281c5021b61aa7a1b551b8e28",
+      "page": 17,
+      "region": "whole_page",
+      "contains": "Reduces APK size"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document",
+     "support_unchecked_crosslingual"
+    ]
+   },
+   "cluster": "c026"
+  },
+  {
+   "question_id": "V3-it4785-6",
+   "split": "dev",
+   "family": "v3-it4785-6",
+   "subject_ids": [
+    "it4785"
+   ],
+   "question": "Trong AppTheme của Android Studio, màu colorAccent được dùng cho những thành phần nào?",
+   "answerable": true,
+   "category": "lookup",
+   "reference_answer": "colorAccent được dùng để thu hút sự chú ý của người dùng, cho các switch và FAB.",
+   "source_file": "Chapter 5.2. Material design.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "56789f30dd52ffa541a8a9469b61d7bce701d2b281c5021b61aa7a1b551b8e28",
+      "page": 21,
+      "region": "whole_page",
+      "contains": "colorAccent—draw user attention, switches, FAB"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document",
+     "support_unchecked_crosslingual"
+    ]
+   },
+   "cluster": "c026"
+  },
+  {
+   "question_id": "V3-it4785-7",
+   "split": "dev",
+   "family": "v3-it4785-7",
+   "subject_ids": [
+    "it4785"
+   ],
+   "question": "Luồng UI của ứng dụng Android có khoảng bao nhiêu thời gian để làm xong việc của mình mỗi lần màn hình được vẽ lại?",
+   "answerable": true,
+   "category": "lookup",
+   "reference_answer": "Phần cứng cập nhật màn hình mỗi 16 mili giây, nên UI thread chỉ có 16 ms để làm xong mọi việc; nếu lâu hơn ứng dụng sẽ bị giật hoặc treo.",
+   "source_file": "Chapter 7.1. Async Task and Async Task Loader.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "c39d128847a3eec5a678050cbf5a6ce353e3655d7204b6a99169f3d2cb83ad68",
+      "page": 7,
+      "region": "whole_page",
+      "contains": "UI thread has 16 ms to do all its work"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document",
+     "support_unchecked_crosslingual"
+    ]
+   },
+   "cluster": "c027"
+  },
+  {
+   "question_id": "V3-it4785-8",
+   "split": "dev",
+   "family": "v3-it4785-8",
+   "subject_ids": [
+    "it4785"
+   ],
+   "question": "Tại sao khi xoay màn hình (thay đổi cấu hình) thì nên dùng Loader thay vì AsyncTask?",
+   "answerable": true,
+   "category": "explanation",
+   "reference_answer": "Khi cấu hình thay đổi, Activity bị hủy và AsyncTask không thể kết nối lại với Activity, các AsyncTask cũ vẫn tồn tại khiến app có thể hết bộ nhớ. Loader thì tự kết nối lại với Activity sau khi thay đổi cấu hình.",
+   "source_file": "Chapter 7.1. Async Task and Async Task Loader.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "c39d128847a3eec5a678050cbf5a6ce353e3655d7204b6a99169f3d2cb83ad68",
+      "page": 24,
+      "region": "whole_page",
+      "contains": "AsyncTask cannot connect to Activity anymore"
+     }
+    ],
+    [
+     {
+      "sha256": "c39d128847a3eec5a678050cbf5a6ce353e3655d7204b6a99169f3d2cb83ad68",
+      "page": 29,
+      "region": "whole_page",
+      "contains": "Reconnects to Activity after configuration"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "multi_passage",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document",
+     "support_unchecked_crosslingual"
+    ]
+   },
+   "cluster": "c027"
+  },
+  {
+   "question_id": "V3-it3100-1",
+   "split": "dev",
+   "family": "v3-it3100-1",
+   "subject_ids": [
+    "it3100"
+   ],
+   "question": "Kỹ thuật lập trình được định nghĩa như thế nào?",
+   "answerable": true,
+   "category": "lookup",
+   "reference_answer": "Kỹ thuật lập trình là kỹ thuật thực thi một giải pháp phần mềm (cấu trúc dữ liệu + giải thuật) dựa trên nền tảng một phương pháp luận và một hoặc nhiều ngôn ngữ lập trình phù hợp với yêu cầu đặc thù của ứng dụng.",
+   "source_file": "bai_01_-_tong_quan_oop_2.0m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+      "page": 2,
+      "region": "tren_trai",
+      "contains": "Kỹ thuật thực thi một giải pháp"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "near_duplicate_internal",
+     "seen_document"
+    ]
+   },
+   "cluster": "c028"
+  },
+  {
+   "question_id": "V3-it3100-2",
+   "split": "dev",
+   "family": "v3-it3100-2",
+   "subject_ids": [
+    "it3100"
+   ],
+   "question": "Lớp và đối tượng khác nhau như thế nào?",
+   "answerable": true,
+   "category": "comparison",
+   "reference_answer": "Lớp là một bản thiết kế (blueprint) hay mẫu (prototype) cho các đối tượng cùng kiểu, định nghĩa thuộc tính và phương thức chung; còn đối tượng là một thể hiện cụ thể của một lớp.",
+   "source_file": "bai_01_-_tong_quan_oop_2.0m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+      "page": 4,
+      "region": "duoi_trai",
+      "contains": "Một lớp là một thiết kế(blueprint)"
+     }
+    ],
+    [
+     {
+      "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+      "page": 4,
+      "region": "duoi_trai",
+      "contains": "Một đối tượng là một thể hiện cụ thể của một lớp"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_passage_multi_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c028"
+  },
+  {
+   "question_id": "V3-it3100-3",
+   "split": "dev",
+   "family": "v3-it3100-3",
+   "subject_ids": [
+    "it3100"
+   ],
+   "question": "Mô hình dịch của Java khác mô hình biên dịch truyền thống ở điểm nào?",
+   "answerable": true,
+   "category": "comparison",
+   "reference_answer": "Trong mô hình biên dịch truyền thống, mã nguồn được biên dịch thẳng thành mã máy và tập lệnh mã máy khác nhau giữa các platform. Còn Java biên dịch mã nguồn thành bytecode rồi được JVM thông dịch, theo tiêu chí \"viết một lần, chạy khắp nơi\".",
+   "source_file": "bai_01_-_tong_quan_oop_2.0m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+      "page": 8,
+      "region": "duoi_phai",
+      "contains": "Mã nguồn được biên dịch thành mã máy"
+     }
+    ],
+    [
+     {
+      "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+      "page": 9,
+      "region": "tren_trai",
+      "contains": "Mã nguồn được biên dịch thành bytecode"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "multi_passage",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c028"
+  },
+  {
+   "question_id": "V3-it3100-4",
+   "split": "dev",
+   "family": "v3-it3100-4",
+   "subject_ids": [
+    "it3100"
+   ],
+   "question": "Vì sao Java được xem là mạnh mẽ và an toàn trong cách làm việc với bộ nhớ?",
+   "answerable": true,
+   "category": "explanation",
+   "reference_answer": "Java dùng mô hình con trỏ không cho phép truy cập trực tiếp vào bộ nhớ nên bộ nhớ không thể bị ghi đè; mô hình con trỏ này cũng bảo vệ dữ liệu riêng tư trong đối tượng và ngăn ứng dụng chưa được cấp quyền truy cập cấu trúc dữ liệu.",
+   "source_file": "bai_01_-_tong_quan_oop_2.0m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+      "page": 10,
+      "region": "tren_trai",
+      "contains": "không cho phép truy cập trực tiếp"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c028"
+  },
+  {
+   "question_id": "V3-it3100-5",
+   "split": "dev",
+   "family": "v3-it3100-5",
+   "subject_ids": [
+    "it3100"
+   ],
+   "question": "Sau khi viết xong file HelloWorld.java thì dùng lệnh gì để biên dịch nó?",
+   "answerable": true,
+   "category": "lookup",
+   "reference_answer": "Dùng lệnh javac HelloWorld.java để dịch chương trình.",
+   "source_file": "bai_01_-_tong_quan_oop_2.0m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+      "page": 11,
+      "region": "tren_phai",
+      "contains": "javac HelloWorld.java"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "answer_in_question",
+     "seen_document"
+    ]
+   },
+   "cluster": "c028"
+  },
+  {
+   "question_id": "V3-it3100-6",
+   "split": "dev",
+   "family": "v3-it3100-6",
+   "subject_ids": [
+    "it3100"
+   ],
+   "question": "Trong ví dụ Java dùng Swing, phương thức nào được gọi để hiện hộp thoại cho người dùng nhập tên?",
+   "answerable": true,
+   "category": "lookup",
+   "reference_answer": "Ví dụ dùng JOptionPane.showInputDialog để hiện hộp thoại nhập tên, sau đó dùng JOptionPane.showMessageDialog để hiển thị lời chào.",
+   "source_file": "bai_01_-_tong_quan_oop_2.0m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23",
+      "page": 12,
+      "region": "tren_phai",
+      "contains": "JOptionPane.showInputDialog"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c028"
+  },
+  {
+   "question_id": "V3-it3040-1",
+   "split": "dev",
+   "family": "v3-it3040-1",
+   "subject_ids": [
+    "it3040"
+   ],
+   "question": "Thanh ghi PC trong CPU có nhiệm vụ gì?",
+   "answerable": true,
+   "category": "lookup",
+   "reference_answer": "PC (Program Counter) là thanh ghi giữ địa chỉ của lệnh sẽ được nhận; sau khi lệnh được nhận vào, nội dung PC tự động tăng để trỏ sang lệnh kế tiếp.",
+   "source_file": "lec1._ktlt_9.7m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+      "page": 8,
+      "region": "p08_body",
+      "contains": "thanh ghi giữ địa chỉ của lệnh sẽ được nhận"
+     }
+    ]
+   ],
+   "evidence_origin": "ocr_assistant_corrected",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c028"
+  },
+  {
+   "question_id": "V3-it3040-2",
+   "split": "dev",
+   "family": "v3-it3040-2",
+   "subject_ids": [
+    "it3040"
+   ],
+   "question": "Header <iomanip> trong C++ dùng để làm gì?",
+   "answerable": true,
+   "category": "lookup",
+   "reference_answer": "<iomanip> khai báo các dịch vụ để thực hiện I/O có định dạng với các bộ thao tác luồng có tham số như setw và setprecision.",
+   "source_file": "lec1._ktlt_9.7m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+      "page": 31,
+      "region": "p31_row_iomanip",
+      "contains": "setw và setprecision"
+     }
+    ]
+   ],
+   "evidence_origin": "ocr_assistant_corrected",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c028"
+  },
+  {
+   "question_id": "V3-it3040-3",
+   "split": "dev",
+   "family": "v3-it3040-3",
+   "subject_ids": [
+    "it3040"
+   ],
+   "question": "Ở bước hoàn thiện tài liệu của chu trình phát triển phần mềm, \"dead code\" là gì?",
+   "answerable": true,
+   "category": "lookup",
+   "reference_answer": "Dead code là các lệnh mà chương trình không bao giờ gọi đến; ở bước này lập trình viên rà soát code để loại bỏ chúng và hoàn thiện tài liệu.",
+   "source_file": "lec1._ktlt_9.7m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+      "page": 48,
+      "region": "p48_main_text",
+      "contains": "các lệnh mà ct không bao giờ gọi đến"
+     }
+    ]
+   ],
+   "evidence_origin": "ocr_assistant_corrected",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c028"
+  },
+  {
+   "question_id": "V3-it3040-4",
+   "split": "dev",
+   "family": "v3-it3040-4",
+   "subject_ids": [
+    "it3040"
+   ],
+   "question": "Ngôn ngữ lập trình được định nghĩa như thế nào?",
+   "answerable": true,
+   "category": "lookup",
+   "reference_answer": "Ngôn ngữ lập trình là một hệ thống các ký hiệu dùng để liên lạc, trao đổi với máy tính nhằm thực thi một nhiệm vụ tính toán.",
+   "source_file": "lec1._ktlt_9.7m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+      "page": 9,
+      "region": "p09_main_text",
+      "contains": "hệ thống các ký hiệu dùng để liên lạc"
+     }
+    ]
+   ],
+   "evidence_origin": "ocr_assistant_corrected",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "near_duplicate_internal",
+     "seen_document"
+    ]
+   },
+   "cluster": "c028"
+  },
+  {
+   "question_id": "V3-it3040-5",
+   "split": "dev",
+   "family": "v3-it3040-5",
+   "subject_ids": [
+    "it3040"
+   ],
+   "question": "Tại sao việc biên dịch từng file riêng rẽ trong C/C++ lại có lợi?",
+   "answerable": true,
+   "category": "explanation",
+   "reference_answer": "Dịch từng file riêng giúp dễ phân chia, quản lý từng phần chương trình; khi thay đổi chỉ cần sửa file liên quan (giảm thời gian bảo trì) và chỉ cần dịch lại các file có thay đổi (giảm thời gian dịch).",
+   "source_file": "lec1._ktlt_9.7m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+      "page": 29,
+      "region": "p29_main_text",
+      "contains": "chỉ cần sửa đổi file liên quan"
+     }
+    ],
+    [
+     {
+      "sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+      "page": 29,
+      "region": "p29_main_text",
+      "contains": "Chỉ cần dịch lại những file có thay đổi"
+     }
+    ]
+   ],
+   "evidence_origin": "ocr_assistant_corrected",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_passage_multi_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c028"
+  },
+  {
+   "question_id": "V3-it3040-6",
+   "split": "dev",
+   "family": "v3-it3040-6",
+   "subject_ids": [
+    "it3040"
+   ],
+   "question": "Trong mô thức hướng đối tượng, việc che giấu thông tin nội bộ nhằm mục đích gì?",
+   "answerable": true,
+   "category": "explanation",
+   "reference_answer": "Dữ liệu và thao tác trên dữ liệu được bao gói trong đối tượng, và cơ chế che giấu thông tin nội bộ được dùng để tránh những tác động từ bên ngoài.",
+   "source_file": "lec1._ktlt_9.7m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+      "page": 23,
+      "region": "p23_main_text",
+      "contains": "tránh những tác động từ bên ngoài"
+     }
+    ]
+   ],
+   "evidence_origin": "ocr_assistant_corrected",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c028"
+  },
+  {
+   "question_id": "V3-it3040-7",
+   "split": "dev",
+   "family": "v3-it3040-7",
+   "subject_ids": [
+    "it3040"
+   ],
+   "question": "Trình biên dịch (compiler) và trình thông dịch (interpreter) khác nhau thế nào?",
+   "answerable": true,
+   "category": "comparison",
+   "reference_answer": "Compiler biên dịch toàn bộ chương trình nguồn thành mã máy trước khi thực hiện. Interpreter dịch và thực hiện từng dòng lệnh cùng lúc, không tạo ra chương trình dạng mã máy hay assembly.",
+   "source_file": "lec1._ktlt_9.7m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+      "page": 14,
+      "region": "p14_main_text",
+      "contains": "toàn bộ chương trình nguồn thành mã máy"
+     }
+    ],
+    [
+     {
+      "sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+      "page": 15,
+      "region": "p15_main_text",
+      "contains": "dịch và thực hiện từng dòng lệnh"
+     }
+    ]
+   ],
+   "evidence_origin": "ocr_assistant_corrected",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "multi_passage",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c028"
+  },
+  {
+   "question_id": "V3-it3040-8",
+   "split": "dev",
+   "family": "v3-it3040-8",
+   "subject_ids": [
+    "it3040"
+   ],
+   "question": "Ngôn ngữ C và C++ lần lượt do ai tạo ra và ra đời vào khoảng thời gian nào?",
+   "answerable": true,
+   "category": "comparison",
+   "reference_answer": "C ra đời trong những năm 1970, gắn với sự phát triển của hệ điều hành Unix, tác giả là Dennis Ritchie. C++ ra đời năm 1979 bằng cách mở rộng ngôn ngữ C, tác giả là Bjarne Stroustrup.",
+   "source_file": "lec1._ktlt_9.7m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+      "page": 26,
+      "region": "p26_main_text",
+      "contains": "Tác giả: Dennis Ritchie"
+     }
+    ],
+    [
+     {
+      "sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+      "page": 27,
+      "region": "p27_main_text",
+      "contains": "Tác giả: Bjarne Stroustrup"
+     }
+    ]
+   ],
+   "evidence_origin": "ocr_assistant_corrected",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "multi_passage",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c028"
+  },
+  {
+   "question_id": "V3-it4785-u4",
+   "split": "dev",
+   "family": "v3-it4785-u4",
+   "subject_ids": [
+    "it4785"
+   ],
+   "question": "Khi nào nên dùng WorkManager để chạy tác vụ nền định kỳ trong Android?",
+   "answerable": false,
+   "category": "explanation",
+   "reference_answer": "Tài liệu không có thông tin này.",
+   "source_file": null,
+   "evidence_groups": [],
+   "evidence_origin": null,
+   "absence_checked_terms": [
+    "WorkManager",
+    "Work Manager",
+    "WorkRequest",
+    "JobScheduler",
+    "periodic",
+    "định kỳ",
+    "Coroutine"
+   ],
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "no",
+    "question_type": "unanswerable",
+    "reasoning": "unknown",
+    "flags": []
+   },
+   "cluster": "c032"
+  },
+  {
+   "question_id": "V3-it3100-u5",
+   "split": "dev",
+   "family": "v3-it3100-u5",
+   "subject_ids": [
+    "it3100"
+   ],
+   "question": "Từ khóa final trong Java dùng để làm gì khi đặt trước biến, phương thức hoặc lớp?",
+   "answerable": false,
+   "category": "lookup",
+   "reference_answer": "Tài liệu không có thông tin này.",
+   "source_file": null,
+   "evidence_groups": [],
+   "evidence_origin": null,
+   "absence_checked_terms": [
+    "final",
+    "constant",
+    "hằng số",
+    "extends"
+   ],
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "no",
+    "question_type": "unanswerable",
+    "reasoning": "unknown",
+    "flags": []
+   },
+   "cluster": "c033"
+  },
+  {
+   "question_id": "V3-it3040-u6",
+   "split": "dev",
+   "family": "v3-it3040-u6",
+   "subject_ids": [
+    "it3040"
+   ],
+   "question": "Ngôn ngữ Python ra đời năm nào và ai là tác giả?",
+   "answerable": false,
+   "category": "lookup",
+   "reference_answer": "Tài liệu không có thông tin này.",
+   "source_file": null,
+   "evidence_groups": [],
+   "evidence_origin": null,
+   "absence_checked_terms": [
+    "Python",
+    "Guido",
+    "van Rossum",
+    "Rossum",
+    "1991"
+   ],
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "no",
+    "question_type": "unanswerable",
+    "reasoning": "unknown",
+    "flags": []
+   },
+   "cluster": "c034"
+  },
+  {
+   "question_id": "V3-toan-roi-rac-2",
+   "split": "dev",
+   "family": "v3-toan-roi-rac-2",
+   "subject_ids": [
+    "toan-roi-rac"
+   ],
+   "question": "Mất thứ tự (derangement) của tập {1, 2, ..., n} là gì?",
+   "answerable": true,
+   "category": "lookup",
+   "reference_answer": "Derangement là một hoán vị của tập {1,...,n} sao cho không phần tử i nào nằm ở vị trí thứ i, tức là hoán vị không có điểm bất động.",
+   "source_file": "chap1_1.5m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "6637f7dc8d0b627862c4e8c55f14aaf592efb246acc56a4d31f0ed8d1f10e40b",
+      "page": 10,
+      "region": "duoi_trai",
+      "contains": "derangement is a permutation that has no fixed points"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document",
+     "support_unchecked_crosslingual",
+     "toc_like_evidence"
+    ]
+   },
+   "cluster": "c052"
+  },
+  {
+   "question_id": "V3-toan-roi-rac-5",
+   "split": "dev",
+   "family": "v3-toan-roi-rac-5",
+   "subject_ids": [
+    "toan-roi-rac"
+   ],
+   "question": "Trong thuật toán quay lui, khi tập ứng cử viên cho vị trí thứ k bị rỗng thì thuật toán xử lý thế nào?",
+   "answerable": true,
+   "category": "explanation",
+   "reference_answer": "Khi Sk rỗng, lời giải bộ phận cấp k-1 không thể phát triển thành lời giải đầy đủ, nên thuật toán quay lại tìm ứng cử viên mới cho vị trí k-1 (trong Sk-1); nếu không có thì lùi tiếp, và nếu lùi tới lời giải rỗng mà không còn ứng cử viên cho vị trí thứ 1 thì thuật toán kết thúc.",
+   "source_file": "chap3_1.7m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a",
+      "page": 8,
+      "region": "tren_phai",
+      "contains": "Trong tình huống này ta quay trở lại tìm ứng"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c055"
+  },
+  {
+   "question_id": "V3-toan-roi-rac-6",
+   "split": "dev",
+   "family": "v3-toan-roi-rac-6",
+   "subject_ids": [
+    "toan-roi-rac"
+   ],
+   "question": "Vì sao bài toán đường đi ngắn nhất thường giả thiết đồ thị không có chu trình âm?",
+   "answerable": true,
+   "category": "explanation",
+   "reference_answer": "Vì nếu đồ thị có chu trình âm thì độ dài đường đi giữa hai đỉnh nào đó có thể làm nhỏ tùy ý (tiến tới âm vô cùng) bằng cách đi vòng nhiều lần qua chu trình đó.",
+   "source_file": "chap9_1.8m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905",
+      "page": 3,
+      "region": "tren_trai",
+      "contains": "Nếu đồ thị có chu trình âm thì độ dài đường đi giữa hai đỉnh"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c056"
+  },
+  {
+   "question_id": "V3-toan-roi-rac-8",
+   "split": "dev",
+   "family": "v3-toan-roi-rac-8",
+   "subject_ids": [
+    "toan-roi-rac"
+   ],
+   "question": "Thuật toán Ford-Fulkerson có phải thuật toán đa thức không, và Edmonds-Karp cải thiện thời gian tính ra sao?",
+   "answerable": true,
+   "category": "multi",
+   "reference_answer": "Ford-Fulkerson không phải thuật toán đa thức: nếu khả năng thông qua lớn nhất là C thì có thể cần cỡ C bước lặp. Edmonds-Karp chọn đường tăng là đường ngắn nhất từ s đến t, khi đó thời gian tính là O(|E|^2 |V|).",
+   "source_file": "chap10_1.5m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9",
+      "page": 8,
+      "region": "tren_trai",
+      "contains": "khả năng thông qua lớn nhất là C"
+     },
+     {
+      "sha256": "9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9",
+      "page": 7,
+      "region": "tren_phai",
+      "contains": "khả năng thông qua lớn nhất là C"
+     }
+    ],
+    [
+     {
+      "sha256": "9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9",
+      "page": 8,
+      "region": "duoi_phai",
+      "contains": "Nếu đường tăng được chọn là đường ngắn nhất từ s đến t"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "multi_passage",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c058"
+  },
+  {
+   "question_id": "V3-it4931-1",
+   "split": "dev",
+   "family": "v3-it4931-1",
+   "subject_ids": [
+    "it4931"
+   ],
+   "question": "RDD trong Spark khôi phục khi có lỗi dựa trên cơ chế gì?",
+   "answerable": true,
+   "category": "lookup",
+   "reference_answer": "RDD khôi phục lỗi dựa trên lineage; RDD ban đầu nằm trên đĩa (HDFS...), còn RDD trung gian nằm trên RAM.",
+   "source_file": "7_apache_spark_9.3m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc",
+      "page": 25,
+      "region": "whole_page",
+      "contains": "Fault recovery based on lineage"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document",
+     "support_unchecked_crosslingual"
+    ]
+   },
+   "cluster": "c059"
+  },
+  {
+   "question_id": "V3-it4931-3",
+   "split": "dev",
+   "family": "v3-it4931-3",
+   "subject_ids": [
+    "it4931"
+   ],
+   "question": "Trong Kafka, vai trò của leader và follower của một partition là gì?",
+   "answerable": true,
+   "category": "lookup",
+   "reference_answer": "Leader xử lý mọi yêu cầu đọc và ghi cho partition, các follower sao chép leader; follower đồng bộ gọi là ISR, và khi leader hỏng thì một ISR được chọn làm leader mới.",
+   "source_file": "5_kafka_2.7m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58",
+      "page": 18,
+      "region": "whole_page",
+      "contains": "Leader handles all read and write requests for partition"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document",
+     "support_unchecked_crosslingual"
+    ]
+   },
+   "cluster": "c061"
+  },
+  {
+   "question_id": "V3-it4931-4",
+   "split": "dev",
+   "family": "v3-it4931-4",
+   "subject_ids": [
+    "it4931"
+   ],
+   "question": "Vì sao MapReduce chạy chậm với các tác vụ lặp (iterative jobs)?",
+   "answerable": true,
+   "category": "explanation",
+   "reference_answer": "Vì các tác vụ lặp đòi hỏi rất nhiều thao tác đọc/ghi đĩa ở mỗi lần lặp, mà I/O đĩa thì rất chậm.",
+   "source_file": "7_apache_spark_9.3m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc",
+      "page": 3,
+      "region": "whole_page",
+      "contains": "Iterative jobs involve a lot of disk I/O for each repetition"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document",
+     "support_unchecked_crosslingual"
+    ]
+   },
+   "cluster": "c059"
+  },
+  {
+   "question_id": "V3-it4931-6",
+   "split": "dev",
+   "family": "v3-it4931-6",
+   "subject_ids": [
+    "it4931"
+   ],
+   "question": "Spark và Hadoop MapReduce khác nhau thế nào về nơi lưu trữ dữ liệu và mô hình thực thi?",
+   "answerable": true,
+   "category": "comparison",
+   "reference_answer": "Hadoop MR chỉ dùng đĩa và mô hình thực thi batch; Spark lưu trong bộ nhớ hoặc trên đĩa và hỗ trợ batch, iterative và streaming.",
+   "source_file": "7_apache_spark_9.3m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc",
+      "page": 8,
+      "region": "whole_page",
+      "contains": "In-memory or on disk"
+     }
+    ],
+    [
+     {
+      "sha256": "9aee5cc28b60b6aa2a689aaf3e53714c7c3cddf106db9e646e09f7c963f597fc",
+      "page": 8,
+      "region": "whole_page",
+      "contains": "Batch, iterative, streaming"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_passage_multi_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document",
+     "support_unchecked_crosslingual"
+    ]
+   },
+   "cluster": "c059"
+  },
+  {
+   "question_id": "V3-it4931-7",
+   "split": "dev",
+   "family": "v3-it4931-7",
+   "subject_ids": [
+    "it4931"
+   ],
+   "question": "Ngữ nghĩa phân phối at-least-once và at-most-once trong Kafka khác nhau ra sao?",
+   "answerable": true,
+   "category": "comparison",
+   "reference_answer": "At least once: thông điệp không bao giờ bị mất nhưng có thể bị gửi lại. At most once: thông điệp có thể bị mất nhưng không bao giờ bị gửi lại.",
+   "source_file": "5_kafka_2.7m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58",
+      "page": 41,
+      "region": "whole_page",
+      "contains": "Messages are never lost but may be redelivered"
+     },
+     {
+      "sha256": "27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58",
+      "page": 42,
+      "region": "whole_page",
+      "contains": "Messages are never lost but may be redelivered"
+     }
+    ],
+    [
+     {
+      "sha256": "27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58",
+      "page": 41,
+      "region": "whole_page",
+      "contains": "Messages are lost but never redelivered"
+     },
+     {
+      "sha256": "27b800cc3f8c1847d0ef34c31f52a0e213b819f445fa18a22dbf988858d4cc58",
+      "page": 42,
+      "region": "whole_page",
+      "contains": "Messages are lost but never redelivered"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_passage_multi_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document",
+     "support_unchecked_crosslingual"
+    ]
+   },
+   "cluster": "c061"
+  },
+  {
+   "question_id": "V3-it4931-8",
+   "split": "dev",
+   "family": "v3-it4931-8",
+   "subject_ids": [
+    "it4931"
+   ],
+   "question": "Vì sao người ta cần Presto thay cho Hive, và mô hình thực thi của Presto dựa trên gì?",
+   "answerable": true,
+   "category": "multi",
+   "reference_answer": "Vì Hive quá chậm (không tương tác) nên không thể trực quan hóa dữ liệu trên HDFS trực tiếp bằng dashboard/BI. Presto không phải MapReduce; kế hoạch truy vấn của nó dựa trên DAG, giống Apache Tez hoặc các CSDL MPP truyền thống.",
+   "source_file": "4.6_presto_4.4m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "27a90351a5b91841cfd11481c38caa61f6c712efcb3c62743371e6114b5eed39",
+      "page": 4,
+      "region": "native_body",
+      "contains": "because Hive is too slow (not interactive)"
+     }
+    ],
+    [
+     {
+      "sha256": "27a90351a5b91841cfd11481c38caa61f6c712efcb3c62743371e6114b5eed39",
+      "page": 28,
+      "region": "native_body",
+      "contains": "query plan is based on DAG"
+     }
+    ]
+   ],
+   "evidence_origin": "native_reviewed",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "multi_passage",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document",
+     "support_unchecked_crosslingual"
+    ]
+   },
+   "cluster": "c062"
+  },
+  {
+   "question_id": "V3-it3070-1",
+   "split": "dev",
+   "family": "v3-it3070-1",
+   "subject_ids": [
+    "it3070"
+   ],
+   "question": "Hệ điều hành đầu tiên là gì, ra đời năm nào và dành cho máy tính nào?",
+   "answerable": true,
+   "category": "lookup",
+   "reference_answer": "Hệ điều hành đầu tiên là GM-NAA I/O, hệ thống vào/ra của General Motors và North American Aviation, dành cho máy IBM 704, ra đời năm 1956.",
+   "source_file": "ch01_3.9m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "1ba86fb03458dcf6cd98e83240bcf71d68b8e43d74def72478aaf12e70539f6e",
+      "page": 34,
+      "region": "whole_page",
+      "contains": "HĐH đầu tiên dành cho máy tính IBM"
+     }
+    ],
+    [
+     {
+      "sha256": "1ba86fb03458dcf6cd98e83240bcf71d68b8e43d74def72478aaf12e70539f6e",
+      "page": 34,
+      "region": "whole_page",
+      "contains": "Năm 1956, bởi Robert L. Patrick"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_passage_multi_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c063"
+  },
+  {
+   "question_id": "V3-it3070-2",
+   "split": "dev",
+   "family": "v3-it3070-2",
+   "subject_ids": [
+    "it3070"
+   ],
+   "question": "Hệ thống xử lý thời gian thực có yêu cầu đặc trưng gì?",
+   "answerable": true,
+   "category": "lookup",
+   "reference_answer": "Hệ thống thời gian thực dùng chủ yếu trong điều khiển, phải cho kết quả chính xác trong khoảng thời gian xác định (deadline) và đòi hỏi phối hợp cao giữa phần mềm và phần cứng; ví dụ VxWorks, RTLinux.",
+   "source_file": "ch01_3.9m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "1ba86fb03458dcf6cd98e83240bcf71d68b8e43d74def72478aaf12e70539f6e",
+      "page": 71,
+      "region": "whole_page",
+      "contains": "Hệ thống phải cho kết quả chính xác trong"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c063"
+  },
+  {
+   "question_id": "V3-it3070-3",
+   "split": "dev",
+   "family": "v3-it3070-3",
+   "subject_ids": [
+    "it3070"
+   ],
+   "question": "Tài nguyên ảo trong hệ điều hành là gì? Cho ví dụ.",
+   "answerable": true,
+   "category": "lookup",
+   "reference_answer": "Tài nguyên ảo là loại tài nguyên cung cấp cho chương trình người dùng dưới dạng đã được biến đổi, chỉ xuất hiện khi hệ thống cần hoặc tạo ra nó và tự mất đi khi tiến trình gắn với nó kết thúc; ví dụ máy in ảo.",
+   "source_file": "ch01_3.9m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "1ba86fb03458dcf6cd98e83240bcf71d68b8e43d74def72478aaf12e70539f6e",
+      "page": 82,
+      "region": "whole_page",
+      "contains": "Loại tài nguyên cung cấp cho CT người sử dụng dưới dạng"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c063"
+  },
+  {
+   "question_id": "V3-it3070-4",
+   "split": "dev",
+   "family": "v3-it3070-4",
+   "subject_ids": [
+    "it3070"
+   ],
+   "question": "Kể tên một số nguyên tắc khi xây dựng hệ điều hành.",
+   "answerable": true,
+   "category": "lookup",
+   "reference_answer": "Các nguyên tắc gồm: nguyên tắc modul, tương đối trong định vị, macroprocessor, khởi tạo trong cài đặt, lặp chức năng, giá trị chuẩn và bảo vệ nhiều mức.",
+   "source_file": "ch01_3.9m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "1ba86fb03458dcf6cd98e83240bcf71d68b8e43d74def72478aaf12e70539f6e",
+      "page": 133,
+      "region": "whole_page",
+      "contains": "Nguyên tắc tương đối trong định vị"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c063"
+  },
+  {
+   "question_id": "V3-it3070-5",
+   "split": "dev",
+   "family": "v3-it3070-5",
+   "subject_ids": [
+    "it3070"
+   ],
+   "question": "Trong hệ thống xử lý theo lô đơn chương trình, vì sao bộ xử lý hay bị lãng phí?",
+   "answerable": true,
+   "category": "explanation",
+   "reference_answer": "Vì khi chương trình truy nhập thiết bị vào/ra thì processor rơi vào trạng thái chờ đợi.",
+   "source_file": "ch01_3.9m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "1ba86fb03458dcf6cd98e83240bcf71d68b8e43d74def72478aaf12e70539f6e",
+      "page": 59,
+      "region": "whole_page",
+      "contains": "processor rơi vào trạng thái chờ đợi"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c063"
+  },
+  {
+   "question_id": "V3-it3070-6",
+   "split": "dev",
+   "family": "v3-it3070-6",
+   "subject_ids": [
+    "it3070"
+   ],
+   "question": "Hệ thống chia sẻ thời gian tạo cảm giác các chương trình chạy song song bằng cách nào?",
+   "answerable": true,
+   "category": "explanation",
+   "reference_answer": "Thời gian của processor được chia sẻ cho các chương trình/tiến trình sẵn sàng, processor được phân phối lại theo sự điều phối của HĐH, và thời gian hoán đổi giữa các tiến trình nhỏ nên các chương trình có cảm giác chạy song song.",
+   "source_file": "ch01_3.9m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "1ba86fb03458dcf6cd98e83240bcf71d68b8e43d74def72478aaf12e70539f6e",
+      "page": 63,
+      "region": "whole_page",
+      "contains": "Thời gian hoán đổi giữa các tiến trình nhỏ"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c063"
+  },
+  {
+   "question_id": "V3-it3070-7",
+   "split": "dev",
+   "family": "v3-it3070-7",
+   "subject_ids": [
+    "it3070"
+   ],
+   "question": "Tiến trình và chương trình khác nhau như thế nào?",
+   "answerable": true,
+   "category": "comparison",
+   "reference_answer": "Chương trình là thực thể thụ động chứa các chỉ thị điều khiển máy tính thực hiện một nhiệm vụ; tiến trình là chương trình đang thực hiện, tức trạng thái động của chương trình.",
+   "source_file": "ch01_3.9m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "1ba86fb03458dcf6cd98e83240bcf71d68b8e43d74def72478aaf12e70539f6e",
+      "page": 74,
+      "region": "whole_page",
+      "contains": "CT: thực thể thụ động, chứa đựng các chỉ thị"
+     }
+    ],
+    [
+     {
+      "sha256": "1ba86fb03458dcf6cd98e83240bcf71d68b8e43d74def72478aaf12e70539f6e",
+      "page": 74,
+      "region": "whole_page",
+      "contains": "TT: trạng thái động của CT."
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_passage_multi_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c063"
+  },
+  {
+   "question_id": "V3-it3070-8",
+   "split": "dev",
+   "family": "v3-it3070-8",
+   "subject_ids": [
+    "it3070"
+   ],
+   "question": "Đa xử lý đối xứng và đa xử lý không đối xứng khác nhau ở cách tổ chức các bộ xử lý như thế nào?",
+   "answerable": true,
+   "category": "multi",
+   "reference_answer": "Trong đa xử lý đối xứng, mỗi bộ xử lý chạy một tiến trình/tiểu trình và giao tiếp qua bộ nhớ dùng chung (ví dụ WinNT). Trong đa xử lý không đối xứng, một bộ xử lý chính kiểm soát toàn bộ hệ thống và lập lịch cho các bộ xử lý khác theo quan hệ chủ - tớ (ví dụ IBM System/360).",
+   "source_file": "ch01_3.9m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "1ba86fb03458dcf6cd98e83240bcf71d68b8e43d74def72478aaf12e70539f6e",
+      "page": 67,
+      "region": "whole_page",
+      "contains": "Các VXL giao tiếp với nhau thông qua 1 bộ nhớ dùng chung"
+     }
+    ],
+    [
+     {
+      "sha256": "1ba86fb03458dcf6cd98e83240bcf71d68b8e43d74def72478aaf12e70539f6e",
+      "page": 68,
+      "region": "whole_page",
+      "contains": "1 bộ xử lý chính kiểm soát toàn bộ hệ thống"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "multi_passage",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c063"
+  },
+  {
+   "question_id": "V3-it4611-3",
+   "split": "dev",
+   "family": "v3-it4611-3",
+   "subject_ids": [
+    "it4611"
+   ],
+   "question": "Việc chia sẻ tài nguyên trong hệ phân tán mang lại lợi ích gì và có mặt trái nào?",
+   "answerable": true,
+   "category": "lookup",
+   "reference_answer": "Chia sẻ tài nguyên giúp kết nối tài nguyên, giảm chi phí, tăng tính sẵn sàng, hỗ trợ làm việc nhóm, nhưng làm tăng rủi ro về an toàn thông tin.",
+   "source_file": "01-tongquan-kientruc_4.5m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "8554ee803cd1b01669eed4d2b131a79e68a08b6ba985190b022919dd25ba5441",
+      "page": 13,
+      "region": "whole_page",
+      "contains": "Tăng rủi ro vềan toàn thông tin"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c065"
+  },
+  {
+   "question_id": "V3-it4611-4",
+   "split": "dev",
+   "family": "v3-it4611-4",
+   "subject_ids": [
+    "it4611"
+   ],
+   "question": "Kiến trúc microservices xây dựng ứng dụng theo cách nào?",
+   "answerable": true,
+   "category": "lookup",
+   "reference_answer": "Ứng dụng được xây dựng từ số lượng nhỏ các service, mỗi service chạy trên tiến trình riêng và có thể triển khai hoàn toàn độc lập; ưu điểm gồm đơn giản triển khai, dễ hiểu, tái sử dụng, nhanh chóng cách ly thành phần hỏng.",
+   "source_file": "01-tongquan-kientruc_4.5m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "8554ee803cd1b01669eed4d2b131a79e68a08b6ba985190b022919dd25ba5441",
+      "page": 33,
+      "region": "whole_page",
+      "contains": "tiến trình riêng và hoàn toàn triển khai"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c065"
+  },
+  {
+   "question_id": "V3-it4611-8",
+   "split": "dev",
+   "family": "v3-it4611-8",
+   "subject_ids": [
+    "it4611"
+   ],
+   "question": "Trong kiến trúc client-server, client và server làm gì, và kiến trúc không tập trung khác ở điểm nào?",
+   "answerable": true,
+   "category": "multi",
+   "reference_answer": "Trong client-server, client gửi yêu cầu, nhận kết quả và hiển thị cho người dùng; server lắng nghe, nhận yêu cầu, xử lý và trả lời. Trong kiến trúc không tập trung, client và server không phân biệt vai trò và kết nối với nhau qua mạng overlay.",
+   "source_file": "01-tongquan-kientruc_4.5m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "8554ee803cd1b01669eed4d2b131a79e68a08b6ba985190b022919dd25ba5441",
+      "page": 41,
+      "region": "whole_page",
+      "contains": "gửi yêu cầu, nhận kết quả, hiển thị"
+     }
+    ],
+    [
+     {
+      "sha256": "8554ee803cd1b01669eed4d2b131a79e68a08b6ba985190b022919dd25ba5441",
+      "page": 44,
+      "region": "whole_page",
+      "contains": "Client và server không phân biệt vai trò"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "multi_passage",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c065"
+  },
+  {
+   "question_id": "V3-toan-roi-rac-U3",
+   "split": "dev",
+   "family": "v3-toan-roi-rac-u3",
+   "subject_ids": [
+    "toan-roi-rac"
+   ],
+   "question": "Định lý bốn màu phát biểu như thế nào và ai đã chứng minh nó?",
+   "answerable": false,
+   "category": "unanswerable",
+   "reference_answer": "Tài liệu không có thông tin này.",
+   "source_file": null,
+   "evidence_groups": [],
+   "evidence_origin": null,
+   "absence_checked_terms": [
+    "bốn màu",
+    "bon mau",
+    "4 màu",
+    "four color",
+    "Appel",
+    "Haken",
+    "sắc số",
+    "chromatic"
+   ],
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "no",
+    "question_type": "unanswerable",
+    "reasoning": "unknown",
+    "flags": []
+   },
+   "cluster": "c068"
+  },
+  {
+   "question_id": "V3-it4931-U4",
+   "split": "dev",
+   "family": "v3-it4931-u4",
+   "subject_ids": [
+    "it4931"
+   ],
+   "question": "Spark Streaming chia luồng dữ liệu thành các micro-batch với khoảng thời gian (batch interval) như thế nào?",
+   "answerable": false,
+   "category": "unanswerable",
+   "reference_answer": "Tài liệu không có thông tin này.",
+   "source_file": null,
+   "evidence_groups": [],
+   "evidence_origin": null,
+   "absence_checked_terms": [
+    "Spark Streaming",
+    "micro-batch",
+    "batch interval",
+    "interval",
+    "Structured Streaming",
+    "DStream (chỉ xuất hiện trong tài liệu tham khảo p47)"
+   ],
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "no",
+    "question_type": "unanswerable",
+    "reasoning": "unknown",
+    "flags": []
+   },
+   "cluster": "c069"
+  },
+  {
+   "question_id": "V3-it3070-U5",
+   "split": "dev",
+   "family": "v3-it3070-u5",
+   "subject_ids": [
+    "it3070"
+   ],
+   "question": "Trong thuật toán lập lịch Round Robin, nên chọn lượng tử thời gian (time quantum) bao nhiêu?",
+   "answerable": false,
+   "category": "unanswerable",
+   "reference_answer": "Tài liệu không có thông tin này.",
+   "source_file": null,
+   "evidence_groups": [],
+   "evidence_origin": null,
+   "absence_checked_terms": [
+    "Round Robin",
+    "quantum",
+    "time quantum",
+    "time slice",
+    "lượng tử",
+    "luong tu",
+    "xoay vòng",
+    "FCFS",
+    "scheduling"
+   ],
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "no",
+    "question_type": "unanswerable",
+    "reasoning": "unknown",
+    "flags": []
+   },
+   "cluster": "c070"
+  },
+  {
+   "question_id": "V3-it3090-1",
+   "split": "dev",
+   "family": "v3-it3090-1",
+   "subject_ids": [
+    "it3090"
+   ],
+   "question": "Với file heap (bản ghi không được sắp thứ tự), việc thêm một bản ghi mới có nhanh không và bản ghi đó được đặt ở đâu trong file?",
+   "answerable": true,
+   "category": "lookup",
+   "reference_answer": "Với heap file, việc chèn bản ghi mới rất hiệu quả vì bản ghi mới được thêm vào cuối file.",
+   "source_file": "10_storage_index.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "98d222efab794e999eeb90848a9d71c320560998333b977c84f00ec89dc095c0",
+      "page": 16,
+      "region": "whole_page",
+      "contains": "Inserting a new record is very efficient"
+     }
+    ],
+    [
+     {
+      "sha256": "98d222efab794e999eeb90848a9d71c320560998333b977c84f00ec89dc095c0",
+      "page": 16,
+      "region": "whole_page",
+      "contains": "New records are inserted at the end of the file"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_passage_multi_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "support_unchecked_crosslingual"
+    ]
+   },
+   "cluster": "c072"
+  },
+  {
+   "question_id": "V3-it3090-4",
+   "split": "dev",
+   "family": "v3-it3090-4",
+   "subject_ids": [
+    "it3090"
+   ],
+   "question": "Một quan hệ cần thỏa điều kiện gì để đạt dạng chuẩn 2, và để lên dạng chuẩn 3 thì cần thêm điều kiện nào?",
+   "answerable": true,
+   "category": "multi",
+   "reference_answer": "2NF: quan hệ ở 1NF và mọi thuộc tính không khóa phụ thuộc hàm đầy đủ vào khóa chính. 3NF: quan hệ ở 2NF và không có thuộc tính không khóa nào phụ thuộc bắc cầu vào khóa chính.",
+   "source_file": "08_Normalization.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "623bb8eb46d11cb2a72f93dcb1f151dda2d83915e3007711a0067e1f2b66e29e",
+      "page": 16,
+      "region": "whole_page",
+      "contains": "every non-prime attribute is fully functionally dependent"
+     }
+    ],
+    [
+     {
+      "sha256": "623bb8eb46d11cb2a72f93dcb1f151dda2d83915e3007711a0067e1f2b66e29e",
+      "page": 17,
+      "region": "whole_page",
+      "contains": "No non-prime attribute is transitively dependent"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "multi_passage",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document",
+     "support_unchecked_crosslingual"
+    ]
+   },
+   "cluster": "c075"
+  },
+  {
+   "question_id": "V3-it4210-1",
+   "split": "dev",
+   "family": "v3-it4210-1",
+   "subject_ids": [
+    "it4210"
+   ],
+   "question": "Vi điều khiển 8 bit và 32 bit khác nhau thế nào về tốc độ, và mỗi loại phù hợp với kiểu ứng dụng nào?",
+   "answerable": true,
+   "category": "comparison",
+   "reference_answer": "MCU 8 bit rẻ, đơn giản, tiết kiệm năng lượng nhưng tốc độ thấp (10-20 MHz), ít ngoại vi, hợp ứng dụng đơn giản. MCU 32 bit tốc độ cao (100-200 MHz), nhiều ngoại vi, hợp ứng dụng cần tính toán lớn, hiệu năng cao.",
+   "source_file": "embedded_system-2024.2-chap3_4.0m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "785484801ebf85228ca896351405aed45739bd57ab129ff6546888e99db1c9e0",
+      "page": 2,
+      "region": "whole_page",
+      "contains": "tốc độthấp (10-20 MHz)"
+     }
+    ],
+    [
+     {
+      "sha256": "785484801ebf85228ca896351405aed45739bd57ab129ff6546888e99db1c9e0",
+      "page": 2,
+      "region": "whole_page",
+      "contains": "Tốc độcao (100-200 MHz), nhiều ngoại vi tích hợp"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_passage_multi_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c085"
+  },
+  {
+   "question_id": "V3-it3170-3",
+   "split": "dev",
+   "family": "v3-it3170-3",
+   "subject_ids": [
+    "it3170"
+   ],
+   "question": "Giảm để trị khác chia để trị ở điểm nào, và ví dụ quen thuộc nhất của nó là gì?",
+   "answerable": true,
+   "category": "lookup",
+   "reference_answer": "Giảm để trị không chia bài toán thành nhiều bài toán con mà chỉ giảm về một bài toán con kích thước nhỏ hơn; ví dụ thông dụng nhất là tìm kiếm nhị phân.",
+   "source_file": "week7_chap4-divide-and-conquer_1.6m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "b5299f2297d5ced7f4454a923d9fae68e6c02e12f7790856980e312149557fe3",
+      "page": 21,
+      "region": "whole_page",
+      "contains": "mà chỉ giảm về một bài"
+     }
+    ],
+    [
+     {
+      "sha256": "b5299f2297d5ced7f4454a923d9fae68e6c02e12f7790856980e312149557fe3",
+      "page": 21,
+      "region": "whole_page",
+      "contains": "Ví dụ thông dụng nhất là Tìm kiếm nhị phân"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_passage_multi_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c072"
+  },
+  {
+   "question_id": "V3-it3170-6",
+   "split": "dev",
+   "family": "v3-it3170-6",
+   "subject_ids": [
+    "it3170"
+   ],
+   "question": "Thuật toán Rabin-Karp gặp vấn đề gì khi xâu mẫu dài và được khắc phục như thế nào?",
+   "answerable": true,
+   "category": "explanation",
+   "reference_answer": "Khi M lớn, việc đổi xâu sang số tốn thời gian và có thể gây tràn số. Cách giải quyết là chia cho Q và lấy số dư: số dư khác nhau thì hai xâu khác nhau, số dư bằng nhau thì so khớp từng ký tự.",
+   "source_file": "week14-chap7-string-algorithms_3.4m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "8bc2c702133eeb06b8ab5c1fe27e74d1002dce685a12f69e1c9572651437123f",
+      "page": 17,
+      "region": "whole_page",
+      "contains": "Có thể gây ra tràn số đối với kiểu dữ liệu cơ bản"
+     }
+    ],
+    [
+     {
+      "sha256": "8bc2c702133eeb06b8ab5c1fe27e74d1002dce685a12f69e1c9572651437123f",
+      "page": 17,
+      "region": "whole_page",
+      "contains": "thực hiện phép chia cho Q và lấy giá trị số dư"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_passage_multi_fact",
+    "reasoning": "unknown",
+    "flags": []
+   },
+   "cluster": "c072"
+  },
+  {
+   "question_id": "V3-it3080-1",
+   "split": "dev",
+   "family": "v3-it3080-1",
+   "subject_ids": [
+    "it3080"
+   ],
+   "question": "Khi nào cần bấm cáp mạng kiểu chéo và khi nào bấm kiểu thẳng?",
+   "answerable": true,
+   "category": "comparison",
+   "reference_answer": "Nối hai thiết bị cùng loại (PC-PC, switch-switch) dùng cáp chéo (crossover); nối thiết bị khác loại (PC-switch) dùng cáp thẳng (straight-through). Cáp chéo bấm một đầu T568A, một đầu T568B; cáp thẳng bấm cùng chuẩn ở hai đầu.",
+   "source_file": "IT3080-Huong-dan-thuc-hanh_Mang_may_tinh_20210405.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc",
+      "page": 5,
+      "region": "whole_page",
+      "contains": "kỹ thuật bấm cáp chéo (crossover cable)"
+     }
+    ],
+    [
+     {
+      "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc",
+      "page": 5,
+      "region": "whole_page",
+      "contains": "bấm cable thẳng (straight-through cable)"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_passage_multi_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c094"
+  },
+  {
+   "question_id": "V3-it3080-2",
+   "split": "dev",
+   "family": "v3-it3080-2",
+   "subject_ids": [
+    "it3080"
+   ],
+   "question": "Trên switch Cisco, muốn chuyển sang chế độ cấu hình tham số toàn cục thì gõ lệnh gì?",
+   "answerable": true,
+   "category": "lookup",
+   "reference_answer": "Để vào chế độ GLOBAL CONFIG (dấu nhắc switch(config)#), gõ lệnh configure terminal, hoặc viết gọn là conf t.",
+   "source_file": "IT3080-Huong-dan-thuc-hanh_Mang_may_tinh_20210405.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc",
+      "page": 6,
+      "region": "whole_page",
+      "contains": "configure terminal (hoặc gõ đơn giản là conf t)"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c094"
+  },
+  {
+   "question_id": "V3-it3080-3",
+   "split": "dev",
+   "family": "v3-it3080-3",
+   "subject_ids": [
+    "it3080"
+   ],
+   "question": "Tại sao một mạng dùng mặt nạ /24 chỉ có 254 địa chỉ gán được cho máy trong khi có 256 địa chỉ?",
+   "answerable": true,
+   "category": "explanation",
+   "reference_answer": "Với mặt nạ 24 còn 8 bit cho định danh máy nên có 256 địa chỉ, nhưng phải loại trừ 2 địa chỉ đặc biệt: địa chỉ mạng (hostID toàn bit 0) và địa chỉ broadcast (hostID toàn bit 1), nên còn 254 địa chỉ.",
+   "source_file": "IT3080-Huong-dan-thuc-hanh_Mang_may_tinh_20210405.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc",
+      "page": 9,
+      "region": "whole_page",
+      "contains": "Loại trừ 2 địa chỉ IP đặc biệt"
+     }
+    ],
+    [
+     {
+      "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc",
+      "page": 9,
+      "region": "whole_page",
+      "contains": "còn laị 254 địa chỉ có thể dùng gán cho các máy"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_passage_multi_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c094"
+  },
+  {
+   "question_id": "V3-it3080-4",
+   "split": "dev",
+   "family": "v3-it3080-4",
+   "subject_ids": [
+    "it3080"
+   ],
+   "question": "Dùng máy Linux làm router thì cần bật chức năng chuyển tiếp IP bằng lệnh nào?",
+   "answerable": true,
+   "category": "lookup",
+   "reference_answer": "Chạy lệnh sysctl -w net.ipv4.ip_forward=1 để bật IP forwarding, biến máy Linux thành router.",
+   "source_file": "IT3080-Huong-dan-thuc-hanh_Mang_may_tinh_20210405.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc",
+      "page": 15,
+      "region": "whole_page",
+      "contains": "sysctl -w net.ipv4.ip_forward=1"
+     },
+     {
+      "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc",
+      "page": 11,
+      "region": "whole_page",
+      "contains": "sysctl -w net.ipv4.ip_forward=1"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c094"
+  },
+  {
+   "question_id": "V3-it3080-5",
+   "split": "dev",
+   "family": "v3-it3080-5",
+   "subject_ids": [
+    "it3080"
+   ],
+   "question": "UDP và TCP khác nhau thế nào về nguyên lý kết nối khi truyền dữ liệu?",
+   "answerable": true,
+   "category": "comparison",
+   "reference_answer": "UDP theo nguyên lý hướng không liên kết (connectionless): đóng gói dữ liệu và gửi ngay mà không cần thiết lập liên kết. TCP theo nguyên lý hướng liên kết (connection-oriented) với 3 giai đoạn: thiết lập liên kết, truyền dữ liệu và đóng liên kết.",
+   "source_file": "IT3080-Huong-dan-thuc-hanh_Mang_may_tinh_20210405.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc",
+      "page": 22,
+      "region": "whole_page",
+      "contains": "hướng không liên kết(connectionless protocol)"
+     }
+    ],
+    [
+     {
+      "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc",
+      "page": 23,
+      "region": "whole_page",
+      "contains": "nguyên lý của truyền thông hướng liên kết"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "multi_passage",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c094"
+  },
+  {
+   "question_id": "V3-it3080-6",
+   "split": "dev",
+   "family": "v3-it3080-6",
+   "subject_ids": [
+    "it3080"
+   ],
+   "question": "Máy chủ Web lắng nghe ở cổng nào với HTTP, và HTTPS dùng cổng nào?",
+   "answerable": true,
+   "category": "lookup",
+   "reference_answer": "Dịch vụ Web (HTTP) dùng cổng 80 để lắng nghe yêu cầu kết nối; HTTPS dùng liên kết SSL/TLS và cổng 443.",
+   "source_file": "IT3080-Huong-dan-thuc-hanh_Mang_may_tinh_20210405.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc",
+      "page": 34,
+      "region": "whole_page",
+      "contains": "cổng dịch vụ có số hiệu 80"
+     }
+    ],
+    [
+     {
+      "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc",
+      "page": 34,
+      "region": "whole_page",
+      "contains": "số hiệu cổng ứng dụn là 443"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_passage_multi_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c094"
+  },
+  {
+   "question_id": "V3-it3080-7",
+   "split": "dev",
+   "family": "v3-it3080-7",
+   "subject_ids": [
+    "it3080"
+   ],
+   "question": "Khi bắt gói tin bằng Wireshark thấy địa chỉ MAC đích là toàn chữ f thì gói đó được gửi theo kiểu gì?",
+   "answerable": true,
+   "category": "lookup",
+   "reference_answer": "Địa chỉ ff:ff:ff:ff:ff:ff là địa chỉ MAC quảng bá, nghĩa là gói tin được gửi theo phương thức quảng bá (broadcast).",
+   "source_file": "IT3080-Huong-dan-thuc-hanh_Mang_may_tinh_20210405.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc",
+      "page": 50,
+      "region": "whole_page",
+      "contains": "gói tin này đã được gửi đi theo phương thức quảng bá"
+     },
+     {
+      "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc",
+      "page": 55,
+      "region": "whole_page",
+      "contains": "gói tin này đã được gửi đi theo phương thức quảng bá"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "single_fact",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c094"
+  },
+  {
+   "question_id": "V3-it3080-8",
+   "split": "dev",
+   "family": "v3-it3080-8",
+   "subject_ids": [
+    "it3080"
+   ],
+   "question": "Công cụ traceroute/tracert làm cách nào để biết được địa chỉ các chặng trên đường đến đích?",
+   "answerable": true,
+   "category": "explanation",
+   "reference_answer": "Các nhóm gói ICMP được gửi đi với TTL tăng thêm 1 sau mỗi nhóm; địa chỉ nguồn của các gói báo lỗi ICMP Time to live exceeded trả về chính là địa chỉ các chặng.",
+   "source_file": "IT3080-Huong-dan-thuc-hanh_Mang_may_tinh_20210405.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc",
+      "page": 82,
+      "region": "whole_page",
+      "contains": "Địa chỉ nguồn của các gói tin báo lỗi ICMP Time to live"
+     },
+     {
+      "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc",
+      "page": 87,
+      "region": "whole_page",
+      "contains": "Địa chỉ nguồn của các gói tin báo lỗi ICMP Time to live"
+     }
+    ],
+    [
+     {
+      "sha256": "a61edba7ea0cb27eef5fb44b5f158049953c1db32e3a661fc9fdc333f74a51dc",
+      "page": 87,
+      "region": "whole_page",
+      "contains": "giá trị TTL của nhóm tiếp theo tăng thêm 1"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "multi_passage",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c094"
+  },
+  {
+   "question_id": "V3-cross-2",
+   "split": "dev",
+   "family": "v3-cross-2",
+   "subject_ids": [
+    "it3170",
+    "it3090"
+   ],
+   "question": "Tìm kiếm nhị phân đòi hỏi dữ liệu phải ở dạng nào, và trong CSDL thì kiểu tổ chức file nào cho phép SELECT bằng tìm kiếm nhị phân?",
+   "answerable": true,
+   "category": "cross_subject",
+   "reference_answer": "Tìm kiếm nhị phân áp dụng trên mảng đã được sắp xếp, so sánh x với phần tử giữa rồi tìm tiếp ở nửa trái hoặc phải. Trong CSDL, file có thứ tự (sorted file) sắp bản ghi theo trường khóa nên SELECT dùng tìm kiếm nhị phân rất nhanh, nhưng INSERT/DELETE/UPDATE tốn kém hơn.",
+   "source_file": "week7_chap4-divide-and-conquer_1.6m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "b5299f2297d5ced7f4454a923d9fae68e6c02e12f7790856980e312149557fe3",
+      "page": 22,
+      "region": "whole_page",
+      "contains": "đã được sắp xếp hãy kiểm tra"
+     }
+    ],
+    [
+     {
+      "sha256": "98d222efab794e999eeb90848a9d71c320560998333b977c84f00ec89dc095c0",
+      "page": 17,
+      "region": "whole_page",
+      "contains": "SELECT: binary search (very fast)"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "multi_passage",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c072"
+  },
+  {
+   "question_id": "V3-cross-3",
+   "split": "dev",
+   "family": "v3-cross-3",
+   "subject_ids": [
+    "it3090",
+    "it3170"
+   ],
+   "question": "Ý tưởng biến giá trị thành mã số/địa chỉ bằng hàm băm được dùng thế nào trong file băm của CSDL và trong thuật toán Rabin-Karp?",
+   "answerable": true,
+   "category": "cross_subject",
+   "reference_answer": "Trong file băm, địa chỉ khối đĩa chứa bản ghi là kết quả áp dụng hàm băm lên giá trị trường băm, giúp tìm kiếm theo điều kiện bằng rất nhanh. Rabin-Karp đổi các xâu cần so khớp thành số nguyên không âm và so sánh mã; nếu mã bằng nhau mới so khớp từng ký tự.",
+   "source_file": "10_storage_index.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "98d222efab794e999eeb90848a9d71c320560998333b977c84f00ec89dc095c0",
+      "page": 18,
+      "region": "whole_page",
+      "contains": "of applying a hash function to the value of a particular"
+     }
+    ],
+    [
+     {
+      "sha256": "8bc2c702133eeb06b8ab5c1fe27e74d1002dce685a12f69e1c9572651437123f",
+      "page": 16,
+      "region": "whole_page",
+      "contains": "đổi các xâu cần so khớp sang số nguyên không âm"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "multi_passage",
+    "reasoning": "unknown",
+    "flags": []
+   },
+   "cluster": "c072"
+  },
+  {
+   "question_id": "V3-cross-4",
+   "split": "dev",
+   "family": "v3-cross-4",
+   "subject_ids": [
+    "it4172",
+    "it3170"
+   ],
+   "question": "Thuật toán FFT giảm chi phí tính DFT bằng cách nào, và cách làm đó giống với mô hình chia để trị ở bước nào?",
+   "answerable": true,
+   "category": "cross_subject",
+   "reference_answer": "Tính trực tiếp DFT cần N^2 phép nhân phức; FFT phân tích DFT của dãy N số lần lượt thành DFT của các dãy nhỏ hơn (với N = 2^M), giảm số phép toán xuống còn khoảng N·log2(N). Chia để trị cũng có bước CHIA bài toán thành một hay nhiều bài toán con, giải đệ quy rồi kết hợp lời giải.",
+   "source_file": "bai_8_phan_tich_pho_cua_tin_hieu_roi_rac_.8m.pdf",
+   "evidence_groups": [
+    [
+     {
+      "sha256": "06780393d69530fb91a119739d2332e60de94a253847f5e39629ebe01f1da026",
+      "page": 12,
+      "region": "whole_page",
+      "contains": "Thuật giải FFT: phân tích DFT của dãy N"
+     }
+    ],
+    [
+     {
+      "sha256": "b5299f2297d5ced7f4454a923d9fae68e6c02e12f7790856980e312149557fe3",
+      "page": 4,
+      "region": "whole_page",
+      "contains": "CHIA: chia bài toán thành một hay nhiều bài toán con"
+     }
+    ]
+   ],
+   "evidence_origin": "native",
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "yes",
+    "question_type": "multi_passage",
+    "reasoning": "unknown",
+    "flags": [
+     "seen_document"
+    ]
+   },
+   "cluster": "c072"
+  },
+  {
+   "question_id": "V3-it3080-u6",
+   "split": "dev",
+   "family": "v3-it3080-u6",
+   "subject_ids": [
+    "it3080"
+   ],
+   "question": "Địa chỉ IPv6 dài bao nhiêu bit và được viết theo định dạng nào?",
+   "answerable": false,
+   "category": "unanswerable",
+   "reference_answer": "Tài liệu không có thông tin này.",
+   "source_file": null,
+   "evidence_groups": [],
+   "evidence_origin": null,
+   "absence_checked_terms": [
+    "IPv6",
+    "inet6",
+    "128 bit",
+    "128-bit",
+    "fe80"
+   ],
+   "primary_eligible": true,
+   "review": {
+    "method": "auto-validation-v1.1",
+    "human_reviewed": false,
+    "corpus_answerable": "no",
+    "question_type": "unanswerable",
+    "reasoning": "unknown",
+    "flags": []
+   },
+   "cluster": "c099"
+  }
+ ]
+}

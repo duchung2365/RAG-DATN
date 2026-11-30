@@ -1,9 +1,17 @@
+[server]
+# Loopback only: the management page has no authentication.
+address = "127.0.0.1"
+
 [client]
-toolbarMode = "minimal"
+toolbarMode = "auto"
 
 [theme]
 base = "light"
-primaryColor = "#25635b"
+primaryColor = "#6b5bdb"
+backgroundColor = "#f0f2fc"
+secondaryBackgroundColor = "#e9ebf8"
+textColor = "#292b44"
+font = "sans serif"
 
 [browser]
 gatherUsageStats = false

@@ -1,8 +1,595 @@
 ﻿# BÁO CÁO TIẾN ĐỘ VÀ HƯỚNG DẪN SỬ DỤNG
 
-Ngày cập nhật: **06/11/2026**.
+Ngày cập nhật tổng kết: **17/11/2026**; số liệu vận hành theo mốc công bố **16/11/2026**; benchmark lịch sử chốt **06/11/2026**; Word/PowerPoint **13/11/2026**, chưa cập nhật theo corpus mới.
 
-**Chuẩn bị trình bày sau demo (06/11/2026):** checkpoint demo là commit `cbcb8df`. Đã đối chiếu nội dung PPT ngày 30/10 với hiện trạng. **Chưa tạo PPT cập nhật**: môi trường không có `@oai/artifact-tool`, không có công cụ `load_workspace_dependencies` hoặc phiên tài liệu slide kết nối để thực hiện quy trình xuất/kiểm tra theo skill Presentations. Bản PPT gốc giữ nguyên. Nội dung sửa và lời dẫn dùng ngay được ghi dưới đây, không tạo thêm báo cáo song song.
+## Nâng chất lượng trả lời và giao diện tra cứu — 30/11/2026
+
+Nhánh `review-fixes`. DB, snapshot và nguồn không đổi; các phép đo chạy trên bản sao DB.
+
+**Vai trò dữ liệu đổi:** test v2 đã được xem nhiều lần, nên ở bước này nó được dùng làm **tập phát triển**, cùng với debug/dev. Tập kiểm tra cuối sẽ là test v3 sau khi có người duyệt; v3 chưa được chấm và chưa ai xem số trên đó.
+
+| Thay đổi | Nội dung |
+|---|---|
+| Tìm kiếm tập trung (`expand-select-v1`, mặc định ở `retry`/`verified`) | Lấy 20 ứng viên hybrid từ câu hỏi và từ 2 truy vấn do mô hình viết (từ khóa tiếng Việt, thuật ngữ tiếng Anh cho slide song ngữ), gộp bằng RRF, rồi mô hình chọn tối đa 5 đoạn trả lời trực tiếp và đặt lên đầu. ID chọn sai hoặc trùng bị bỏ. `evaluate.py --no-focus` để tắt |
+| Sửa citation | Câu trả lời bị chặn vì citation có trạng thái riêng `citation_rejected`, không còn lẫn với lỗi dịch vụ. Chế độ `retry` viết lại một lần và được báo đúng quy tắc bị vi phạm. Văn bản bị chặn vẫn không được lưu |
+| Prompt `grounded-json-v2` | Thêm yêu cầu nêu đủ các ý khi nguồn liệt kê nhiều ý |
+| Sinh ổn định hơn | Ở `retry`/`verified`, câu trả lời sinh ở temperature 0 |
+| Giao diện tra cứu | Câu hỏi hiện ngay kèm chỉ báo đang tìm, không tải lại trang. Nguồn hiện bằng ảnh thu nhỏ từng trang PDF; bấm vào mở đúng trang. Lượt chỉ tìm tài liệu ghi rõ và có nút "Trả lời câu này bằng AI". Ô nhắn tin chỉ có một viền mềm |
+
+Độ đúng so với đáp án mẫu (gpt-4o-mini sinh và chấm), chế độ `retry`:
+
+| Tập | Trước | Sau |
+|---|---|---|
+| test v2, 31 câu (nay là tập phát triển) | 19, 19 → **0,61** | 25, 27 → **0,84** |
+| debug 20 câu | 0,85 | 0,90 |
+| dev 4 câu | 0,75 | 1,00 |
+
+- Trên test v2, so ghép cặp: **+0,23**, CI95 [0,10; 0,37]. Có 9 câu tốt lên và không câu nào kém đi. So với `baseline` cũ: +0,21, CI95 [0,05; 0,37].
+- Grounded tăng từ 0,71 lên 0,94–0,97. Câu không có đáp án vẫn được từ chối đúng.
+- Bóc tách từng phần (1 lượt): khi tắt tìm kiếm tập trung, độ đúng chỉ 0,65, xấp xỉ mức cũ. Phần lớn mức tăng đến từ tìm kiếm tập trung (+0,19, CI95 [0,05; 0,34]).
+- Tỷ lệ tìm đúng trang (R@5) trên test v2: hybrid 0,742; chọn đoạn trên 20 ứng viên 0,839; thêm truy vấn mở rộng 0,968.
+- Độ trễ trung vị tăng khoảng 2,5–3 giây (từ ~5 lên ~7,5 giây) vì thêm 2 lần gọi mô hình và 2 lần tìm kiếm.
+
+Chi tiết: [experiments/20261130_answer_quality_focused_retrieval.json](../experiments/20261130_answer_quality_focused_retrieval.json).
+
+## Sửa sau phản biện — 29/11/2026
+
+Nhánh `review-fixes`. Không đổi DB, snapshot hay nguồn; mọi phép đo chạy trên bản sao DB.
+
+| Việc | Thay đổi | Kiểm chứng |
+|---|---|---|
+| Mẫu số đánh giá | `grounded_rate`, `appropriate_refusal_rate` chia cho mọi câu của split; lượt lỗi, bị chặn, không chấm tính là thất bại. Tỷ lệ cũ giữ ở `*_of_graded` | Test cập nhật. Ví dụ test hybrid 25/11: 0,759 theo cách cũ, 0,71 theo cách mới |
+| Khoảng tin cậy | Báo cáo có CI95 bootstrap (seed cố định) cho R@5, MRR, grounded/correct rate; có `paired_bootstrap` để so hai cấu hình trên cùng câu | Test |
+| Tái lập | Mọi báo cáo `evaluate.py` ghi `git_head`, `git_dirty`, hash module | Test |
+| Nguồn do AI viết | Đoạn `assistant_diagram_description`, `ocr_assistant_corrected` hiện cảnh báo "không phải nguyên văn"; OCR khác hiện chú thích | Test UI |
+| Nhãn duyệt | Phân biệt "Đạt kiểm tra tự động" (142 tài liệu qua gate chữ native) với "Đã kiểm tra thủ công" | Test UI |
+| Mạng | `.streamlit/config.toml` chỉ nghe 127.0.0.1 vì trang Quản lý chưa có đăng nhập | — |
+| BM25 tiếng Việt | Analyzer mặc định `vi-fold`: câu không dấu so với văn bản bỏ dấu; câu có dấu giữ nguyên như cũ. `vi-bigram` là tùy chọn. Stopword đã thử và bỏ vì mất Q02 | Xem bảng dưới |
+| Baseline đối chứng | `--mode long_context` (đưa cả môn vào prompt, không retrieval), `--mode closed_book` (không nguồn) và `--correctness` (chấm độ đúng theo đáp án, không xét citation) | Test; đã chạy trên test v2, xem bảng dưới |
+| Bộ test mới | `data/benchmark/test_v3_draft.json`: 156 câu nháp (138 có đáp án, 18 không đáp án, 77 câu cần ≥2 nhóm bằng chứng, 4 câu liên môn) cho 17 môn | Nhãn kiểm bằng code. **Chưa được người duyệt, chưa xem số đo** |
+
+R@5 trên test v2 (31 câu, CI95 khoảng ±0,15), đo một lần sau khi chọn `vi-fold` trên tập chẩn đoán:
+
+| Điều kiện | BM25 cũ | BM25 `vi-fold` | Dense | Hybrid cũ | Hybrid `vi-fold` |
+|---|---:|---:|---:|---:|---:|
+| Có dấu, lọc môn | 0,613 | 0,613 | 0,774 | 0,742 | 0,742 |
+| Có dấu, toàn kho | 0,548 | 0,548 | 0,677 | 0,710 | 0,710 |
+| Không dấu, lọc môn | 0,484 | 0,613 | 0,484 | 0,419 | 0,516 |
+| Không dấu, toàn kho | 0,290 | **0,548** | 0,387 | 0,323 | **0,516** |
+
+Hai ô in đậm có chênh lệch ghép cặp với CI95 không chứa 0. Bỏ lọc môn làm giảm R@5 ở cả ba phương pháp: các số cũ chỉ đo khi đã lọc môn, nên cao hơn trải nghiệm mặc định của UI. Dense giảm mạnh khi câu không dấu. Chi tiết: [experiments/20261129_retrieval_scope_and_bm25_analyzer.json](../experiments/20261129_retrieval_scope_and_bm25_analyzer.json).
+
+Độ đúng so với đáp án mẫu trên test v2 (31 câu có đáp án, gpt-4o-mini sinh và chấm, hybrid `vi-fold` cho RAG). Dừng ở 9/12 lượt vì máy hết RAM hai lần: `closed_book` 3 lượt, các chế độ còn lại 2 lượt:
+
+| Cấu hình | Đúng từng lượt | Độ đúng TB | Grounded TB | Token prompt/lượt | Thời gian/lượt |
+|---|---|---:|---:|---:|---:|
+| `closed_book` (không tài liệu) | 9, 7, 7 | 0,25 | — | ~3 nghìn | 85 s |
+| `long_context` (cả môn trong prompt) | 8, 8 | 0,26 | 0,35 | ~1,6 triệu | 1.184 s |
+| RAG `baseline` | 21, 18 | **0,63** | 0,66 | ~29 nghìn | 166 s |
+| RAG `retry` | 19, 19 | **0,61** | 0,73 | ~37 nghìn | 248 s |
+
+So ghép cặp trên cùng 31 câu: RAG hơn `closed_book` khoảng +0,37 đến +0,38 và hơn `long_context` khoảng +0,35 đến +0,37, CI95 đều không chứa 0. `long_context` không hơn `closed_book` (+0,01, CI95 [−0,21; 0,24]): với khoảng 100k token, mô hình trả "không đủ bằng chứng" ở 18–19/31 câu. `retry` không hơn `baseline` (−0,02, CI95 [−0,13; 0,10]). Một số câu ghi `service_error` thực ra là câu trả lời bị chặn vì thiếu citation (2–4 câu/lượt RAG); chúng được tính là sai. Test v2 chỉ có 1 câu không đáp án, nên tỷ lệ từ chối đúng chưa có ý nghĩa. Chi tiết: [experiments/20261129_comparison_baselines_test_v2.json](../experiments/20261129_comparison_baselines_test_v2.json).
+
+Còn mở (cập nhật 30/11):
+- Duyệt bộ test v3, rồi đo lại trên đó. Đây sẽ là tập kiểm tra cuối.
+- Judge chưa được đối chiếu với người chấm.
+- Ingestion page-text vẫn dính chữ và còn ký tự PUA; sửa cần nạp lại corpus và embed lại.
+- ~~`service_error` lẫn câu bị chặn vì citation~~ và ~~`retry` không sửa citation~~: đã sửa ngày 30/11, xem mục trên.
+
+## Hỏi đáp tự động — 29/11/2026
+
+Trong **Tra cứu**, chọn môn nếu muốn thu hẹp phạm vi và nhập câu hỏi. Khi **Trả lời bằng AI** bật, ứng dụng tự dùng Hybrid nếu có chỉ mục FAISS và khóa embedding. Khi thiếu một trong hai, ứng dụng tìm theo từ khóa. Khi tắt AI hoặc chưa có khóa sinh, ứng dụng tìm từ khóa và hiển thị các đoạn tìm được.
+
+Luồng AI dùng tối đa bốn câu hỏi trước của cùng cuộc trò chuyện và phạm vi môn để làm rõ câu tiếp nối. Sau lần tìm đầu, nó kiểm tra xem đã đủ nguồn chưa và tìm thêm tối đa hai lần trong cùng snapshot. Nếu câu hỏi ghi rõ trang và lần đầu chưa tìm ra, lần tìm bổ sung có thể giới hạn vào trang đó. Câu trả lời kèm mã trích dẫn được chương trình đối chiếu với các đoạn nguồn. Bộ kiểm chứng nhận định riêng tiếp tục dùng trong thực nghiệm.
+
+Lịch sử dùng để hiểu câu hỏi. Bằng chứng cho câu trả lời lấy từ snapshot học liệu đã chọn. Bộ kiểm tra khi hỏi thật chỉ nhận câu hỏi, câu trả lời và nguồn. Bộ chấm thực nghiệm mới nhận đáp án tham khảo.
+
+Có thể chạy cấu hình AI mặc định trên kho có FAISS bằng `rag.py --generate --mode retry --method hybrid`. Thêm `--history` cho từng câu hỏi trước. `evaluate.py --answers` hỗ trợ `baseline`, `neighbors`, `retry` và `verified`, cùng tùy chọn `--history` cho bộ hội thoại và `--rerank-model` cho tập phát triển. Các chế độ dùng chung code tìm kiếm và kho học liệu. Xem [kế hoạch nâng cấp](../PLAN/RAG_NEXT_PLAN.html).
+
+Trên bộ kiểm tra 32 câu, cấu hình mặc định đạt 23/31 câu có đáp án được AI chấm có căn cứ, ngang bản dùng bộ kiểm chứng riêng và hơn bản tìm một lần một câu. Độ trễ trung vị là 6,11 giây so với 7,72 giây của bản kiểm chứng. Trên bộ chẩn đoán, lần đo lại đạt 21/25 câu, so với 24/25 của lần đo trước. Câu phân loại Presto vẫn sai. [Kết quả đo lại](../experiments/20261125_rag_auto_selection.json) · [Các thử nghiệm trước](../experiments/20261125_rag_next_final.json).
+
+## Bản trình bày dễ hiểu: đã làm được gì, còn thiếu gì? — 17/11/2026
+
+### 1. Chúng ta đang xây dựng cái gì?
+
+Chúng ta đang xây dựng một ứng dụng để người học hỏi kiến thức trong bài giảng của mình, thay vì phải tự mở nhiều PDF rồi tìm từng trang.
+
+Ví dụ, người dùng chọn môn học và hỏi: “Compiler và interpreter khác nhau thế nào?”. Ứng dụng tìm những đoạn liên quan trong tài liệu của môn đó, đưa chúng cho AI viết câu trả lời, rồi hiển thị tài liệu và số trang để người dùng mở kiểm tra.
+
+Cách làm “tìm tài liệu trước, dùng AI trả lời sau” được gọi là **RAG**. Thêm PDF vào kho không có nghĩa là huấn luyện lại AI; ta đang bổ sung nguồn mà ứng dụng có thể tìm và sử dụng khi trả lời.
+
+**Hiện sản phẩm đã hỏi đáp được trên kho tài liệu đã xử lý. Việc chuẩn bị tài liệu khó để đưa vào kho vẫn cần nhiều bước đối chiếu.** Hai việc này có mức độ tự động hóa khác nhau.
+
+### 2. Hiện có thể mở ứng dụng lên và làm những gì?
+
+| Người sử dụng | Thao tác đang làm được |
+|---|---|
+| Người học | Chọn môn, gửi câu hỏi, bật/tắt trả lời AI, đọc câu trả lời, mở PDF ở trang liên quan, gửi góp ý |
+| Người quản lý | Thêm tài liệu/môn, xem tài liệu đang chờ, kiểm tra chữ nhận dạng, sửa hoặc loại phần sai, duyệt rồi đưa vào tra cứu |
+
+Giao diện đã có dạng chat, ô nhập ở dưới, danh sách cuộc trò chuyện và trang quản lý riêng. Ứng dụng đang chạy cục bộ, nghĩa là chạy trên máy của mình để dùng thử và trình diễn.
+
+**Có giao diện chat chưa đồng nghĩa đã có khả năng nhớ ngữ cảnh hội thoại.** Hiện các tin nhắn cũ được hiển thị lại, nhưng phần trả lời vẫn xử lý từng câu hỏi độc lập. Ví dụ, sau câu “Compiler là gì?”, câu tiếp “Nó khác interpreter thế nào?” cần hệ thống hiểu “nó” là compiler. Khả năng dùng lượt trước để giải quyết câu tiếp như vậy chưa được triển khai đầy đủ. Lịch sử cũng chưa được khôi phục đầy đủ khi mất phiên mở ứng dụng.
+
+### 3. Một PDF được biến thành nội dung tra cứu như thế nào?
+
+Trước khi hỏi đáp, ứng dụng phải lấy được chữ trong PDF. Có ba tình huống:
+
+| Tình huống | Cách lấy nội dung |
+|---|---|
+| PDF có chữ thật, thường bôi đen/sao chép được | Đọc trực tiếp lớp chữ có sẵn. Đây là “trích chữ native” |
+| PDF là ảnh scan hoặc slide đã biến thành ảnh | Nhận dạng chữ từ ảnh bằng OCR |
+| Một trang có cả chữ thật và hình chứa chữ | Giữ chữ đọc trực tiếp, bổ sung chữ nhận dạng từ phần ảnh |
+
+**OCR cục bộ** nghĩa là nhận dạng chữ trên máy của mình. Hiện dùng Tesseract thông qua PyMuPDF/MuPDF, với bộ nhận dạng tiếng Việt và tiếng Anh lưu trên máy. Không gửi ảnh đến API OCR bên ngoài. Tuy nhiên, bước tạo dữ liệu tìm kiếm theo ý nghĩa và bước AI viết câu trả lời vẫn có sử dụng API; không phải toàn bộ ứng dụng đều chạy ngoại tuyến.
+
+OCR chỉ cố chuyển hình ký tự thành chữ. Nó có thể nhầm chữ, mất dấu hoặc nhận sai ký hiệu. Đọc được chữ trong một sơ đồ cũng chưa chứng minh hiểu đúng mũi tên, quan hệ giữa các ô hoặc hàng/cột của bảng.
+
+Sau khi lấy chữ, ứng dụng chia nội dung thành các đoạn nhỏ để tìm kiếm. Mỗi đoạn đi kèm tài liệu, trang và vị trí nguồn. Nội dung được duyệt và đưa vào kho tra cứu thì mới được dùng để trả lời.
+
+Ở đây, **duyệt** là quyết định phần nội dung nào đủ điều kiện đưa vào tra cứu. **Công bố** là kích hoạt bản kho chứa nội dung đó để các câu hỏi mới có thể sử dụng.
+
+### 4. Phần nào đang tự động, phần nào còn cần đối chiếu?
+
+| Công việc | Mức tự động hiện tại |
+|---|---|
+| Đọc chữ có sẵn, chạy OCR khi phát hiện ảnh/nhiều nét vẽ, chia đoạn | Đã có chương trình thực hiện |
+| Đánh dấu vùng OCR nghi vấn | Đã có quy tắc gợi ý, nhưng không bảo đảm bắt được mọi lỗi |
+| Duyệt chữ có sẵn theo một số điều kiện kỹ thuật | Có cơ chế trong luồng nhập theo kế hoạch; không có nghĩa kiểm đúng mọi hình, bảng hoặc công thức |
+| Tự duyệt đáng tin cậy nội dung OCR | Chưa có cơ chế hoàn thiện để dùng rộng rãi |
+| Phục hồi ý nghĩa sơ đồ khó | KTLT/Presto có bước assistant xem ảnh, hiệu đính và viết mô tả riêng |
+| Tìm đoạn liên quan và gọi AI trả lời sau khi người dùng gửi câu hỏi | Đã có |
+
+Trong các lần vừa làm, “assistant đối chiếu” là quá trình mình dùng công cụ để xem ảnh nguồn, sửa nội dung và ghi quyết định nhận/loại. Người dùng không phải tự gõ lại từng vùng, nhưng **công việc đó chưa trở thành khả năng tự xử lý chung của ứng dụng khi nhận PDF mới**. Không được dùng kết quả này để tuyên bố OCR tự hiểu được mọi sơ đồ.
+
+Ví dụ, thêm một tài liệu khó mới hiện vẫn có thể tạo nhiều vùng chờ kiểm tra. Đó là lý do hệ thống đã tự nhận dạng chữ nhưng chưa tự động hóa trọn vẹn việc nhập học liệu.
+
+### 5. Kho hiện có bao nhiêu nội dung dùng được?
+
+Số liệu theo lần công bố gần nhất ngày 16/11/2026:
+
+| Số liệu | Hiểu như thế nào? |
+|---|---|
+| 19 môn được quản lý | Đã có trong danh mục của hệ thống |
+| 17 môn có nội dung đang tra cứu | Các môn hiện có tài liệu đã đưa vào kho hoạt động |
+| 192 tài liệu/version được đăng ký | Danh sách hệ thống đang quản lý; chưa phải tất cả đều dùng để trả lời |
+| 145 PDF đang tra cứu | Đã được đưa vào bản kho hoạt động |
+| 5.969 đoạn nội dung | Các phần nhỏ được tạo từ tài liệu để phục vụ tìm kiếm |
+| 47 tài liệu chờ kiểm tra | Chưa được đưa vào kho hoạt động; không coi là nội dung chatbot đã sử dụng được |
+
+Hai tài liệu vừa phục hồi là KTLT và Presto. Presto ở đây là bài giảng thuộc môn Big Data, nói về công cụ truy vấn dữ liệu bằng SQL.
+
+| Tài liệu | Phần đã đưa vào tra cứu |
+|---|---|
+| KTLT | 75 đoạn ở 46 trang có nội dung |
+| Presto | 51 đoạn ở 48 trang có nội dung |
+
+Những con số này không có nghĩa mọi chi tiết trên mỗi trang đều đã được phục hồi. Có phần bìa, logo, nội dung mơ hồ hoặc bị cắt được loại rõ ràng. Chẳng hạn, câu SQL ở trang 42 Presto bị cắt trong ảnh nguồn; hệ thống không được tự đoán cho thành một câu đầy đủ rồi coi đó là nguyên văn tài liệu.
+
+### 6. Câu trả lời AI được tạo ra thế nào, có phải chép nguyên văn không?
+
+Sau khi nhận câu hỏi, ứng dụng tìm các đoạn tài liệu liên quan rồi đưa cho AI tổng hợp. AI có thể viết lại câu, ghép ý từ nhiều đoạn và thêm từ nối. Phần trả lời vì vậy thường không phải bản sao nguyên văn.
+
+Các mã như `[E1]`, `[E2]` cho biết đoạn nào được dẫn làm nguồn. Người dùng mở phần Nguồn để đọc đoạn đó và mở PDF tương ứng.
+
+**Có mã trích dẫn không tự bảo đảm mọi ý đều đúng.** Ví dụ, tài liệu nói “A và B có cách hoạt động khác nhau” mà AI viết “A luôn tốt hơn B” thì nhận định đó chưa được nguồn chứng minh, dù câu trả lời vẫn có thể gắn một mã nguồn hợp lệ. Kiểm tra sâu việc từng nhận định có được tài liệu hỗ trợ hay không vẫn là phần cần cải thiện.
+
+Hệ thống đã có trường hợp từ chối khi thiếu căn cứ. Điều này là hành vi cần có, không phải lỗi cần khắc phục bằng cách buộc AI luôn trả lời.
+
+### 7. Chúng ta đã chứng minh được những gì?
+
+Hiện có ba loại kiểm tra khác nhau, không nên gộp thành một con số “độ chính xác”:
+
+| Loại kiểm tra | Điều đã kiểm chứng | Điều chưa thể kết luận |
+|---|---|---|
+| Kiểm thử phần mềm | Lần gần nhất có 64 test +48 subtest đạt, kiểm các chức năng như lưu trạng thái, chat, duyệt và nguồn dữ liệu | Không có nghĩa AI trả lời đúng 100% |
+| Đánh giá hỏi đáp trên bộ câu hỏi | Đã so sánh các cách tìm kiếm và chấm câu trả lời trên kho ở thời điểm trước | Không dùng nguyên điểm đó làm điểm của kho mới sau khi thêm KTLT/Presto |
+| Thử trực tiếp KTLT/Presto | Đã có câu hỏi thật được trả lời kèm nguồn và câu thiếu căn cứ được từ chối | Vài câu thử đúng không đủ để kết luận toàn kho đều tốt |
+
+Trong bộ đánh giá lịch sử ngày 06/11, kết quả câu trả lời được chấm có căn cứ là:
+
+| Cách tìm tài liệu đưa cho AI | Kết quả trên 31 câu hỏi có thể trả lời |
+|---|---:|
+| Tìm theo từ khóa (BM25) | 19/31 |
+| Tìm theo ý nghĩa (dense) | 21/31 |
+| Kết hợp hai cách (hybrid) | 22/31 |
+
+Phần chấm có sử dụng AI chấm theo tiêu chí và đối chiếu thủ công một số trường hợp, chưa phải toàn bộ được một nhóm người chấm độc lập. Các kết quả trên cần được trình bày cùng giới hạn này.
+
+### 8. Còn thiếu gì, nói cụ thể bằng tình huống sử dụng?
+
+**Thứ nhất, tài liệu mới vẫn có thể cần nhiều công đối chiếu.** Chúng ta chưa có cách tự quyết định đáng tin cậy rằng chữ OCR đã đúng để đưa vào kho. Bộ lọc hiện chỉ gợi ý vùng nghi vấn; vùng không bị đánh dấu vẫn có thể sai.
+
+**Thứ hai, chưa hoàn thiện việc dùng ngay phần tốt của một tài liệu.** Ví dụ PDF có 50 trang, 45 trang đạt và 5 trang lỗi: hướng cần làm là cho hỏi trên 45 trang, ghi rõ phần còn thiếu và tiếp tục xử lý 5 trang kia. Hiện cơ chế giữ phần chưa chắc chắn riêng, đồng thời tự công bố phần đạt, chưa hoàn thiện. Đây là hướng đề xuất, chưa phải chức năng đã có.
+
+**Thứ ba, chưa đo được rõ lợi ích tự động hóa.** Cần trả lời ba câu hỏi sau:
+
+| Cần đo | Ý nghĩa và ví dụ |
+|---|---|
+| Giảm bao nhiêu công kiểm tra? | Đo thời gian và số vùng phải sửa. Ví dụ giả định trước cần 60 phút/file, sau còn 15 phút thì giảm 75%. Hiện chưa có số đo thực tế để công bố mức giảm như vậy |
+| Máy cho qua nhầm bao nhiêu nội dung lỗi? | Lấy mẫu nội dung được tự chấp nhận, đối chiếu bản đúng, xem bao nhiêu phần vẫn sai. Đây là “tỷ lệ tự nạp sai”; vì OCR chưa được tự duyệt rộng rãi nên chưa có cơ sở tính đáng tin cậy, không thể nói bằng 0 |
+| Kho mới trả lời tốt đến đâu? | Dùng bộ câu hỏi có câu trả lời và nguồn chuẩn để đánh giá sau khi thêm tài liệu. “Corpus mới” chỉ là cách gọi kho nội dung mới này; chưa đánh giá đầy đủ toàn kho sau khi thêm KTLT/Presto |
+
+**Thứ tư, một số chức năng mở rộng chưa xong:**
+
+| Cụm từ kỹ thuật | Nghĩa thực tế và phần chưa làm |
+|---|---|
+| Hỗ trợ Office | Nhập trực tiếp Word/PowerPoint và giữ nội dung phù hợp; luồng chính hiện vẫn là PDF |
+| Tự nhận bố cục | Tự biết trang có một slide, bốn slide, nhiều cột, bảng hay sơ đồ và chọn cách đọc; hiện người nhập vẫn phải chọn kiểu bố cục |
+| Xác thực | Có đăng nhập để biết ai đang dùng; chưa có hệ thống tài khoản hoàn chỉnh |
+| Phân quyền | Người học chỉ tra cứu, người quản lý mới được sửa/duyệt/rút tài liệu; chưa có cơ chế kiểm soát quyền hoàn chỉnh |
+| Triển khai nhiều người | Đưa ứng dụng lên máy chủ, phục vụ nhiều người đồng thời, giữ hội thoại riêng và kiểm soát truy cập; chưa hoàn thiện mức vận hành này |
+| Tự cải tiến từ góp ý | Hệ thống nhận và duyệt góp ý được, nhưng chưa tự sửa phương pháp, đánh giá bản sửa và quyết định áp dụng |
+
+Ngoài ra, quyền sử dụng học liệu chưa được xác nhận đầy đủ; cần xử lý trước khi chia sẻ hoặc phân phối rộng hơn.
+
+### 9. Đầu ra nào đã có thể dùng cho đồ án?
+
+| Đầu ra | Công dụng và vị trí |
+|---|---|
+| Ứng dụng và mã nguồn | Chạy thử, trình diễn và tiếp tục phát triển; mã trong `code/` |
+| Kho dữ liệu đã xử lý | Nguồn gốc, chữ đã đọc, dữ liệu tìm kiếm, trạng thái và các bản kho đã công bố; trong `runtime/` |
+| Bộ câu hỏi và kết quả thử nghiệm | So sánh phương pháp, tìm lỗi, kiểm chứng cải tiến; trong `data/benchmark/` và `experiments/` |
+| Kế hoạch chính | [PROJECT_PLAN.md](../PLAN/PROJECT_PLAN.md) |
+| Báo cáo Word | [Bản báo cáo biên tập](../output/Bao_cao_chi_tiet_RAG_20261113_bien_tap.docx) |
+| Slide trình bày | [Bản trình bày chi tiết](../output/Bao_cao_tien_do_chi_tiet_20261113.pptx) |
+
+Word và slide ngày 13/11 chưa cập nhật đầy đủ thay đổi mới về giao diện, OCR và kho tài liệu. Bản trình bày này dùng hồ sơ đã có để giải thích hiện trạng, không chạy lại hệ thống hoặc tạo thêm số đo.
+
+### 10. Nâng lên “AI harness” thì phải thêm điều gì có ích?
+
+Trong hướng đang bàn, **harness là bộ điều phối công việc cho AI**. Nó quản lý bước đang chạy, công cụ được phép dùng, kết quả kiểm tra, số lần thử lại và điều kiện dừng. Gắn tên harness hoặc thêm nhiều AI cùng chạy chưa tự tạo ra một hệ thống tốt hơn.
+
+Với đồ án này, một nhiệm vụ cụ thể có thể là: “Thêm tài liệu mới và chuẩn bị để người học hỏi được”. Bộ điều phối được đề xuất sẽ:
+
+1. Xem trang nào có chữ, trang nào là ảnh.
+2. Chọn cách đọc phù hợp và lấy nội dung.
+3. Kiểm tra; phần đọc kém thì thử lại bằng cách được phép, trong giới hạn số lần và chi phí.
+4. Đưa phần đạt yêu cầu vào tra cứu, giữ phần chưa chắc chắn riêng.
+5. Ghi lại đã làm gì, phần nào thất bại và cần người kiểm tra ở đâu.
+
+Đây là năng lực chung ứng dụng cần tự thực hiện được trên tài liệu mới. Nó khác việc trong phiên làm việc vừa rồi mình chủ động chạy công cụ, xem ảnh và duyệt riêng KTLT/Presto. **Bộ điều phối như trên chưa được triển khai.** Muốn gọi đây là đóng góp đồ án, cần đo nó giảm bao nhiêu công, đưa nhầm bao nhiêu lỗi và có giữ được chất lượng hỏi đáp hay không.
+
+Không phải mọi mục thiếu đều phải làm ngay. Hướng ưu tiên đang đề xuất là tự xử lý tài liệu mới và chỉ yêu cầu can thiệp ở phần có vấn đề; giữ hệ thống hỏi đáp hiện tại để so sánh trước/sau. Phạm vi cuối cùng vẫn cần đối chiếu yêu cầu của giảng viên, chưa thể kết luận đồ án thiếu hay đủ chỉ dựa vào tên “chatbot” hoặc “harness”.
+
+### 11. Đoạn có thể dùng khi trình bày với giảng viên
+
+“Em đã xây dựng ứng dụng hỏi đáp trên học liệu nhiều môn. Người học chọn môn, đặt câu hỏi, nhận câu trả lời do AI tổng hợp và mở lại trang tài liệu làm căn cứ. Kho đang hoạt động có 145 PDF thuộc 17 môn. Em cũng đã xây dựng phần quản lý tài liệu, nhận dạng chữ từ ảnh, lưu các bản kho và đánh giá một số phương pháp tìm kiếm.
+
+Hạn chế chính là khi nhập tài liệu khó, hệ thống vẫn cần nhiều bước đối chiếu. Phần sơ đồ chưa được tự hiểu đầy đủ, giao diện chat chưa sử dụng ngữ cảnh nhiều lượt thật và việc có trích dẫn chưa bảo đảm từng ý đều đúng. Vì vậy, hướng em đề xuất là bổ sung bộ điều phối xử lý tài liệu: tự chọn cách đọc, kiểm tra, thử lại trong giới hạn và chỉ giữ phần có vấn đề để người dùng kiểm tra. Em sẽ đánh giá bằng thời gian can thiệp thủ công, tỷ lệ nội dung lỗi bị cho qua và chất lượng trả lời so với hệ thống hiện tại.”
+
+---
+
+## Presto đã được duyệt và đưa vào tra cứu (16/11/2026)
+
+Đã xử lý `datamonhoc/BigData/4.6_presto_4.4m.pdf`, thuộc môn Big Data (`it4931`). OCR tự động chạy đủ 52 trang, tạo bản nháp 248 chunk với 221 vùng OCR (211 vùng bị đánh dấu). Bản thô còn nhận sai logo/chân trang và bỏ sót chữ trắng trên các ô màu, nên **không nạp nguyên bản thô hoặc tự duyệt theo số lượng chữ**. Đã đối chiếu ảnh đủ 52 trang, kết hợp 18 vùng chữ native với 33 mô tả sơ đồ/biểu đồ có nguồn. Các mô tả do assistant viết sau khi xem ảnh, gắn `assistant_diagram_description`; không coi là khả năng tự nhận quan hệ của engine OCR.
+
+| Hiện trạng sau công bố Presto | Kết quả |
+|---|---|
+| Tài liệu toàn kho | **145 processed / 47 needs_review**, vẫn 192 version |
+| Snapshot hoạt động | `6916b5ee0f4f455e80e66145eae6f421` (5 snapshot, giữ bản cũ) |
+| Corpus hoạt động | **145 PDF / 5.969 chunk / 17 môn**, BM25 + dense FAISS + hybrid |
+| Presto | **51 chunk / 48 trang có nội dung**, processed và đã vào snapshot |
+| Embedding | Chỉ 51 đoạn mới / **4.929 token**; giữ nguyên theo ID toàn bộ 5.918 vector cũ |
+| Kiểm tra sau dựng chỉ mục | Mọi chữ/vector cũ giữ được; độ lệch float32 lớn nhất `1,49e-8`; kết quả đầu truy vấn kiểm soát CSDL không đổi |
+
+**Phạm vi nhận/loại:** loại trang 1/2 (bìa), 12 (ghép logo), 52 (kết thúc); loại logo/chân trang/nhiễu OCR. Phục hồi mô tả kiến trúc, bảy bước xử lý truy vấn, connector, planner/stage/task/split và so sánh MapReduce/Presto. Trang 20 giữ nguyên nội dung chú thích client nhận kết quả, không suy ra hướng trả dữ liệu từ mũi tên vẽ ngược chiều chú thích. Trang 42 chỉ nhận logical/distributed plan; không đoán phần điều kiện ON đã bị cắt để tạo câu SQL đầy đủ. Trang 48/49 đã đối chiếu nhãn số trên ảnh phóng to; các biểu đồ 45/46/47/50 chỉ nhận nhãn/cấu hình, không biến chiều cao cột không ghi số thành số liệu chính xác. Đây là nội dung bài giảng lịch sử, không phải phép đo mới hoặc đặc tả mọi phiên bản Presto hiện tại.
+
+**Kiểm chứng:** validator nguồn/hash/offset và coverage đủ 52 quyết định đạt; thử import → duyệt → công bố trên DB sao chép trước, bốn truy vấn BM25 kiểm tra đều tìm đúng trang ở vị trí đầu. Hai lượt Hybrid + OpenAI trên snapshot thật: hỏi bước 6 Worker chạy task ở đâu → `answered`, dẫn trang 19 (run `fc472ceff628470c99c2301ef338e120`); yêu cầu chép đầy đủ SQL trang 42 → `insufficient_evidence` (run `37985f97a6674b1bb8fbb9fc212b82d3`). Đây là kiểm luồng và nguồn theo một file, không phải benchmark độc lập; không chạy lại hoặc cập nhật điểm benchmark cũ. Không thay code ứng dụng trong lần công bố này; bộ 64 test trước đó giữ nguyên, kiểm chứng mới là artifact/rehearsal/retrieval/generation nêu trên.
+
+Đã backup trước khi nhập/công bố: `runtime/backups/state_before_presto_release_20261116.zip` (456.642.034 byte). PDF gốc và bản bất biến vẫn cùng SHA256 `27a90351a5b91841cfd11481c38caa61f6c712efcb3c62743371e6114b5eed39`; SQLite integrity đạt. [Hồ sơ công bố và run thật](../experiments/20261116_presto_release.json), [coverage/loại trừ](../runtime/ocr_trials/presto_20261116/artifact/coverage.json), [ghi chú nguồn](../runtime/ocr_trials/presto_20261116/artifact/source_notes.json). Để dùng: chọn môn Big Data ở thanh bên, bật Trả lời bằng AI rồi hỏi về Presto.
+
+## Giao diện tra cứu và quản lý mới (16/11/2026)
+
+Theo lựa chọn **mẫu 2** của người dùng, `app.py` chuyển sang phong cách [Aetheris của Backswitch](https://dribbble.com/shots/26538199-Aetheris-AI-chat-dashboard-esign): nền chuyển màu xanh/tím pastel, thanh bên sáng trong nhẹ, khối nội dung trắng bán trong, nút tím và biểu tượng trang trí bằng CSS. Không dùng ảnh mẫu làm nền hoặc tải tài nguyên thiết kế bên ngoài khi chạy. Theme trong `.streamlit/config.toml` dùng cùng bảng màu. Đây là áp dụng phong cách vào ứng dụng hiện có, không bổ sung các công cụ ảnh/video/code trong mẫu tham khảo.
+
+Theo yêu cầu mới, trang tra cứu dùng bố cục chat cơ bản: tin nhắn người hỏi/trợ lý nối tiếp ở giữa, `st.chat_input` ở cuối trang (ngoài container để Streamlit cố định phía dưới). Toolbar ứng dụng phía trên hội thoại luôn hiển thị nút **Trả lời bằng AI** và cách tìm kiếm; chọn môn ở thanh bên. AI mặc định bật khi có khóa provider đã cấu hình, có thể tắt để chỉ tìm tài liệu; nếu thiếu khóa thì nút tắt/khóa và có trạng thái rõ, không ẩn tùy chọn. Dense/hybrid chỉ khả dụng khi có index và khóa embedding. Toolbar/menu Streamlit cũng được hiện lại bằng cách bỏ CSS ẩn và đặt `client.toolbarMode="auto"`. Có nút cuộc trò chuyện mới và danh sách 20 hội thoại gần đây trong phiên trình duyệt, mở lại không gọi backend lần nữa. Nguồn PDF nằm trong expander dưới từng câu trả lời; góp ý gắn riêng run ID để nhiều tin nhắn không trùng form. Thống kê thật ở thanh bên; câu hỏi gợi ý chỉ điền ô chat, không tự gửi. Giữ màu pastel, Segoe UI và các tab quản lý/OCR.
+
+Lịch sử chat hiện lưu trong session Streamlit, chưa khôi phục sau khi mất phiên/khởi động lại. Mỗi câu hỏi vẫn được tra cứu độc lập bằng backend hiện có; chưa bổ sung cơ chế hiểu đại từ hoặc dùng các lượt trước làm ngữ cảnh. AppTest kiểm 2 lượt chat, tạo mới/mở lại, chuyển quản lý/tra cứu và góp ý đúng lượt, không sinh thêm query khi chỉ xem lịch sử; kiểm nút AI bật/tắt truyền đúng cờ generation bằng phản hồi giả lập, không gọi API trả phí. CSS có điều chỉnh màn hình hẹp, trạng thái focus và nền đặc khi yêu cầu giảm độ trong suốt; chưa kiểm trực quan trên Chrome.
+
+Theo phản hồi về font và chữ dư: dùng Segoe UI có sẵn trên Windows (dự phòng Arial/sans-serif), tiêu đề đậm vừa, bỏ giãn chữ âm. Đã bỏ slogan sidebar, breadcrumb, lời chào và mô tả lặp ở đầu trang/ô tìm kiếm; chỉ giữ tiêu đề, nhãn chức năng, thống kê và thông báo cần cho thao tác. Kiểm lại 4 test Streamlit đạt và Ruff đạt; chưa kiểm trực quan trên Chrome.
+
+Trang quản lý chia bốn tab **Kho học liệu / Nhập tài liệu / Duyệt & OCR / Góp ý**. Kho có bộ lọc môn, trạng thái và tên PDF, hiển thị riêng trạng thái duyệt và việc tài liệu có nằm trong snapshot đang tra cứu. Hàng đợi ưu tiên tài liệu chờ kiểm tra, cho tìm theo tên; OCR hiển thị ảnh nguồn và ô hiệu đính ở hai cột, tiến độ xác nhận/loại tính từ quyết định thực tế, bước duyệt toàn tài liệu đặt sau phần đối chiếu. Rút tài liệu giữ cấu hình dense đang dùng, yêu cầu khóa tương ứng để cập nhật chỉ mục.
+
+Nâng cấp này không chạy lại OCR/corpus hoặc công bố snapshot. Kiểm tra **64 test +48 subtest đạt**, Ruff check đạt, đã định dạng code. Streamlit AppTest kiểm chat nhiều lượt, cờ AI bật/tắt, câu hỏi gợi ý không tạo query run, bộ lọc/không có kết quả và duyệt vùng OCR. Chưa kiểm tra trực quan trên Chrome: công cụ computer-use dừng vì không xác định được URL cửa sổ đủ chắc chắn.
+
+## OCR tự động khi nhập PDF mới (16/11/2026)
+
+Luồng UI/CLI/batch dùng chung `ingestion.py`, mặc định `--ocr auto`; có thể chọn `--ocr off` để chỉ lấy lớp chữ sẵn có. Trang có ảnh hoặc ít nhất 10 đối tượng nét vẽ được thử OCR cục bộ ở 300 DPI, `vie+eng`, RGB, bằng model tessdata_fast đã pin trong `runtime/ocr_models/tessdata_fast/manifest.json` và kiểm hash trước khi chạy. Trang chỉ có chữ native không gọi OCR. Không cài thêm engine, không gửi nội dung tới API OCR. [Tài liệu API PyMuPDF](https://pymupdf.readthedocs.io/en/latest/page.html#Page.get_textpage_ocr).
+
+Chữ native giữ nguyên; các span OCR được lưu thành vùng riêng theo bố cục đã chọn, có trang/bbox, chữ nhận dạng ban đầu, nguồn `ocr`, cấu hình/model hash. Loại span chồng phần lớn với hộp từ native để giảm trùng chữ. Cache xét cấu hình/engine/model; gói reviewed-artifact đã duyệt như KTLT được giữ nguyên khi nhập lại. Lỗi OCR không thay artifact đã xử lý hoặc snapshot đang dùng.
+
+Trong **Quản lý → Kiểm tra và duyệt tài liệu**, nút **Đọc lại với OCR tự động** áp dụng cho tài liệu đang chờ đã nhập trước đây. Màn hình hiển thị ảnh vùng nguồn và chữ OCR; có thể xác nhận, sửa hoặc loại vùng khỏi tra cứu. Mỗi lần lưu tạo artifact mới, giữ bản cũ và yêu cầu duyệt lại trước khi công bố. Nút **Xem cả vùng OCR chưa bị đánh dấu** cho phép kiểm mẫu ngoài hàng đợi. Chưa cần chép lại từng trang từ đầu.
+
+Vùng ngắn dưới 80 ký tự, có dấu hiệu code/ký hiệu toán, ký tự không nhận dạng hoặc nằm trên trang nhiều nét vẽ được đánh dấu cần đối chiếu. Backend chặn duyệt khi còn vùng `pending`; gate duyệt native không tự duyệt trang đã thử OCR, kể cả không thu thêm chữ. Khi hết vùng bắt buộc kiểm, vẫn cần nhận xét và duyệt toàn tài liệu sau khi xem mẫu. Vùng bị loại không sinh chunk. Cập nhật chỉ mục trên UI mặc định giữ chế độ dense của snapshot đang dùng.
+
+**Giới hạn:** bộ lọc là heuristic, không đo CER/WER hoặc chứng minh mọi vùng còn lại đúng. OCR tự động chỉ lấy chữ, chưa tự phục hồi quan hệ/mũi tên; mô tả sơ đồ đã công bố của KTLT/Presto có bước assistant đối chiếu ảnh riêng. Bảng/công thức, chữ viết bằng ít nét vẽ, font lỗi và thứ tự đọc phức tạp có thể bị bỏ sót. File khó vẫn có thể cần xem nhiều vùng. Chưa tự nhận bố cục hoặc xử lý Office. Sau khi xử lý riêng Presto như mục trên, còn 47 tài liệu chờ; chưa chạy OCR hàng loạt các file còn lại. Kiểm thử OCR trên PDF giả lập kiểm cơ chế, chưa phải benchmark độ chính xác tài liệu môn học.
+
+Kiểm chứng: **62 test +48 subtest**, gồm OCR ảnh thật trong fixture, ghép native/ảnh và bbox, duyệt/sửa/loại vùng, giữ artifact cũ khi lỗi, cache, bảo vệ gói đã duyệt, gate native và thao tác Streamlit. Ruff check/format và lock offline đạt. Thử riêng trang **1/19/43 của Presto** trên bản sao tạm: 18 vùng OCR/18 chunk, **17 vùng bị đánh dấu**; hash PDF gốc không đổi. Đây là kiểm luồng trên tài liệu thật, chưa chấm độ chính xác hoặc chứng minh đã đọc đúng quan hệ sơ đồ; không ghi DB/công bố.
+
+## KTLT đã được duyệt và tra cứu trong ứng dụng chính (16/11/2026)
+
+Số liệu trong mục này là mốc công bố KTLT **trước Presto**; hiện trạng mới nhất xem mục Presto ở đầu README.
+
+**Đã chốt file KTLT, không còn `needs_review`.** Các bước thử trước đã phục hồi nội dung nhưng chưa nhập artifact vào luồng quản lý, nên trạng thái DB vẫn chờ. Lần này đã rà nhóm 15 trang còn thiếu theo một lượt, phục hồi nhãn/chiều nối của các sơ đồ, quyết định nhận/loại đủ 49 trang, thử nhập → duyệt → công bố trên DB sao chép rồi áp dụng vào DB chính.
+
+| Hiện trạng mới đã kiểm chứng | Kết quả |
+|---|---|
+| Tài liệu | 144 processed / 48 needs_review, vẫn 192 version/tài liệu |
+| Snapshot hoạt động | `ae92de7e17be436c9cdbda656b725f47` (4 snapshot, giữ các bản cũ) |
+| Corpus hoạt động | 144 PDF / **5.918 chunk / 17 môn** |
+| KTLT | **75 chunk tại 46 trang**, cùng nguồn PDF gốc; đã accepted/processed và vào snapshot |
+| Retrieval | BM25 + dense FAISS + hybrid, cùng snapshot; reranker vẫn tắt |
+| Embedding mới | 75 đoạn, **7.438 token**, text-embedding-3-small, 1536 chiều |
+| Vector cũ | Giữ theo ID toàn bộ 5.843 chunk; không gửi lại nội dung cũ tới API |
+| Kiểm tra code | **56 test +48 subtest**, Ruff check/format và `uv lock --locked --offline` đạt |
+
+### Phạm vi đã duyệt và nội dung loại rõ ràng
+
+Đây là **duyệt nội dung phục vụ corpus phát triển cục bộ, có các phần loại đã khai báo**, không phải tuyên bố phục hồi hoàn hảo mọi hình hoặc chấm độc lập. Đã thêm mô tả nguồn cho luồng nhận/thực hiện lệnh, compiler/interpreter, biên dịch/liên kết, hai chu trình phát triển, bảng IPO, các nhãn bội số quan hệ và nhánh if/case/lặp. Mô tả vẫn gắn nguồn `assistant_diagram_description`; giữ đúng chiều/nhãn trên slide, không coi là engine OCR tự hiểu đồ thị hoặc đặc tả cú pháp của ngôn ngữ.
+
+- Loại toàn trang bìa 1 và cảm ơn 49 khỏi nội dung học tập.
+- **Loại bảng điểm trang 4 khỏi chỉ mục hỏi đáp** vì tỷ trọng/chú thích chưa đủ căn cứ; bản chép vẫn còn trong hồ sơ thử trước. Không đổi các con số để cho qua duyệt.
+- Loại đoạn thuyết minh chứa `isrtream` trang 33, giữ ví dụ C++ đã đối chiếu. Không dùng kiến thức bên ngoài để sửa chữ rồi coi là nguyên văn slide.
+- Loại ảnh hex trang 11, ảnh code bị cắt/nhỏ ở trang 13/14/46 và phần trang trí; giữ định nghĩa, nguyên tắc và sơ đồ rõ tương ứng.
+- Trang 40 giữ 13 quan hệ nhìn rõ, loại quan hệ tới Print Totals and Averages bị thiếu đoạn nối. Trang 44 chỉ mô tả hình theo nhãn nguồn, không khẳng định nó là đặc tả vòng lặp C++.
+
+Vì phạm vi nhận/loại đã được quyết định cụ thể, không còn hàng đợi “15 trang cần xử lý” cho gói được duyệt này. Các phần loại vẫn là giới hạn độ phủ được công bố, không được tính thành nội dung đã nhận. [Coverage 49 trang của gói được duyệt](../runtime/ocr_trials/ktlt_release_20261116/artifact/coverage.json), [ghi chú nhận/loại](../runtime/ocr_trials/ktlt_release_20261116/artifact/source_notes.json).
+
+### Luồng nhập/duyệt và kiểm tra thật
+
+`ingestion.py` có `--reviewed-artifact` để nhập gói đã đối chiếu và `--review-reason` để ghi quyết định chấp nhận. Gói bắt buộc có manifest/hash, coverage cho đủ trang và quyết định rõ cho các ghi chú nguồn. Validator kiểm checksum của manifest/regions/chunks/summary/coverage/source_notes, metadata nguồn và các vùng khớp coverage; từ chối gói bị sửa, thiếu trang hoặc còn note pending. Artifact được sao chép bất biến vào `runtime/artifacts/` rồi đăng ký, phải có quyết định duyệt mới được công bố. Đây là kiểm tra nhất quán hồ sơ, không tự chứng minh người duyệt đã hiểu đúng ảnh.
+
+Đã kiểm tra luồng trên DB sao chép trước khi ghi DB chính. Test mới kiểm nhập gói không tự có quyền công bố, cần review riêng; bản cũ còn dùng được, gói thiếu coverage/note pending/hash sai bị từ chối. Không đổi schema SQLite. Khi công bố thật đã dựng đủ BM25/FAISS rồi CAS đổi snapshot, giữ hỗ trợ dense/hybrid. Một số đoạn trùng chữ trong index cũ có vector hơi khác nhau, vì vậy tái sử dụng theo **chunk ID**, không gộp vector chỉ theo chữ. Đối chiếu mọi vector cũ sau dựng lại: độ lệch tuyệt đối lớn nhất `2,98e-8` do chuẩn hóa float32; truy vấn kiểm soát BM25 CSDL giữ nguyên kết quả đầu.
+
+**Hai lượt kiểm tra generation thật trên snapshot mới** (Hybrid + OpenAI):
+
+| Câu hỏi | Kết quả |
+|---|---|
+| Input/Output trong ví dụ IPO chart là gì? | `answered`: Regular Time Hours Worked, Overtime Hours Worked, Hourly Pay Rate → Gross Pay; dẫn [E1] **trang 38**, khớp bảng đã xem. Run `007e8db15dce46eda898c6583ca37728`. |
+| Công thức chính xác tính điểm từ bài tập/giữa kỳ/cuối kỳ? | `insufficient_evidence`, không tự tính từ bảng đã loại. Run `c4574520bf9f4e9ebdab429152e2813f`. |
+
+Hai lượt này dùng hàm hỏi đáp chung với UI và ghi vào DB chính, chưa thao tác bấm trên UI hoặc là benchmark chất lượng toàn hệ thống. Không chạy lại bộ test độc lập cũ để chọn cấu hình; các điểm số báo cáo 06/11 vẫn gắn corpus/snapshot lịch sử, không chuyển thành điểm của snapshot mới.
+
+Đã sao lưu trạng thái đăng ký trước khi đổi DB/snapshot: `runtime/backups/state_before_ktlt_release_20261116.zip` (425.924.738 byte), không ghi đè backup cũ. Sau công bố đã kiểm DB `integrity_check=ok`, KTLT accepted/processed, số môn và chunk, log hai run đúng snapshot, hash PDF gốc/bất biến và các experiment trước không đổi. [Kết quả triển khai, usage và snapshot](../experiments/20261116_ktlt_release.json), [kiểm tra cuối](../runtime/ocr_trials/ktlt_release_20261116/final_verification.json). **Các mục thử nghiệm bên dưới là lịch sử trước công bố, không còn mô tả trạng thái KTLT hiện tại.**
+
+## Đối chiếu tài liệu tham khảo và bảng điểm trang 3–4 (16/11/2026)
+
+Đã mở ảnh nguồn rõ trang 3 và bảng trang 4 để chép **6 mục tài liệu tham khảo +5 hàng đánh giá**. Dùng lại OCR thô, không OCR mới; ghép thành **71 vùng/71 chunk tại 47 trang**, trong bộ thử mới `runtime/ocr_trials/ktlt_references_assessment_20261116/`. Mỗi mục/hàng nằm trọn một chunk, giữ metadata nguồn chữ và lịch sử sửa.
+
+- Trang 3 giữ thứ tự [1]–[6], tác giả, tên sách, năm và cách viết trên slide (kể cả `Mcconnell`, `2d Ed.`). Chỉ phục hồi danh mục nguồn; **không xác minh thư mục bằng nguồn ngoài hoặc nạp nội dung các sách được dẫn**. Dữ liệu có nhãn `bibliography_entry` và cảnh báo chỉ là mục tài liệu tham khảo.
+- Trang 4 giữ 5 cột, hàng tổng nhóm A1, 3 hàng con và hàng A2.1, cùng mã CĐR gắn đúng hàng. Ô trống giữ null/danh sách rỗng; khi biểu diễn thành văn bản có nhãn `(ô trống)`. Ngữ cảnh nhóm A1 lấy từ ô gộp, không biến thành trọng số lặp cho từng bài. Tỷ trọng được chép nguyên trạng **40%, 10%, 30%, 30%, 60%**; M2.3/M1.4 thuộc bài tập nhóm và M1.2/M1.4/M2.2/M2.3 thuộc thi cuối kỳ.
+- **Ghi chú nguồn trang 4:** nhóm A1 là 40%, các hàng con là 10%/30%/30%, nhưng trang không giải thích cơ sở quy đổi; dấu `(*)` cũng chưa có chú thích trên trang. Giữ đúng các ô, gắn cảnh báo `assessment_weight_basis_unverified`/`source_asterisk_unexplained` xuống chunk và lưu source note **đánh dấu chưa đủ căn cứ suy ra công thức tính điểm**. Cờ này là metadata thử, chưa có cơ chế chặn runtime trong ứng dụng. Chưa kết luận bảng sai, không tự sửa phần trăm hoặc xem đây là quy định hiện hành đã xác minh. Ghi chú `isrtream` trang 33 vẫn được kế thừa riêng.
+
+Kiểm tra cấu trúc hàng/cột, cặp mã CĐR/tỷ trọng, source/checksum/offset/provenance và ID chunk đều đạt. **11/11 truy vấn mới và 26/26 truy vấn cũ kiểm tra lại đều tìm đúng vùng ở hạng 1**; URI khớp trang 3/4. Đây là kiểm tra từ khóa trên kho thử nhỏ, không chứng minh tính đúng thư mục, công thức tính điểm hoặc chất lượng câu trả lời. Không chạy lại test ứng dụng vì bước này không đổi code ứng dụng/dependency.
+
+Danh mục mới: **32 main-text, 15 partial, 0 raw-only, 2 bìa/kết loại**. Không còn trang chỉ có OCR thô; vẫn còn **15 trang thiếu thành phần đã đối chiếu**: 7/11/13/14/15/28/37/38/39/40/41/42/43/44/46, cộng các ghi chú nội dung nguồn ở trang 4/33 cần làm rõ trước kết luận sử dụng tương ứng. Không coi 47 trang có chunk là toàn file đã hoàn tất hoặc được duyệt.
+
+[Danh mục hiện tại](../runtime/ocr_trials/ktlt_references_assessment_20261116/page_inventory.json), [bảng điểm theo hàng/cột](../runtime/ocr_trials/ktlt_references_assessment_20261116/assessment_table.json), [danh mục tài liệu](../runtime/ocr_trials/ktlt_references_assessment_20261116/bibliography_entries.json), [ghi chú nguồn](../runtime/ocr_trials/ktlt_references_assessment_20261116/source_notes.json), [experiment và hash](../experiments/20261116_ocr_ktlt_references_assessment.json). DB hash trước/sau, PDF gốc/bất biến, toàn bộ tệp của bộ thử Prolog và các experiment cũ không đổi; KTLT vẫn `needs_review`, **143 processed/49 needs_review**, snapshot `7450bd841a704888abbc08bcb66aa730`. Không API/embedding, duyệt hoặc công bố. Nội dung đối chiếu bởi trợ lý chưa phải nghiệm thu độc lập hay tích hợp OCR hoàn chỉnh.
+
+## Đối chiếu ví dụ Prolog trang 22 (16/11/2026, trước trang 3–4)
+
+Đã mở ảnh code 400 DPI và crop dòng cuối 600 DPI để đối chiếu tên biến, dấu ngoặc và toán tử. Dùng lại OCR thô toàn file, **không OCR mới**. Chép thuyết minh và toàn bộ ví dụ thành 2 vùng/chunk mới, ghép kho thử **60 vùng/60 chunk tại 45 trang** trong `runtime/ocr_trials/ktlt_prolog_20261116/`. Đoạn code nằm trọn trong một chunk; không tự sửa thuật toán hoặc thêm truy vấn chạy thử vào nguồn.
+
+Ảnh xác nhận toán tử là **`\==`**, không phải `\=` đã nêu trong bước dự kiến. Giữ đúng `Elt`, `Hd`, `Tl`, `[]`, `[Next|Visited]`, dấu phẩy và dấu chấm. Kiểm tra văn bản gồm 7 dòng `edge`, 6 dấu `:-`, 14 dấu kết thúc mệnh đề, tập tên biến và cân bằng ngoặc. OCR thô cần 11 sửa ký tự/506 ký tự của bản chép sau chuẩn hóa NFC/gộp whitespace (giữ hoa/thường và cú pháp), có nhiễu gần chân trang và nhầm `Elt`/`E1t`, `Tl`/`T1`. Đây là đối chiếu sau khi xem nguồn, chưa phải benchmark độc lập. **Chưa chạy trình thông dịch, kiểm parser hoặc xác nhận tính đúng/khả năng kết thúc của thuật toán.**
+
+Validator nguồn/checksum/offset/provenance đạt, code chunk khớp bản chép nguyên khối và không trùng ID. **4/4 truy vấn mới, 22/22 truy vấn cũ kiểm tra lại đều ở hạng 1** trong kho thử; URI khớp trang 22. BM25 chỉ kiểm từ khóa, không chứng minh ý nghĩa toán tử Prolog hoặc chất lượng câu trả lời.
+
+Danh mục mới: **30 main-text, 15 partial, 2 raw-only (trang 3/4), 2 bìa/kết loại**. Còn **17 trang** có phần chưa đối chiếu: 3/4/7/11/13/14/15/28/37/38/39/40/41/42/43/44/46; ghi chú thuật ngữ `isrtream` trang 33 vẫn giữ riêng. [Danh mục hiện tại](../runtime/ocr_trials/ktlt_prolog_20261116/page_inventory.json), [bản code Prolog](../runtime/ocr_trials/ktlt_prolog_20261116/p22.pl), [lịch sử đối chiếu](../runtime/ocr_trials/ktlt_prolog_20261116/reviews.json), [experiment và hash](../experiments/20261116_ocr_ktlt_prolog.json).
+
+DB hash trước/sau, nguồn gốc/bất biến, mọi tệp của bộ thử header và các experiment cũ không đổi; KTLT vẫn `needs_review`, **143 processed/49 needs_review**, snapshot vẫn `7450bd841a704888abbc08bcb66aa730`. Không API/embedding/công bố, không đổi code ứng dụng/dependency; chỉ kiểm artifact và truy vấn liên quan, không chạy lại test ứng dụng. Kết quả là bản chép đối chiếu của trợ lý trong kho thử, chưa phải phê duyệt độc lập hoặc tích hợp OCR hoàn chỉnh.
+
+## Đối chiếu bảng header và ví dụ cout/cin trang 31–33 (16/11/2026, trước Prolog)
+
+Đã xử lý đúng nhóm trang 31/32/33 bằng ảnh nguồn rõ hơn, dùng lại OCR thô của lần toàn file, **không chạy OCR mới**. Tạo bộ thử mới `runtime/ocr_trials/ktlt_headers_20261116/`, kế thừa 50 vùng trước và thêm **8 vùng/8 chunk**, tổng **58 vùng/58 chunk tại 44 trang**. Đây là nội dung đối chiếu bởi trợ lý trong kho thử, không phải tài liệu đã được người dùng phê duyệt.
+
+- **Trang 31:** giữ 3 hàng `<iostream>`, `<iomanip>`, `<fstream>` cùng đúng mô tả tương ứng. Lưu cấu trúc hàng/cột và bbox trong `table_rows.json`; mỗi hàng thành một chunk có nhãn Header File/Miêu tả, không tách tên header khỏi phần giải thích. Kiểm tra các cặp cin/cout/cerr/clog, setw/setprecision và mô tả xử lý file theo đúng ảnh.
+- **Trang 32–33:** tách phần thuyết minh khỏi code; chép hai ví dụ C++ vào tệp riêng, giữ `#include <iostream>`, chuỗi ký tự, `char str[]`, `char ten[50]`, `<<`/`>>`, dấu nháy ASCII, chấm phẩy và ngoặc đóng. Hai đoạn code đều nằm trọn trong một chunk. Kiểm tra cân bằng ngoặc/chuỗi và các fragment theo ảnh, **chưa biên dịch hoặc chạy code**.
+- OCR thô ở vùng code trang 32 cần 3 sửa ký tự/131 ký tự reference; trang 33 cần 2/162 (NFC + gộp whitespace, giữ hoa/thường và cú pháp). Có dấu nháy cong, thiếu ngoặc đóng hoặc `endl:`; bản chép đã đối chiếu theo ảnh. Đây là so với bản chép của trợ lý trên vùng đã xem, không phải benchmark độc lập hoặc tỷ lệ lỗi toàn file; không dùng bản hiệu đính để tuyên bố OCR tự đạt 100%.
+- **Ghi chú nguồn trang 33:** ảnh gốc ghi `isrtream` trong phần mô tả lớp của `cin`. Đã mở crop riêng để kiểm chữ, giữ nguyên trong bản chép và gắn cảnh báo `source_spelling_isrtream_terminology_unverified` xuống chunk. Lưu `source_notes.json` cùng ảnh/bbox/hash; chưa xác minh thuật ngữ bằng nguồn ngoài, không tự đổi chữ trên slide. Đây là ghi chú nội dung nguồn riêng, không phải phần OCR còn chưa đọc được.
+
+**Kiểm tra:** 3 cặp header/mô tả đúng cấu trúc hàng, 2 code chunk khớp bản chép nguyên khối; validator nguồn/checksum/offset/provenance không lỗi, không trùng ID. **8/8 truy vấn mới ở hạng 1**, kiểm tra lại **14/14 truy vấn của bộ thử toàn file vẫn hạng 1** sau thêm dữ liệu; URI trỏ đúng file bất biến và trang. Các truy vấn từ khóa này kiểm tra luồng trên kho nhỏ, chưa đo chất lượng câu trả lời hay hiệu quả trên corpus đa môn; chưa bấm link bằng trình xem PDF.
+
+Danh mục 49 trang mới: **29 có chữ chính được đối chiếu, 15 partial, 3 raw-only (3/4/22), 2 bìa/kết loại**. Còn **18 trang có thành phần chưa đối chiếu**: 3/4/7/11/13/14/15/22/28/37/38/39/40/41/42/43/44/46, cộng ghi chú thuật ngữ trang 33 cần làm rõ riêng. [Danh mục hiện tại](../runtime/ocr_trials/ktlt_headers_20261116/page_inventory.json) thay cho danh sách 21 trang của đợt trước; không coi 44 trang có chunk là 44 trang hoàn tất hoặc cả file được duyệt.
+
+Kết quả/hash/giới hạn: [experiment header/C++](../experiments/20261116_ocr_ktlt_headers.json). [Bảng theo hàng](../runtime/ocr_trials/ktlt_headers_20261116/table_rows.json), [code cout](../runtime/ocr_trials/ktlt_headers_20261116/p32.cpp), [code cin](../runtime/ocr_trials/ktlt_headers_20261116/p33.cpp), [lịch sử đối chiếu](../runtime/ocr_trials/ktlt_headers_20261116/reviews.json). DB/hash nguồn và mọi tệp của bộ thử toàn file cùng các experiment trước không đổi; KTLT vẫn `needs_review`, **143 processed/49 needs_review**, snapshot vẫn `7450bd841a704888abbc08bcb66aa730`. Không gọi API/embedding, không thay code ứng dụng/dependency hoặc công bố; không chạy lại test ứng dụng vì lần này chỉ tạo artifact/tài liệu, đã kiểm các artifact và truy vấn liên quan.
+
+## Rà và OCR toàn file KTLT, phục hồi thêm phần chữ (16/11/2026, trước nhóm trang 31–33)
+
+Đã render **49/49 trang**, xem 5 contact sheet để phân loại toàn file và mở riêng các trang chữ dày/vùng rủi ro để đối chiếu. Chạy **49 lượt OCR RGB toàn trang**, cùng PyMuPDF/MuPDF 1.28.2, 300 DPI, `vie+eng`, model `tessdata_fast` kiểm hash. OCR thô ở `runtime/ocr_trials/ktlt_full_review_20261116/raw/` là bản nháp, **không đưa thẳng vào chunk hoặc coi là corpus đã duyệt**. Engine có cảnh báo ảnh nhỏ/dòng không nhận được; chưa gán các cảnh báo đó tới từng vùng.
+
+Đã thêm **36 vùng chữ chép/hiệu đính theo ảnh**, ghép với 14 vùng mẫu trước thành **50 vùng/50 chunk có nội dung tại 41 trang**. Chữ viết tắt, cách diễn đạt và thông tin lịch sử được giữ theo slide; không tự sửa kiến thức bằng nguồn ngoài. Có đối chiếu riêng chuỗi `cin >> ten >> tuoi;`, hai lệnh tương đương trang 34 và URL trang 35, không chạy code hoặc mở link. Mô tả sơ đồ từ đợt trước vẫn mang nguồn riêng; không biến nhãn OCR mới thành quan hệ sơ đồ tự động. Một số bbox bao quanh nhiều thành phần trên trang: chỉ phần được chép có trong chunk, không mặc nhiên chứng minh toàn vùng ảnh đã được phục hồi.
+
+| Trạng thái trong danh mục 49 trang | Số trang | Ý nghĩa |
+|---|---:|---|
+| Có phần chữ chính đã đối chiếu bởi trợ lý | 26 | Có cả trang tiêu đề; chưa phải phê duyệt nội dung độc lập/toàn tài liệu. |
+| Có phần được đối chiếu nhưng còn thành phần chờ kiểm tra | 15 | Còn bảng, code minh họa, sơ đồ/quan hệ chưa xác minh. |
+| Chỉ OCR thô, nội dung còn chờ kiểm tra | 6 | Trang 3, 4, 22, 31, 32, 33; tài liệu tham khảo, bảng và code. |
+| Loại khỏi nội dung học tập | 2 | Bìa trang 1 và cảm ơn trang 49, vẫn có ảnh/OCR để kiểm tra. |
+
+**21 trang còn việc cụ thể:** 3/4/7/11/13/14/15/22/28/31/32/33/37/38/39/40/41/42/43/44/46. [Danh mục từng trang](../runtime/ocr_trials/ktlt_full_review_20261116/page_inventory.json) ghi rõ phần đã nhận, lý do giữ lại và bản OCR nguồn. Với trang 6, ảnh minh họa/tên ngôn ngữ trang trí được ghi là không chép; không coi đó là bằng chứng truy vấn chính xác mọi nhãn trong ảnh. Việc xem contact sheet chỉ hỗ trợ phân loại, không đồng nghĩa đã kiểm đúng mọi bảng/code/mũi tên.
+
+### Kiểm chứng OCR chữ trên 5 vùng đóng băng trước lần chạy
+
+Chọn trang 9/18/27/36/45, xem ảnh, chép reference và đóng băng ROI trước khi chạy OCR. Các trang này chưa được dùng chọn cấu hình OCR trong các thử nghiệm trước; vẫn cùng PDF, người phát triển chọn/gán nhãn, không phải benchmark độc lập bên ngoài. Không đổi tham số hoặc reference theo kết quả. Phần hiệu đính của đợt này được tạo sau OCR, tách khỏi việc chấm bản OCR thô.
+
+| Vùng chữ | Lỗi ký tự / số ký tự chuẩn | Lỗi từ / số từ chuẩn |
+|---|---:|---:|
+| Trang 9 — định nghĩa ngôn ngữ lập trình | 9/252 | 15/57 |
+| Trang 18 — hướng mệnh lệnh | 45/479 | 13/86 |
+| Trang 27 — lịch sử C++ | 13/402 | 22/87 |
+| Trang 36 — tiêu đề chương | 0/29 | 0/6 |
+| Trang 45 — vùng Desk check | 14/67 | 8/14 |
+| Tổng các ROI | **81/1.229 (CER 6,59%)** | **58/250 (WER 23,20%)** |
+
+Giữ chuẩn chấm chữ cũ: NFC/casefold, bỏ dấu câu thành khoảng trắng và gộp whitespace; chọn từ OCR theo tâm bbox trong ROI của PDF gốc. Có một vùng chỉ là tiêu đề; mẫu nhỏ chỉ đo chữ, không đo code/sơ đồ/bảng hoặc độ chính xác toàn 49 trang. Không so thẳng tỷ lệ này với pilot trước do khác vùng chấm; không chấm bản hiệu đính theo chính reference để tuyên bố OCR đạt 100%. Lỗi còn đủ lớn để tiếp tục giữ quy trình đối chiếu từng vùng.
+
+Đã dùng hàm chia đoạn/validator/BM25 chung: checksum/offset/provenance hợp lệ, không trùng chunk ID, chỉ đưa chữ đã đối chiếu vào kho thử. **14/14 truy vấn từ khóa mới tìm đúng vùng ở hạng 1**, URI khớp file bất biến/trang. Đây là kiểm tra trên kho thử 50 chunk, chưa phải so sánh chất lượng đa môn, generation hoặc bấm link PDF. Không sửa code ứng dụng trong bước mở rộng này; không chạy lại bộ test/benchmark vì không đổi implementation. Kết quả kiểm tra code gần nhất vẫn là 54 test +45 subtest của bước provenance bên dưới.
+
+Kết quả/hash/metrics và giới hạn: [experiment toàn file](../experiments/20261116_ocr_ktlt_full_review.json). [Bản đối chiếu và lịch sử sửa](../runtime/ocr_trials/ktlt_full_review_20261116/reviews.json), [kiểm tra tra cứu](../runtime/ocr_trials/ktlt_full_review_20261116/retrieval_checks.json). Đầu ra ở `runtime/ocr_trials/ktlt_full_review_20261116/`, tách khỏi artifact đã đăng ký. DB đọc `mode=ro`, hash trước/sau và PDF gốc/bản bất biến cùng các experiment trước không đổi; KTLT vẫn `needs_review`, **143 processed/49 needs_review**, snapshot vẫn `7450bd841a704888abbc08bcb66aa730`. Không gọi API/embedding hoặc công bố snapshot.
+
+**Trạng thái tiếp tục:** đã có bản nháp toàn file và danh mục chờ xử lý hữu hạn, không còn chỉ biết “42 trang chưa thử”. Cần đối chiếu bảng/code/sơ đồ của 21 trang được liệt kê và hoàn thiện đường nhập/duyệt artifact OCR; chưa đủ cơ sở duyệt KTLT hoặc bật OCR tự động cho cả 49 PDF đang chờ.
+
+## Phục hồi mẫu code/sơ đồ và giữ provenance xuống chunk (16/11/2026)
+
+Đã tiếp tục từ thử nghiệm 8 vùng chữ bên dưới, mở ảnh crop 300 DPI của **Assembly/mã máy trang 12, Racket trang 20 và sơ đồ trang 8/40** để đối chiếu. Đây đều là trang đã xem trước; trang 12/20 không còn được dùng làm phép kiểm chứng độc lập cho phương án mới. Đóng băng bản chép/mô tả trước 6 lượt OCR RGB cục bộ, giữ engine/model/ngôn ngữ như lần trước; không dùng kênh đỏ cho code.
+
+- Chép theo ảnh **7 dòng Assembly, 7 từ mã máy và mã Racket ở 2 vùng**, giữ riêng OCR thô và từng phép sửa. Kiểm tra sự có mặt của thanh ghi/toán hạng, dấu âm và nhãn nhảy; Racket cân bằng ngoặc bằng bộ kiểm tra lexical có bỏ qua comment/string. **Không chạy assembler/Racket, không khẳng định code chạy đúng hoặc chứng minh mã máy tương đương Assembly.**
+- Mô tả thủ công sơ đồ CPU: PC trước/sau là 302/303, IR sau nhận chứa Lệnh i, giữ chiều của 3 mũi tên nhìn rõ. Sơ đồ phân cấp có **13 quan hệ cha-con nhìn rõ**; riêng quan hệ `Wrap-Up → Print Totals and Averages` **chưa xác minh** vì thiếu đoạn nối dọc. Nhãn vẫn được ghi nhận nhưng không tự tạo cạnh từ bố trí ô. Những mô tả này mang nguồn `assistant_diagram_description`, không gắn nhãn là OCR nguyên văn hoặc đồ thị được máy tự nhận dạng.
+- Tạo artifact thử mới gồm **14 vùng/14 chunk**, kế thừa 8 vùng chữ cũ và thêm 4 vùng code/2 mô tả sơ đồ. Có nội dung thử tại 7/49 trang, **không phải đã hoàn tất 7 trang**; còn 42 trang chưa có nội dung phục hồi thử. Một quan hệ sơ đồ vẫn chờ đối chiếu. Không duyệt tài liệu hoặc công bố các chunk này.
+- **6/6 truy vấn từ khóa mới tìm đúng vùng ở hạng 1** trong kho 14 chunk; URI được kiểm tra theo file bất biến/số trang. Đây chỉ là kiểm tra luồng, không phải benchmark độc lập, đo generation hay kiểm tra bấm link bằng trình xem PDF.
+
+| Vùng code, OCR RGB thô | Số sửa ký tự / số ký tự reference |
+|---|---:|
+| Assembly trang 12 | 9/118 |
+| Mã máy trang 12 | 10/76 |
+| Racket phần trên | 41/685 |
+| Racket phần dưới | 26/380 |
+
+Chấm trên bản chép từ ảnh, chuẩn hóa NFC và gộp whitespace, **giữ hoa/thường cùng dấu cú pháp**; không dùng chuẩn bỏ dấu câu của văn bản thường. Đây là mẫu phát triển đã xem, không so thẳng với CER trên 4 dòng Assembly của lần 06/11 vì khác vùng và reference. OCR thô có `0(§t0)`, `$ti`, nhầm `sw`/ký hiệu thanh ghi và ngoặc Racket. Bản hiệu đính là công sức chép/đối chiếu của trợ lý, không phải bằng chứng engine OCR đã tự sửa được các lỗi đó.
+
+**Thay đổi code:** `ingestion.make_chunks` truyền 4 trường tùy chọn `text_origin`, `content_type`, `review_id`, `extraction_config_sha256` xuống mỗi chunk. `validate_artifact` đối chiếu sự có mặt/giá trị của các trường này và bbox với region; thiếu, đổi hoặc tự thêm metadata trái region đều bị báo lỗi. Artifact native cũ không có 4 trường vẫn hợp lệ; chưa thêm điều kiện phê duyệt OCR hoặc bật OCR trong ingestion. Artifact thử mới giữ provenance ngay trong chunk thay vì phụ thuộc sidecar; artifact thử trước giữ nguyên.
+
+Đã thêm regression test dùng nhiều chunk, truy xuất BM25, xóa/đổi metadata/bbox và thêm metadata sai vào nguồn native. **54 test + 45 subtest**, Ruff check/format toàn code và `uv lock --locked --offline` đều đạt. Đây là kiểm tra nhất quán metadata, không phải xác minh danh tính người duyệt hay nội dung hình ảnh.
+
+Kết quả và hash: [experiment code/sơ đồ](../experiments/20261116_ocr_ktlt_structured.json). Bản đối chiếu nằm trong [reviews](../runtime/ocr_trials/ktlt_structured_20261116/reviews.json), [Assembly](../runtime/ocr_trials/ktlt_structured_20261116/assembly.asm), [Racket](../runtime/ocr_trials/ktlt_structured_20261116/racket.rkt), [quan hệ sơ đồ](../runtime/ocr_trials/ktlt_structured_20261116/diagram_relations.json). Đầu ra `runtime/ocr_trials/ktlt_structured_20261116/` tách khỏi artifact đã đăng ký. Hash DB trước/sau, PDF gốc/bất biến và các experiment trước đều không đổi; KTLT vẫn `needs_review`, **143 processed/49 needs_review**, snapshot vẫn `7450bd841a704888abbc08bcb66aa730`. Không API/embedding hoặc đổi dependency.
+
+**Kết luận:** có thể tiếp tục phục hồi có đối chiếu từng vùng, nhưng OCR code thô chưa đủ để tự duyệt hàng loạt. Vướng tiếp theo là độ phủ các trang còn lại, cạnh sơ đồ chưa rõ, kiểm chứng trên trang chưa dùng và luồng nhập/duyệt nội dung OCR; sửa provenance mới là một phần chuẩn bị, chưa phải tích hợp hoàn chỉnh.
+
+## Thử phục hồi 5 trang phát triển KTLT (16/11/2026, trước mẫu code/sơ đồ)
+
+Đã thực hiện thử trên trang **8/16/24/40/47**, tạo đầu ra mới ở `runtime/ocr_trials/ktlt_recovery_20261116/`. Đây là các trang phát triển đã xem trước, không phải kiểm chứng độc lập. Đã xem lại đủ 5 ảnh trang, chép 8 vùng văn bản theo ảnh và đóng băng vùng/reference trước OCR lần này. Reference do trợ lý chép, chưa có người chấm độc lập; bản hiệu đính theo ảnh không được coi là cải thiện độ chính xác của engine OCR.
+
+- Chạy **10 lượt OCR cục bộ**: RGB trên 8 vùng, thêm kênh đỏ/autocontrast trên 2 vùng nền màu trang 47. Giữ PyMuPDF/MuPDF 1.28.2, 300 DPI, `vie+eng`, model `tessdata_fast` đã pin và kiểm hash. Có ảnh crop, chữ thô, bbox đưa về PDF gốc và thời gian OCR/trích chữ; thời gian này không gồm render/tiền xử lý/hiệu đính.
+- Lưu **8 vùng văn bản đã đối chiếu bởi trợ lý → 8 chunk thử**. Giữ riêng OCR thô, bản chép theo ảnh, từng phép sửa và nguồn ảnh có hash trong `reviews.json`; chưa phải phê duyệt tài liệu của người dùng. Không tự mở rộng chữ viết tắt như `CT`, `kq`, `NNLT HĐT` thành kiến thức bổ sung.
+- **Hai vùng sơ đồ trang 8/40 vẫn giữ lại để kiểm tra**, không được chuyển thành chunk. Còn 44 trang chưa xử lý trong đợt này và chưa có vùng code được đánh giá. Không coi 5 trang đã phục hồi đầy đủ hoặc file đã sẵn sàng.
+- Dùng `ingestion.make_chunks` và `validate_artifact` hiện có: checksum/offset hợp lệ. Metadata hiệu đính phải giữ ở `chunk_provenance.json` riêng vì `make_chunks` hiện chưa truyền `text_origin`/`review_id`. Đầu ra này chỉ dùng thử, không đăng ký hoặc duyệt qua DB; việc validator kỹ thuật đạt không thay thế kiểm tra nội dung/độ phủ.
+- **8/8 truy vấn kiểm tra BM25 tìm đúng vùng ở hạng 1** trong đúng 8 chunk thử; URI đều trỏ file bất biến và số trang tương ứng. Đây là kiểm tra từ khóa do trợ lý soạn theo nội dung, chưa phải benchmark đa môn, so sánh với baseline, generation hoặc kiểm tra bấm link bằng trình xem PDF.
+
+| Cùng vùng và reference trang 47 | RGB: lỗi ký tự / ký tự chuẩn | Kênh đỏ: lỗi ký tự / ký tự chuẩn | Lỗi từ RGB → đỏ |
+|---|---:|---:|---:|
+| Ô Debugging | 11/51 | 0/51 | 2/10 → 0/10 |
+| Ô phiên bản beta/Users | 5/68 | 2/68 | 1/15 → 2/15 |
+
+Các số trên chấm OCR thô, chuẩn hóa NFC/casefold, bỏ dấu câu, gộp khoảng trắng; **0/51 không chứng minh chuỗi nguyên dạng/cú pháp đúng**. Đã xem ảnh crop trang 24 và hai vùng nền màu để xác nhận không cắt mất nội dung cần chép. RGB chưa nhận `Debugging`, kênh đỏ nhận lại được; vùng beta vẫn còn lỗi và WER tăng dù CER giảm. Vì vậy không chọn kênh đỏ mặc định, không dùng số chữ nhiều hơn để tự duyệt. Không so các tỷ lệ của lần này với pilot cũ do vùng chấm/cách crop khác nhau; không chấm bản hiệu đính theo chính reference để tuyên bố OCR đạt 100%.
+
+Kết quả máy đọc và hash của 35 tệp đầu ra: [experiment phục hồi](../experiments/20261116_ocr_ktlt_recovery.json). [Các bản OCR/hiệu đính và lịch sử sửa](../runtime/ocr_trials/ktlt_recovery_20261116/reviews.json), [kiểm tra truy xuất](../runtime/ocr_trials/ktlt_recovery_20261116/retrieval_checks.json). Kiểm tra lại đủ 35 hash đều khớp; DB hash trước/sau không đổi, nguồn gốc/bản bất biến và ba experiment OCR 06/11 không đổi. DB đọc `mode=ro`, KTLT vẫn `needs_review`, trạng thái **143 processed/49 needs_review**, snapshot vẫn `7450bd841a704888abbc08bcb66aa730`. Không gọi API, embedding hoặc sửa code ứng dụng; không chạy test ứng dụng vì chỉ tạo artifact thử/tài liệu.
+
+**Kết luận thực thi:** đã chứng minh có thể tạo dữ liệu văn bản thử có truy vết và dùng chung hàm chia đoạn/BM25; **chưa đủ cơ sở tích hợp/công bố toàn file KTLT**. Phần còn vướng cụ thể là sơ đồ, code chưa thử, độ phủ 44 trang và metadata hiệu đính chưa đi xuyên pipeline. Cần giải quyết các điểm này trước khi duyệt cả file; không đưa 8 chunk thử vào snapshot hoạt động.
+
+## Phương án và điều kiện duyệt OCR KTLT (16/11/2026, chốt trước lần thử)
+
+Phạm vi bước này là chốt cách phục hồi **một file `lec1._ktlt_9.7m.pdf`** trước khi sửa ingestion. Đã đọc lại experiment kiểm chứng 06/11 và xem 4 ảnh gốc lưu sẵn: trang 12 (Assembly), 20 (Racket), 40 (sơ đồ phân cấp), 47 (chữ trên nền màu). Không chạy OCR mới; các số CER/WER cũ không phải phép đo 16/11. Chưa kiểm tra được có bản slide nguồn chứa text hay không.
+
+### Phương án chọn để thử tiếp
+
+Ưu tiên bản nguồn có chữ nếu tìm được; cần đối chiếu nội dung/phiên bản trước khi thay nguồn. Trong lúc chưa có, dùng **OCR làm bản nháp, duyệt và hiệu đính theo ảnh gốc từng vùng**. Đây là phương án cho một tài liệu, chưa phải OCR tự động đã được kiểm chứng cho toàn kho.
+
+| Loại vùng | Cách xử lý dự kiến | Điều kiện nhận nội dung |
+|---|---|---|
+| Chữ thường | RGB làm baseline; đối chiếu dấu, tách từ, thuật ngữ theo ảnh. | Rà toàn bộ vùng; không còn lỗi đã biết làm đổi nghĩa, thiếu câu hoặc đảo thứ tự đọc. |
+| Mã, công thức, URL | Giữ màu gốc; không dùng kênh đỏ mặc định. Hiệu đính theo ảnh, giữ riêng OCR thô. | Kiểm đủ ký hiệu, hoa/thường, số, toán tử, ngoặc và thứ tự dòng. Không suy từ việc khớp ảnh rằng code chạy được hoặc URL hoạt động. |
+| Chữ trên nền màu | Chỉ thử crop/kênh đỏ trên vùng đã chọn của mẫu phát triển, tránh vùng code. | So với ảnh gốc và baseline; không chọn tự động theo số chữ thu được. |
+| Sơ đồ | Tách chú thích khỏi quan hệ; chỉ viết mô tả quan hệ khi người duyệt xác nhận từng nhánh/mũi tên. | Nhãn OCR đơn lẻ không đủ để trả lời cấu trúc; quan hệ chưa xác minh thì phần tương ứng chưa đạt. |
+
+Trang 12 có mã nhiều màu trên nền xám; trang 20 có mã Racket nhỏ, nhiều ngoặc; trang 40 có quan hệ phân cấp không thể thay bằng danh sách nhãn; trang 47 có chữ trên nền xanh/vàng. Lợi ích kênh đỏ ở vùng Debugging của mẫu phát triển cũ chưa chứng minh nó phù hợp với code hoặc trang mới.
+
+### Điều kiện duyệt file
+
+- **Không duyệt tự động theo CER/WER hoặc số chữ.** Chưa đủ dữ liệu xác lập ngưỡng CER/WER đảm bảo đúng kiến thức; một lỗi mất `$`, dấu âm hoặc ngoặc vẫn có thể làm sai nội dung. CER/WER của OCR thô dùng so sánh cấu hình trên cùng reference; chấm code riêng, giữ cú pháp, không gộp với văn bản đã bỏ dấu câu.
+- Lập danh sách vùng theo trang: loại nội dung, vùng nhận, vùng chưa đọc được và lý do. Trước khi duyệt file phải rà đủ 49 trang, xử lý mọi vùng có nội dung học tập; không bỏ vùng khó rồi coi file đã đầy đủ. Hiện duyệt ở cấp tài liệu: còn vùng quan trọng chưa xác minh thì cả file vẫn `needs_review`.
+- Mỗi vùng nhận cần trang/bbox theo PDF gốc, nguồn chữ native/OCR, hash nguồn/cấu hình/model, OCR thô và chữ đã duyệt, lịch sử hiệu đính cùng người/lý do duyệt. Chỉ sửa theo ảnh, không bổ sung kiến thức/đáp án benchmark; lưu artifact mới, không ghi đè nguồn hay reference đã đóng băng.
+- Kiểm riêng tính đúng nội dung và hợp lệ kỹ thuật: checksum/offset đúng chứng minh chunk khớp artifact, chưa chứng minh chữ OCR khớp ảnh gốc.
+- Sau phục hồi, kiểm tra câu hỏi phát triển về vùng chữ/code/sơ đồ đã duyệt, bằng chứng tìm được và citation đúng trang, trong môi trường thử trước công bố. Chưa thực hiện bước này; chưa kết luận OCR cải thiện retrieval/generation.
+
+### Điều kiện code trước tích hợp
+
+1. `ingest_one` hiện tái sử dụng artifact theo `layout`; cần xét cấu hình OCR/tiền xử lý/phiên bản pipeline để không trả lại artifact native 0 chunk. `make_chunks` cần truyền provenance xuống chunk; cờ `ocr_enabled` ở summary chưa đủ.
+2. Ghép native/OCR theo vùng phải giữ thứ tự đọc, tọa độ và tránh trùng chữ; không bỏ qua ảnh/code chỉ vì trang đã có một ít native text. Presto để kiểm tra sau KTLT; 27 chunk của file này chưa công bố, không phải độ phủ đang hoạt động.
+3. Gate đếm `region["text"]` không tự phân biệt native/OCR. Giữ kiểm tra cấu trúc và thêm điều kiện duyệt nội dung; không hạ ngưỡng 15% để cho file qua.
+4. Thứ tự: artifact mới → kiểm tra/duyệt → dựng snapshot/chỉ mục hoàn chỉnh → đổi con trỏ CAS. `publish_corpus` mặc định `with_dense=False`, cần chọn rõ chế độ để tránh thay snapshot dense bằng BM25 ngoài ý định. Bật dense hiện embed lại toàn bộ chunk của snapshot, chưa tái sử dụng vector; cần đếm token trước khi quyết định gọi API, không chỉ ước lượng theo file mới.
+
+**Kết quả bước này:** OCR thô của hai nhánh cũ chưa đủ để duyệt. Chọn OCR nháp + hiệu đính theo vùng; chưa hoàn thành phục hồi hoặc chứng minh chi phí mở rộng. Bước thực thi kế tiếp dùng các trang phát triển cũ 8/16/24/40/47 và đầu ra mới. Không chỉnh cấu hình bằng nhóm kiểm chứng 5/12/20/28/35/44; nhóm này đã được xem để đề xuất phương án mới, nên lần kiểm chứng phương án mới cần trang chưa dùng và reference đóng băng trước khi chạy.
+
+Chỉ cập nhật tài liệu trong bước 16/11: không đổi code ứng dụng/DB/snapshot/PDF/model/experiment cũ; không gọi API hay chạy lại benchmark. Quyền dùng nguồn vẫn cần xác nhận trước khi chia sẻ/triển khai theo phạm vi sử dụng dự kiến.
+
+**Tài liệu Word hiện dùng (13/11/2026):** [Báo cáo RAG bản biên tập 28 trang](../output/Bao_cao_chi_tiet_RAG_20261113_bien_tap.docx). Đã viết lại toàn bộ phần thuyết minh theo giọng báo cáo sinh viên, nối ý thành đoạn, giảm nhãn in đậm và những lời nhắc lặp lại; tham chiếu chuyển về cuối đoạn. Giữ 13 phần nội dung cùng tài liệu tham khảo, mục lục tự động đã cập nhật, 30 bảng và 7 công thức native. Đã đối chiếu bảng/công thức với bản trước, dùng Word xuất kiểm tra và rà đủ 28 trang. [Bản 30 trang trước biên tập](../output/Bao_cao_chi_tiet_RAG_20261113.docx) được giữ vì đang mở, không ghi đè. Các ảnh/PDF kiểm tra chỉ ở thư mục build. Số liệu vẫn chốt đến 06/11; không chạy lại ứng dụng, benchmark hoặc thay DB/snapshot.
+
+**Bản trình bày chi tiết hiện dùng (13/11/2026):** [PowerPoint 77 slide](../output/Bao_cao_tien_do_chi_tiet_20261113.pptx), tiếp tục dùng template HUST của `Bao_cao_tien_do_20261030.pptx`. Nội dung giải thích nằm trực tiếp trên slide: khái niệm, cơ chế, công thức/ví dụ, cách áp dụng trong code, kết quả, giới hạn và hướng tìm hiểu. Có Notes và nguồn cho từng trang, 30 bảng chỉnh sửa được. Đây là bản trao đổi chi tiết với giảng viên trong quá trình làm, không giới hạn theo bài nói 15 phút. Các phần đã triển khai, mới thử nghiệm và đề xuất được phân biệt; số liệu vẫn chốt đến 06/11, không chạy lại API/corpus/DB để làm slide.
+
+| Trang | Nội dung |
+|---|---|
+| 1–7 | Bìa, bài toán, phạm vi, câu hỏi nghiên cứu, mốc tiến độ và trạng thái |
+| 8–16 | LLM/token, model/temperature/seed, RAG, prompt/fine-tuning, kiến trúc, API/SDK/JSON, SQLite/JSONL, uv/kiểm thử |
+| 17–26 | Kho nguồn, phân bố PDF theo môn, độ phủ hoạt động, phiên bản/checksum, layout, chunk/overlap, metadata, gate và snapshot/CAS |
+| 27–35 | BM25/TF/IDF/công thức, tokenization, embedding, cosine/FAISS, lọc môn, RRF và ví dụ tính |
+| 36–42 | Context/token budget, prompt/JSON, citation, trạng thái trả lời, feedback, module và UI |
+| 43–47 | Debug/dev/test, nhãn/nhóm bằng chứng, Recall@5, MRR@10 và điều kiện so sánh |
+| 48–54 | Retrieval/generation test v2, rubric judge, toàn bộ nhóm lỗi, T5/T29/T30, no-answer và phân loại nguyên nhân |
+| 55–58 | Reranker listwise, thiết kế, kết quả retrieval/generation, độ trễ và lý do giữ tắt |
+| 59–65 | OCR, CER/WER/ROI, pilot, DPI/RGB/crop/autocontrast, phát triển/kiểm chứng và lỗi Assembly |
+| 66–70 | Gộp trùng, hướng đang tìm hiểu, kiểm thử/tái lập, backup/restore, token/độ trễ/API |
+| 71–72 | Demo đã kiểm chứng và kịch bản thao tác/giải thích |
+| 73–77 | Sản phẩm đã có, việc tiếp theo, thiết kế thực nghiệm, xin ý kiến thầy và tài liệu tham khảo |
+
+Đã render và rà nội dung/bố cục, kiểm cấu trúc/font/bảng/Notes, nhập lại PPTX cuối và render đủ 77 trang; các ảnh sau xuất khớp bản đã rà. Chưa mở kiểm tra bằng PowerPoint native. **Bản 14 slide trước đó** ở [đây](../output/Bao_cao_tien_do_20261113.pptx) là bản rút gọn, không còn là bản chính cho yêu cầu trình bày chi tiết. File template gốc giữ nguyên. **Kịch bản 14 slide phía dưới là lịch sử trước khi mở rộng; số trang và thời lượng của nó không áp dụng cho bản 77 slide.** Những ghi chú “chưa tạo PPT” ở các mốc cũ cũng không mô tả trạng thái hiện tại.
+
+**Kịch bản trình bày báo cáo tiến độ với giảng viên (13/11/2026):** đây là báo cáo **giữa quá trình làm**, không phải slide bảo vệ đồ án; nên mỗi slide gắn nhãn trạng thái (✅ đã kiểm chứng · 🔬 đang thử · ⏸ chưa làm) và khai số cụ thể thay vì chỉ kết luận. Giả định 15 phút thuyết trình + 4 phút demo + 5 phút hỏi đáp; nếu bị rút còn ~10 phút thì bỏ slide 5 (Công nghệ) và 12 (Tái lập) — hai slide chi tiết nhưng không nằm trong mạch chính. Dùng nội dung dưới đây dựng trên PPT hiện có (bố cục `Bao_cao_tien_do_20261030.pptx`), chưa tạo file PPT mới (lý do xem mục "Chuẩn bị trình bày" ngay dưới). Demo 4 phút dùng lại đúng các lượt đã kiểm chứng 06/11 (rowid 264–267, xem mục "Demo trực tiếp trên giao diện").
+
+| # | Tiêu đề slide | Trạng thái | Nội dung chính (số đã kiểm chứng) | Thời lượng |
+|---|---|---|---|---|
+| 1 | Trang bìa | — | Báo cáo tiến độ — 13/11/2026; đi theo 3 mạch: đã chạy thật / đang thử / chưa làm | 0:30 |
+| 2 | Tổng quan tiến độ | — | Bảng trạng thái theo 8 khối công việc (dưới) | 1:00 |
+| 3 | Đặt vấn đề & câu hỏi nghiên cứu | — | 19 môn; thêm tài liệu không huấn luyện lại model; 3 câu hỏi; thiếu căn cứ thì báo thiếu | 1:00 |
+| 4 | Kiến trúc & luồng xử lý | ✅ | 5 bước; lọc subject trước top-k; mã E# do backend cấp; snapshot + CAS | 1:30 |
+| 5 | Công nghệ & môi trường | ✅ | PyMuPDF · BM25 · OpenAI text-embedding-3-small (1536) · FAISS · RRF · gpt-4o-mini · SQLite v3 · Streamlit+LangChain · 53 test + 35 subtest | 0:45 |
+| 6 | Dữ liệu & độ phủ | ✅ | 237 tệp/19 môn; 192 PDF→7.877 chunk; snapshot `7450bd…` 143 PDF·5.843 chunk·16 môn; 49 chờ duyệt | 1:00 |
+| 7 | Kết quả truy xuất (test độc lập) | ✅ | dense 0,774/0,714 · hybrid 0,742/0,617 · BM25 0,613/0,473 (R@5/MRR@10, 31 câu/16 môn) | 1:30 |
+| 8 | Chất lượng câu trả lời | ✅ | test v2: hybrid 22/31 · dense 21/31 · BM25 19/31 grounded; T16 từ chối đúng 1/1 | 1:30 |
+| 9 | Vòng góp ý & cải tiến | ✅ | 2 feedback (1 `[DEMO]` accepted); chưa duyệt không vào corpus | 1:00 |
+| 10 | Reranker (ứng viên cải tiến) | 🔬 | debug R@5 0,90→0,95, P07 hạng 6→1; dev 4/4→3/4; +~1 s; **giữ tắt** | 1:00 |
+| 11 | OCR cho KTLT (PDF ảnh) | 🔬 | pilot CER 5,62%; kênh đỏ chữ 3,70% nhưng code 4,41%→26,47%; **chưa công bố** | 1:15 |
+| 12 | Cách đo & khả năng tái lập | ✅ | mỗi lần chạy lưu config/model pin/snapshot/checksum → `experiments/`; DB đọc `mode=ro`; 53 test + 35 subtest | 1:00 |
+| 13 | Demo trực tiếp | ✅ | 4 phút, theo mục "Kịch bản demo khoảng 4 phút" | 4:00 |
+| 14 | Hạn chế & việc tiếp theo | ⏸ | 49 PDF; nhãn do dev soạn; citation ≠ hỗ trợ ngữ nghĩa; Office; quyền nguồn | 1:15 |
+
+**Slide 2 — bảng trạng thái (nội dung hiển thị trên slide):**
+
+| Khối công việc | Trạng thái | Chốt bằng gì |
+|---|---|---|
+| Nạp PDF + quản lý môn | ✅ | 143 processed / 49 chờ duyệt (DB) |
+| Retrieval 3 phương pháp | ✅ | dense dẫn R@5 0,774 trên test |
+| Sinh câu trả lời + citation | ✅ | hybrid 22/31 grounded (LLM judge) |
+| Góp ý / duyệt | ✅ | 1 feedback DEMO accepted |
+| Reranker | 🔬 giữ tắt | debug cải, dev tụt → chưa bật |
+| OCR (KTLT) | 🔬 chưa công bố | code 4,41%→26,47% |
+| Pipeline Office | ⏸ | chỉ PPT/Word, chưa nạp |
+| Quyền dùng nguồn | ⏸ | chưa xác nhận |
+
+**Lời dẫn từng slide (viết theo cách nói với thầy):**
+
+1. **Trang bìa:** "Em xin báo cáo **tiến độ** đến hôm nay, khác với bản chốt cuối. Em đi theo ba mạch: phần đã chạy thật và kiểm chứng được, các thí nghiệm đang làm dở, và chỗ đang bị chặn — kèm demo 4 phút ở cuối để thầy xem hệ thống vận hành."
+2. **Tổng quan tiến độ:** "Slide này cho thầy thấy cục bộ: phần **đi được** là nền RAG + đo ba phương pháp + generation thật + vòng góp ý; phần **đang thử** là reranker và OCR — cả hai em đều **chủ động giữ tắt/chưa công bố** vì chưa đủ điều kiện; phần **chưa làm** là Office và xác nhận quyền dùng. Em không tính các việc đang thử vào kết quả đã đạt."
+3. **Đặt vấn đề:** "Ba câu hỏi nghiên cứu này là khung em dùng để thiết kế phép đo sau. Điều quan trọng: RAG không 'học' lại, nên thêm PDF chỉ là thêm dữ liệu vào kho và dựng lại chỉ mục — không đụng model. Em giữ nguyên tắc: không có tài liệu trong kho thì hệ thống phải nói *chưa đủ căn cứ*, không dùng kiến thức nội tại của LLM làm nội dung đã xác nhận."
+4. **Kiến trúc (slide cốt lõi):** "Đây là slide em muốn thầy xem kỹ nhất. Ba quyết định thiết kế quyết định độ tin cậy: (1) **lọc môn trước top-k** nên hỏi đúng một môn không bị ô nhiễm môn khác; (2) **mã citation do hệ thống cấp** nên LLM không thể bịa đường dẫn, hệ thống kiểm mã hợp lệ; (3) **snapshot + CAS** — dựng artifact ở vùng tạm, xong mới đổi con trỏ DB, nên một lượt hỏi luôn dùng đúng một phiên bản corpus và bản cũ vẫn chạy khi bản mới lỗi. Em xin lưu ý: 'kiểm mã citation hợp lệ' **chưa chứng minh** nội dung được nguồn hỗ trợ — đó là bước đánh giá riêng, em ghi trong slide hạn chế."
+5. **Công nghệ:** "Embedding, judge và generation đều dùng OpenAI; nhánh **DeepSeek có adapter nhưng em chưa gọi API thật**, nên em không dùng bất kỳ số nào từ nhánh đó để kết luận. Toàn bộ chạy **cục bộ** tại 127.0.0.1, chưa có xác thực nhiều người. Kiểm tra code hiện **53 test + 35 subtest**, Ruff sạch, `uv lock --locked`."
+6. **Dữ liệu & độ phủ:** "Em xin thầy chú ý em **báo cả hai số**: 7.877 chunk là toàn bộ artifact đã xử lý, nhưng chỉ **5.843 chunk được công bố** trong snapshot đang hoạt động `7450bd…`. Chênh lệch là do 49 PDF còn chờ duyệt. Em không nói 'đã nạp 192 PDF' để ngụ ý cả 192 đều dùng được — thực tế 49 file (KTLT, Presto…) còn chất lượng lớp chữ chưa đạt; 49 file này em đã **phân loại kỹ từng file** (bảng chi tiết ở README), chưa duyệt."
+7. **Kết quả truy xuất:** "Trên bộ test 31 câu phủ đủ 16 môn, **dense dẫn ở phép đo truy xuất**. Nhưng ở bộ debug nhỏ hơn, hybrid lại dẫn — em báo cả hai để không chọn một con số đẹp. Em cũng nói rõ: 6/31 câu trượt top-5 theo nhãn, và em đã đối chiếu thủ công — có câu là lỗi nhãn thật chứ không phải lỗi truy xuất (xem slide hạn chế). Em **không dùng** kết quả test để tinh chỉnh retrieval, theo nguyên tắc đo độc lập."
+8. **Chất lượng câu trả lời:** "Ở đây em trả lời đúng câu hỏi nghiên cứu thứ ba: **hybrid cho câu trả lời tốt nhất (22/31 grounded)**, dù dense tốt nhất ở truy xuất. Điểm em muốn thầy ghi nhận: **câu thiếu dữ kiện T16, cả ba phương pháp đều từ chối đúng 1/1 — hệ thống chưa bao giờ bịa đường đi hay con số**. Em giữ các lượt bị chặn citation trong mẫu số 31, không loại đi để làm đẹp tỷ lệ. Giới hạn: judge là LLM cùng họ model, em đã đối chứng thủ công một số câu nhưng chưa phải chấm bởi con người toàn bộ."
+9. **Vòng góp ý & cải tiến:** "Đây là yêu cầu 'cơ chế cải tiến từ phản hồi đã xác minh'. Em đã chạy **luồng thật**: một góp ý được gửi và duyệt ngay, ghi rõ lý do, gắn nhãn DEMO. Em nhấn mạnh hai điều: góp ý chưa duyệt **không** là kiến thức chuẩn, và phản hồi mô phỏng **không** được đếm là phản hồi người dùng thật — đó là cách em giữ số liệu trung thực."
+10. **Reranker (đang thử):** "Đây là thí nghiệm em đang làm, chưa kết thúc. Reranker cứu được P07 ở debug (hạng 6→1) và tăng generation 2 câu, nhưng trên dev lại làm tụt 1 câu do lỗi citation — khi em kiểm DB, top-5 và thứ tự của câu đó **giống hệt** baseline, nên em không có bằng chứng quy lỗi cho reranker. Vì vậy em **không bật** mặc định. Em báo thầy cả hai hướng (cải và tụt), không chỉ chọn hướng tốt."
+11. **OCR (đang thử):** "Em xin báo rõ tại sao em **dừng** ở đây: kênh đỏ giảm lỗi chữ rất ít (7,95%→7,84%) nhưng **làm hỏng ký hiệu code** (4,41%→26,47%) — ví dụ thanh ghi `$t3` thành `$3`. OCR đọc được vài từ trong sơ đồ **không** có nghĩa em hiểu đúng quan hệ mũi tên. Vì lợi ích nhỏ mà rủi ro kỹ thuật lớn, em không áp dụng đồng loạt và không công bố file nào — KTLT vẫn ở trạng thái chờ duyệt."
+12. **Cách đo & tái lập:** "Nếu thầy hỏi 'số này đo ra sao', em chỉ cần cho xem file `experiments/` tương ứng — mỗi file ghi đúng cấu hình, model pin, snapshot và checksum corpus để **tái lập** được. Em không chạy lại toàn bộ chỉ để báo cáo; DB em đọc **chỉ đọc (mode=ro)** để không làm thay đổi gì. Lệnh mẫu: `evaluate.py --answers --method hybrid --split debug [--rerank-model …]` (có phí OpenAI, ghi run vào DB)."
+13. **Demo:** chạy theo mục "Kịch bản demo khoảng 4 phút" (6 bước, đã kiểm chứng 06/11). "Đây là 1 lần chạy; em không chạy lại demo chỉ để chọn lần đẹp."
+14. **Hạn chế & việc tiếp theo:** "Đây là phần em xin nói rõ nhất. Thứ nhất, em **chưa nghiệm thu toàn bộ đồ án** — phần 'đi được' là nền RAG + đo 3 phương pháp + vòng góp ý, còn 49 file và Office chưa xong. Thứ hai, em giữ nguyên các con số đã đo, không thay đổi; phần thử nghiệm (reranker, OCR) em **giữ tắt** vì chưa đủ điều kiện công bố. Em đề xuất 4 việc tiếp theo theo thứ tự: (1) quyết định duyệt/OCR từng file trong 49 (KTLT, Presto trước), (2) pipeline Office, (3) benchmark do người khác soạn để đánh giá thật độc lập, (4) xác nhận quyền dùng nguồn + chính sách lịch sử rồi mới cân nhắc mở UI nhiều người."
+
+**Câu chuẩn bị sẵn nếu thầy hỏi:**
+- *"Sao chưa OCR hết?"* → Kênh đỏ làm hỏng ký hiệu code (4,41%→26,47%), lợi ích chữ rất nhỏ; cần phân biệt vùng nền màu/code rồi kiểm chứng riêng. Chưa đủ điều kiện công bố.
+- *"Benchmark có độc lập không?"* → Tách tập thì có; người soạn thì chưa (em nói rõ ở slide 14).
+- *"Dense hay hybrid tốt hơn?"* → Tùy phép đo: dense dẫn truy xuất, hybrid dẫn câu trả lời; chưa có cơ sở chọn một cấu hình chung cho mọi mục đích.
+- *"Chi phí bao nhiêu?"* → Embedding 862.331 token (≈0,01 USD theo bảng giá, **chưa đối chiếu hóa đơn**); generation 640–1.250 token/lượt.
+
+**Chuẩn bị trình bày sau demo (06/11/2026):** checkpoint demo là commit `cbcb8df`. Đã đối chiếu nội dung PPT ngày 30/10 với hiện trạng. **Chưa tạo PPT cập nhật**: môi trường không có `@oai/artifact-tool`, không có công cụ `load_workspace_dependencies` hoặc phiên tài liệu slide kết nối để thực hiện quy trình xuất/kiểm tra theo skill Presentations. Bản PPT gốc giữ nguyên. **Lưu ý 13/11/2026:** bảng nội dung dự kiến và kịch bản demo 4 phút ở dưới vẫn dùng được; phiên trình bày báo cáo tiến độ với giảng viên dùng **kịch bản 14 slide** (mục đầu README), demo rút gọn theo mục "Kịch bản demo khoảng 4 phút", không tạo thêm báo cáo song song.
 
 Nội dung dự kiến cập nhật trên bố cục hiện có:
 
@@ -351,7 +938,7 @@ Kết quả từng câu, checksum dataset/corpus và cấu hình ở `experiment
 
 ### So sánh BM25 / dense / hybrid (ngày 28/10/2026)
 
-Snapshot mới `7450bd841a704888abbc08bcb66aa730` có chỉ mục FAISS thật: 5.843 chunk, model `text-embedding-3-small`, 862.331 token vào OpenAI (chi phí theo bảng giá hiện hành ≈ 0,0087 $/100k token vào cho embedding, tức gần 0,01 USD; chưa đối chiếu hóa đơn thật). Snapshot BM25 cũ không bị sửa, chỉ con trỏ DB đổi theo cơ chế CAS; sao lưu trước đổi trỏ: `runtime/backups/state_before_dense_20261028.zip` (395 MiB).
+Snapshot mới `7450bd841a704888abbc08bcb66aa730` có chỉ mục FAISS thật: 5.843 chunk, model `text-embedding-3-small`, 862.331 token vào OpenAI (chi phí theo bảng giá hiện hành ≈ 0,0087 $/100k token vào cho embedding, tức gần 0,01 USD; chưa đối chiếu hóa đơn thật). Snapshot BM25 cũ không bị sửa, chỉ con trỏ DB đổi theo cơ chế CAS; sao lưu trước đổi trỏ: `runtime/backups/state_before_dense_20261028.zip` (395 MiB, đã xoá ngày 29/11/2026).
 
 | Phương pháp | Debug (20 câu) | Dev OOP (4 câu) |
 |---|---:|---:|
@@ -419,13 +1006,13 @@ Thêm chế độ `evaluate.py --answers`: chạy `rag.answer_question` (sinh c�
 
 ### Sao lưu và khôi phục
 
-`runtime/backups/registered_state_20261023.zip` có DB, nguồn bất biến, artifact và snapshot được tham chiếu, kể cả tài liệu chờ kiểm tra: 965 tệp + manifest checksum, đã kiểm tra đủ hash. Không chứa key hoặc thư viện. Bản SQLite trước nâng schema nằm cạnh đó. Không đọc/quét backup mặc định.
+Còn giữ hai bản sao lưu trạng thái: `runtime/backups/state_before_ktlt_release_20261116.zip` và `runtime/backups/state_before_presto_release_20261116.zip` (bản mới nhất). Mỗi bản có DB, nguồn bất biến, artifact và snapshot được tham chiếu, kèm manifest checksum; không chứa key hoặc thư viện. Ngày 29/11/2026 đã xoá hai bản cũ `registered_state_20261023.zip` và `state_before_dense_20261028.zip` (khoảng 750 MB). Bản SQLite 23/10 trước nâng schema vẫn nằm cạnh đó. Không đọc/quét backup mặc định.
 
 ```powershell
 # Tên mới; không ghi đè:
 .\.venv\Scripts\python.exe storage.py backup --output ../runtime/backups/ten_ban_moi.zip
 # Chỉ khôi phục vào thư mục chưa tồn tại:
-.\.venv\Scripts\python.exe storage.py restore --archive ../runtime/backups/registered_state_20261023.zip --destination ../runtime_restored
+.\.venv\Scripts\python.exe storage.py restore --archive ../runtime/backups/state_before_presto_release_20261116.zip --destination ../runtime_restored
 ```
 
 Khôi phục kiểm tra hash/SQLite, đổi đường dẫn nguồn/artifact và cập nhật checksum chunks/metadata dense. Đặt `RAG_DATABASE` trỏ DB khôi phục để chạy. ZIP này sao lưu runtime được quản lý, không thay bản sao riêng của học liệu Word/PowerPoint gốc hay toàn workspace.
@@ -485,8 +1072,11 @@ KH DATN/
 ├── PLAN/PROJECT_PLAN.md           # Một kế hoạch chính
 ├── learning/                      # Tài liệu cá nhân giữ nguyên
 ├── backups/before_cleanup_20261016.zip # Lịch sử trước dọn, không dùng khi chạy
+├── backups/build_tmp_20261129.zip # Script build Word/slide và script tạm, không dùng khi chạy
 └── AGENTS.md                      # Quy tắc phạm vi workspace
 ```
+
+**Dọn ngày 29/11/2026:** đã xoá `.doc-build/`, `.slide-build/`, `tmp/` và các cache (`__pycache__`, `.pytest_cache`, `.ruff_cache`), giải phóng khoảng 540 MB. Trước khi xoá, 30 file có thể cần xem lại (script build Word/slide, `content.json`, script OCR KTLT/Presto chạy một lần, log smoke test hội thoại và ảnh trang sách tham khảo) đã được gói vào `backups/build_tmp_20261129.zip`; nội dung ZIP đã đối chiếu từng byte với bản gốc. Phần xoá hẳn là ảnh render và thư viện tạm có thể tạo lại, cùng `candidate.pptx`/`before_style.docx` trùng byte với `output/Bao_cao_tien_do_20261113.pptx`/`output/Bao_cao_chi_tiet_RAG_20261113.docx`. Không có tham chiếu nào từ code, `experiments/` hay `data/benchmark/` tới các thư mục này. Không đổi code, DB, snapshot hay `runtime/`; sau khi dọn có 68 test qua.
 
 Không cần mở .deps/ hoặc backups/ khi làm việc thông thường. Thư viện trong .deps có nhiều file do nhà cung cấp đóng gói; không phải module dự án được sinh thêm.
 

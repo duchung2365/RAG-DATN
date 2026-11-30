@@ -1,0 +1,11 @@
+{
+  "selected": "W12",
+  "m4_allowed": true,
+  "note": null,
+  "delta": 0.08,
+  "screening_sha256": "efe22900fb3f237b70e3e40710c896e059702075640a1104f72c1d3a39744baa",
+  "manifest_sha256": "3134ab7b36fc60ed446d95c2ac15a49de93006d9689ec2bfc0a0f5a4985b5322",
+  "freeze_id": "freeze-6ae00d2c83fda2f4",
+  "git_head": "c2485186acd4a9ef481975938bf0dab5d5968500",
+  "locked_at": "2026-11-30T10:21:11.849360+00:00"
+}

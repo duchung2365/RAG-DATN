@@ -1,0 +1,273 @@
+{
+  "delta": 0.08,
+  "reference": {
+    "runs": 324,
+    "questions": 162,
+    "gc": 0.8673,
+    "correct": 0.8673,
+    "grounded": 0.9618,
+    "wrong_ungrounded_all": 0.0102,
+    "wrong_ungrounded_answered": 0.0104,
+    "false_abstention": 0,
+    "abstention_recall": 1,
+    "citation_rejected": 0.0185,
+    "service_error": 0,
+    "prompt_tokens_mean": 6077.6,
+    "latency_p50": 9874.18,
+    "latency_p95": 12625.53
+  },
+  "candidates": {
+    "L": {
+      "status": "pass",
+      "checks": {
+        "quality_lb5": true,
+        "ac3_all": true,
+        "ac3_answered": true,
+        "ac4": true
+      },
+      "bootstrap": {
+        "mean_difference": 0.02381,
+        "n_questions": 147,
+        "n_clusters": 28,
+        "resamples": 10000,
+        "seed": 20261130,
+        "wins": 7,
+        "losses": 2,
+        "question_level": {
+          "lb5": 0.003401,
+          "ub95": 0.044218,
+          "ci95_two_sided": [
+            0.0,
+            0.05102
+          ],
+          "clusters": 147
+        },
+        "lb5": 0.006098,
+        "ub95": 0.043689,
+        "ci95_two_sided": [
+          0.003333,
+          0.048246
+        ]
+      },
+      "p_d": 0.0612,
+      "n_needed_delta": 59,
+      "summary": {
+        "runs": 324,
+        "questions": 162,
+        "gc": 0.8912,
+        "correct": 0.8912,
+        "grounded": 0.9623,
+        "wrong_ungrounded_all": 0,
+        "wrong_ungrounded_answered": 0,
+        "false_abstention": 0,
+        "abstention_recall": 0.9667,
+        "citation_rejected": 0.0062,
+        "service_error": 0.0031,
+        "prompt_tokens_mean": 3922.1,
+        "latency_p50": 6855.56,
+        "latency_p95": 9517.28
+      },
+      "k0": null
+    },
+    "W12": {
+      "status": "pass",
+      "checks": {
+        "quality_lb5": true,
+        "ac3_all": true,
+        "ac3_answered": true,
+        "ac4": true
+      },
+      "bootstrap": {
+        "mean_difference": -0.010204,
+        "n_questions": 147,
+        "n_clusters": 28,
+        "resamples": 10000,
+        "seed": 20261130,
+        "wins": 7,
+        "losses": 10,
+        "question_level": {
+          "lb5": -0.05102,
+          "ub95": 0.030612,
+          "ci95_two_sided": [
+            -0.057823,
+            0.040816
+          ],
+          "clusters": 147
+        },
+        "lb5": -0.054545,
+        "ub95": 0.031429,
+        "ci95_two_sided": [
+          -0.064417,
+          0.03871
+        ]
+      },
+      "p_d": 0.1156,
+      "n_needed_delta": 112,
+      "summary": {
+        "runs": 324,
+        "questions": 162,
+        "gc": 0.8571,
+        "correct": 0.8605,
+        "grounded": 0.9549,
+        "wrong_ungrounded_all": 0.017,
+        "wrong_ungrounded_answered": 0.0174,
+        "false_abstention": 0.0068,
+        "abstention_recall": 1,
+        "citation_rejected": 0.0123,
+        "service_error": 0,
+        "prompt_tokens_mean": 2100.6,
+        "latency_p50": 5889.61,
+        "latency_p95": 8650.77
+      },
+      "k0": null
+    },
+    "K0_L": {
+      "status": "not_screened_in",
+      "checks": {
+        "quality_lb5": true,
+        "ac3_all": true,
+        "ac3_answered": true,
+        "ac4": true,
+        "sensitivity": false,
+        "accepted_fast_error": true,
+        "e7_replay_agreement": false
+      },
+      "bootstrap": {
+        "mean_difference": -0.030612,
+        "n_questions": 147,
+        "n_clusters": 28,
+        "resamples": 10000,
+        "seed": 20261130,
+        "wins": 9,
+        "losses": 15,
+        "question_level": {
+          "lb5": -0.07483,
+          "ub95": 0.013605,
+          "ci95_two_sided": [
+            -0.085034,
+            0.020408
+          ],
+          "clusters": 147
+        },
+        "lb5": -0.057143,
+        "ub95": -0.003731,
+        "ci95_two_sided": [
+          -0.062044,
+          0.0
+        ]
+      },
+      "p_d": 0.1633,
+      "n_needed_delta": 158,
+      "summary": {
+        "runs": 324,
+        "questions": 162,
+        "gc": 0.8367,
+        "correct": 0.8571,
+        "grounded": 0.9031,
+        "wrong_ungrounded_all": 0.0102,
+        "wrong_ungrounded_answered": 0.0104,
+        "false_abstention": 0,
+        "abstention_recall": 0.9667,
+        "citation_rejected": 0.0154,
+        "service_error": 0.0031,
+        "prompt_tokens_mean": 2182.7,
+        "latency_p50": null,
+        "latency_p95": null
+      },
+      "k0": {
+        "sensitivity": 0.381,
+        "sensitivity_ci": [
+          0.25,
+          0.5319
+        ],
+        "misses": 42,
+        "accepted_fast": 247,
+        "p_wrong_accepted_fast": 0.166,
+        "p_wrong_reference_same_questions": 0.1336,
+        "sensitivity_ok": false,
+        "accepted_error_ok": true,
+        "e7_agreement": null
+      }
+    },
+    "K0_W": {
+      "status": "not_screened_in",
+      "checks": {
+        "quality_lb5": true,
+        "ac3_all": true,
+        "ac3_answered": true,
+        "ac4": true,
+        "sensitivity": false,
+        "accepted_fast_error": true,
+        "e7_replay_agreement": false
+      },
+      "bootstrap": {
+        "mean_difference": -0.037671,
+        "n_questions": 146,
+        "n_clusters": 28,
+        "resamples": 10000,
+        "seed": 20261130,
+        "wins": 9,
+        "losses": 16,
+        "question_level": {
+          "lb5": -0.085616,
+          "ub95": 0.006849,
+          "ci95_two_sided": [
+            -0.092466,
+            0.017123
+          ],
+          "clusters": 146
+        },
+        "lb5": -0.07047,
+        "ub95": -0.008929,
+        "ci95_two_sided": [
+          -0.078431,
+          -0.003378
+        ]
+      },
+      "p_d": 0.1712,
+      "n_needed_delta": 166,
+      "summary": {
+        "runs": 322,
+        "questions": 161,
+        "gc": 0.8288,
+        "correct": 0.8527,
+        "grounded": 0.8993,
+        "wrong_ungrounded_all": 0.0103,
+        "wrong_ungrounded_answered": 0.0104,
+        "false_abstention": 0.0068,
+        "abstention_recall": 1,
+        "citation_rejected": 0.0062,
+        "service_error": 0,
+        "prompt_tokens_mean": 1726.5,
+        "latency_p50": null,
+        "latency_p95": null
+      },
+      "k0": {
+        "sensitivity": 0.381,
+        "sensitivity_ci": [
+          0.25,
+          0.5319
+        ],
+        "misses": 42,
+        "accepted_fast": 245,
+        "p_wrong_accepted_fast": 0.1673,
+        "p_wrong_reference_same_questions": 0.1347,
+        "sensitivity_ok": false,
+        "accepted_error_ok": true,
+        "e7_agreement": null
+      }
+    }
+  },
+  "selected": "W12",
+  "selection_note": null,
+  "replay_coverage": {
+    "K0_L": {
+      "replayable": 324,
+      "total": 324
+    },
+    "K0_W": {
+      "replayable": 322,
+      "total": 324
+    }
+  }
+}

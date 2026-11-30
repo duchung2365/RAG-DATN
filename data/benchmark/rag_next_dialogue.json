@@ -1,0 +1,227 @@
+{
+  "version": "rag-next-dialogue-v1",
+  "independent": false,
+  "snapshot_id": "6916b5ee0f4f455e80e66145eae6f421",
+  "chunks_sha256": "672d82724efa945cf7d987534e399d61dd85737b3f2cbc2e3a02adc86f7c2cae",
+  "annotation": "Sáu lượt tiếp nối và hai lượt đổi chủ đề. Lịch sử là câu hỏi trước trong hội thoại. Nhãn nguồn/ràng buộc kế thừa từ bộ chẩn đoán đã rà soát.",
+  "questions": [
+    {
+      "question_id": "H01",
+      "split": "debug",
+      "family": "H01",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Nó yêu cầu gì với trọng số của cung?",
+      "answerable": true,
+      "reference_answer": "Giả thiết trọng số không âm; trang 6 dưới phải cũng có bằng chứng thay thế",
+      "source_file": "chap9_1.8m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 7,
+            "region": "tren_trai",
+            "sha256": "d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905"
+          },
+          {
+            "page": 6,
+            "region": "duoi_phai",
+            "sha256": "d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905"
+          }
+        ]
+      ],
+      "category": "exact",
+      "annotation_source": "questions.json:Q05",
+      "history": [
+        "Thuật toán Dijkstra tìm gì?"
+      ]
+    },
+    {
+      "question_id": "H02",
+      "split": "debug",
+      "family": "H02",
+      "subject_ids": [
+        "it3100"
+      ],
+      "question": "Vậy nó giấu điều gì và đưa gì ra bên ngoài?",
+      "answerable": true,
+      "reference_answer": "Che giấu chi tiết thực hiện bên trong, cung cấp giao diện để bên ngoài sử dụng.",
+      "source_file": "bai_01_-_tong_quan_oop_2.0m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 7,
+            "region": "tren_trai",
+            "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23"
+          }
+        ]
+      ],
+      "category": "exact",
+      "annotation_source": "questions.json:O02",
+      "history": [
+        "Đóng gói trong lập trình hướng đối tượng là gì?"
+      ]
+    },
+    {
+      "question_id": "H03",
+      "family": "H03",
+      "split": "debug",
+      "subject_ids": [
+        "it3040"
+      ],
+      "category": "comparison",
+      "question": "So sánh lại hai vòng lặp theo bước bắt đầu và điều kiện thoát dưới dạng bảng.",
+      "answerable": true,
+      "reference_answer": "Do-While kiểm tra điều kiện trước, thoát khi sai. Do-Until làm action trước, thoát khi điều kiện đúng.",
+      "source_file": "lec1._ktlt_9.7m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+            "page": 44,
+            "region": "p44_loop_flows",
+            "contains": "Do-Until Control Structure"
+          }
+        ]
+      ],
+      "annotation_source": "20261116_ktlt_release.json",
+      "history": [
+        "Sơ đồ so sánh Do-While và Do-Until ở trang 44 nói gì?"
+      ]
+    },
+    {
+      "question_id": "H04",
+      "family": "H04",
+      "split": "debug",
+      "subject_ids": [
+        "it3040"
+      ],
+      "category": "exact",
+      "question": "Nó đọc tên bằng câu lệnh nào và lưu tên trong khai báo nào?",
+      "answerable": true,
+      "reference_answer": "Dùng cin >> ten; tên được lưu trong mảng char ten[50].",
+      "source_file": "lec1._ktlt_9.7m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+            "page": 33,
+            "region": "p33_cpp_code",
+            "contains": "cin >> ten;"
+          }
+        ]
+      ],
+      "annotation_source": "20261116_ktlt_release.json",
+      "history": [
+        "Hãy xem đoạn code C++ đọc tên ở trang 33."
+      ]
+    },
+    {
+      "question_id": "H05",
+      "family": "H05",
+      "split": "debug",
+      "subject_ids": [
+        "it3040"
+      ],
+      "category": "multi_source",
+      "question": "Còn với phiên bản beta thì cần làm gì?",
+      "answerable": true,
+      "reference_answer": "Kiểm tra phiên bản beta, giao cho người dùng dùng thử và thu thập phản hồi.",
+      "source_file": "lec1._ktlt_9.7m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+            "page": 47,
+            "region": "p47_right_bottom_box",
+            "contains": "Users"
+          }
+        ]
+      ],
+      "annotation_source": "20261116_ktlt_release.json",
+      "history": [
+        "Ở bước Test Solution, cần làm gì để khắc phục lỗi cú pháp và lỗi logic?"
+      ]
+    },
+    {
+      "question_id": "H06",
+      "family": "H06",
+      "split": "debug",
+      "subject_ids": [
+        "it4931"
+      ],
+      "category": "multi_source",
+      "question": "Vậy ở bước 7, Client nhận kết quả từ thành phần nào?",
+      "answerable": true,
+      "reference_answer": "Client nhận kết quả từ một Worker theo chú thích bước 7.",
+      "source_file": "4.6_presto_4.4m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "sha256": "27a90351a5b91841cfd11481c38caa61f6c712efcb3c62743371e6114b5eed39",
+            "page": 20,
+            "region": "source_diagram_description",
+            "contains": "Client gets the result from a worker"
+          }
+        ]
+      ],
+      "annotation_source": "20261116_presto_release.json",
+      "history": [
+        "Worker Presto chạy task ở đâu?"
+      ]
+    },
+    {
+      "question_id": "H07",
+      "family": "H07",
+      "split": "debug",
+      "subject_ids": [
+        "it4931"
+      ],
+      "category": "overclaim",
+      "question": "Chuyển sang kiến trúc: gọi Presto là cơ sở dữ liệu có đúng không, và nó cung cấp gì cho kho dữ liệu hiện có?",
+      "answerable": true,
+      "reference_answer": "Không. Slide ghi Presto không phải database và cung cấp SQL cho các kho dữ liệu hiện có.",
+      "source_file": "4.6_presto_4.4m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "sha256": "27a90351a5b91841cfd11481c38caa61f6c712efcb3c62743371e6114b5eed39",
+            "page": 26,
+            "region": "native_body",
+            "contains": "Presto is NOT a database"
+          }
+        ]
+      ],
+      "annotation_source": "20261116_presto_release.json",
+      "history": [
+        "Presto hỗ trợ các connector nào?"
+      ]
+    },
+    {
+      "question_id": "H08",
+      "split": "debug",
+      "family": "H08",
+      "subject_ids": [
+        "it3100"
+      ],
+      "question": "Đổi chủ đề: thông điệp và phương thức khác nhau ở điểm nào?",
+      "answerable": true,
+      "reference_answer": "Thông điệp yêu cầu dịch vụ và không chứa mã thực thi; phương thức là đoạn mã thực hiện dịch vụ được yêu cầu.",
+      "source_file": "bai_01_-_tong_quan_oop_2.0m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 5,
+            "region": "duoi_trai",
+            "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23"
+          }
+        ]
+      ],
+      "category": "comparison",
+      "annotation_source": "questions.json:O04",
+      "history": [
+        "Trong OOP, đóng gói ẩn thông tin gì?"
+      ]
+    }
+  ]
+}

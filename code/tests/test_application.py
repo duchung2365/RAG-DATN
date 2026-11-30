@@ -1,5 +1,6 @@
 """Lifecycle, snapshot, model-contract and UI integration checks; never call paid APIs."""
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -7,6 +8,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 import tempfile
+import shutil
 
 from config import Settings
 import evaluate
@@ -45,11 +47,255 @@ class ApplicationTests(unittest.TestCase):
             info["version_id"], True, "Verified native text, source and offsets"
         )
 
+    def scanned_pdf(self, name, text, mixed=False):
+        pdf = ingestion.load_pymupdf()
+        path = self.base / name
+        with pdf.open() as source:
+            page = source.new_page(width=500, height=220)
+            page.insert_text((30, 70), text, fontsize=22)
+            bitmap = page.get_pixmap(dpi=180).tobytes("png")
+        with pdf.open() as doc:
+            page = doc.new_page(width=500, height=400)
+            page.insert_image(pdf.Rect(0, 160, 500, 380), stream=bitmap)
+            if mixed:
+                page.insert_text((30, 60), "Native heading remains unchanged", fontsize=16)
+            doc.save(path)
+        return path
+
+    def test_auto_ocr_mixed_review_and_immutable_artifacts(self):
+        path = self.scanned_pdf("mixed.pdf", "Input and Output", mixed=True)
+        checksum = hashlib.sha256(path.read_bytes()).hexdigest()
+        native = ingestion.ingest_one(self.store, path, ["a"], "page-text", ocr="off")
+        info = self.ingest(path)
+        self.assertFalse(info["reused"])
+        artifact = Path(info["artifact_path"])
+        rows = [
+            json.loads(line)
+            for line in (artifact / "regions.jsonl").read_text(encoding="utf-8").splitlines()
+        ]
+        self.assertEqual(rows[0]["text"], "Native heading remains unchanged")
+        ocr = [r for r in rows if r.get("text_origin") == "ocr"]
+        self.assertTrue(ocr)
+        self.assertIn("Input", " ".join(r["text"] for r in ocr))
+        self.assertTrue(all(r["bbox"][1] >= 160 for r in ocr))
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), checksum)
+        self.assertEqual(ingestion.validate_artifact(artifact)["errors"], [])
+        self.assertTrue(self.ingest(path)["reused"])
+        with self.assertRaisesRegex(ValueError, "OCR"):
+            self.approve(info)
+        old = (artifact / "regions.jsonl").read_bytes()
+        for row in ocr:
+            edited = ingestion.review_ocr_region(
+                self.store,
+                info["version_id"],
+                row["page"],
+                row["region"],
+                "Input and Output verified",
+                "Compared with source image",
+            )
+        self.assertEqual((artifact / "regions.jsonl").read_bytes(), old)
+        self.assertNotEqual(edited, artifact)
+        self.assertTrue(Path(native["artifact_path"]).is_dir())
+        self.assertIn("verified", (edited / "chunks.jsonl").read_text(encoding="utf-8"))
+        self.approve(info)
+
+    def test_auto_ocr_image_only_exclusion_cannot_approve_empty(self):
+        info = self.ingest(self.scanned_pdf("scan.pdf", "Hello OCR"))
+        artifact = Path(info["artifact_path"])
+        rows = [
+            json.loads(line)
+            for line in (artifact / "regions.jsonl").read_text(encoding="utf-8").splitlines()
+        ]
+        ocr = [r for r in rows if r.get("text_origin") == "ocr"]
+        self.assertTrue(ocr)
+        for row in ocr:
+            ingestion.review_ocr_region(
+                self.store,
+                info["version_id"],
+                row["page"],
+                row["region"],
+                row["text"],
+                "Decorative image excluded",
+                exclude=True,
+            )
+        with self.assertRaisesRegex(ValueError, "chunk"):
+            self.approve(info)
+
+    def test_native_title_does_not_require_ocr(self):
+        with patch.object(ingestion, "ocr_page_regions", wraps=ingestion.ocr_page_regions):
+            info = self.ingest(self.pdf("title.pdf", "Short title"))
+        self.assertFalse(info["summary"]["ocr_enabled"])
+
+    def test_ocr_failure_preserves_processed_artifact(self):
+        path = self.scanned_pdf("failure.pdf", "Scan text", mixed=True)
+        info = ingestion.ingest_one(self.store, path, ["a"], "page-text", ocr="off")
+        self.approve(info)
+        original = self.store.artifact_for(info["version_id"])
+        with patch.object(ingestion, "ocr_page_regions", side_effect=RuntimeError("OCR failed")):
+            with self.assertRaisesRegex(RuntimeError, "OCR failed"):
+                self.ingest(path)
+        self.assertEqual(self.store.artifact_for(info["version_id"]), original)
+        self.assertEqual(self.store.get_version(info["version_id"])["status"], "processed")
+
+    def test_native_gate_never_approves_automatic_ocr(self):
+        path = self.scanned_pdf("gate.pdf", "Read image text", mixed=True)
+        info = self.ingest(path)
+        plan = self.base / "plan.json"
+        plan.write_text(
+            json.dumps(
+                dict(
+                    schema=1,
+                    documents=[
+                        dict(source="datamonhoc/gate.pdf", subject_ids=["a"], layout="page-text")
+                    ],
+                )
+            ),
+            encoding="utf-8",
+        )
+        with patch.object(ingestion, "ingest_one", return_value=info):
+            report = ingestion.import_corpus(self.store, plan, review_native=True)
+        self.assertFalse(report[0]["accepted"])
+        self.assertEqual(self.store.get_version(report[0]["version_id"])["status"], "needs_review")
+
+    def test_streamlit_ocr_region_review_flow(self):
+        from streamlit.testing.v1 import AppTest
+
+        info = self.ingest(self.scanned_pdf("ui.pdf", "Hello OCR"))
+        original = self.store.artifact_for(info["version_id"])
+        with patch.dict(
+            os.environ,
+            {
+                "RAG_DATABASE": str(self.store.path),
+                "RAG_RUNTIME": str(self.base),
+                "OPENAI_API_KEY": "",
+                "DEEPSEEK_API_KEY": "",
+            },
+        ):
+            app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run(
+                timeout=30
+            )
+            app.radio(key="page").set_value("Quản lý").run(timeout=30)
+            self.assertEqual(len(app.exception), 0)
+            self.assertTrue(any("vùng cần đối chiếu" in item.value for item in app.info))
+            next(
+                item for item in app.text_input if item.label == "Ghi chú đối chiếu vùng OCR"
+            ).set_value("Matched source image").run()
+            next(item for item in app.button if item.label == "Xác nhận chữ của vùng").click().run(
+                timeout=30
+            )
+            self.assertEqual(len(app.exception), 0)
+        self.assertNotEqual(self.store.artifact_for(info["version_id"]), original)
+        self.approve(info)
+
     def publish(self, text="Dijkstra shortest path nonnegative weights", subject="a", name="a.pdf"):
         info = self.ingest(self.pdf(name, text), subject)
         self.approve(info)
         retrieval.publish_corpus(self.store, [info["version_id"]])
         return info
+
+    def reviewed_package(self, info):
+        target = Path(tempfile.mkdtemp(dir=self.base))
+        original = self.store.artifact_for(info["version_id"])
+        for name in ("manifest.jsonl", "regions.jsonl", "summary.json"):
+            shutil.copyfile(original / name, target / name)
+        regions = [
+            json.loads(line)
+            for line in (target / "regions.jsonl").read_text(encoding="utf-8").splitlines()
+        ]
+        for region in regions:
+            region.update(
+                text_origin="ocr_assistant_corrected",
+                review_id="fixture-review",
+                content_type="text",
+            )
+        ingestion.write_jsonl(target / "regions.jsonl", regions)
+        ingestion.write_jsonl(target / "chunks.jsonl", ingestion.make_chunks(regions))
+        summary = json.loads((target / "summary.json").read_text(encoding="utf-8"))
+        summary.update(reviewed_import=True, ocr_enabled=True, layout="reviewed-regions-v1")
+        (target / "summary.json").write_text(json.dumps(summary), encoding="utf-8")
+        (target / "coverage.json").write_text(
+            json.dumps(
+                [
+                    dict(
+                        page=1,
+                        status="included",
+                        region_ids=[r["region"] for r in regions],
+                        exclusions=[],
+                    )
+                ]
+            ),
+            encoding="utf-8",
+        )
+        (target / "source_notes.json").write_text("[]", encoding="utf-8")
+        version = self.store.get_version(info["version_id"])
+        review = dict(
+            schema=1,
+            reviewer="Fixture source review",
+            version_id=info["version_id"],
+            source_sha256=version["checksum"],
+        )
+        self.seal_package(target, review)
+        return target
+
+    def seal_package(self, target, review=None):
+        if review is None:
+            review = json.loads((target / "review.json").read_text(encoding="utf-8"))
+        review["files"] = {
+            name: hashlib.sha256((target / name).read_bytes()).hexdigest()
+            for name in ingestion.REVIEW_FILES
+        }
+        (target / "review.json").write_text(json.dumps(review), encoding="utf-8")
+
+    def test_reviewed_import_requires_new_approval_before_publication(self):
+        first = self.publish()
+        old_snapshot = self.store.active_snapshot_id()
+        old_artifact = self.store.artifact_for(first["version_id"])
+        package = self.reviewed_package(first)
+        imported = ingestion.import_reviewed_artifact(self.store, package)
+        self.assertNotEqual(Path(imported["artifact_path"]), old_artifact)
+        self.assertFalse(
+            self.store.artifact_approved(first["version_id"], imported["artifact_path"])
+        )
+        with self.assertRaisesRegex(ValueError, "Artifact"):
+            retrieval.publish_corpus(self.store, [first["version_id"]])
+        self.assertEqual(self.store.active_snapshot_id(), old_snapshot)
+        self.assertTrue(retrieval.retrieve(self.store, "Dijkstra", ["a"]))
+        self.approve(imported)
+        reused = self.ingest(self.base / "a.pdf")
+        self.assertTrue(reused["reused"])
+        self.assertEqual(reused["artifact_path"], imported["artifact_path"])
+        retrieval.publish_corpus(self.store, [first["version_id"]])
+        hit = retrieval.retrieve(self.store, "Dijkstra", ["a"])[0]
+        self.assertEqual(hit["text_origin"], "ocr_assistant_corrected")
+        self.assertFalse(ingestion.validate_artifact(old_artifact)["errors"])
+        (Path(imported["artifact_path"]) / "review.json").unlink()
+        with self.assertRaisesRegex(ValueError, "Artifact"):
+            self.approve(imported)
+
+    def test_reviewed_import_rejects_incomplete_coverage_and_unresolved_notes(self):
+        first = self.publish()
+        old_artifact, old_snapshot = (
+            self.store.artifact_for(first["version_id"]),
+            self.store.active_snapshot_id(),
+        )
+        for mode in ("coverage", "notes", "tampered"):
+            with self.subTest(mode=mode):
+                package = self.reviewed_package(first)
+                if mode == "coverage":
+                    (package / "coverage.json").write_text("[]", encoding="utf-8")
+                    self.seal_package(package)
+                elif mode == "notes":
+                    (package / "source_notes.json").write_text(
+                        '[{"disposition":"pending"}]', encoding="utf-8"
+                    )
+                    self.seal_package(package)
+                else:
+                    with (package / "summary.json").open("a", encoding="utf-8") as stream:
+                        stream.write(" ")
+                with self.assertRaises(ValueError):
+                    ingestion.import_reviewed_artifact(self.store, package)
+                self.assertEqual(self.store.artifact_for(first["version_id"]), old_artifact)
+                self.assertEqual(self.store.active_snapshot_id(), old_snapshot)
 
     def test_unreviewed_versions_never_enter_snapshot_and_failed_publish_keeps_pointer(self):
         first = self.publish()
@@ -299,6 +545,218 @@ class ApplicationTests(unittest.TestCase):
         self.assertEqual(result["status"], "service_error")
         self.assertEqual(result["citations"], [])
 
+    def test_verified_rag_repairs_once_and_requires_real_quoted_source(self):
+        self.publish()
+        repaired = "The source discusses Dijkstra."
+        replies = [
+            {"missing_query": ""},
+            {"status": "answered", "answer": "Invented claim [E1]."},
+            {
+                "supported": True,
+                "claims": [{"block": 1, "text": "Invented claim", "spans": ["E1:999"]}],
+            },
+            {"status": "answered", "answer": f"{repaired} [E1]"},
+            {
+                "supported": True,
+                "claims": [{"block": 1, "text": repaired, "spans": ["E1:1"]}],
+            },
+        ]
+        with patch.object(
+            rag,
+            "request_json",
+            side_effect=[(reply, {"usage": {}, "model": "fixture"}) for reply in replies],
+        ):
+            result = rag.answer_question(
+                self.store,
+                "Dijkstra",
+                ["a"],
+                generate=True,
+                mode="verified",
+                focused_retrieval=False,
+            )
+        self.assertEqual(result["status"], "answered")
+        self.assertEqual(result["verified_claims"][0]["text"], repaired)
+        self.assertIn(
+            result["verified_claims"][0]["sources"][0]["quote"], result["evidence"][0]["text"]
+        )
+        self.assertEqual(
+            [step["stage"] for step in result["trace"]],
+            ["coverage", "generate", "verify", "repair", "verify"],
+        )
+        self.assertNotIn(
+            "Invented claim", json.dumps(self.store.get_run(result["run_id"])["result"])
+        )
+
+    def test_followup_rewrite_and_two_retries_keep_original_scope_and_snapshot(self):
+        self.publish()
+        active = self.store.active_snapshot_id()
+        anchor = retrieval.retrieve(self.store, "Dijkstra", ["a"])[0]
+        rows = [[dict(anchor, chunk_id=str(i), text=f"Candidate {i}")] for i in range(3)]
+        replies = [
+            {"question": "What does Dijkstra require?"},
+            {"missing_query": "first focused query"},
+            {"missing_query": "second focused query"},
+            {"status": "insufficient_evidence", "answer": ""},
+        ]
+        with (
+            patch.object(retrieval, "retrieve", side_effect=rows) as find,
+            patch.object(
+                rag,
+                "request_json",
+                side_effect=[(reply, {"usage": {}, "model": "fixture"}) for reply in replies],
+            ),
+        ):
+            result = rag.answer_question(
+                self.store,
+                "What about its requirements?",
+                ["a"],
+                generate=True,
+                mode="retry",
+                history=["What is Dijkstra?"],
+                focused_retrieval=False,
+            )
+        self.assertEqual(
+            [c.args[1] for c in find.call_args_list],
+            ["What does Dijkstra require?", "first focused query", "second focused query"],
+        )
+        self.assertTrue(
+            all(c.args[2] == ["a"] and c.args[5] == active for c in find.call_args_list)
+        )
+        self.assertEqual(result["retrieval_stop"], "limit")
+        self.assertEqual([row["chunk_id"] for row in result["evidence"]], ["0", "1", "2"])
+        self.assertEqual(result["status"], "insufficient_evidence")
+
+    def test_neighbors_respect_region_and_remove_boundary_overlap_from_context(self):
+        self.publish()
+        anchor = retrieval.retrieve(self.store, "Dijkstra", ["a"])[0]
+        text = "alpha bravo charlie delta echo"
+        common = dict(anchor, region="test_region")
+        first = dict(common, chunk_id="a1", text=text[:19], char_start=0, char_end=19)
+        second = dict(common, chunk_id="a2", text=text[6:], char_start=6, char_end=len(text))
+        other = dict(second, chunk_id="b1", region="other_region")
+        expanded = retrieval.context_neighbors([first], [first, second, other])
+        context, evidence, _ = rag.build_context(expanded, self.settings.context_tokens)
+        self.assertEqual([r["chunk_id"] for r in evidence], ["a1", "a2"])
+        self.assertEqual(evidence[1]["text"].strip(), "delta echo")
+        self.assertEqual(context.count("bravo charlie"), 1)
+
+    def test_retry_switches_to_keyword_search_if_first_search_finds_nothing_new(self):
+        self.publish()
+        anchor = retrieval.retrieve(self.store, "Dijkstra", ["a"])[0]
+        other = dict(anchor, chunk_id="new", text="The passage contains a new relevant detail.")
+        replies = [
+            {"missing_query": "first attempt"},
+            {"missing_query": "specific keywords"},
+            {"status": "insufficient_evidence", "answer": ""},
+        ]
+        with (
+            patch.object(retrieval, "retrieve", side_effect=([anchor], [anchor], [other])) as find,
+            patch.object(
+                rag,
+                "request_json",
+                side_effect=[(reply, {"usage": {}, "model": "fixture"}) for reply in replies],
+            ),
+        ):
+            result = rag.answer_question(
+                self.store,
+                "Dijkstra",
+                ["a"],
+                method="hybrid",
+                generate=True,
+                mode="retry",
+                focused_retrieval=False,
+            )
+        self.assertEqual(
+            [call.args[3] for call in find.call_args_list], ["hybrid", "hybrid", "bm25"]
+        )
+        self.assertEqual(result["retrieval_stop"], "limit")
+        self.assertEqual(
+            [row["chunk_id"] for row in result["evidence"]], [anchor["chunk_id"], "new"]
+        )
+
+    def test_retry_rewrites_once_when_citations_fail_and_names_the_rule(self):
+        self.publish()
+        replies = [
+            {"missing_query": ""},
+            {"status": "answered", "answer": "Lead-in.\n\nNonnegative weights [E1]."},
+            {"status": "answered", "answer": "Nonnegative weights [E1]."},
+        ]
+        prompts = []
+
+        def reply(settings, messages, max_tokens, client=None, deterministic=False):
+            prompts.append((messages[0]["content"], deterministic))
+            return replies[len(prompts) - 1], {"usage": {}, "model": "fixture"}
+
+        with patch.object(rag, "request_json", side_effect=reply):
+            result = rag.answer_question(
+                self.store, "Dijkstra", ["a"], generate=True, mode="retry", focused_retrieval=False
+            )
+        self.assertEqual(result["status"], "answered")
+        self.assertEqual(
+            [step["stage"] for step in result["trace"]], ["coverage", "generate", "repair"]
+        )
+        self.assertEqual(result["trace"][1]["validation_errors"], ["uncited_paragraph"])
+        self.assertIn(rag.REPAIR_HINTS["uncited_paragraph"], prompts[2][0])
+        self.assertNotIn(rag.REPAIR_HINTS["uncited_paragraph"], prompts[1][0])
+        self.assertTrue(prompts[1][1] and prompts[2][1])  # generation runs at temperature 0
+        self.assertNotIn("Lead-in", json.dumps(self.store.get_run(result["run_id"])["result"]))
+        replies[2] = {"status": "answered", "answer": "Still uncited."}
+        prompts.clear()
+        with patch.object(rag, "request_json", side_effect=reply):
+            failed = rag.answer_question(
+                self.store, "Dijkstra", ["a"], generate=True, mode="retry", focused_retrieval=False
+            )
+        self.assertEqual(failed["status"], "citation_rejected")
+        self.assertEqual(failed["answer"], rag.CITATION_REJECTED)
+        self.assertEqual(failed["citations"], [])
+
+    def test_focused_retrieval_expands_queries_and_puts_selected_passages_first(self):
+        self.publish()
+        active = self.store.active_snapshot_id()
+        anchor = retrieval.retrieve(self.store, "Dijkstra", ["a"])[0]
+        first = [dict(anchor, chunk_id=f"q{i}", text=f"Question hit {i}") for i in range(3)]
+        english = [dict(anchor, chunk_id="en", text="English definition")]
+        replies = [
+            {"queries": ["Dijkstra", "Dijkstra shortest path weights", 7, "extra", "dropped"]},
+            {"ids": [99, 4, 4, 2]},
+            {"missing_query": ""},
+            {"status": "insufficient_evidence", "answer": ""},
+        ]
+        with (
+            patch.object(retrieval, "retrieve", side_effect=[first, english, []]) as find,
+            patch.object(
+                rag,
+                "request_json",
+                side_effect=[(r, {"usage": {}, "model": "fixture"}) for r in replies],
+            ),
+        ):
+            result = rag.answer_question(
+                self.store, "Dijkstra", ["a"], method="hybrid", generate=True, mode="retry"
+            )
+        # The variant equal to the question and non-strings are dropped; two variants are kept.
+        self.assertEqual(
+            [c.args[1] for c in find.call_args_list],
+            ["Dijkstra", "Dijkstra shortest path weights", "extra"],
+        )
+        self.assertTrue(all(c.args[4] == rag.FOCUS_CANDIDATES for c in find.call_args_list))
+        self.assertTrue(all(c.args[5] == active for c in find.call_args_list))
+        stages = [step["stage"] for step in result["trace"]]
+        self.assertEqual(stages[:3], ["expand", "retrieve_focus", "select"])
+        # Selection keeps only valid, distinct IDs, puts them first, then the fused order.
+        selected = result["trace"][2]["selected"]
+        fused = result["trace"][1]["candidate_chunk_ids"]
+        self.assertEqual(selected, [fused[3], fused[1]])
+        self.assertEqual(result["initial_chunk_ids"][:2], selected)
+        self.assertEqual([r["chunk_id"] for r in result["evidence"]][:2], selected)
+        config = json.loads(
+            self.store.connection.execute(
+                "SELECT config_json FROM query_runs WHERE run_id = ?", (result["run_id"],)
+            ).fetchone()[0]
+        )
+        self.assertEqual(config["focused_retrieval"], rag.FOCUS_VERSION)
+        with self.assertRaisesRegex(ValueError, "retry/verified"):
+            rag.answer_question(self.store, "Dijkstra", ["a"], focused_retrieval=True)
+
     def test_answer_rerank_grading_records_latency_and_rejects_test_split(self):
         self.publish()
         case = dict(
@@ -390,7 +848,7 @@ class ApplicationTests(unittest.TestCase):
             settings=self.settings,
             model_client=client(dict(status="answered", answer="Invented source [E99].")),
         )
-        self.assertEqual(invalid["status"], "service_error")
+        self.assertEqual(invalid["status"], "citation_rejected")
         refusal = rag.answer_question(
             self.store,
             "Dijkstra",
@@ -465,7 +923,7 @@ class ApplicationTests(unittest.TestCase):
                     )
                     saved = self.store.get_run(result["run_id"])["result"]
                     for value in (result, saved):
-                        self.assertEqual(value["status"], "service_error")
+                        self.assertEqual(value["status"], "citation_rejected")
                         self.assertEqual(value["validation_errors"], errors)
                         self.assertEqual(value["usage"], usage)
                         self.assertEqual(value["model"], "returned-model-version")
@@ -505,7 +963,9 @@ class ApplicationTests(unittest.TestCase):
         )
         self.assertFalse(entry["graded"])
         self.assertEqual(report["summary"]["not_sent"], 1)
-        self.assertIsNone(report["summary"]["grounded_rate"])
+        # A blocked answer is a failure in the headline rate, not a missing denominator.
+        self.assertEqual(report["summary"]["grounded_rate"], 0.0)
+        self.assertIsNone(report["summary"]["grounded_rate_of_graded"])
 
     def test_generation_provider_uses_matching_client_kwargs_and_key(self):
         from dataclasses import replace
@@ -734,6 +1194,11 @@ class ApplicationTests(unittest.TestCase):
         self.assertEqual(report["summary"]["questions"], 3)
         self.assertEqual(report["summary"]["graded"], 2)
         self.assertEqual(report["summary"]["judge_errors"], 0)
+        self.assertEqual(report["summary"]["judge_status_disagreements"], 1)
+        self.assertEqual(report["summary"]["appropriate_refusal_rate"], 0)
+        # A2 had no evidence and was not graded; it still counts in the denominator.
+        self.assertEqual(report["summary"]["grounded_rate"], 0.5)
+        self.assertEqual(report["summary"]["grounded_rate_of_graded"], 1.0)
         self.assertEqual(len(judge_calls), 2)
         self.assertTrue(any("invented_answer" in c for c in judge_calls))
 
@@ -822,23 +1287,49 @@ class ApplicationTests(unittest.TestCase):
 
         self.publish()
         with patch.dict(
-            os.environ, {"RAG_DATABASE": str(self.store.path), "RAG_RUNTIME": str(self.base)}
+            os.environ,
+            {
+                "RAG_DATABASE": str(self.store.path),
+                "RAG_RUNTIME": str(self.base),
+                "OPENAI_API_KEY": "",
+                "DEEPSEEK_API_KEY": "",
+            },
         ):
             app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run(
                 timeout=30
             )
-            next(t for t in app.text_area if t.label == "Câu hỏi").set_value("Dijkstra")
-            next(b for b in app.button if b.label == "Tìm kiếm").click().run(timeout=30)
+            app.chat_input(key="chat_prompt").set_value("Dijkstra").run(timeout=30)
             self.assertEqual(len(app.exception), 0)
             result = app.session_state["result"]
             self.assertEqual(result["status"], "retrieved")
             self.assertEqual(self.store.get_run(result["run_id"])["query"], "Dijkstra")
+            original_chat = app.session_state["active_chat"]
+            app.chat_input(key="chat_prompt").set_value("Dijkstra algorithm").run(timeout=30)
+            self.assertEqual(len(app.exception), 0)
+            self.assertEqual(len(app.chat_message), 4)
+            self.assertEqual(
+                self.store.connection.execute("SELECT COUNT(*) FROM query_runs").fetchone()[0], 2
+            )
+            next(
+                button for button in app.button if button.label == "Cuộc trò chuyện mới"
+            ).click().run(timeout=30)
+            self.assertEqual(len(app.chat_message), 0)
+            app.button(key=f"history_{original_chat}").click().run(timeout=30)
+            self.assertEqual(len(app.chat_message), 4)
+            app.radio(key="page").set_value("Quản lý").run(timeout=30)
+            app.radio(key="page").set_value("Tra cứu").run(timeout=30)
+            self.assertEqual(len(app.chat_message), 4)
+            self.assertEqual(len(app.exception), 0)
             next(t for t in app.text_area if t.label == "Nội dung góp ý").set_value(
                 "Helpful source"
             )
             next(b for b in app.button if b.label == "Gửi góp ý").click().run(timeout=30)
             self.assertEqual(len(app.exception), 0)
             self.assertEqual(self.store.list_feedback()[0]["status"], "pending")
+            self.assertEqual(self.store.list_feedback()[0]["run_id"], result["run_id"])
+            self.assertEqual(
+                self.store.connection.execute("SELECT COUNT(*) FROM query_runs").fetchone()[0], 2
+            )
 
     def test_backup_restore_preserves_snapshot_provenance_and_approvals(self):
         from storage import restore_backup
@@ -898,18 +1389,338 @@ class ApplicationTests(unittest.TestCase):
         from streamlit.testing.v1 import AppTest
 
         with patch.dict(
-            os.environ, {"RAG_DATABASE": str(self.store.path), "RAG_RUNTIME": str(self.base)}
+            os.environ,
+            {
+                "RAG_DATABASE": str(self.store.path),
+                "RAG_RUNTIME": str(self.base),
+                "OPENAI_API_KEY": "",
+                "DEEPSEEK_API_KEY": "",
+            },
         ):
             app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run(
                 timeout=30
             )
             self.assertEqual(len(app.exception), 0)
             self.assertEqual(app.title[0].value, "Tra cứu học liệu")
+            self.assertFalse(app.toggle(key="chat_ai_enabled").value)
+            self.assertTrue(app.toggle(key="chat_ai_enabled").disabled)
             self.assertEqual(len(app.dataframe), 0)
             self.assertFalse(any(c.label == "Sinh câu trả lời bằng DeepSeek" for c in app.checkbox))
             app.radio(key="page").set_value("Quản lý").run(timeout=30)
             self.assertEqual(len(app.exception), 0)
             self.assertGreater(len(app.dataframe), 0)
+
+    def test_streamlit_uses_automatic_search_and_keeps_history_within_scope(self):
+        from streamlit.testing.v1 import AppTest
+
+        document = self.publish()
+        result = dict(
+            status="answered", answer="Answer from source", evidence=[], run_id="test-ai-run"
+        )
+        with (
+            patch.dict(
+                os.environ,
+                {
+                    "RAG_DATABASE": str(self.store.path),
+                    "RAG_RUNTIME": str(self.base),
+                    "RAG_GENERATION_PROVIDER": "openai",
+                    "OPENAI_API_KEY": "test-only-not-real",
+                },
+            ),
+            patch.object(rag, "answer_question", return_value=result) as answer,
+        ):
+            app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run(
+                timeout=30
+            )
+            self.assertTrue(app.toggle(key="chat_ai_enabled").value)
+            self.assertFalse(app.toggle(key="chat_ai_enabled").disabled)
+            self.assertFalse(any(w.label == "Cách tìm kiếm" for w in app.selectbox))
+            self.assertEqual(len(app.toggle), 1)
+            app.chat_input(key="chat_prompt").set_value("First question").run(timeout=30)
+            self.assertTrue(answer.call_args.args[4])
+            self.assertEqual(answer.call_args.args[3], "bm25")
+            self.assertEqual(answer.call_args.kwargs["mode"], "retry")
+
+            def create(**kwargs):
+                vector = [1.0] + [0.0] * (retrieval.EMBEDDING_DIMENSIONS - 1)
+                return SimpleNamespace(
+                    data=[
+                        SimpleNamespace(index=index, embedding=vector)
+                        for index in range(len(kwargs["input"]))
+                    ]
+                )
+
+            retrieval.publish_corpus(
+                self.store,
+                [document["version_id"]],
+                with_dense=True,
+                client=SimpleNamespace(embeddings=SimpleNamespace(create=create)),
+            )
+            active = self.store.active_snapshot_id()
+            app.chat_input(key="chat_prompt").set_value("Follow-up").run(timeout=30)
+            self.assertEqual(answer.call_args.args[3], "hybrid")
+            self.assertEqual(
+                answer.call_args.kwargs,
+                {"mode": "retry", "history": ["First question"], "snapshot_id": active},
+            )
+            app.multiselect(key="search_subjects").set_value(["a"]).run(timeout=30)
+            app.chat_input(key="chat_prompt").set_value("New scope").run(timeout=30)
+            self.assertEqual(answer.call_args.kwargs["history"], [])
+            app.toggle(key="chat_ai_enabled").set_value(False).run(timeout=30)
+            app.chat_input(key="chat_prompt").set_value("Second question").run(timeout=30)
+            self.assertFalse(answer.call_args.args[4])
+            self.assertEqual(answer.call_args.args[3], "bm25")
+            self.assertEqual(answer.call_args.kwargs["mode"], "baseline")
+            self.assertEqual(answer.call_count, 4)
+            self.assertEqual(len(app.exception), 0)
+
+    def test_streamlit_search_only_turn_can_be_reasked_with_ai(self):
+        from streamlit.testing.v1 import AppTest
+
+        self.publish()
+        results = [
+            dict(status="retrieved", answer="", evidence=[], run_id="search-run"),
+            dict(status="answered", answer="Answer from source", evidence=[], run_id="ai-run"),
+        ]
+        with (
+            patch.dict(
+                os.environ,
+                {
+                    "RAG_DATABASE": str(self.store.path),
+                    "RAG_RUNTIME": str(self.base),
+                    "RAG_GENERATION_PROVIDER": "openai",
+                    "OPENAI_API_KEY": "test-only-not-real",
+                },
+            ),
+            patch.object(rag, "answer_question", side_effect=results) as answer,
+        ):
+            app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run(
+                timeout=30
+            )
+            app.toggle(key="chat_ai_enabled").set_value(False).run(timeout=30)
+            app.chat_input(key="chat_prompt").set_value("Primary key?").run(timeout=30)
+            self.assertFalse(answer.call_args.args[4])
+            app.button(key="ask-ai-search-run").click().run(timeout=30)
+            self.assertEqual(answer.call_args.args[1], "Primary key?")
+            self.assertTrue(answer.call_args.args[4])
+            self.assertTrue(app.toggle(key="chat_ai_enabled").value)
+            self.assertEqual(len(app.chat_message), 4)
+            self.assertEqual(len(app.exception), 0)
+
+    def test_long_context_and_closed_book_baselines_bypass_retrieval(self):
+        self.publish()
+        info = self.ingest(self.pdf("b.pdf", "Bellman Ford handles negative weights"))
+        self.approve(info)
+        retrieval.publish_corpus(self.store, [info["version_id"]])
+        answer = self.fake_model()(dict(status="answered", answer="Nonnegative weights [E1]."))
+        result = rag.answer_question(
+            self.store,
+            "Unrelated words only",
+            ["a"],
+            generate=True,
+            settings=self.settings,
+            model_client=answer,
+            mode="long_context",
+        )
+        # Every chunk of the scope is in context, whatever the query says.
+        self.assertEqual(result["status"], "answered")
+        self.assertEqual(result["retrieval_results"], [])
+        self.assertEqual(result["long_context"], dict(scope_chunks=2, included_chunks=2))
+        self.assertEqual(len(result["evidence"]), 2)
+        unscoped = rag.answer_question(
+            self.store,
+            "x",
+            None,
+            generate=True,
+            settings=self.settings,
+            model_client=answer,
+            mode="long_context",
+        )
+        self.assertEqual(unscoped["status"], "service_error")
+        closed = rag.answer_question(
+            self.store,
+            "Dijkstra",
+            ["a"],
+            generate=True,
+            settings=self.settings,
+            model_client=self.fake_model()(dict(status="answered", answer="From memory")),
+            mode="closed_book",
+        )
+        self.assertEqual((closed["status"], closed["answer"]), ("answered", "From memory"))
+        self.assertEqual(closed["evidence"], [])
+        logged = json.loads(self.store.get_run(closed["run_id"])["config_json"])
+        self.assertEqual(
+            (logged["mode"], logged["method"], logged["top_k"]), ("closed_book", None, None)
+        )
+        with self.assertRaisesRegex(ValueError, "AI"):
+            rag.answer_question(self.store, "x", ["a"], mode="long_context")
+
+    def test_correctness_judge_scores_closed_book_without_grounded_judge(self):
+        self.publish()
+        dataset = dict(
+            version="t",
+            questions=[
+                dict(
+                    question_id="A1",
+                    split="debug",
+                    subject_ids=["a"],
+                    answerable=True,
+                    reference_answer="Nonnegative weights",
+                    question="Dijkstra",
+                    evidence_groups=[[dict(sha256="x", page=1)]],
+                ),
+                dict(
+                    question_id="A2",
+                    split="debug",
+                    subject_ids=["a"],
+                    answerable=True,
+                    reference_answer="Something",
+                    question="Other",
+                    evidence_groups=[[dict(sha256="x", page=1)]],
+                ),
+            ],
+        )
+        prompts = []
+
+        def create(**kwargs):
+            prompt = kwargs["messages"][1]["content"]
+            prompts.append(prompt)
+            verdict = "correct" if "Dijkstra" in prompt else "incorrect"
+            return SimpleNamespace(
+                choices=[
+                    SimpleNamespace(
+                        message=SimpleNamespace(
+                            content=json.dumps(dict(verdict=verdict, reason="r"))
+                        )
+                    )
+                ]
+            )
+
+        judge = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+        report = evaluate.grade_answers(
+            self.store,
+            dataset,
+            settings=self.settings,
+            model_client=self.fake_model()(dict(status="answered", answer="Weights >= 0")),
+            judge_client=judge,
+            mode="closed_book",
+        )
+        self.assertTrue(report["correctness"])
+        self.assertEqual(len(prompts), 2)
+        self.assertTrue(all("Đáp án tham khảo" in p for p in prompts))
+        by_id = {g["question_id"]: g for g in report["grades"]}
+        self.assertEqual(by_id["A1"]["correctness"], "correct")
+        self.assertFalse(by_id["A1"]["graded"])
+        self.assertNotIn("retrieval", by_id["A1"])
+        self.assertEqual(report["summary"]["correct_rate"], 0.5)
+        self.assertEqual(report["summary"]["grounded_rate"], 0.0)
+
+    def test_bootstrap_intervals_are_reproducible_and_paired(self):
+        values = [1.0] * 23 + [0.0] * 8
+        interval = evaluate.bootstrap_ci(values)
+        self.assertEqual(interval, evaluate.bootstrap_ci(values))
+        self.assertLess(interval[0], 23 / 31)
+        self.assertGreater(interval[1], 23 / 31)
+        self.assertIsNone(evaluate.bootstrap_ci([]))
+        same = evaluate.paired_bootstrap(values, values)
+        self.assertEqual(same["mean_difference"], 0)
+        self.assertEqual(same["probability_not_better"], 1.0)
+        better = evaluate.paired_bootstrap([0.0] * 20, [1.0] * 20)
+        self.assertEqual((better["wins"], better["losses"]), (20, 0))
+        self.assertEqual(better["probability_not_better"], 0.0)
+        with self.assertRaises(ValueError):
+            evaluate.paired_bootstrap([1.0], [1.0, 0.0])
+
+    def test_reports_record_code_provenance(self):
+        provenance = evaluate.code_provenance()
+        self.assertEqual(
+            set(provenance["code_sha256"]),
+            {"config.py", "ingestion.py", "retrieval.py", "storage.py", "rag.py", "evaluate.py"},
+        )
+        self.assertIn("git_head", provenance)
+        self.assertIn("git_dirty", provenance)
+
+    def test_review_method_and_origin_labels_are_explicit(self):
+        from streamlit.testing.v1 import AppTest
+
+        import app
+        from storage import AUTOMATED_REVIEW_PREFIX
+
+        manual = self.publish()
+        gated = self.ingest(self.pdf("gated.pdf", "Native text accepted by the gate"))
+        self.store.review_version(gated["version_id"], True, f"{AUTOMATED_REVIEW_PREFIX}: test")
+        methods = self.store.review_methods()
+        self.assertEqual(methods[manual["version_id"]], "manual")
+        self.assertEqual(methods[gated["version_id"]], "automatic")
+        self.assertEqual(
+            app.status_label(self.store.get_version(gated["version_id"]), methods),
+            "Đạt kiểm tra tự động",
+        )
+        self.assertEqual(
+            app.status_label(self.store.get_version(manual["version_id"]), methods),
+            "Đã kiểm tra thủ công",
+        )
+        self.assertIsNone(app.origin_note(None))
+        self.assertIsNone(app.origin_note("native"))
+        for origin in ("assistant_diagram_description", "ocr_assistant_corrected", "assistant_x"):
+            self.assertEqual(app.origin_note(origin)[0], "warning")
+        self.assertEqual(app.origin_note("ocr_reviewed")[0], "caption")
+        with patch.dict(
+            os.environ,
+            {
+                "RAG_DATABASE": str(self.store.path),
+                "RAG_RUNTIME": str(self.base),
+                "OPENAI_API_KEY": "",
+                "DEEPSEEK_API_KEY": "",
+            },
+        ):
+            ui = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run(
+                timeout=30
+            )
+            ui.radio(key="page").set_value("Quản lý").run(timeout=30)
+            self.assertEqual(len(ui.exception), 0)
+            labels = set(ui.dataframe[1].value["Trạng thái"])
+            self.assertEqual(labels, {"Đạt kiểm tra tự động", "Đã kiểm tra thủ công"})
+
+    def test_streamlit_search_examples_and_management_filters(self):
+        from streamlit.testing.v1 import AppTest
+
+        self.publish()
+        self.ingest(self.pdf("pending.pdf", "Another document waiting for review"))
+        with patch.dict(
+            os.environ,
+            {
+                "RAG_DATABASE": str(self.store.path),
+                "RAG_RUNTIME": str(self.base),
+                "OPENAI_API_KEY": "",
+                "DEEPSEEK_API_KEY": "",
+            },
+        ):
+            app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run(
+                timeout=30
+            )
+            example = "Thuật toán Dijkstra cần điều kiện gì?"
+            next(button for button in app.button if button.label == example).click().run(timeout=30)
+            self.assertEqual(app.chat_input(key="chat_prompt").proto.value, example)
+            self.assertEqual(
+                self.store.connection.execute("SELECT COUNT(*) FROM query_runs").fetchone()[0], 0
+            )
+            app.radio(key="page").set_value("Quản lý").run(timeout=30)
+            self.assertEqual(len(app.exception), 0)
+            self.assertEqual(
+                [tab.label for tab in app.tabs],
+                ["Kho học liệu", "Nhập tài liệu", "Duyệt & OCR", "Góp ý"],
+            )
+            next(
+                widget for widget in app.selectbox if widget.label == "Trạng thái tài liệu"
+            ).set_value("needs_review").run(timeout=30)
+            self.assertEqual(len(app.dataframe[1].value), 1)
+            self.assertEqual(app.dataframe[1].value.iloc[0]["Tài liệu"], "pending.pdf")
+            next(
+                widget for widget in app.text_input if widget.label == "Tìm theo tên tài liệu"
+            ).set_value("not-found").run(timeout=30)
+            self.assertTrue(any("Không có tài liệu khớp bộ lọc" in item.value for item in app.info))
+            self.assertEqual(len(app.exception), 0)
 
 
 if __name__ == "__main__":

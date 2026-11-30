@@ -1,0 +1,102 @@
+{
+  "status": "ok",
+  "problems": [],
+  "candidate": "W12",
+  "delta": 0.08,
+  "questions": 79,
+  "clusters": 62,
+  "p_d": 0.1772,
+  "bootstrap": {
+    "mean_difference": -0.056962,
+    "n_questions": 79,
+    "n_clusters": 62,
+    "resamples": 10000,
+    "seed": 20261130,
+    "wins": 4,
+    "losses": 10,
+    "question_level": {
+      "lb5": -0.113924,
+      "ub95": 0.0,
+      "ci95_two_sided": [
+        -0.126582,
+        0.012658
+      ],
+      "clusters": 79
+    },
+    "lb5": -0.122093,
+    "ub95": 0.006757,
+    "ci95_two_sided": [
+      -0.135294,
+      0.02
+    ]
+  },
+  "outcome": "inconclusive",
+  "checks": {
+    "ac3_all": true,
+    "ac3_answered": true,
+    "ac4": true,
+    "ac5": true
+  },
+  "success": false,
+  "ac2": {
+    "prompt_ratio": 0.3475,
+    "p50_ratio": 0.5445,
+    "p95_delta_ms": 8755.5,
+    "met": false
+  },
+  "reference": {
+    "runs": 180,
+    "questions": 90,
+    "gc": 0.9114,
+    "correct": 0.9114,
+    "grounded": 0.9675,
+    "wrong_ungrounded_all": 0,
+    "wrong_ungrounded_answered": 0,
+    "false_abstention": 0.0063,
+    "abstention_recall": 0.9091,
+    "citation_rejected": 0.0111,
+    "service_error": 0.0056,
+    "prompt_tokens_mean": 6418.2,
+    "latency_p50": 10050.97,
+    "latency_p95": 17442.48
+  },
+  "summary": {
+    "runs": 180,
+    "questions": 90,
+    "gc": 0.8544,
+    "correct": 0.8544,
+    "grounded": 0.9722,
+    "wrong_ungrounded_all": 0,
+    "wrong_ungrounded_answered": 0,
+    "false_abstention": 0.0443,
+    "abstention_recall": 0.9091,
+    "citation_rejected": 0.0222,
+    "service_error": 0.0167,
+    "prompt_tokens_mean": 2230.6,
+    "latency_p50": 5472.29,
+    "latency_p95": 26197.96
+  },
+  "rate_ci": {
+    "C": {
+      "wrong_ungrounded_all": [
+        -0.0,
+        0.0237
+      ],
+      "false_abstention": [
+        0.0011,
+        0.035
+      ]
+    },
+    "W12": {
+      "wrong_ungrounded_all": [
+        -0.0,
+        0.0237
+      ],
+      "false_abstention": [
+        0.0216,
+        0.0886
+      ]
+    }
+  },
+  "classification": "exploratory, preregistered (DEC-07); NI theo judge tu dong (Phu luc A)"
+}

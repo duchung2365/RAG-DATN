@@ -1,0 +1,722 @@
+{
+ "questions": {
+  "dev": 66,
+  "test": 90
+ },
+ "clusters": {
+  "dev": 27,
+  "test": 72
+ },
+ "subject": {
+  "it2000|test": 9,
+  "it3011|dev": 2,
+  "it3011|test": 7,
+  "it3040|dev": 9,
+  "it3070|dev": 9,
+  "it3080|dev": 9,
+  "it3090|dev": 3,
+  "it3090|test": 8,
+  "it3100|dev": 7,
+  "it3120|test": 9,
+  "it3170|dev": 3,
+  "it3170|test": 7,
+  "it3420|dev": 1,
+  "it3420|test": 8,
+  "it4172|dev": 1,
+  "it4172|test": 9,
+  "it4210|dev": 1,
+  "it4210|test": 9,
+  "it4409|dev": 1,
+  "it4409|test": 8,
+  "it4611|dev": 3,
+  "it4611|test": 6,
+  "it4785|dev": 5,
+  "it4785|test": 4,
+  "it4931|dev": 7,
+  "it4931|test": 2,
+  "toan-roi-rac|dev": 5,
+  "toan-roi-rac|test": 4
+ },
+ "question_type": {
+  "multi_passage|dev": 15,
+  "multi_passage|test": 11,
+  "single_fact|dev": 29,
+  "single_fact|test": 32,
+  "single_passage_multi_fact|dev": 15,
+  "single_passage_multi_fact|test": 36,
+  "unanswerable|dev": 7,
+  "unanswerable|test": 11
+ },
+ "answerable": {
+  "False|dev": 7,
+  "False|test": 11,
+  "True|dev": 59,
+  "True|test": 79
+ },
+ "category": {
+  "comparison|dev": 11,
+  "comparison|test": 17,
+  "cross_subject|dev": 3,
+  "cross_subject|test": 1,
+  "explanation|dev": 15,
+  "explanation|test": 21,
+  "lookup|dev": 27,
+  "lookup|test": 37,
+  "multi|dev": 6,
+  "multi|test": 6,
+  "unanswerable|dev": 4,
+  "unanswerable|test": 8
+ },
+ "test_documents_seen_in_old_dev": 0,
+ "documents_in_both_splits": 0,
+ "largest_cluster": 14,
+ "multi_document_questions": 6,
+ "strategy": "document_disjoint",
+ "seed": 20261130,
+ "test_fraction_target": null,
+ "near_duplicate_threshold": 0.6,
+ "near_duplicate_pairs_internal": 1,
+ "near_duplicate_pairs_with_old_dev": 0,
+ "near_duplicates_with_old_dev_in_test": 0,
+ "seen_document_clusters": 20,
+ "seen_document_clusters_in_test": 0,
+ "source_sha256": "a61b20a3c3f2ece125c941e034932dc3432826831e19718be7b2dadd62020da1",
+ "review_status": "automated_validated",
+ "outputs": {
+  "dev": {
+   "path": "..\\data\\benchmark\\v3_dev.json",
+   "sha256": "0621b17ad29701168593a9b21beebd94c7f8b624b26da354490d62b249582370"
+  },
+  "test": {
+   "path": "C:\\Users\\ADMIN\\RAG_HELDOUT\\v3_test.json",
+   "sha256": "78ab8475cdd250a24b6b8d001e300a4a9197053081a947a31342b425eb40236d"
+  }
+ },
+ "created_at": "2026-11-30T04:54:49.018411+00:00",
+ "assignment": {
+  "V3-cross-1": [
+   "test",
+   "c078"
+  ],
+  "V3-cross-2": [
+   "dev",
+   "c072"
+  ],
+  "V3-cross-3": [
+   "dev",
+   "c072"
+  ],
+  "V3-cross-4": [
+   "dev",
+   "c072"
+  ],
+  "V3-it2000-1": [
+   "test",
+   "c043"
+  ],
+  "V3-it2000-2": [
+   "test",
+   "c044"
+  ],
+  "V3-it2000-3": [
+   "test",
+   "c045"
+  ],
+  "V3-it2000-4": [
+   "test",
+   "c046"
+  ],
+  "V3-it2000-5": [
+   "test",
+   "c047"
+  ],
+  "V3-it2000-6": [
+   "test",
+   "c048"
+  ],
+  "V3-it2000-7": [
+   "test",
+   "c049"
+  ],
+  "V3-it2000-8": [
+   "test",
+   "c050"
+  ],
+  "V3-it2000-U2": [
+   "test",
+   "c067"
+  ],
+  "V3-it3011-1": [
+   "test",
+   "c016"
+  ],
+  "V3-it3011-2": [
+   "test",
+   "c017"
+  ],
+  "V3-it3011-3": [
+   "dev",
+   "c018"
+  ],
+  "V3-it3011-4": [
+   "test",
+   "c019"
+  ],
+  "V3-it3011-5": [
+   "dev",
+   "c020"
+  ],
+  "V3-it3011-6": [
+   "test",
+   "c021"
+  ],
+  "V3-it3011-7": [
+   "test",
+   "c022"
+  ],
+  "V3-it3011-8": [
+   "test",
+   "c023"
+  ],
+  "V3-it3011-u2": [
+   "test",
+   "c030"
+  ],
+  "V3-it3040-1": [
+   "dev",
+   "c028"
+  ],
+  "V3-it3040-2": [
+   "dev",
+   "c028"
+  ],
+  "V3-it3040-3": [
+   "dev",
+   "c028"
+  ],
+  "V3-it3040-4": [
+   "dev",
+   "c028"
+  ],
+  "V3-it3040-5": [
+   "dev",
+   "c028"
+  ],
+  "V3-it3040-6": [
+   "dev",
+   "c028"
+  ],
+  "V3-it3040-7": [
+   "dev",
+   "c028"
+  ],
+  "V3-it3040-8": [
+   "dev",
+   "c028"
+  ],
+  "V3-it3040-u6": [
+   "dev",
+   "c034"
+  ],
+  "V3-it3070-1": [
+   "dev",
+   "c063"
+  ],
+  "V3-it3070-2": [
+   "dev",
+   "c063"
+  ],
+  "V3-it3070-3": [
+   "dev",
+   "c063"
+  ],
+  "V3-it3070-4": [
+   "dev",
+   "c063"
+  ],
+  "V3-it3070-5": [
+   "dev",
+   "c063"
+  ],
+  "V3-it3070-6": [
+   "dev",
+   "c063"
+  ],
+  "V3-it3070-7": [
+   "dev",
+   "c063"
+  ],
+  "V3-it3070-8": [
+   "dev",
+   "c063"
+  ],
+  "V3-it3070-U5": [
+   "dev",
+   "c070"
+  ],
+  "V3-it3080-1": [
+   "dev",
+   "c094"
+  ],
+  "V3-it3080-2": [
+   "dev",
+   "c094"
+  ],
+  "V3-it3080-3": [
+   "dev",
+   "c094"
+  ],
+  "V3-it3080-4": [
+   "dev",
+   "c094"
+  ],
+  "V3-it3080-5": [
+   "dev",
+   "c094"
+  ],
+  "V3-it3080-6": [
+   "dev",
+   "c094"
+  ],
+  "V3-it3080-7": [
+   "dev",
+   "c094"
+  ],
+  "V3-it3080-8": [
+   "dev",
+   "c094"
+  ],
+  "V3-it3080-u6": [
+   "dev",
+   "c099"
+  ],
+  "V3-it3090-1": [
+   "dev",
+   "c072"
+  ],
+  "V3-it3090-2": [
+   "test",
+   "c073"
+  ],
+  "V3-it3090-3": [
+   "test",
+   "c074"
+  ],
+  "V3-it3090-4": [
+   "dev",
+   "c075"
+  ],
+  "V3-it3090-5": [
+   "test",
+   "c073"
+  ],
+  "V3-it3090-6": [
+   "test",
+   "c076"
+  ],
+  "V3-it3090-7": [
+   "test",
+   "c077"
+  ],
+  "V3-it3090-8": [
+   "test",
+   "c076"
+  ],
+  "V3-it3090-u1": [
+   "test",
+   "c095"
+  ],
+  "V3-it3090-u2": [
+   "test",
+   "c095"
+  ],
+  "V3-it3100-1": [
+   "dev",
+   "c028"
+  ],
+  "V3-it3100-2": [
+   "dev",
+   "c028"
+  ],
+  "V3-it3100-3": [
+   "dev",
+   "c028"
+  ],
+  "V3-it3100-4": [
+   "dev",
+   "c028"
+  ],
+  "V3-it3100-5": [
+   "dev",
+   "c028"
+  ],
+  "V3-it3100-6": [
+   "dev",
+   "c028"
+  ],
+  "V3-it3100-u5": [
+   "dev",
+   "c033"
+  ],
+  "V3-it3120-1": [
+   "test",
+   "c035"
+  ],
+  "V3-it3120-2": [
+   "test",
+   "c036"
+  ],
+  "V3-it3120-3": [
+   "test",
+   "c037"
+  ],
+  "V3-it3120-4": [
+   "test",
+   "c038"
+  ],
+  "V3-it3120-5": [
+   "test",
+   "c039"
+  ],
+  "V3-it3120-6": [
+   "test",
+   "c040"
+  ],
+  "V3-it3120-7": [
+   "test",
+   "c041"
+  ],
+  "V3-it3120-8": [
+   "test",
+   "c042"
+  ],
+  "V3-it3120-U1": [
+   "test",
+   "c066"
+  ],
+  "V3-it3170-1": [
+   "test",
+   "c090"
+  ],
+  "V3-it3170-2": [
+   "test",
+   "c091"
+  ],
+  "V3-it3170-3": [
+   "dev",
+   "c072"
+  ],
+  "V3-it3170-4": [
+   "test",
+   "c092"
+  ],
+  "V3-it3170-5": [
+   "test",
+   "c091"
+  ],
+  "V3-it3170-6": [
+   "dev",
+   "c072"
+  ],
+  "V3-it3170-7": [
+   "test",
+   "c093"
+  ],
+  "V3-it3170-8": [
+   "test",
+   "c092"
+  ],
+  "V3-it3170-u5": [
+   "test",
+   "c098"
+  ],
+  "V3-it3420-1": [
+   "dev",
+   "c009"
+  ],
+  "V3-it3420-2": [
+   "test",
+   "c010"
+  ],
+  "V3-it3420-3": [
+   "test",
+   "c011"
+  ],
+  "V3-it3420-4": [
+   "test",
+   "c012"
+  ],
+  "V3-it3420-5": [
+   "test",
+   "c013"
+  ],
+  "V3-it3420-6": [
+   "test",
+   "c014"
+  ],
+  "V3-it3420-7": [
+   "test",
+   "c015"
+  ],
+  "V3-it3420-8": [
+   "test",
+   "c012"
+  ],
+  "V3-it3420-u3": [
+   "test",
+   "c031"
+  ],
+  "V3-it4172-1": [
+   "test",
+   "c078"
+  ],
+  "V3-it4172-2": [
+   "test",
+   "c079"
+  ],
+  "V3-it4172-3": [
+   "test",
+   "c080"
+  ],
+  "V3-it4172-4": [
+   "test",
+   "c081"
+  ],
+  "V3-it4172-5": [
+   "test",
+   "c079"
+  ],
+  "V3-it4172-6": [
+   "test",
+   "c082"
+  ],
+  "V3-it4172-7": [
+   "test",
+   "c083"
+  ],
+  "V3-it4172-8": [
+   "test",
+   "c084"
+  ],
+  "V3-it4172-u3": [
+   "test",
+   "c096"
+  ],
+  "V3-it4210-1": [
+   "dev",
+   "c085"
+  ],
+  "V3-it4210-2": [
+   "test",
+   "c086"
+  ],
+  "V3-it4210-3": [
+   "test",
+   "c086"
+  ],
+  "V3-it4210-4": [
+   "test",
+   "c078"
+  ],
+  "V3-it4210-5": [
+   "test",
+   "c087"
+  ],
+  "V3-it4210-6": [
+   "test",
+   "c078"
+  ],
+  "V3-it4210-7": [
+   "test",
+   "c088"
+  ],
+  "V3-it4210-8": [
+   "test",
+   "c089"
+  ],
+  "V3-it4210-u4": [
+   "test",
+   "c097"
+  ],
+  "V3-it4409-1": [
+   "test",
+   "c001"
+  ],
+  "V3-it4409-2": [
+   "test",
+   "c002"
+  ],
+  "V3-it4409-3": [
+   "test",
+   "c003"
+  ],
+  "V3-it4409-4": [
+   "test",
+   "c004"
+  ],
+  "V3-it4409-5": [
+   "test",
+   "c005"
+  ],
+  "V3-it4409-6": [
+   "test",
+   "c006"
+  ],
+  "V3-it4409-7": [
+   "test",
+   "c007"
+  ],
+  "V3-it4409-8": [
+   "dev",
+   "c008"
+  ],
+  "V3-it4409-u1": [
+   "test",
+   "c029"
+  ],
+  "V3-it4611-1": [
+   "test",
+   "c064"
+  ],
+  "V3-it4611-2": [
+   "test",
+   "c064"
+  ],
+  "V3-it4611-3": [
+   "dev",
+   "c065"
+  ],
+  "V3-it4611-4": [
+   "dev",
+   "c065"
+  ],
+  "V3-it4611-5": [
+   "test",
+   "c064"
+  ],
+  "V3-it4611-6": [
+   "test",
+   "c064"
+  ],
+  "V3-it4611-7": [
+   "test",
+   "c064"
+  ],
+  "V3-it4611-8": [
+   "dev",
+   "c065"
+  ],
+  "V3-it4611-U6": [
+   "test",
+   "c071"
+  ],
+  "V3-it4785-1": [
+   "test",
+   "c024"
+  ],
+  "V3-it4785-2": [
+   "test",
+   "c024"
+  ],
+  "V3-it4785-3": [
+   "test",
+   "c025"
+  ],
+  "V3-it4785-4": [
+   "test",
+   "c025"
+  ],
+  "V3-it4785-5": [
+   "dev",
+   "c026"
+  ],
+  "V3-it4785-6": [
+   "dev",
+   "c026"
+  ],
+  "V3-it4785-7": [
+   "dev",
+   "c027"
+  ],
+  "V3-it4785-8": [
+   "dev",
+   "c027"
+  ],
+  "V3-it4785-u4": [
+   "dev",
+   "c032"
+  ],
+  "V3-it4931-1": [
+   "dev",
+   "c059"
+  ],
+  "V3-it4931-2": [
+   "test",
+   "c060"
+  ],
+  "V3-it4931-3": [
+   "dev",
+   "c061"
+  ],
+  "V3-it4931-4": [
+   "dev",
+   "c059"
+  ],
+  "V3-it4931-5": [
+   "test",
+   "c060"
+  ],
+  "V3-it4931-6": [
+   "dev",
+   "c059"
+  ],
+  "V3-it4931-7": [
+   "dev",
+   "c061"
+  ],
+  "V3-it4931-8": [
+   "dev",
+   "c062"
+  ],
+  "V3-it4931-U4": [
+   "dev",
+   "c069"
+  ],
+  "V3-toan-roi-rac-1": [
+   "test",
+   "c051"
+  ],
+  "V3-toan-roi-rac-2": [
+   "dev",
+   "c052"
+  ],
+  "V3-toan-roi-rac-3": [
+   "test",
+   "c053"
+  ],
+  "V3-toan-roi-rac-4": [
+   "test",
+   "c054"
+  ],
+  "V3-toan-roi-rac-5": [
+   "dev",
+   "c055"
+  ],
+  "V3-toan-roi-rac-6": [
+   "dev",
+   "c056"
+  ],
+  "V3-toan-roi-rac-7": [
+   "test",
+   "c057"
+  ],
+  "V3-toan-roi-rac-8": [
+   "dev",
+   "c058"
+  ],
+  "V3-toan-roi-rac-U3": [
+   "dev",
+   "c068"
+  ]
+ }
+}

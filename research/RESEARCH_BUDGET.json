@@ -1,0 +1,52 @@
+{
+  "updated_at": "2026-11-30T16:06:30.812960+00:00",
+  "approved": {
+    "paid_api_tokens": 30000000,
+    "paid_api_currency": null,
+    "provider_data_permission_D6": true,
+    "approved_on": "2026-11-30",
+    "note": "Chu du an 30/11/2026: D6 'Co, cho phep' (gui chunk hoc lieu va cau hoi benchmark toi OpenAI gpt-4o-mini / text-embedding-3-small cho nghien cuu); ngan sach 'bao nhieu cung duoc'. Agent dat tran an toan 30M token (du toan 10.7M); khong doi model, khong chay lai test vi ket qua xau."
+  },
+  "spent": {
+    "chat_prompt_tokens": 6275298,
+    "chat_completion_tokens": 256088,
+    "embedding_tokens": 112179,
+    "judge_prompt_tokens": 1903049,
+    "api_requests": 14144,
+    "by_phase": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 71187,
+      "M3": 6285307,
+      "M4": 1934032
+    }
+  },
+  "estimates_prompt_tokens": {
+    "source": "RAG_EXPERIMENT_PROTOCOL.md section 9 (estimated from dev v2 logs; pilot M2-c replaces with measured usage)",
+    "M2_new_retrieval": 30000,
+    "M2_pilot_accounting": 80000,
+    "M3_E2_C_L": 4300000,
+    "M3_E3_W12": 1400000,
+    "M3_E5_F_Fv3": 1800000,
+    "M3_E7_K0_pilot": 200000,
+    "M4_heldout_C_plus_candidate": 2900000,
+    "total": 10710000
+  },
+  "batch_controls": {
+    "per_batch_cap": "1.2 x estimate",
+    "stop_if_service_error_rate_above": 0.05,
+    "model_change_allowed": false
+  },
+  "measured_pilot_M2c": {
+    "policy": "C",
+    "questions": 10,
+    "mean_chat_prompt_tokens": 6043,
+    "mean_judge_prompt_tokens_cited": 991,
+    "service_errors": 0,
+    "statuses": {
+      "answered": 10
+    },
+    "gc_like": "8/10 grounded+correct, 2 partially_correct",
+    "note": "Khop du toan C=6015; judge 'cited' ~990 < 1650 uoc tinh. Giu UNIT_TOKENS cua runner (bao thu)."
+  }
+}

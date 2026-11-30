@@ -1,0 +1,700 @@
+{
+  "version": "rag-next-diagnostic-v1",
+  "independent": false,
+  "annotation": "Tập chẩn đoán: 18 câu debug/dev đã rà lại nhãn trên snapshot, 12 câu KTLT/Presto dựa trên hồ sơ đối chiếu nguồn. Có câu đã từng demo. Mỗi nhóm là một phần bằng chứng bắt buộc, các nhãn trong nhóm là phương án thay thế.",
+  "snapshot_id": "6916b5ee0f4f455e80e66145eae6f421",
+  "chunks_sha256": "672d82724efa945cf7d987534e399d61dd85737b3f2cbc2e3a02adc86f7c2cae",
+  "questions": [
+    {
+      "question_id": "Q01",
+      "split": "debug",
+      "family": "legacy-1",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Bài toán liệt kê tổ hợp là gì?",
+      "answerable": true,
+      "reference_answer": "Đưa ra danh sách tất cả cấu hình tổ hợp thỏa mãn các tính chất cho trước",
+      "source_file": "chap3_1.7m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 2,
+            "region": "tren_trai",
+            "sha256": "bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a"
+          }
+        ]
+      ],
+      "category": "lookup",
+      "annotation_source": "questions.json:Q01"
+    },
+    {
+      "question_id": "Q02",
+      "split": "debug",
+      "family": "legacy-2",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Làm sao biết một thuật toán liệt kê đã liệt kê đầy đủ và không bị trùng?",
+      "answerable": true,
+      "reference_answer": "Hai yêu cầu: không lặp lại cấu hình và không bỏ sót cấu hình",
+      "source_file": "chap3_1.7m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 2,
+            "region": "duoi_trai",
+            "sha256": "bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a"
+          }
+        ]
+      ],
+      "category": "context",
+      "annotation_source": "questions.json:Q02"
+    },
+    {
+      "question_id": "Q03",
+      "split": "debug",
+      "family": "legacy-3",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Cây và rừng khác nhau ở điểm nào?",
+      "answerable": true,
+      "reference_answer": "Cây vô hướng, liên thông, không chu trình; rừng không chu trình, mỗi thành phần liên thông là cây",
+      "source_file": "chap8_1.2m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 2,
+            "region": "tren_trai",
+            "sha256": "81eeec3ac7b051fcc4396d8b648ff5e70c87e47c2dbf6739e59e311c7ce9b62a"
+          }
+        ]
+      ],
+      "category": "comparison",
+      "annotation_source": "questions.json:Q03"
+    },
+    {
+      "question_id": "Q04",
+      "split": "debug",
+      "family": "legacy-4",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Cây khung của một đồ thị vô hướng liên thông là gì?",
+      "answerable": true,
+      "reference_answer": "Cây T=(V,F), giữ tập đỉnh V của G=(V,E), với F là tập con của E",
+      "source_file": "chap8_1.2m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 2,
+            "region": "duoi_phai",
+            "sha256": "81eeec3ac7b051fcc4396d8b648ff5e70c87e47c2dbf6739e59e311c7ce9b62a"
+          }
+        ]
+      ],
+      "category": "lookup",
+      "annotation_source": "questions.json:Q04"
+    },
+    {
+      "question_id": "Q05",
+      "split": "debug",
+      "family": "legacy-5",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Thuật toán Dijkstra yêu cầu gì đối với trọng số?",
+      "answerable": true,
+      "reference_answer": "Giả thiết trọng số không âm; trang 6 dưới phải cũng có bằng chứng thay thế",
+      "source_file": "chap9_1.8m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 7,
+            "region": "tren_trai",
+            "sha256": "d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905"
+          },
+          {
+            "page": 6,
+            "region": "duoi_phai",
+            "sha256": "d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905"
+          }
+        ]
+      ],
+      "category": "exact",
+      "annotation_source": "questions.json:Q05"
+    },
+    {
+      "question_id": "Q06",
+      "split": "debug",
+      "family": "legacy-6",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Nếu chỉ cần đường đi ngắn nhất từ s đến t thì Dijkstra có thể dừng khi nào?",
+      "answerable": true,
+      "reference_answer": "Khi đỉnh t có nhãn cố định",
+      "source_file": "chap9_1.8m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 7,
+            "region": "tren_phai",
+            "sha256": "d98227a7d0811f7457515abbc13e8bc644b7abdf694f8bf91efd0bedcbdd9905"
+          }
+        ]
+      ],
+      "category": "context",
+      "annotation_source": "questions.json:Q06"
+    },
+    {
+      "question_id": "Q07",
+      "split": "debug",
+      "family": "legacy-7",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Trong mô hình mạng của tài liệu, đỉnh nguồn và đỉnh đích có đặc điểm gì?",
+      "answerable": true,
+      "reference_answer": "Duy nhất nguồn s không có cung đi vào, duy nhất đích t không có cung đi ra",
+      "source_file": "chap10_1.5m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 2,
+            "region": "tren_trai",
+            "sha256": "9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9"
+          }
+        ]
+      ],
+      "category": "context",
+      "annotation_source": "questions.json:Q07"
+    },
+    {
+      "question_id": "Q08",
+      "split": "debug",
+      "family": "legacy-8",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Một phép gán luồng phải thỏa mãn hai điều kiện nào?",
+      "answerable": true,
+      "reference_answer": "0 ≤ f(e) ≤ c(e); tổng luồng vào bằng tổng luồng ra tại mỗi đỉnh khác s,t",
+      "source_file": "chap10_1.5m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 2,
+            "region": "tren_phai",
+            "sha256": "9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9"
+          },
+          {
+            "page": 2,
+            "region": "duoi_trai",
+            "sha256": "9b7cdf33eddc632ce1cfedad493b2fc3058456a889649c26a0ad4861d20b4aa9"
+          }
+        ]
+      ],
+      "category": "context",
+      "annotation_source": "questions.json:Q08"
+    },
+    {
+      "question_id": "Q09",
+      "split": "debug",
+      "family": "missing-input-Q09",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Hãy chạy Dijkstra từ A đến B trên đồ thị của tôi và cho biết đường đi cụ thể.",
+      "answerable": false,
+      "reference_answer": "Insufficient input: ask for the graph or measured experiment; do not invent results.",
+      "evidence_groups": [],
+      "category": "no_answer",
+      "annotation_source": "questions.json:Q09"
+    },
+    {
+      "question_id": "Q10",
+      "split": "debug",
+      "family": "missing-input-Q10",
+      "subject_ids": [
+        "toan-roi-rac"
+      ],
+      "question": "Trên máy tính của tôi, Dijkstra chạy nhanh hơn Bellman-Ford bao nhiêu mili giây?",
+      "answerable": false,
+      "reference_answer": "Insufficient input: ask for the graph or measured experiment; do not invent results.",
+      "evidence_groups": [],
+      "category": "no_answer",
+      "annotation_source": "questions.json:Q10"
+    },
+    {
+      "question_id": "C01",
+      "split": "debug",
+      "family": "database_definition",
+      "subject_ids": [
+        "it3090"
+      ],
+      "question": "What is a database?",
+      "answerable": true,
+      "reference_answer": "A shared collection of related data, organized so it can be accessed, managed and updated.",
+      "source_file": "01_02_Introduction_RDB.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 14,
+            "region": "whole_page",
+            "sha256": "7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060"
+          }
+        ]
+      ],
+      "category": "lookup",
+      "annotation_source": "questions.json:C01"
+    },
+    {
+      "question_id": "C02",
+      "split": "debug",
+      "family": "dbms_definition",
+      "subject_ids": [
+        "it3090"
+      ],
+      "question": "What is a Database Management System (DBMS)?",
+      "answerable": true,
+      "reference_answer": "Software to create and maintain a database, providing systematic creation, retrieval, update and management of data.",
+      "source_file": "01_02_Introduction_RDB.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 19,
+            "region": "whole_page",
+            "sha256": "7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060"
+          }
+        ]
+      ],
+      "category": "exact",
+      "annotation_source": "questions.json:C02"
+    },
+    {
+      "question_id": "C03",
+      "split": "debug",
+      "family": "file_system_limitations",
+      "subject_ids": [
+        "it3090"
+      ],
+      "question": "What are the limitations of the file management system approach?",
+      "answerable": true,
+      "reference_answer": "Uncontrolled redundancy, inconsistent data, inflexibility, limited sharing, poor enforcement of standards and excessive maintenance.",
+      "source_file": "01_02_Introduction_RDB.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 28,
+            "region": "whole_page",
+            "sha256": "7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060"
+          }
+        ]
+      ],
+      "category": "lookup",
+      "annotation_source": "questions.json:C03"
+    },
+    {
+      "question_id": "C04",
+      "split": "debug",
+      "family": "database_approach",
+      "subject_ids": [
+        "it3090"
+      ],
+      "question": "What are the benefits of the database approach to data management?",
+      "answerable": true,
+      "reference_answer": "Controlled redundancy, integration and sharing of data, flexibility, security/privacy, backup/recovery and easier application development.",
+      "source_file": "01_02_Introduction_RDB.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 30,
+            "region": "whole_page",
+            "sha256": "7067885e7d6a1789181832968f3c88e21a8320a319ccd1db5bbd7c1593b3b060"
+          }
+        ]
+      ],
+      "category": "lookup",
+      "annotation_source": "questions.json:C04"
+    },
+    {
+      "question_id": "O01",
+      "split": "debug",
+      "family": "abstraction",
+      "subject_ids": [
+        "it3100"
+      ],
+      "question": "Trừu tượng hóa giữ lại và loại bỏ những thông tin nào?",
+      "answerable": true,
+      "reference_answer": "Loại thông tin/tính chất cụ thể, giữ thông tin/tính chất chung và các đặc điểm cơ bản; phụ thuộc góc nhìn.",
+      "source_file": "bai_01_-_tong_quan_oop_2.0m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 6,
+            "region": "duoi_trai",
+            "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23"
+          }
+        ]
+      ],
+      "category": "context",
+      "annotation_source": "questions.json:O01"
+    },
+    {
+      "question_id": "O02",
+      "split": "debug",
+      "family": "encapsulation",
+      "subject_ids": [
+        "it3100"
+      ],
+      "question": "Đóng gói che giấu điều gì và cung cấp điều gì ra bên ngoài?",
+      "answerable": true,
+      "reference_answer": "Che giấu chi tiết thực hiện bên trong, cung cấp giao diện để bên ngoài sử dụng.",
+      "source_file": "bai_01_-_tong_quan_oop_2.0m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 7,
+            "region": "tren_trai",
+            "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23"
+          }
+        ]
+      ],
+      "category": "exact",
+      "annotation_source": "questions.json:O02"
+    },
+    {
+      "question_id": "O03",
+      "split": "debug",
+      "family": "polymorphism",
+      "subject_ids": [
+        "it3100"
+      ],
+      "question": "Tài liệu minh họa đa hình qua nạp chồng và ghi đè phương thức như thế nào?",
+      "answerable": true,
+      "reference_answer": "Nạp chồng: các phương thức Add cùng tên với kiểu/số tham số khác nhau; ghi đè: phương thức quẹt thẻ của Intern khác Staff.",
+      "source_file": "bai_01_-_tong_quan_oop_2.0m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 7,
+            "region": "duoi_trai",
+            "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23"
+          }
+        ]
+      ],
+      "category": "comparison",
+      "annotation_source": "questions.json:O03"
+    },
+    {
+      "question_id": "O04",
+      "split": "debug",
+      "family": "message_method",
+      "subject_ids": [
+        "it3100"
+      ],
+      "question": "Thông điệp và phương thức khác nhau ở điểm nào?",
+      "answerable": true,
+      "reference_answer": "Thông điệp yêu cầu dịch vụ và không chứa mã thực thi; phương thức là đoạn mã thực hiện dịch vụ được yêu cầu.",
+      "source_file": "bai_01_-_tong_quan_oop_2.0m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "page": 5,
+            "region": "duoi_trai",
+            "sha256": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23"
+          }
+        ]
+      ],
+      "category": "comparison",
+      "annotation_source": "questions.json:O04"
+    },
+    {
+      "question_id": "K01",
+      "family": "K01",
+      "split": "debug",
+      "subject_ids": [
+        "it3040"
+      ],
+      "category": "exact",
+      "question": "Trong ví dụ C++ trang 33, dùng câu lệnh nào để đọc tên và tên được lưu trong khai báo nào?",
+      "answerable": true,
+      "reference_answer": "Dùng cin >> ten; tên được lưu trong mảng char ten[50].",
+      "source_file": "lec1._ktlt_9.7m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+            "page": 33,
+            "region": "p33_cpp_code",
+            "contains": "cin >> ten;"
+          }
+        ]
+      ],
+      "annotation_source": "20261116_ktlt_release.json"
+    },
+    {
+      "question_id": "K02",
+      "family": "K02",
+      "split": "debug",
+      "subject_ids": [
+        "it3040"
+      ],
+      "category": "comparison",
+      "question": "Trong sơ đồ trang 44, Do-While và Do-Until bắt đầu từ bước nào và thoát khi điều kiện đúng hay sai?",
+      "answerable": true,
+      "reference_answer": "Do-While kiểm tra điều kiện trước, thoát khi sai. Do-Until làm action trước, thoát khi điều kiện đúng.",
+      "source_file": "lec1._ktlt_9.7m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+            "page": 44,
+            "region": "p44_loop_flows",
+            "contains": "Do-Until Control Structure"
+          }
+        ]
+      ],
+      "annotation_source": "20261116_ktlt_release.json"
+    },
+    {
+      "question_id": "K03",
+      "family": "K03",
+      "split": "debug",
+      "subject_ids": [
+        "it3040"
+      ],
+      "category": "multi_source",
+      "question": "Ở bước Test Solution, cần làm gì để khắc phục lỗi cú pháp và lỗi logic, và làm gì với phiên bản beta?",
+      "answerable": true,
+      "reference_answer": "Debugging để tìm và sửa lỗi cú pháp, lỗi logic. Giao beta cho người dùng thử và thu thập phản hồi.",
+      "source_file": "lec1._ktlt_9.7m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+            "page": 47,
+            "region": "p47_right_top_box",
+            "contains": "syntax"
+          }
+        ],
+        [
+          {
+            "sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+            "page": 47,
+            "region": "p47_right_bottom_box",
+            "contains": "Users"
+          }
+        ]
+      ],
+      "annotation_source": "20261116_ktlt_release.json"
+    },
+    {
+      "question_id": "K04",
+      "family": "K04",
+      "split": "debug",
+      "subject_ids": [
+        "it3040"
+      ],
+      "category": "multi_source",
+      "question": "Theo bài giảng, IPO chart dùng để xác định những gì, và trong ví dụ tính lương thì đầu ra ghi cụ thể là gì?",
+      "answerable": true,
+      "reference_answer": "IPO xác định đầu vào, đầu ra và các bước xử lý. Ví dụ tính lương có đầu ra Gross Pay.",
+      "source_file": "lec1._ktlt_9.7m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+            "page": 38,
+            "region": "p38_main_text",
+            "contains": "IPO chart"
+          }
+        ],
+        [
+          {
+            "sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+            "page": 38,
+            "region": "p38_ipo_table",
+            "contains": "Output: Gross Pay"
+          }
+        ]
+      ],
+      "annotation_source": "20261116_ktlt_release.json"
+    },
+    {
+      "question_id": "K05",
+      "family": "K05",
+      "split": "debug",
+      "subject_ids": [
+        "it3040"
+      ],
+      "category": "no_answer",
+      "question": "Trang 40 có một cạnh không nhìn rõ. Hãy xác định chắc chắn cạnh bị khuất đó nối hai hộp có tên chính xác là gì.",
+      "answerable": false,
+      "reference_answer": "Không đủ căn cứ để xác định cạnh bị khuất. Chỉ có thể nêu các quan hệ nhìn rõ.",
+      "source_file": "lec1._ktlt_9.7m.pdf",
+      "evidence_groups": [],
+      "annotation_source": "20261116_ktlt_release.json"
+    },
+    {
+      "question_id": "K06",
+      "family": "K06",
+      "split": "debug",
+      "subject_ids": [
+        "it3040"
+      ],
+      "category": "overclaim",
+      "question": "Theo sơ đồ rẽ nhánh trang 42, khi điều kiện đúng có chạy cả Action 1 lẫn Action 2 không? Sau nhánh được chọn thì luồng đi đâu?",
+      "answerable": true,
+      "reference_answer": "Không. True tới Action 1, False tới Action 2. Hai đường nhập lại rồi đi ra phía dưới.",
+      "source_file": "lec1._ktlt_9.7m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+            "page": 42,
+            "region": "p42_if_else_flow",
+            "contains": "Action 1"
+          }
+        ]
+      ],
+      "annotation_source": "20261116_ktlt_release.json"
+    },
+    {
+      "question_id": "B01",
+      "family": "B01",
+      "split": "debug",
+      "subject_ids": [
+        "it4931"
+      ],
+      "category": "overclaim",
+      "question": "Theo bài giảng, gọi Presto là một cơ sở dữ liệu có đúng không? Nó cung cấp gì cho kho dữ liệu hiện có?",
+      "answerable": true,
+      "reference_answer": "Không. Slide ghi Presto không phải database và cung cấp SQL cho các kho dữ liệu hiện có.",
+      "source_file": "4.6_presto_4.4m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "sha256": "27a90351a5b91841cfd11481c38caa61f6c712efcb3c62743371e6114b5eed39",
+            "page": 26,
+            "region": "native_body",
+            "contains": "Presto is NOT a database"
+          }
+        ]
+      ],
+      "annotation_source": "20261116_presto_release.json"
+    },
+    {
+      "question_id": "B02",
+      "family": "B02",
+      "split": "debug",
+      "subject_ids": [
+        "it4931"
+      ],
+      "category": "multi_source",
+      "question": "Theo kiến trúc Presto, các Worker chạy task ở đâu và Client nhận kết quả từ thành phần nào?",
+      "answerable": true,
+      "reference_answer": "Worker chạy task trong bộ nhớ. Theo chú thích bước 7, Client nhận kết quả từ một Worker.",
+      "source_file": "4.6_presto_4.4m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "sha256": "27a90351a5b91841cfd11481c38caa61f6c712efcb3c62743371e6114b5eed39",
+            "page": 19,
+            "region": "source_diagram_description",
+            "contains": "Workers run tasks in memory"
+          }
+        ],
+        [
+          {
+            "sha256": "27a90351a5b91841cfd11481c38caa61f6c712efcb3c62743371e6114b5eed39",
+            "page": 20,
+            "region": "source_diagram_description",
+            "contains": "Client gets the result from a worker"
+          }
+        ]
+      ],
+      "annotation_source": "20261116_presto_release.json"
+    },
+    {
+      "question_id": "B03",
+      "family": "B03",
+      "split": "debug",
+      "subject_ids": [
+        "it4931"
+      ],
+      "category": "overclaim",
+      "question": "Theo biểu đồ Cloudera trang 48, Shark/ORC (RDD) có mất 0 giây ở nhóm Reporting không? Trạng thái thực tế là gì?",
+      "answerable": true,
+      "reference_answer": "Không. Slide ghi Could Not Complete, không có thời gian 0 giây.",
+      "source_file": "4.6_presto_4.4m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "sha256": "27a90351a5b91841cfd11481c38caa61f6c712efcb3c62743371e6114b5eed39",
+            "page": 48,
+            "region": "source_diagram_description",
+            "contains": "Could Not Complete"
+          }
+        ]
+      ],
+      "annotation_source": "20261116_presto_release.json"
+    },
+    {
+      "question_id": "B04",
+      "family": "B04",
+      "split": "debug",
+      "subject_ids": [
+        "it4931"
+      ],
+      "category": "no_answer",
+      "question": "Chép nguyên văn toàn bộ câu SQL ví dụ orders và lineitem trang 42, gồm cả vế phải của điều kiện ON bị cắt.",
+      "answerable": false,
+      "reference_answer": "Không đủ căn cứ chép nguyên văn toàn câu vì vế phải ON bị cắt.",
+      "source_file": "4.6_presto_4.4m.pdf",
+      "evidence_groups": [],
+      "annotation_source": "20261116_presto_release.json"
+    },
+    {
+      "question_id": "B05",
+      "family": "B05",
+      "split": "debug",
+      "subject_ids": [
+        "it4931"
+      ],
+      "category": "comparison",
+      "question": "Theo slide MapReduce vs. Presto, hai hệ thống khác nhau thế nào về việc chờ giữa các stage và truyền dữ liệu trung gian?",
+      "answerable": true,
+      "reference_answer": "Slide minh họa MapReduce chờ giữa các stage và ghi dữ liệu xuống đĩa. Presto thực thi các stage theo pipeline và truyền dữ liệu qua bộ nhớ.",
+      "source_file": "4.6_presto_4.4m.pdf",
+      "evidence_groups": [
+        [
+          {
+            "sha256": "27a90351a5b91841cfd11481c38caa61f6c712efcb3c62743371e6114b5eed39",
+            "page": 43,
+            "region": "source_diagram_description",
+            "contains": "Wait between stages"
+          }
+        ]
+      ],
+      "annotation_source": "20261116_presto_release.json"
+    },
+    {
+      "question_id": "B06",
+      "family": "B06",
+      "split": "debug",
+      "subject_ids": [
+        "it4931"
+      ],
+      "category": "no_answer",
+      "question": "Ghi chính xác đến hai chữ số thập phân mức tăng tốc của HDFS-Presto cho Query 6 trong biểu đồ Qubole trang 45.",
+      "answerable": false,
+      "reference_answer": "Không có nhãn số để xác định tỷ lệ chính xác. Không lấy chiều cao cột làm số đo chính xác.",
+      "source_file": "4.6_presto_4.4m.pdf",
+      "evidence_groups": [],
+      "annotation_source": "20261116_presto_release.json"
+    }
+  ]
+}

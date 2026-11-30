@@ -1,0 +1,1127 @@
+{
+  "schema": 1,
+  "kind": "reviewed_ktlt_import_and_dense_publication",
+  "reason": "Source-image review for local development use: checked text/code and diagram labels/arrows; 49 page decisions recorded. Exclude covers, ambiguous assessment table, isrtream prose, missing hierarchy edge and illustrative cropped code/hex. Assistant review, not independent evaluation.",
+  "before": {
+    "db_sha256": "5586317489a6f43abe055f0ce77d9a463c0169d8c3a136cbdb9132fec194a561",
+    "active_snapshot": "7450bd841a704888abbc08bcb66aa730",
+    "status_counts": [
+      [
+        "needs_review",
+        49
+      ],
+      [
+        "processed",
+        143
+      ]
+    ]
+  },
+  "after": {
+    "db_sha256": "7390f75165372ff1bfd1951a47b15037a934a8d20b7b65604b273e4b83f6a6b7",
+    "active_snapshot": "ae92de7e17be436c9cdbda656b725f47",
+    "status_counts": [
+      [
+        "needs_review",
+        48
+      ],
+      [
+        "processed",
+        144
+      ]
+    ]
+  },
+  "backup": {
+    "output": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\backups\\state_before_ktlt_release_20261116.zip",
+    "files": 969
+  },
+  "imported": {
+    "version_id": "06268541a6754b418223a376acbbb638",
+    "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\06268541a6754b418223a376acbbb638\\da10f2bd65a94b8dbeaa242a53ebb014",
+    "summary": {
+      "reviewed_import": true,
+      "ocr_enabled": true,
+      "layout": "reviewed-regions-v1",
+      "scope": "Source-checked development learning text and diagram descriptions with explicit exclusions; not independent benchmark review.",
+      "documents": 1,
+      "pages": 49,
+      "regions": 75,
+      "chunks": 75,
+      "indexed_pages": 46,
+      "pending_pages": 0,
+      "excluded_whole_pages": [
+        1,
+        4,
+        49
+      ],
+      "independent_human_review": false
+    }
+  },
+  "snapshot": {
+    "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+    "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\snapshots\\ae92de7e17be436c9cdbda656b725f47",
+    "chunks_sha256": "d7a8168bf0fac66b8393174c0cf870029d64e7ea7594473fbcf6dec7e7f5f521",
+    "config_json": "{\"schema\": 1, \"chunks\": 5918, \"documents\": 144, \"dense\": true, \"embedding_model\": \"text-embedding-3-small\", \"rrf_constant\": 60}",
+    "created_at": "2026-11-16 10:07:08",
+    "config": {
+      "schema": 1,
+      "chunks": 5918,
+      "documents": 144,
+      "dense": true,
+      "embedding_model": "text-embedding-3-small",
+      "rrf_constant": 60
+    },
+    "versions": [
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "0077982f863f4d0585410a8c2f5a4f7e",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\0077982f863f4d0585410a8c2f5a4f7e\\5857531e1e944bb3a8c58bf373aa7f6f",
+        "document_id": "be0e27ce7a7346aab180e5c0115eceba"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "007f381290e8431a8dc44806c156b7db",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\007f381290e8431a8dc44806c156b7db\\c3fdfff0e60e4b7e85e16f046564b720",
+        "document_id": "d73c289eed5e45e4bddc6816b98b41f7"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "02405c20548f46d78f2e6df5b58cc479",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\02405c20548f46d78f2e6df5b58cc479\\030081e7d79847bba5bd211279005782",
+        "document_id": "a42688508b56476bb2d0e1466b9322ea"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "04a4e7802f4d4420b11eecf8708e5d61",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\04a4e7802f4d4420b11eecf8708e5d61\\8733e50ab9764c63a70c39a1ac683617",
+        "document_id": "a555c16257c146fe9c78efae2bf9b2c1"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "06268541a6754b418223a376acbbb638",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\06268541a6754b418223a376acbbb638\\da10f2bd65a94b8dbeaa242a53ebb014",
+        "document_id": "7a599a60c3024c95b4d0d843303d81d3"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "08ad1b25d3314aeabc0bd0f645d41c1f",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\08ad1b25d3314aeabc0bd0f645d41c1f\\9d174b0d87614c71907b6e44e28f032b",
+        "document_id": "0d414ecb4b0341dcbb85eb78d0a7a9c6"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "0b3b211393ea4d9e98fc620482c39fd7",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\0b3b211393ea4d9e98fc620482c39fd7\\5d128a4e235b4ecf806fff9c98c1e5c6",
+        "document_id": "e9231a9fec7044b0a85e93f1b5d24009"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "0c9437680cd54c99897d373201df3eb6",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\0c9437680cd54c99897d373201df3eb6\\fb6d314098ea4f028dd23d3bd881b397",
+        "document_id": "82be079afbe64cbeaf9642c65ec1b06c"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "0d0387af47914b0781229615cddccd7d",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\0d0387af47914b0781229615cddccd7d\\9c5af0cc40ce439cad5be8f091ba7190",
+        "document_id": "5d2b118260d44315a00e3369f612e014"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "0d40a35d21e345139371a9608d10af13",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\0d40a35d21e345139371a9608d10af13\\304b57036acf40108ff8cbdd95637ca0",
+        "document_id": "986a07d9ad5d4b649ee70d89b8ab0dbd"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "0f426988a8fe4820a46581ef0200e195",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\0f426988a8fe4820a46581ef0200e195\\04d8fd6643c8433682f94b1fbb8b282d",
+        "document_id": "0246a047111348bd9d615d2ec1f5d9da"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "115d5b2c900a47639a5a61187cc072e0",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\115d5b2c900a47639a5a61187cc072e0\\0f96d7d93ff24060ab3d4462caac000c",
+        "document_id": "b5465683fcfb4f9482456fef70dee54f"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "1839103606004dec87398494a309684e",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\1839103606004dec87398494a309684e\\7707b274c5824cd199d467fc9590d287",
+        "document_id": "7aee7cdd472b4c86aa937807652dc16d"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "18fb2d8c85a14a7d82965b4b7e08d100",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\18fb2d8c85a14a7d82965b4b7e08d100\\a888f5c92f834f3dab2e69a61095c595",
+        "document_id": "8cbb8d72b23a4dad80007d09f4394f7a"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "1a518990f7794a8a8b22a284ffb26c08",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\1a518990f7794a8a8b22a284ffb26c08\\0409b1e55a99435384c54cdc2b68a246",
+        "document_id": "1f4fe354258d471e9b1a22758027a953"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "1b07c6bb35c34fc69b3e1454baf36dae",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\1b07c6bb35c34fc69b3e1454baf36dae\\ac5394695c5243379cf7bdd40086b21d",
+        "document_id": "290c0afcf7774dffa445b5b19f81be52"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "1b39bfa48944431992a9ae06d967ed8b",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\1b39bfa48944431992a9ae06d967ed8b\\22b21012950942edb88322b0345b7fd4",
+        "document_id": "749a6935e6e14ffcad14297f314e485e"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "1b6a40d262dd4e50be58b7269a40c960",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\1b6a40d262dd4e50be58b7269a40c960\\dc7da31849eb44c5a96938d9ac5ee953",
+        "document_id": "25a1a4010c7244a287964caf20ad8675"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "1c9938b5754440ed89a1e041e920e634",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\1c9938b5754440ed89a1e041e920e634\\ad8dde4a4ad94486add5ac6febe6d521",
+        "document_id": "b487f847bd0a4bb9a9a5129cc9481960"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "1d272188f172452f88271a0cb0a2f024",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\1d272188f172452f88271a0cb0a2f024\\84ae26a396144ceaa4eed054ebfe6d07",
+        "document_id": "c73a959c537e49d28686800d65c2729c"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "1dab9e5b2f1e47ed894d41f788874528",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\1dab9e5b2f1e47ed894d41f788874528\\21667c5ec5834608a99c6875b156cb16",
+        "document_id": "132399271c5d45e8abb93e7ec8977d2c"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "1e789a54df8b466c9605e061a7410346",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\1e789a54df8b466c9605e061a7410346\\a652fafe8cc3408d8c2730b57a210479",
+        "document_id": "b3e49d3e3db142c1a05d18cf646d8ad3"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "1eff95510a0043388f2d6975af3b5e18",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\1eff95510a0043388f2d6975af3b5e18\\63bd02b0420f4c59b8ae6bbba6e7365e",
+        "document_id": "c01ce7c5d34f4e2889601d5b894208fb"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "22dede8d04e34d579dc716e6cfacf358",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\22dede8d04e34d579dc716e6cfacf358\\021af47792804ae8a44fa3a3362869b7",
+        "document_id": "a4267d8ffe154c2ca5b369f374c80334"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "2415b8cf5723419bb9f95fa609bfee6c",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\2415b8cf5723419bb9f95fa609bfee6c\\0c6713f37ca24c20b5b4f74797fbeb90",
+        "document_id": "6337b104c2a74f76a5f45e5a7b702b91"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "261b111c0f1d4f5393e5ef81bd5a2bed",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\261b111c0f1d4f5393e5ef81bd5a2bed\\d92496cf32644371bb9e4fdf6fc6e826",
+        "document_id": "ff2b86339ccf4b348085e778f8579df7"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "26825463f89f414db49e6f94c432eec3",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\26825463f89f414db49e6f94c432eec3\\f9221513c754472c93065732a946a562",
+        "document_id": "d106c844014b4e1c93e1d45ef82f7a8e"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "282d136d81204799aa52c87bfacb0474",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\282d136d81204799aa52c87bfacb0474\\540f0117b9f24e79badc6b804a781c67",
+        "document_id": "50940cadc1604b1e8406721218eb1948"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "2eacff418e0445b2902bd8eea9d7a422",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\2eacff418e0445b2902bd8eea9d7a422\\ea7c7517a58949359941ec5253cdce80",
+        "document_id": "2ec486d205c249939834bce8a3fb1ffb"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "337472bf383c4c09bcaa706a9d5bff31",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\337472bf383c4c09bcaa706a9d5bff31\\cb5fc49ce88340d8a65428827472dbf8",
+        "document_id": "8756f9b913624bb0834fd19c9839b3a1"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "3938bd7e6ef9439abc4c449c8932b9a1",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\3938bd7e6ef9439abc4c449c8932b9a1\\d6727ce0358c4097859f07dc2731c226",
+        "document_id": "7eec55f44a0b4ad58a909ee5bdfd99f4"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "3b627f24a0ce486584127f68c23dd570",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\3b627f24a0ce486584127f68c23dd570\\b542f70654014a3fa08f3f8eca36cf04",
+        "document_id": "e645f43e173449d78d1ee0499bd7bcb3"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "3cc100c5995b44aa964d80293b40266e",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\3cc100c5995b44aa964d80293b40266e\\8478c64c8b374f38a96eaf915bb20b4f",
+        "document_id": "89e4963fee9e4f66b6320467a60715d9"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "3d8ddcaf6cfe46eaab179fb1c940fbf5",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\3d8ddcaf6cfe46eaab179fb1c940fbf5\\ea15f0cc63434ca695be9b5861d54fb4",
+        "document_id": "0a4671d6bb9944bb9a317079fa14f381"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "3e39baecb5724cdcaf2ef17a23705566",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\3e39baecb5724cdcaf2ef17a23705566\\ecd87bd3123149a49ca2b2fb0177dfef",
+        "document_id": "92ad102e4f0e43a5b9f3b11a31dd6384"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "3f302de265c6499cb3f2f9b3af4a2bf7",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\3f302de265c6499cb3f2f9b3af4a2bf7\\6a1ffbce38ca455ebda82fece23f7f4a",
+        "document_id": "4fc3ec4356c442c7b5e8e2100afc0fde"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "40f78b592bd9420c9822ff4299dac8bb",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\40f78b592bd9420c9822ff4299dac8bb\\ecbb196fab804849aa3bed221d701d24",
+        "document_id": "bcfaa5eacfeb48f69db56d0bddb5aa88"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "43a9d7c41f3f41dcaade28fcfb016aff",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\43a9d7c41f3f41dcaade28fcfb016aff\\00da0b0668df4b0ab83ac58bb7055819",
+        "document_id": "63c2915c5c8349beb3885512694ca254"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "43ff70e57abf4ff991fe5ae6e2eeb37f",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\43ff70e57abf4ff991fe5ae6e2eeb37f\\5be285dc70d94f95bf0c92d7335be4c0",
+        "document_id": "f44add96f52e4ef68398e9e1b9a147cb"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "46aa3701e2724d90938a8bf3f0794169",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\46aa3701e2724d90938a8bf3f0794169\\dfc4ea91449d488ebe5cc0f63ae17eec",
+        "document_id": "ac035a9fb4bb4d728e937af06407d210"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "47d79d4db476477c8aaf2edb5ddf6277",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\47d79d4db476477c8aaf2edb5ddf6277\\dae903d615be47d6a075d9c4ac8e90b8",
+        "document_id": "18987315c9564d079b1779d9ac8df77f"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "4d531b43ba664627b0dd784bc1911a21",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\4d531b43ba664627b0dd784bc1911a21\\e842f4f7a3fe412e805654016f5164c9",
+        "document_id": "5d6e7b3905f241cf86963aeab7498ce0"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "4eda253a14814c19bf8721d423a82527",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\4eda253a14814c19bf8721d423a82527\\6f5e6f53a46d40e08d0a4d2b4babb8bf",
+        "document_id": "746811b7802c4b398398b6f32a24ce31"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "512c7bb6ad904f72be907ee482e65fe9",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\512c7bb6ad904f72be907ee482e65fe9\\e7ac7a40d3824f4891a05aa89bc4e362",
+        "document_id": "9f369aa4b68f4f43adcae69f7a5fdbda"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "527656ad6e104a5d8ad9ef00ee0e4594",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\527656ad6e104a5d8ad9ef00ee0e4594\\791cc5bcf7cc45f4bc82e0f050f4edc5",
+        "document_id": "8fc0abbd4fa14c26b2a6fda09e9c5c55"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "53079460b62c4a63b3b5497a697b671f",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\53079460b62c4a63b3b5497a697b671f\\7cdaaacfe62743668b88ab163e66b5a1",
+        "document_id": "bb7f35475711483aa34d1f5840ad7767"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "5352bfb18a3c46e3a31d8f80d57cb0c2",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\5352bfb18a3c46e3a31d8f80d57cb0c2\\17ab7bf87bc34508b81ca465728762a1",
+        "document_id": "ca598b5711d6429f9f2254efb14ccfc4"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "53b58cd670cc46c082d6f7b77c6b11ad",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\53b58cd670cc46c082d6f7b77c6b11ad\\b9e4b5ef1e3c4e2aabb7644ce3a29bad",
+        "document_id": "bef9c44763584baeb3b19074dd32e266"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "554225ca29a74ef0b6d44546dc2d38bd",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\554225ca29a74ef0b6d44546dc2d38bd\\729169c9dbbe44aba8a4c9115b4e9829",
+        "document_id": "e88a25e4e3014b238a375e687a206f54"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "559c7019adf74236b729cf6933e1730a",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\559c7019adf74236b729cf6933e1730a\\73a7998419b5454baa9588836c055328",
+        "document_id": "f66c9f3ded1a4c498afa82b6794137cd"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "564cc8081e9843ff966a020ff52b98b8",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\564cc8081e9843ff966a020ff52b98b8\\4af5368ab53745769fd8b04b38110180",
+        "document_id": "6fe98ac4f15645399048d4d8ff2de9d1"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "58357a40058742e599517b3d0562f0e3",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\58357a40058742e599517b3d0562f0e3\\490b88c01f544466ad7b8fa5dcaa26e1",
+        "document_id": "060da0e468ce4f38b88a5aaf3c4d4a6c"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "58de3c32158246de8b011496f266cacc",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\58de3c32158246de8b011496f266cacc\\2407455bb8d642ec908a6b452e69bde1",
+        "document_id": "88f66e7fa3b64097914e9b6c33df8dce"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "5a4c90d4a3b14d61b86160c333a84762",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\5a4c90d4a3b14d61b86160c333a84762\\601c0c65c9934fac875c3120a193bdbe",
+        "document_id": "f73158154b554bedbf7e4d7bf354f9e0"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "5f1a4438f7b748c6bc46f55bc46fb032",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\5f1a4438f7b748c6bc46f55bc46fb032\\ba70c949fda94b93a8c09382fcf3a0a6",
+        "document_id": "0dcca11cf567400593041142ef65f372"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "600619e3de9a4d91b509c99062c3c768",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\600619e3de9a4d91b509c99062c3c768\\00cb18c05fe346afb99192a3157e3b92",
+        "document_id": "ac0bcb3b711b437ba5e42e61a62bed60"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "609b5ebf3fb64a929393540c09a6f5b4",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\609b5ebf3fb64a929393540c09a6f5b4\\dc7d03fcf9204b148964a4e7a5524e50",
+        "document_id": "bc9aab1fbce84bedab9601a645bb9de4"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "66ed38376db544e199813a5375a6e605",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\66ed38376db544e199813a5375a6e605\\e7f4e986d44244779c4fa55bff89168a",
+        "document_id": "c6da870ea34742ff87e9a20c2db49bab"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "68a09073f7864fc4aa854d4711d3bb64",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\68a09073f7864fc4aa854d4711d3bb64\\9db19a97f678450cbccb2d7a786b0874",
+        "document_id": "869d0622c4124fd4b20807f1a7eb8bd9"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "68cf678b41074c938de4b74a25fe471c",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\68cf678b41074c938de4b74a25fe471c\\22faf1f8bc094942a8c1a46af835d9be",
+        "document_id": "b90a95e5316d496ca9388e1899e4e0f9"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "6a305672b4814f1d915bd9d2b2a8ea49",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\6a305672b4814f1d915bd9d2b2a8ea49\\a25d03be12e545699810023924be2c20",
+        "document_id": "2ee56df75efb48b694decd30ceeeae09"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "6b49d15f5d7d44efb2a37d00eaad3e4d",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\6b49d15f5d7d44efb2a37d00eaad3e4d\\37e2f42fc284488cb5e4153430305fa8",
+        "document_id": "8aa28b8717ef4e40be2f3b95bd01da94"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "6b7399d1242c4e56a7483b14b4af6de2",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\6b7399d1242c4e56a7483b14b4af6de2\\76a56e97e25c4e6e89f7d4f2fa7a751c",
+        "document_id": "b06ebebd11904baaa0c7fb17dac39e00"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "6c3d6f602f5b4fd491f671d03f66ed67",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\6c3d6f602f5b4fd491f671d03f66ed67\\45dab3ad61d049fba28fb4fe2ad29051",
+        "document_id": "7f509e581827486583d69f1a495ee28d"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "6d706a1437864df0884c19c12ca20d94",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\6d706a1437864df0884c19c12ca20d94\\c6f5e5b9031b400c957e53c1ca8f37ea",
+        "document_id": "5a3e43eb12274f549230e5202610be34"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "6eff885115ec4cc79652da2618543c9f",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\6eff885115ec4cc79652da2618543c9f\\cf1b1d68f362439088fd0c371d09703e",
+        "document_id": "75f47373cc684add89817664ce1b9c29"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "74b249dd9c484f5abaf342d864d2b5f5",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\74b249dd9c484f5abaf342d864d2b5f5\\a20553a65711461aa2cdb522b9d74588",
+        "document_id": "e7c7fc7d5fee48c5b9639d5705ca582b"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "751b218b4f8a4d51a532ddde8307094a",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\751b218b4f8a4d51a532ddde8307094a\\31803b1c54bc4246beb8d8a00fc93eac",
+        "document_id": "559a829e3dcd4c8ba8542c10855f35d4"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "75336977258640a2adb5d7bb02778937",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\75336977258640a2adb5d7bb02778937\\167a88ddbd774069b2fc9cfc382d52b3",
+        "document_id": "094f66ad6cea45088a464d444956c82e"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "77e86423480743d0990c3931bcd6ede2",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\77e86423480743d0990c3931bcd6ede2\\cbba590a463b4a64b0e0a032a90a23ff",
+        "document_id": "91bcc8cc0b104c549fad6f8bc5e75015"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "790584a72d994755ba30a2e93e3352ad",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\790584a72d994755ba30a2e93e3352ad\\4eab139d59954c0989858bca501b3248",
+        "document_id": "e745c2d1b76243a181c86283a5ac88ed"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "7a40a57c6bd64884bdca2c5918a12a4b",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\7a40a57c6bd64884bdca2c5918a12a4b\\9d614480d2a24fbcb14c9fc73c167c06",
+        "document_id": "4c3df8813f2a495982e7f58b1d9c1f8f"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "7b44e5e2dc9847aa86a58a92c1ed1b96",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\7b44e5e2dc9847aa86a58a92c1ed1b96\\39301ee790274ccfac8bb70ad3239374",
+        "document_id": "d95368949d044b3993b6d69acc1cc1ac"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "7c6d6bca35154f64bfcb51d034de08e2",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\7c6d6bca35154f64bfcb51d034de08e2\\ae5a0b8fc6324bf2b209c875ec6b43be",
+        "document_id": "d5270cc2ef084e1d86a06fc5ca8bc4b6"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "7ee350bdd10e4753a5f5cf70c63be420",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\7ee350bdd10e4753a5f5cf70c63be420\\a045c75856424f21af5068d4287fa98a",
+        "document_id": "0c11e470b7ff43e3a6fb808ee8fa254e"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "8212bfb3da394093981c48521fa7b981",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\8212bfb3da394093981c48521fa7b981\\f9688a14ea6a458bb1bf236f95d9e99d",
+        "document_id": "6ac6812e0e444f05ae00fc65a14d1f10"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "85cea4d1ed9b47f29c27c772e570e95c",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\85cea4d1ed9b47f29c27c772e570e95c\\5af4841bd8ab4be58b10ecc7c196e03b",
+        "document_id": "70b47b2e7adb42da855c04d38b5df24e"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "86947ab167214d3995c2ffddb4aec201",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\86947ab167214d3995c2ffddb4aec201\\5cde7b1a49f94390ab6113f2977391b9",
+        "document_id": "5471537cc8cf4a03ab61a8d61dc63760"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "86d247680f914a45a670b205394592c3",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\86d247680f914a45a670b205394592c3\\6d898d8e155c4ea6ace759bff1e386c1",
+        "document_id": "476343d9224c4f9e8983600bd7a9cb5f"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "8c9731bdd8f948f4bd74583873ac6d10",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\8c9731bdd8f948f4bd74583873ac6d10\\4b8d6111ea67468d97bfaeb963280196",
+        "document_id": "1b33c55bc8f64639aa9e779c7cdadc92"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "8e74735129d14461a06f0cec796955df",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\8e74735129d14461a06f0cec796955df\\d27fa8aca4d44e5db098c58cec061cd8",
+        "document_id": "b28f7a68da0d4c3fa561bab71b9304fb"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "90e068110d22456a9dd51c5ebde6897e",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\90e068110d22456a9dd51c5ebde6897e\\091c41f154f243adaf2bdd45902a5924",
+        "document_id": "aad891024cb7416d97ba37d318385a7e"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "926dae76ae2c45e6917bc5967e0aad57",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\926dae76ae2c45e6917bc5967e0aad57\\fe28db1b41484c568189f3ae09b4b456",
+        "document_id": "3d7b0d8b942248c7902da806ae3f5456"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "927966d47a7d438b91b2940416740eb2",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\927966d47a7d438b91b2940416740eb2\\c820f8353cfb4ba7b1a8685285c1830a",
+        "document_id": "9f780c5ffc3e48338e55fbfd23848eec"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "948333f84cca4f89894b6be97f1a9f7c",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\948333f84cca4f89894b6be97f1a9f7c\\3ed7ebafaa904e38b0bd680ebf98488d",
+        "document_id": "093495f955764191959b2b2fdbab47db"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "9521b4d3b0fd43588986152be19e3f28",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\9521b4d3b0fd43588986152be19e3f28\\77897b0fc65943b2a38e4e00eba57940",
+        "document_id": "9c06baadd3d844b6999710593f1fde7a"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "9b138d101b7a40498d8b06b8467155ec",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\9b138d101b7a40498d8b06b8467155ec\\e0daa9ac197c43a68357c7a7a85a5b29",
+        "document_id": "ce3a2385b6214934b08057df78ae9658"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "9ec31dba73c8468c80d54f74dd524bbf",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\9ec31dba73c8468c80d54f74dd524bbf\\74141968076e48349b25f793b582dde2",
+        "document_id": "a8f8b4e9dd5e4ba8967be8b3e1e3c5fb"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "a1a7d48eb5234a5ba2f9e4531630aec5",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\a1a7d48eb5234a5ba2f9e4531630aec5\\3ed7fddaf153472799ac39bf1e85f48e",
+        "document_id": "56856602799e4306b6cc7c7778628a4f"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "a31c2cf04513493d97b3c84fb0be5e55",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\a31c2cf04513493d97b3c84fb0be5e55\\fe3828631b274e5aaf2611ad5c8bc8c0",
+        "document_id": "b918c04eb67e42b78cd596c4188e9ab2"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "a370302d1fd540d2bbe1943f054375be",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\a370302d1fd540d2bbe1943f054375be\\e6107dd27b1149cd83a7da1c6076e61d",
+        "document_id": "05502e0705fd4d22beae12646abb78c4"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "a3740022931c4fef92944b4caff69d43",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\a3740022931c4fef92944b4caff69d43\\1b1c49e05191417181b4662fddb103b8",
+        "document_id": "4d7f4566c2374ac1bbec565800a552a8"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "aa3b6460d81944a2b6563d195728c62b",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\aa3b6460d81944a2b6563d195728c62b\\48acba7e27aa4fc1a4cc64ba89ed6b61",
+        "document_id": "a27cf7ddb2de468180a786c8395324fa"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "aa676d7cb9d742e8a2e3e8824bcd80d9",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\aa676d7cb9d742e8a2e3e8824bcd80d9\\72e91731e14046079601d70eec7e59f2",
+        "document_id": "8e79f635ee444f8cad3eaa337de40e0d"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "ac06130677ce4d56b8190fec0d21798a",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\ac06130677ce4d56b8190fec0d21798a\\d7bc4d0d576c496db09fca18f5b48ae8",
+        "document_id": "9f0ad24baf984f728d3b3da31db29742"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "ac39f18f457f424e950bedfc611f049a",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\ac39f18f457f424e950bedfc611f049a\\7d64541e9fb743589599653c0e1233f5",
+        "document_id": "ea9a17d1dc914017a735120882dca1d5"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "afa8f58d718c4877ac9a6a7ceafe6a4f",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\afa8f58d718c4877ac9a6a7ceafe6a4f\\fdfac7a53cec476bbec6e7f55e6b1159",
+        "document_id": "ed8882f4cea341f9ab44705e318f32e6"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "b5f4b4b4079a45a39bba88b7b84ffee1",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\b5f4b4b4079a45a39bba88b7b84ffee1\\69cd08b4d2f34899b053ddcbbae24a93",
+        "document_id": "2767f38f23af4dd9aab9c93d0e79d19f"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "b6fc0cff3c044cee8b69d54e0c1d909c",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\b6fc0cff3c044cee8b69d54e0c1d909c\\21f08ac79d13438d8797d3a85524d352",
+        "document_id": "34bec0e344944cc89a2fdc51940d25bb"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "b71729a4a1144bfc880dd02671fbbbb7",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\b71729a4a1144bfc880dd02671fbbbb7\\fa027e01b97e4163a0a3f3b4b3dd8a16",
+        "document_id": "e5a837f790a246cdbf53fe7530bdaacd"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "b8591fd3cc334f989efaef56aad4423c",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\b8591fd3cc334f989efaef56aad4423c\\f0c573c13a9d499997be3fad78ea4ca2",
+        "document_id": "dc10aa98d5ed4e09a7022806f427b51b"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "b92b8473c5f54807b1737ab9dc138501",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\b92b8473c5f54807b1737ab9dc138501\\bf9c784d5c0943fd8e2888dee97f45d5",
+        "document_id": "904fda666d444ecd9f1096a4d23b25bb"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "ba25859cea30433396a824a3534a1725",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\ba25859cea30433396a824a3534a1725\\7c0a76cb2b1749a993b99069d0a9ed99",
+        "document_id": "d904850d6ab141ec9ffa6524c23dd260"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "bace9aa230564597a4b8ad14f35fdf9b",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\bace9aa230564597a4b8ad14f35fdf9b\\1c25474a214d4d14b9c8bef7ecda9dab",
+        "document_id": "7fb7e321b0bd4380b29e4fd42bc3af12"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "beba2851287e458a84eefbc96a8cbd2a",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\beba2851287e458a84eefbc96a8cbd2a\\37ec1d8c25624a3e96d66602b6871625",
+        "document_id": "14364f19eb964704b47c0f1184d33cc0"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "bebd93f553fb4bd89040b26569110f33",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\bebd93f553fb4bd89040b26569110f33\\82e5a4cb4ed14ee0a46e2a84d78c49f7",
+        "document_id": "ec1942a7790545e6ae1ee9581f943b0d"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "c090eacb6e64425cb06b058165303b66",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\c090eacb6e64425cb06b058165303b66\\765d4243ef9e4bcb8ffc1c6fe7f6ff99",
+        "document_id": "292aaca96ff74418987374c11725054c"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "c537059b14c946aab124cb042fd4b564",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\c537059b14c946aab124cb042fd4b564\\683a29a980774e4f840b4076b80bb363",
+        "document_id": "cb5248b45a1f438d91bd29b5e1e923de"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "c72a5b4d504a4fb1bea151f0b93446fd",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\c72a5b4d504a4fb1bea151f0b93446fd\\8ce57851e7f64b89809c2aa93ee305c3",
+        "document_id": "61836dfa2ca547639576bf1c9e70d517"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "c730f73691da4091b692861f6edd5c2c",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\c730f73691da4091b692861f6edd5c2c\\ad0875f6274b4e9ab1d702621f87c05e",
+        "document_id": "05e931efa58146369d6ee5e0b2c22809"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "cac990f5770244efb6826c1dd7209b52",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\cac990f5770244efb6826c1dd7209b52\\83be2791da1540ef889cc2a9319de94e",
+        "document_id": "29afbf39cf1b4044b9ab22c71df68193"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "cc45a3df073140da8c22e0403570f22d",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\cc45a3df073140da8c22e0403570f22d\\dc1fa3b8d0ca4d1f92764c414cec5d34",
+        "document_id": "43438635da4c450c885bdf07045e59f2"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "cd796ca2292b4946b949bcb3bed3d2c5",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\cd796ca2292b4946b949bcb3bed3d2c5\\ef5a2fd607bb4b8c84ac14083f614018",
+        "document_id": "abef7a2e153d4db99ccab642c7100a11"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "d153aef9b6c5424ea4458b929e3b9daa",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\d153aef9b6c5424ea4458b929e3b9daa\\669d54b2988c4bac976da791d62a93d3",
+        "document_id": "7319c7884d7b49be998444498860b57c"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "d1d4580f674f47f1bfe370c79ee213c1",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\d1d4580f674f47f1bfe370c79ee213c1\\6287c0f7ed354ab38f80e53931e3c718",
+        "document_id": "d3df35e0a45e4090925af62ad3d7c759"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "d2252f8b85a840058f23d8177c6e8c78",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\d2252f8b85a840058f23d8177c6e8c78\\b63e4482e5024e3898512ebf7169159d",
+        "document_id": "f724d7a160e4478eb4f9abd473479bc6"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "d808f21b8df34d9e9dfe5fc3d083747b",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\d808f21b8df34d9e9dfe5fc3d083747b\\93c6ce6fb3244531b8a291b320fc5a29",
+        "document_id": "50d54ab653cc40529eb9a3f5e21ac1a1"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "d8775811e0d44cb786d642500ac08a8e",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\d8775811e0d44cb786d642500ac08a8e\\7d10edd54fe64507b7da4be0dcac0dc5",
+        "document_id": "7e2c36c5bea74d8c94384e0e6e300e2f"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "db843d2b133f4d37953cc93919e51f7f",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\db843d2b133f4d37953cc93919e51f7f\\74dfec0187a24245b5653098e0c26844",
+        "document_id": "3e52c65d259b4c5f834ff6f70abb2d17"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "db84e88904654dcea19c611e1456f82c",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\db84e88904654dcea19c611e1456f82c\\d82f2f4bd40741529f8c46249ad036a9",
+        "document_id": "4044c51be9784a998890f9d09f81bb8a"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "dbf56f57cf3c4d69abe4e5fec69bf13c",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\dbf56f57cf3c4d69abe4e5fec69bf13c\\c9a117918ee946fead3562498137dd8d",
+        "document_id": "a0cdc0b6016b44c8bd9f8a52da4a858b"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "dc07e06c47484cdab8ef11e8984879c6",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\dc07e06c47484cdab8ef11e8984879c6\\2e74b2c39b3d478f9250e55b183b2f1d",
+        "document_id": "488e4e93a0974ec98024813a48d6d65c"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "de5f3a2046314bc697d9d08878c83765",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\de5f3a2046314bc697d9d08878c83765\\82e5a424fdca469995b5c7e0c132acb3",
+        "document_id": "b5ebd6f1b4b24a7e9d20cb4f9335f1c4"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "e171eb10d2e2491892123ea6bb147985",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\e171eb10d2e2491892123ea6bb147985\\d804ae1a8f88440883814f337c7ec6f8",
+        "document_id": "30fde196dc3144a78f51a2c14d426234"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "e28baafc09144778893d826e3f108501",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\e28baafc09144778893d826e3f108501\\57bacb56e9d549788cecddb0ad41addb",
+        "document_id": "960d029ab5024f6480c1ebb721073c1f"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "e45c9c03d805415b8cfef3b0569d9692",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\e45c9c03d805415b8cfef3b0569d9692\\2038348440d14200a20b47867df6a13d",
+        "document_id": "b4067a50ae684b44ac7077b692bbcfa4"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "e472136425804090b7eab3763f06ec7f",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\e472136425804090b7eab3763f06ec7f\\60fe18e2d0a948a0ac293451d451eead",
+        "document_id": "3e012be1ab2a4c1286ef527c5f8f1e00"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "e5305a2b3a0243ac9c1ccba598f2cbf3",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\e5305a2b3a0243ac9c1ccba598f2cbf3\\922432b52ebd4e10a5d2dae036ce98ab",
+        "document_id": "009f3c63f0ef4328aa3e5c7e029674be"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "e880f6b8e3cc44cb96dba74a963b5889",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\e880f6b8e3cc44cb96dba74a963b5889\\e5575bd29fbe435f8441932de8400834",
+        "document_id": "3cfad2b0db894e9bbef38b94456d4497"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "e88adf57c1864a02a29c3a91722b0e67",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\e88adf57c1864a02a29c3a91722b0e67\\1cc8e0c2e5fc4c18a1d12d5ac6aeaa15",
+        "document_id": "4726d00638a348759f9db779ea666399"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "e9bc8d7dc0514360bdc3d33eb7036d09",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\e9bc8d7dc0514360bdc3d33eb7036d09\\40079be255de451da0eb507fbcb06375",
+        "document_id": "cc81ad5ed9bf4bb3830f30531fd54ade"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "e9ca1ae24adc43d08f774dc215403f5e",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\e9ca1ae24adc43d08f774dc215403f5e\\7bef00338aff4658a4e264658a4e03db",
+        "document_id": "5f7f26308a3b4b6090ad627eb0ed94d3"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "eb0c1aadfa834a9c9c9d0b0fb9eb818a",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\eb0c1aadfa834a9c9c9d0b0fb9eb818a\\1adcc623016045bc9516edd3d6acc20c",
+        "document_id": "3435e71bada54d508d14590493b446cc"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "ee0d1d0e5cbe44b997d3314453ae648a",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\ee0d1d0e5cbe44b997d3314453ae648a\\688f8ecc0c9d4075b36f6bc6982e4f52",
+        "document_id": "8030afdbce07408596ca0f000b2e91ff"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "f0b0bd13ff434efa82018b9f49151b24",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\f0b0bd13ff434efa82018b9f49151b24\\bc3a040ce5634b5eab39a805b321451e",
+        "document_id": "20072a71f2ca4446b2294c9dbd7a271f"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "f27de207a813459fb34f48e73f305809",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\f27de207a813459fb34f48e73f305809\\29b80eebde6b4e67b730c89c541a56b1",
+        "document_id": "0854c14f1ebe4c068f869f5834ca7b63"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "f5e7cb4b5a704dca87709d2581978121",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\f5e7cb4b5a704dca87709d2581978121\\b29cf0ed6fc947b19ef064357150f8e6",
+        "document_id": "64e783090f904800a81e17e38795e741"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "f7479274916845b7bbf1dcc5e8e8b376",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\f7479274916845b7bbf1dcc5e8e8b376\\3775f02d8a4a44d5960a0816dd9b2e19",
+        "document_id": "1dc0653081634b55850adde862342e8b"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "f9613fa120e04a1cbbb3cc45e3fc1d69",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\f9613fa120e04a1cbbb3cc45e3fc1d69\\7d5dad5c732e4fd0ba1271c3fa7c861e",
+        "document_id": "582e231d3a024533876a0f94b43a9bf1"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "fb7f89142a1e43b183b66393bf6a04ff",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\fb7f89142a1e43b183b66393bf6a04ff\\ce5a20b0c4404531a0040640a7ac032b",
+        "document_id": "d43cbe0283c5461c9dc95a099ddb887e"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "fbca02a734db4ec78b5c1f069799c703",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\fbca02a734db4ec78b5c1f069799c703\\0343bd92f8204d93a6f028a4c533a6cc",
+        "document_id": "074a3fc701034036bd67f74ef01ed39d"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "fd2f6dddb4084343a1fecb3cc9e0dd22",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\fd2f6dddb4084343a1fecb3cc9e0dd22\\c0ef2e19436041de987269d0812d3406",
+        "document_id": "b1143c9263474ad580137c44faadc849"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "fe7e32691306443c842bf2ee7e365e77",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\fe7e32691306443c842bf2ee7e365e77\\9baecbe9a02c4c1d820de325d5f51350",
+        "document_id": "863deb1feb174d83b0d124d244e42487"
+      },
+      {
+        "snapshot_id": "ae92de7e17be436c9cdbda656b725f47",
+        "version_id": "ffd915401b334e74b36e1d8d0b276fd2",
+        "artifact_path": "C:\\Users\\ADMIN\\Desktop\\KH DATN\\runtime\\artifacts\\ffd915401b334e74b36e1d8d0b276fd2\\a5a0575ef4d947628d15a2f8dab4dae6",
+        "document_id": "3705345e488a43a695dbabfa1d93e66e"
+      }
+    ]
+  },
+  "embedding_plan": {
+    "old_snapshot": "7450bd841a704888abbc08bcb66aa730",
+    "old_chunks_reused": 5843,
+    "old_unique_texts_cached": 5687,
+    "model": "text-embedding-3-small",
+    "dimensions": 1536,
+    "duplicate_text_vector_max_difference": 0.004741474986076355,
+    "reuse_identity": "chunk_id; preserve each old vector even for duplicate text",
+    "new_chunks": 75,
+    "new_unique_texts_to_embed": 75,
+    "new_input_tokens": 7438
+  },
+  "index_embedding_calls": [
+    {
+      "texts": 8,
+      "usage": {
+        "prompt_tokens": 808,
+        "total_tokens": 808
+      }
+    },
+    {
+      "texts": 16,
+      "usage": {
+        "prompt_tokens": 1909,
+        "total_tokens": 1909
+      }
+    },
+    {
+      "texts": 16,
+      "usage": {
+        "prompt_tokens": 1745,
+        "total_tokens": 1745
+      }
+    },
+    {
+      "texts": 16,
+      "usage": {
+        "prompt_tokens": 1252,
+        "total_tokens": 1252
+      }
+    },
+    {
+      "texts": 16,
+      "usage": {
+        "prompt_tokens": 1299,
+        "total_tokens": 1299
+      }
+    },
+    {
+      "texts": 3,
+      "usage": {
+        "prompt_tokens": 425,
+        "total_tokens": 425
+      }
+    }
+  ],
+  "all_embedding_calls_including_query_checks": [
+    {
+      "texts": 8,
+      "usage": {
+        "prompt_tokens": 808,
+        "total_tokens": 808
+      }
+    },
+    {
+      "texts": 16,
+      "usage": {
+        "prompt_tokens": 1909,
+        "total_tokens": 1909
+      }
+    },
+    {
+      "texts": 16,
+      "usage": {
+        "prompt_tokens": 1745,
+        "total_tokens": 1745
+      }
+    },
+    {
+      "texts": 16,
+      "usage": {
+        "prompt_tokens": 1252,
+        "total_tokens": 1252
+      }
+    },
+    {
+      "texts": 16,
+      "usage": {
+        "prompt_tokens": 1299,
+        "total_tokens": 1299
+      }
+    },
+    {
+      "texts": 3,
+      "usage": {
+        "prompt_tokens": 425,
+        "total_tokens": 425
+      }
+    },
+    {
+      "texts": 1,
+      "usage": {
+        "prompt_tokens": 22,
+        "total_tokens": 22
+      }
+    },
+    {
+      "texts": 1,
+      "usage": {
+        "prompt_tokens": 46,
+        "total_tokens": 46
+      }
+    }
+  ],
+  "old_vector_max_abs_drift": 2.9802322387695312e-08,
+  "live_generation_checks": [
+    {
+      "query": "Trong ví dụ IPO chart, các dữ liệu Input là gì và Output là gì?",
+      "run_id": "007e8db15dce46eda898c6583ca37728",
+      "status": "answered",
+      "answer": "Input trong ví dụ IPO chart là: Regular Time Hours Worked; Overtime Hours Worked; Hourly Pay Rate. Output là: Gross Pay. [E1]",
+      "usage": {
+        "completion_tokens": 47,
+        "prompt_tokens": 760,
+        "total_tokens": 807,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "citation_pages": [
+        38
+      ]
+    },
+    {
+      "query": "Hãy cho công thức chính xác tính điểm tổng kết học phần từ điểm bài tập, giữa kỳ và cuối kỳ.",
+      "run_id": "c4574520bf9f4e9ebdab429152e2813f",
+      "status": "insufficient_evidence",
+      "answer": "Chưa đủ bằng chứng để trả lời trong phạm vi đã chọn. Hãy bổ sung ngữ cảnh hoặc tài liệu.",
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 789,
+        "total_tokens": 806,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "citation_pages": []
+    }
+  ],
+  "source_sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+  "protected_experiments": {
+    "experiments\\20261106_ocr_ktlt_pilot.json": "43586b3921978586a4363ed34c66000af3d7d91e2558d55a1332342c0012bfdb",
+    "experiments\\20261106_ocr_ktlt_preprocess.json": "7486ac98180010b3d856cbb6e5ddf5511bd030dcdb45b4d1989f9f8bee0789ea",
+    "experiments\\20261106_ocr_ktlt_validation.json": "67a2f1d60358551ebb88f4620c8af38751a499aeec30dbd9b8317addab323e95",
+    "experiments\\20261116_ocr_ktlt_full_review.json": "d07fdf72426bb0d2f95b35da764ae550a1c157383dacc1d97592f944103f450f",
+    "experiments\\20261116_ocr_ktlt_headers.json": "9f090fc68344d2639c1a99ce23921ec533f98a987c4f64b8d86155014f85836d",
+    "experiments\\20261116_ocr_ktlt_prolog.json": "cad5b207733d42ae23173d643bac78b2e8c3550db03fffc987dc64a3f3581270",
+    "experiments\\20261116_ocr_ktlt_recovery.json": "7211d52feacc6357842b0a356f050e461bd74a7fa5e93ae7d661cb07267a62fb",
+    "experiments\\20261116_ocr_ktlt_references_assessment.json": "100e450380dba14ff2da4ffed7f5596f3eab78be8d59e75dfa8a31f55a166c06",
+    "experiments\\20261116_ocr_ktlt_structured.json": "4c49b6a227ec83df9c17e53a2c8088636e14d856897380d554f9d982c76bec95"
+  },
+  "limitations": [
+    "Development scope with explicit exclusions; not full image/illustration recovery or independent benchmark approval.",
+    "No old benchmark rerun; previous corpus scores remain historical."
+  ]
+}

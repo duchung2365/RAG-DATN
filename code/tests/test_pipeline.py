@@ -1,5 +1,6 @@
 """Regression checks for the small ingestion/retrieval modules."""
 
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -16,6 +17,80 @@ from storage import Storage
 
 
 class PipelineTests(unittest.TestCase):
+    def test_reviewed_region_provenance_survives_chunks_and_rejects_tampering(self):
+        # Source text can match while its review identity or diagram origin is lost.
+        # Use both legacy native and reviewed artifacts without needing PDF/OCR runtimes.
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            source = base / "source.pdf"
+            source.write_bytes(b"source bytes for checksum only")
+            checksum = hashlib.sha256(source.read_bytes()).hexdigest()
+            region = dict(
+                document_id="doc",
+                version_id="version",
+                version=checksum,
+                file="source.pdf",
+                source_path=str(source),
+                subject="A",
+                page=1,
+                region="diagram",
+                bbox=[10, 20, 100, 200],
+                warnings=[],
+                text="MAIN has Process as a child. Process has Calculate as a child.",
+            )
+            ingestion.write_jsonl(
+                base / "manifest.jsonl",
+                [
+                    dict(
+                        version_id="version",
+                        document_id="doc",
+                        sha256=checksum,
+                        source_path=str(source),
+                        pages=1,
+                    )
+                ],
+            )
+            ingestion.write_jsonl(base / "regions.jsonl", [region])
+            legacy = ingestion.make_chunks([region], size=6, overlap=1)
+            ingestion.write_jsonl(base / "chunks.jsonl", legacy)
+            self.assertFalse(ingestion.validate_artifact(base)["errors"])
+
+            metadata = dict(
+                text_origin="assistant_diagram_description",
+                content_type="diagram_description",
+                review_id="source-review",
+                extraction_config_sha256="c" * 64,
+            )
+            region.update(metadata)
+            chunks = ingestion.make_chunks([region], size=6, overlap=1)
+            self.assertGreater(len(chunks), 1)
+            ingestion.write_jsonl(base / "regions.jsonl", [region])
+            ingestion.write_jsonl(base / "chunks.jsonl", chunks)
+            self.assertFalse(ingestion.validate_artifact(base)["errors"])
+            for chunk in chunks:
+                for key, value in metadata.items():
+                    self.assertEqual(chunk[key], value)
+            hit = retrieval.search("Calculate", chunks, k=1)[0]
+            self.assertEqual(hit["text_origin"], metadata["text_origin"])
+            self.assertEqual(hit["review_id"], metadata["review_id"])
+
+            for key in (*metadata, "bbox"):
+                for operation in ("remove", "change"):
+                    with self.subTest(field=key, operation=operation):
+                        altered = [dict(c) for c in chunks]
+                        if operation == "remove":
+                            altered[0].pop(key)
+                        else:
+                            altered[0][key] = "tampered"
+                        ingestion.write_jsonl(base / "chunks.jsonl", altered)
+                        self.assertTrue(ingestion.validate_artifact(base)["errors"])
+            # Inventing review metadata on a native region is also a mismatch.
+            for key in metadata:
+                region.pop(key)
+            ingestion.write_jsonl(base / "regions.jsonl", [region])
+            ingestion.write_jsonl(base / "chunks.jsonl", chunks)
+            self.assertTrue(ingestion.validate_artifact(base)["errors"])
+
     def test_dense_round_trip_scope_and_stale_artifact(self):
         # Real FAISS, synthetic embeddings: exercise source mapping, normalization,
         # filtering before top-k and rejection before a paid query on stale data.
@@ -229,6 +304,44 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(retrieval.search("graph", rows, subjects=[]), [])
         self.assertEqual(retrieval.search("absent", rows), [])
 
+    def test_bm25_vietnamese_folding_only_applies_to_unaccented_queries(self):
+        self.assertEqual(retrieval.fold_marks("Khóa chính Đồ thị"), "Khoa chinh Do thi")
+        self.assertTrue(retrieval.has_marks("khóa"))
+        self.assertTrue(retrieval.has_marks("đi"))
+        self.assertFalse(retrieval.has_marks("primary key"))
+        rows = [
+            dict(
+                chunk_id=name,
+                subject="A",
+                text=text,
+                page=1,
+                source_path=str(CODE / "README.md"),
+            )
+            for name, text in (
+                ("key", "Khóa chính xác định duy nhất một bộ"),
+                ("faculty", "Khoa công nghệ thông tin"),
+            )
+        ]
+        # Accented queries keep exact syllables: identical results to the legacy analyzer.
+        self.assertEqual(
+            retrieval.search("khóa chính", rows, analyzer="vi-fold"),
+            retrieval.search("khóa chính", rows, analyzer="legacy"),
+        )
+        self.assertEqual(
+            [r["chunk_id"] for r in retrieval.search("khóa", rows, analyzer="vi-fold")], ["key"]
+        )
+        # An unaccented query reaches accented text only through folding.
+        self.assertEqual(
+            retrieval.search("khoa chinh", rows, analyzer="legacy")[0]["chunk_id"], "faculty"
+        )
+        self.assertEqual(
+            retrieval.search("khoa chinh", rows, analyzer="vi-fold")[0]["chunk_id"], "key"
+        )
+        self.assertIn("khóa_chính", retrieval.analyze("Khóa chính", "vi-bigram"))
+        self.assertNotIn("khóa_chính", retrieval.analyze("Khóa chính", "vi-fold"))
+        with self.assertRaises(ValueError):
+            retrieval.analyze("x", "unknown")
+
     def test_bm25_known_score_and_deterministic_order(self):
         # N=2, df(graph)=1, equal lengths, tf=1: BM25 score is log(2).
         rows = [
@@ -346,7 +459,7 @@ class PipelineTests(unittest.TestCase):
                 page.insert_image(page.rect, stream=png)
                 doc.save(source / "scan.pdf")
             output = base / "artifact"
-            summary = ingestion.ingest(source, output, "page-text")
+            summary = ingestion.ingest(source, output, "page-text", ocr="off")
             self.assertEqual(summary["no_text_regions"], 1)
             self.assertEqual(summary["chunks"], 0)
             region = json.loads((output / "regions.jsonl").read_text(encoding="utf-8").strip())

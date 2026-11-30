@@ -1,0 +1,4353 @@
+{
+ "CH1_c_basic": {
+  "chat_calls": [
+   {
+    "max_tokens": 200,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "expand",
+    "system_sha": "1c5b4957014c9be1",
+    "temperature": 0,
+    "user_sha": "3503c3d448877156"
+   },
+   {
+    "max_tokens": 100,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "select",
+    "system_sha": "3ba367b9e68912a9",
+    "temperature": 0,
+    "user_sha": "1b40b42796576663"
+   },
+   {
+    "max_tokens": 450,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "coverage",
+    "system_sha": "bdec6557232e972d",
+    "temperature": 0,
+    "user_sha": "59d1fe3717e15e5f"
+   },
+   {
+    "max_tokens": 1800,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "generate",
+    "system_sha": "8b266317982787a9",
+    "temperature": 0,
+    "user_sha": "e2d798a15d161648"
+   }
+  ],
+  "config": {
+   "bm25_analyzer": "vi-fold",
+   "context_neighbors": false,
+   "context_tokens": 4000,
+   "controller_version": 3,
+   "deduplicate": false,
+   "focus_candidates": 20,
+   "focused_retrieval": "expand-select-v1",
+   "method": "hybrid",
+   "mode": "retry",
+   "model": "gpt-4o-mini",
+   "prompt_version": "grounded-json-v2",
+   "provider": "openai",
+   "rerank_candidates": null,
+   "rerank_model": null,
+   "top_k": 5
+  },
+  "embedding_calls": [
+   [
+    "6a4f5ae0f3cbd77f"
+   ],
+   [
+    "472791da203e3269"
+   ],
+   [
+    "7126a5189c7fc442"
+   ]
+  ],
+  "result": {
+   "answer": "Dijkstra requires nonnegative edge weights [E1].",
+   "citations": [
+    [
+     "graph.pdf#p6:whole_page:0",
+     "E1",
+     "147d0c94a1ac362e"
+    ]
+   ],
+   "context_tokens": 161,
+   "evidence": [
+    [
+     "graph.pdf#p6:whole_page:0",
+     "E1",
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p2:whole_page:0",
+     "E2",
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p3:whole_page:0",
+     "E3",
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     "E4",
+     "7016917500f23946"
+    ],
+    [
+     "graph.pdf#p1:whole_page:0",
+     "E5",
+     "00eb5e8cca714cc4"
+    ]
+   ],
+   "initial_chunk_ids": [
+    "graph.pdf#p6:whole_page:0",
+    "graph.pdf#p2:whole_page:0",
+    "graph.pdf#p3:whole_page:0",
+    "graph.pdf#p4:whole_page:0",
+    "graph.pdf#p1:whole_page:0"
+   ],
+   "keys": [
+    "answer",
+    "citations",
+    "context_tokens",
+    "evidence",
+    "initial_chunk_ids",
+    "latency_ms",
+    "mode",
+    "model",
+    "pipeline_usage",
+    "retrieval_results",
+    "retrieval_stop",
+    "run_id",
+    "snapshot_id",
+    "status",
+    "trace",
+    "usage"
+   ],
+   "mode": "retry",
+   "model": "fake-model",
+   "pipeline_usage": {
+    "completion_tokens": 40,
+    "prompt_tokens": 1237,
+    "total_tokens": 1277
+   },
+   "retrieval_results": [
+    [
+     "graph.pdf#p6:whole_page:0",
+     null,
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p2:whole_page:0",
+     null,
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p3:whole_page:0",
+     null,
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     null,
+     "7016917500f23946"
+    ],
+    [
+     "graph.pdf#p1:whole_page:0",
+     null,
+     "00eb5e8cca714cc4"
+    ]
+   ],
+   "retrieval_stop": "no_retry_query",
+   "status": "answered",
+   "trace": [
+    {
+     "model": "fake-model",
+     "queries": [
+      "Dijkstra trong so canh",
+      "Dijkstra nonnegative edge weight requirement"
+     ],
+     "stage": "expand",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 128,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 138
+     }
+    },
+    {
+     "candidate_chunk_ids": [
+      "graph.pdf#p2:whole_page:0",
+      "graph.pdf#p6:whole_page:0",
+      "graph.pdf#p3:whole_page:0",
+      "graph.pdf#p4:whole_page:0",
+      "graph.pdf#p1:whole_page:0",
+      "graph.pdf#p5:whole_page:0",
+      "graph.pdf#p7:whole_page:0",
+      "graph.pdf#p8:whole_page:0",
+      "tree.pdf#p4:whole_page:0",
+      "tree.pdf#p1:whole_page:0",
+      "tree.pdf#p2:whole_page:0",
+      "tree.pdf#p3:whole_page:0"
+     ],
+     "stage": "retrieve_focus"
+    },
+    {
+     "model": "fake-model",
+     "selected": [
+      "graph.pdf#p6:whole_page:0",
+      "graph.pdf#p2:whole_page:0"
+     ],
+     "stage": "select",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 402,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 412
+     }
+    },
+    {
+     "missing_query": "",
+     "model": "fake-model",
+     "stage": "coverage",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 339,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 349
+     }
+    },
+    {
+     "model": "fake-model",
+     "stage": "generate",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 368,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 378
+     }
+    }
+   ],
+   "usage": {
+    "completion_tokens": 10,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "prompt_tokens": 368,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cached_tokens": 0
+    },
+    "total_tokens": 378
+   }
+  },
+  "retrieve_calls": [
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "What edge weights does Dijkstra require?",
+    "subject_ids": [
+     "a"
+    ]
+   },
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "Dijkstra trong so canh",
+    "subject_ids": [
+     "a"
+    ]
+   },
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "Dijkstra nonnegative edge weight requirement",
+    "subject_ids": [
+     "a"
+    ]
+   }
+  ]
+ },
+ "CH2_c_history": {
+  "chat_calls": [
+   {
+    "max_tokens": 450,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "rewrite",
+    "system_sha": "26de9359a7ddf5f8",
+    "temperature": 0,
+    "user_sha": "3ac47438871c85e8"
+   },
+   {
+    "max_tokens": 200,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "expand",
+    "system_sha": "1c5b4957014c9be1",
+    "temperature": 0,
+    "user_sha": "2940fd10ef627179"
+   },
+   {
+    "max_tokens": 100,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "select",
+    "system_sha": "3ba367b9e68912a9",
+    "temperature": 0,
+    "user_sha": "5a223bd4481117bc"
+   },
+   {
+    "max_tokens": 450,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "coverage",
+    "system_sha": "bdec6557232e972d",
+    "temperature": 0,
+    "user_sha": "805c463182e6a9fb"
+   },
+   {
+    "max_tokens": 1800,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "generate",
+    "system_sha": "8b266317982787a9",
+    "temperature": 0,
+    "user_sha": "83fd66095fbb61d9"
+   }
+  ],
+  "config": {
+   "bm25_analyzer": "vi-fold",
+   "context_neighbors": false,
+   "context_tokens": 4000,
+   "controller_version": 3,
+   "deduplicate": false,
+   "focus_candidates": 20,
+   "focused_retrieval": "expand-select-v1",
+   "method": "hybrid",
+   "mode": "retry",
+   "model": "gpt-4o-mini",
+   "prompt_version": "grounded-json-v2",
+   "provider": "openai",
+   "rerank_candidates": null,
+   "rerank_model": null,
+   "top_k": 5
+  },
+  "embedding_calls": [
+   [
+    "dc7074307d555543"
+   ],
+   [
+    "472791da203e3269"
+   ],
+   [
+    "7126a5189c7fc442"
+   ]
+  ],
+  "result": {
+   "answer": "Dijkstra requires nonnegative edge weights [E1].",
+   "citations": [
+    [
+     "graph.pdf#p2:whole_page:0",
+     "E1",
+     "33de7d6243a4939b"
+    ]
+   ],
+   "context_tokens": 161,
+   "evidence": [
+    [
+     "graph.pdf#p2:whole_page:0",
+     "E1",
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p6:whole_page:0",
+     "E2",
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p3:whole_page:0",
+     "E3",
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     "E4",
+     "7016917500f23946"
+    ],
+    [
+     "graph.pdf#p1:whole_page:0",
+     "E5",
+     "00eb5e8cca714cc4"
+    ]
+   ],
+   "initial_chunk_ids": [
+    "graph.pdf#p2:whole_page:0",
+    "graph.pdf#p6:whole_page:0",
+    "graph.pdf#p3:whole_page:0",
+    "graph.pdf#p4:whole_page:0",
+    "graph.pdf#p1:whole_page:0"
+   ],
+   "keys": [
+    "answer",
+    "citations",
+    "context_tokens",
+    "evidence",
+    "initial_chunk_ids",
+    "latency_ms",
+    "mode",
+    "model",
+    "pipeline_usage",
+    "retrieval_results",
+    "retrieval_stop",
+    "run_id",
+    "snapshot_id",
+    "status",
+    "trace",
+    "usage"
+   ],
+   "mode": "retry",
+   "model": "fake-model",
+   "pipeline_usage": {
+    "completion_tokens": 50,
+    "prompt_tokens": 1421,
+    "total_tokens": 1471
+   },
+   "retrieval_results": [
+    [
+     "graph.pdf#p2:whole_page:0",
+     null,
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p6:whole_page:0",
+     null,
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p3:whole_page:0",
+     null,
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     null,
+     "7016917500f23946"
+    ],
+    [
+     "graph.pdf#p1:whole_page:0",
+     null,
+     "00eb5e8cca714cc4"
+    ]
+   ],
+   "retrieval_stop": "no_retry_query",
+   "status": "answered",
+   "trace": [
+    {
+     "model": "fake-model",
+     "query": "What weights does Dijkstra require?",
+     "stage": "rewrite",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 160,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 170
+     }
+    },
+    {
+     "model": "fake-model",
+     "queries": [
+      "Dijkstra trong so canh",
+      "Dijkstra nonnegative edge weight requirement"
+     ],
+     "stage": "expand",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 127,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 137
+     }
+    },
+    {
+     "candidate_chunk_ids": [
+      "graph.pdf#p2:whole_page:0",
+      "graph.pdf#p6:whole_page:0",
+      "graph.pdf#p3:whole_page:0",
+      "graph.pdf#p4:whole_page:0",
+      "graph.pdf#p1:whole_page:0",
+      "graph.pdf#p5:whole_page:0",
+      "graph.pdf#p7:whole_page:0",
+      "graph.pdf#p8:whole_page:0",
+      "tree.pdf#p4:whole_page:0",
+      "tree.pdf#p1:whole_page:0",
+      "tree.pdf#p2:whole_page:0",
+      "tree.pdf#p3:whole_page:0"
+     ],
+     "stage": "retrieve_focus"
+    },
+    {
+     "model": "fake-model",
+     "selected": [
+      "graph.pdf#p2:whole_page:0"
+     ],
+     "stage": "select",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 401,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 411
+     }
+    },
+    {
+     "missing_query": "",
+     "model": "fake-model",
+     "stage": "coverage",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 338,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 348
+     }
+    },
+    {
+     "model": "fake-model",
+     "stage": "generate",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 395,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 405
+     }
+    }
+   ],
+   "usage": {
+    "completion_tokens": 10,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "prompt_tokens": 395,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cached_tokens": 0
+    },
+    "total_tokens": 405
+   }
+  },
+  "retrieve_calls": [
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "What weights does Dijkstra require?",
+    "subject_ids": [
+     "a"
+    ]
+   },
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "Dijkstra trong so canh",
+    "subject_ids": [
+     "a"
+    ]
+   },
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "Dijkstra nonnegative edge weight requirement",
+    "subject_ids": [
+     "a"
+    ]
+   }
+  ]
+ },
+ "CH3_c_coverage_repeat": {
+  "chat_calls": [
+   {
+    "max_tokens": 200,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "expand",
+    "system_sha": "1c5b4957014c9be1",
+    "temperature": 0,
+    "user_sha": "2a4489898fb31dbe"
+   },
+   {
+    "max_tokens": 100,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "select",
+    "system_sha": "3ba367b9e68912a9",
+    "temperature": 0,
+    "user_sha": "db7ab3529ed7c61c"
+   },
+   {
+    "max_tokens": 450,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "coverage",
+    "system_sha": "bdec6557232e972d",
+    "temperature": 0,
+    "user_sha": "8ca649c5dbba5f89"
+   },
+   {
+    "max_tokens": 450,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "coverage",
+    "system_sha": "bdec6557232e972d",
+    "temperature": 0,
+    "user_sha": "38b907eead5696af"
+   },
+   {
+    "max_tokens": 1800,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "generate",
+    "system_sha": "8b266317982787a9",
+    "temperature": 0,
+    "user_sha": "ce6f6ffa3228c867"
+   }
+  ],
+  "config": {
+   "bm25_analyzer": "vi-fold",
+   "context_neighbors": false,
+   "context_tokens": 4000,
+   "controller_version": 3,
+   "deduplicate": false,
+   "focus_candidates": 20,
+   "focused_retrieval": "expand-select-v1",
+   "method": "hybrid",
+   "mode": "retry",
+   "model": "gpt-4o-mini",
+   "prompt_version": "grounded-json-v2",
+   "provider": "openai",
+   "rerank_candidates": null,
+   "rerank_model": null,
+   "top_k": 5
+  },
+  "embedding_calls": [
+   [
+    "15d1bdad594906d1"
+   ],
+   [
+    "d35e7f7868b2263b"
+   ],
+   [
+    "c232688755a9332f"
+   ],
+   [
+    "c00efc1b295f7877"
+   ]
+  ],
+  "result": {
+   "answer": "Dijkstra requires nonnegative edge weights [E1].",
+   "citations": [
+    [
+     "graph.pdf#p3:whole_page:0",
+     "E1",
+     "fc5f4e25623d72fa"
+    ]
+   ],
+   "context_tokens": 219,
+   "evidence": [
+    [
+     "graph.pdf#p3:whole_page:0",
+     "E1",
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p2:whole_page:0",
+     "E2",
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p7:whole_page:0",
+     "E3",
+     "763f14d34deef2d2"
+    ],
+    [
+     "graph.pdf#p6:whole_page:0",
+     "E4",
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p1:whole_page:0",
+     "E5",
+     "00eb5e8cca714cc4"
+    ],
+    [
+     "graph.pdf#p8:whole_page:0",
+     "E6",
+     "2fdb8d074fb1bdba"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     "E7",
+     "7016917500f23946"
+    ]
+   ],
+   "initial_chunk_ids": [
+    "graph.pdf#p3:whole_page:0",
+    "graph.pdf#p2:whole_page:0",
+    "graph.pdf#p7:whole_page:0",
+    "graph.pdf#p6:whole_page:0",
+    "graph.pdf#p1:whole_page:0"
+   ],
+   "keys": [
+    "answer",
+    "citations",
+    "context_tokens",
+    "evidence",
+    "initial_chunk_ids",
+    "latency_ms",
+    "mode",
+    "model",
+    "pipeline_usage",
+    "retrieval_results",
+    "retrieval_stop",
+    "run_id",
+    "snapshot_id",
+    "status",
+    "trace",
+    "usage"
+   ],
+   "mode": "retry",
+   "model": "fake-model",
+   "pipeline_usage": {
+    "completion_tokens": 50,
+    "prompt_tokens": 1696,
+    "total_tokens": 1746
+   },
+   "retrieval_results": [
+    [
+     "graph.pdf#p3:whole_page:0",
+     null,
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p2:whole_page:0",
+     null,
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p7:whole_page:0",
+     null,
+     "763f14d34deef2d2"
+    ],
+    [
+     "graph.pdf#p6:whole_page:0",
+     null,
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p1:whole_page:0",
+     null,
+     "00eb5e8cca714cc4"
+    ],
+    [
+     "graph.pdf#p8:whole_page:0",
+     null,
+     "2fdb8d074fb1bdba"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     null,
+     "7016917500f23946"
+    ]
+   ],
+   "retrieval_stop": "repeated_query",
+   "status": "answered",
+   "trace": [
+    {
+     "model": "fake-model",
+     "queries": [
+      "Dijkstra Bellman-Ford",
+      "negative edge weights"
+     ],
+     "stage": "expand",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 130,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 140
+     }
+    },
+    {
+     "candidate_chunk_ids": [
+      "graph.pdf#p3:whole_page:0",
+      "graph.pdf#p2:whole_page:0",
+      "graph.pdf#p7:whole_page:0",
+      "graph.pdf#p6:whole_page:0",
+      "graph.pdf#p1:whole_page:0",
+      "graph.pdf#p5:whole_page:0",
+      "graph.pdf#p4:whole_page:0",
+      "tree.pdf#p2:whole_page:0",
+      "tree.pdf#p1:whole_page:0",
+      "graph.pdf#p8:whole_page:0",
+      "tree.pdf#p3:whole_page:0",
+      "tree.pdf#p4:whole_page:0"
+     ],
+     "stage": "retrieve_focus"
+    },
+    {
+     "model": "fake-model",
+     "selected": [
+      "graph.pdf#p3:whole_page:0",
+      "graph.pdf#p2:whole_page:0"
+     ],
+     "stage": "select",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 404,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 414
+     }
+    },
+    {
+     "missing_query": "topological sort finishing times",
+     "model": "fake-model",
+     "stage": "coverage",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 341,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 351
+     }
+    },
+    {
+     "method": "hybrid",
+     "new_chunk_ids": [
+      "graph.pdf#p8:whole_page:0",
+      "graph.pdf#p4:whole_page:0"
+     ],
+     "page": null,
+     "query": "topological sort finishing times",
+     "stage": "retrieve_more"
+    },
+    {
+     "missing_query": "topological sort finishing times",
+     "model": "fake-model",
+     "stage": "coverage",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 397,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 407
+     }
+    },
+    {
+     "model": "fake-model",
+     "stage": "generate",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 424,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 434
+     }
+    }
+   ],
+   "usage": {
+    "completion_tokens": 10,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "prompt_tokens": 424,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cached_tokens": 0
+    },
+    "total_tokens": 434
+   }
+  },
+  "retrieve_calls": [
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "Compare Dijkstra and Bellman-Ford edge weights",
+    "subject_ids": [
+     "a"
+    ]
+   },
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "Dijkstra Bellman-Ford",
+    "subject_ids": [
+     "a"
+    ]
+   },
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "negative edge weights",
+    "subject_ids": [
+     "a"
+    ]
+   },
+   {
+    "deduplicate": false,
+    "k": 5,
+    "method": "hybrid",
+    "page": null,
+    "query": "topological sort finishing times",
+    "subject_ids": [
+     "a"
+    ]
+   }
+  ]
+ },
+ "CH4_c_stalled": {
+  "chat_calls": [
+   {
+    "max_tokens": 200,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "expand",
+    "system_sha": "1c5b4957014c9be1",
+    "temperature": 0,
+    "user_sha": "d7aa2664b44bdbf3"
+   },
+   {
+    "max_tokens": 100,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "select",
+    "system_sha": "3ba367b9e68912a9",
+    "temperature": 0,
+    "user_sha": "2053cd91a7b07967"
+   },
+   {
+    "max_tokens": 450,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "coverage",
+    "system_sha": "bdec6557232e972d",
+    "temperature": 0,
+    "user_sha": "e90d8cce0ac812f9"
+   },
+   {
+    "max_tokens": 450,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "coverage",
+    "system_sha": "86e3d282e1776665",
+    "temperature": 0,
+    "user_sha": "b3a7204b9cc7d455"
+   },
+   {
+    "max_tokens": 1800,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "generate",
+    "system_sha": "8b266317982787a9",
+    "temperature": 0,
+    "user_sha": "bb27ea3f96a2dbf8"
+   }
+  ],
+  "config": {
+   "bm25_analyzer": "vi-fold",
+   "context_neighbors": false,
+   "context_tokens": 4000,
+   "controller_version": 3,
+   "deduplicate": false,
+   "focus_candidates": 20,
+   "focused_retrieval": "expand-select-v1",
+   "method": "hybrid",
+   "mode": "retry",
+   "model": "gpt-4o-mini",
+   "prompt_version": "grounded-json-v2",
+   "provider": "openai",
+   "rerank_candidates": null,
+   "rerank_model": null,
+   "top_k": 5
+  },
+  "embedding_calls": [
+   [
+    "9109285bb0856ca6"
+   ],
+   [
+    "de0052d329aaf75a"
+   ],
+   [
+    "65df3aa43235446e"
+   ],
+   [
+    "f99817573bee24f2"
+   ]
+  ],
+  "result": {
+   "answer": "Chưa đủ bằng chứng để trả lời trong phạm vi đã chọn. Hãy bổ sung ngữ cảnh hoặc tài liệu.",
+   "citations": [],
+   "context_tokens": 81,
+   "evidence": [
+    [
+     "db.pdf#p1:whole_page:0",
+     "E1",
+     "477276b44605fef8"
+    ],
+    [
+     "db.pdf#p2:whole_page:0",
+     "E2",
+     "94f2a23ac2346bc5"
+    ],
+    [
+     "db.pdf#p3:whole_page:0",
+     "E3",
+     "b489de92ac5b1d52"
+    ]
+   ],
+   "initial_chunk_ids": [
+    "db.pdf#p1:whole_page:0",
+    "db.pdf#p2:whole_page:0",
+    "db.pdf#p3:whole_page:0"
+   ],
+   "keys": [
+    "answer",
+    "citations",
+    "context_tokens",
+    "evidence",
+    "initial_chunk_ids",
+    "latency_ms",
+    "mode",
+    "model",
+    "pipeline_usage",
+    "retrieval_results",
+    "retrieval_stop",
+    "run_id",
+    "snapshot_id",
+    "status",
+    "trace",
+    "usage"
+   ],
+   "mode": "retry",
+   "model": "fake-model",
+   "pipeline_usage": {
+    "completion_tokens": 50,
+    "prompt_tokens": 1212,
+    "total_tokens": 1262
+   },
+   "retrieval_results": [
+    [
+     "db.pdf#p1:whole_page:0",
+     null,
+     "477276b44605fef8"
+    ],
+    [
+     "db.pdf#p2:whole_page:0",
+     null,
+     "94f2a23ac2346bc5"
+    ],
+    [
+     "db.pdf#p3:whole_page:0",
+     null,
+     "b489de92ac5b1d52"
+    ]
+   ],
+   "retrieval_stop": "no_new_evidence",
+   "status": "insufficient_evidence",
+   "trace": [
+    {
+     "model": "fake-model",
+     "queries": [
+      "dang chuan 1",
+      "first normal form atomic values"
+     ],
+     "stage": "expand",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 127,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 137
+     }
+    },
+    {
+     "candidate_chunk_ids": [
+      "db.pdf#p1:whole_page:0",
+      "db.pdf#p2:whole_page:0",
+      "db.pdf#p3:whole_page:0"
+     ],
+     "stage": "retrieve_focus"
+    },
+    {
+     "model": "fake-model",
+     "selected": [
+      "db.pdf#p1:whole_page:0"
+     ],
+     "stage": "select",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 173,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 183
+     }
+    },
+    {
+     "missing_query": "normalization redundancy atomic",
+     "model": "fake-model",
+     "stage": "coverage",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 270,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 280
+     }
+    },
+    {
+     "method": "hybrid",
+     "new_chunk_ids": [],
+     "page": null,
+     "query": "normalization redundancy atomic",
+     "stage": "retrieve_more"
+    },
+    {
+     "missing_query": "khoa chinh ban ghi",
+     "model": "fake-model",
+     "stage": "coverage",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 342,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 352
+     }
+    },
+    {
+     "method": "bm25",
+     "new_chunk_ids": [],
+     "page": null,
+     "query": "khoa chinh ban ghi",
+     "stage": "retrieve_more"
+    },
+    {
+     "model": "fake-model",
+     "stage": "generate",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 300,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 310
+     }
+    }
+   ],
+   "usage": {
+    "completion_tokens": 10,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "prompt_tokens": 300,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cached_tokens": 0
+    },
+    "total_tokens": 310
+   }
+  },
+  "retrieve_calls": [
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "What does first normal form require?",
+    "subject_ids": [
+     "b"
+    ]
+   },
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "dang chuan 1",
+    "subject_ids": [
+     "b"
+    ]
+   },
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "first normal form atomic values",
+    "subject_ids": [
+     "b"
+    ]
+   },
+   {
+    "deduplicate": false,
+    "k": 5,
+    "method": "hybrid",
+    "page": null,
+    "query": "normalization redundancy atomic",
+    "subject_ids": [
+     "b"
+    ]
+   },
+   {
+    "deduplicate": false,
+    "k": 5,
+    "method": "bm25",
+    "page": null,
+    "query": "khoa chinh ban ghi",
+    "subject_ids": [
+     "b"
+    ]
+   }
+  ]
+ },
+ "CH5_c_page": {
+  "chat_calls": [
+   {
+    "max_tokens": 200,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "expand",
+    "system_sha": "1c5b4957014c9be1",
+    "temperature": 0,
+    "user_sha": "367e878e3ce902ef"
+   },
+   {
+    "max_tokens": 100,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "select",
+    "system_sha": "3ba367b9e68912a9",
+    "temperature": 0,
+    "user_sha": "aa94f07f899a38b6"
+   },
+   {
+    "max_tokens": 450,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "coverage",
+    "system_sha": "bdec6557232e972d",
+    "temperature": 0,
+    "user_sha": "15e1c00dfadccaa0"
+   },
+   {
+    "max_tokens": 1800,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "generate",
+    "system_sha": "8b266317982787a9",
+    "temperature": 0,
+    "user_sha": "b99b69499604c8cc"
+   }
+  ],
+  "config": {
+   "bm25_analyzer": "vi-fold",
+   "context_neighbors": false,
+   "context_tokens": 4000,
+   "controller_version": 3,
+   "deduplicate": false,
+   "focus_candidates": 20,
+   "focused_retrieval": "expand-select-v1",
+   "method": "hybrid",
+   "mode": "retry",
+   "model": "gpt-4o-mini",
+   "prompt_version": "grounded-json-v2",
+   "provider": "openai",
+   "rerank_candidates": null,
+   "rerank_model": null,
+   "top_k": 5
+  },
+  "embedding_calls": [
+   [
+    "8c927fe3fbabf65c"
+   ],
+   [
+    "472791da203e3269"
+   ],
+   [
+    "7126a5189c7fc442"
+   ],
+   [
+    "8c927fe3fbabf65c"
+   ]
+  ],
+  "result": {
+   "answer": "Dijkstra requires nonnegative edge weights [E1].",
+   "citations": [
+    [
+     "graph.pdf#p2:whole_page:0",
+     "E1",
+     "33de7d6243a4939b"
+    ]
+   ],
+   "context_tokens": 191,
+   "evidence": [
+    [
+     "graph.pdf#p2:whole_page:0",
+     "E1",
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p6:whole_page:0",
+     "E2",
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p1:whole_page:0",
+     "E3",
+     "00eb5e8cca714cc4"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     "E4",
+     "7016917500f23946"
+    ],
+    [
+     "graph.pdf#p3:whole_page:0",
+     "E5",
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p7:whole_page:0",
+     "E6",
+     "763f14d34deef2d2"
+    ]
+   ],
+   "initial_chunk_ids": [
+    "graph.pdf#p2:whole_page:0",
+    "graph.pdf#p6:whole_page:0",
+    "graph.pdf#p1:whole_page:0",
+    "graph.pdf#p4:whole_page:0",
+    "graph.pdf#p3:whole_page:0"
+   ],
+   "keys": [
+    "answer",
+    "citations",
+    "context_tokens",
+    "evidence",
+    "initial_chunk_ids",
+    "latency_ms",
+    "mode",
+    "model",
+    "pipeline_usage",
+    "retrieval_results",
+    "retrieval_stop",
+    "run_id",
+    "snapshot_id",
+    "status",
+    "trace",
+    "usage"
+   ],
+   "mode": "retry",
+   "model": "fake-model",
+   "pipeline_usage": {
+    "completion_tokens": 40,
+    "prompt_tokens": 1305,
+    "total_tokens": 1345
+   },
+   "retrieval_results": [
+    [
+     "graph.pdf#p2:whole_page:0",
+     null,
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p6:whole_page:0",
+     null,
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p1:whole_page:0",
+     null,
+     "00eb5e8cca714cc4"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     null,
+     "7016917500f23946"
+    ],
+    [
+     "graph.pdf#p3:whole_page:0",
+     null,
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p7:whole_page:0",
+     null,
+     "763f14d34deef2d2"
+    ]
+   ],
+   "retrieval_stop": "no_retry_query",
+   "status": "answered",
+   "trace": [
+    {
+     "model": "fake-model",
+     "queries": [
+      "Dijkstra trong so canh",
+      "Dijkstra nonnegative edge weight requirement"
+     ],
+     "stage": "expand",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 132,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 142
+     }
+    },
+    {
+     "candidate_chunk_ids": [
+      "graph.pdf#p2:whole_page:0",
+      "graph.pdf#p6:whole_page:0",
+      "graph.pdf#p1:whole_page:0",
+      "graph.pdf#p4:whole_page:0",
+      "graph.pdf#p3:whole_page:0",
+      "graph.pdf#p5:whole_page:0",
+      "tree.pdf#p4:whole_page:0",
+      "graph.pdf#p7:whole_page:0",
+      "graph.pdf#p8:whole_page:0",
+      "tree.pdf#p1:whole_page:0",
+      "tree.pdf#p2:whole_page:0",
+      "tree.pdf#p3:whole_page:0"
+     ],
+     "stage": "retrieve_focus"
+    },
+    {
+     "model": "fake-model",
+     "selected": [
+      "graph.pdf#p2:whole_page:0"
+     ],
+     "stage": "select",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 406,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 416
+     }
+    },
+    {
+     "method": "hybrid",
+     "new_chunk_ids": [
+      "graph.pdf#p7:whole_page:0"
+     ],
+     "page": 7,
+     "query": "Noi dung trang 7 cua tai lieu graph ve Dijkstra la gi?",
+     "stage": "retrieve_more"
+    },
+    {
+     "missing_query": "",
+     "model": "fake-model",
+     "stage": "coverage",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 370,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 380
+     }
+    },
+    {
+     "model": "fake-model",
+     "stage": "generate",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 397,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 407
+     }
+    }
+   ],
+   "usage": {
+    "completion_tokens": 10,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "prompt_tokens": 397,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cached_tokens": 0
+    },
+    "total_tokens": 407
+   }
+  },
+  "retrieve_calls": [
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "Noi dung trang 7 cua tai lieu graph ve Dijkstra la gi?",
+    "subject_ids": [
+     "a"
+    ]
+   },
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "Dijkstra trong so canh",
+    "subject_ids": [
+     "a"
+    ]
+   },
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "Dijkstra nonnegative edge weight requirement",
+    "subject_ids": [
+     "a"
+    ]
+   },
+   {
+    "deduplicate": false,
+    "k": 5,
+    "method": "hybrid",
+    "page": 7,
+    "query": "Noi dung trang 7 cua tai lieu graph ve Dijkstra la gi?",
+    "subject_ids": [
+     "a"
+    ]
+   }
+  ]
+ },
+ "CH6_c_empty_pool": {
+  "chat_calls": [
+   {
+    "max_tokens": 450,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "coverage",
+    "system_sha": "bdec6557232e972d",
+    "temperature": 0,
+    "user_sha": "a86856cb349ebb34"
+   }
+  ],
+  "config": {
+   "bm25_analyzer": "vi-fold",
+   "context_neighbors": false,
+   "context_tokens": 4000,
+   "controller_version": 3,
+   "deduplicate": false,
+   "focus_candidates": 20,
+   "focused_retrieval": "expand-select-v1",
+   "method": "bm25",
+   "mode": "retry",
+   "model": "gpt-4o-mini",
+   "prompt_version": "grounded-json-v2",
+   "provider": "openai",
+   "rerank_candidates": null,
+   "rerank_model": null,
+   "top_k": 5
+  },
+  "embedding_calls": [],
+  "result": {
+   "answer": "Chưa tìm thấy bằng chứng trong phạm vi đã chọn.",
+   "citations": [],
+   "context_tokens": 0,
+   "evidence": [],
+   "initial_chunk_ids": [],
+   "keys": [
+    "answer",
+    "citations",
+    "context_tokens",
+    "evidence",
+    "initial_chunk_ids",
+    "latency_ms",
+    "mode",
+    "pipeline_usage",
+    "retrieval_results",
+    "retrieval_stop",
+    "run_id",
+    "snapshot_id",
+    "status",
+    "trace",
+    "usage"
+   ],
+   "mode": "retry",
+   "pipeline_usage": {
+    "completion_tokens": 10,
+    "prompt_tokens": 189,
+    "total_tokens": 199
+   },
+   "retrieval_results": [],
+   "retrieval_stop": "no_retry_query",
+   "status": "no_evidence",
+   "trace": [
+    {
+     "missing_query": "",
+     "model": "fake-model",
+     "stage": "coverage",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 189,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 199
+     }
+    }
+   ],
+   "usage": {}
+  },
+  "retrieve_calls": [
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "bm25",
+    "page": null,
+    "query": "zzqx yyvw",
+    "subject_ids": [
+     "a"
+    ]
+   }
+  ]
+ },
+ "CH7a_c_repair_ok": {
+  "chat_calls": [
+   {
+    "max_tokens": 200,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "expand",
+    "system_sha": "1c5b4957014c9be1",
+    "temperature": 0,
+    "user_sha": "3503c3d448877156"
+   },
+   {
+    "max_tokens": 100,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "select",
+    "system_sha": "3ba367b9e68912a9",
+    "temperature": 0,
+    "user_sha": "1b40b42796576663"
+   },
+   {
+    "max_tokens": 450,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "coverage",
+    "system_sha": "bdec6557232e972d",
+    "temperature": 0,
+    "user_sha": "59d1fe3717e15e5f"
+   },
+   {
+    "max_tokens": 1800,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "generate",
+    "system_sha": "8b266317982787a9",
+    "temperature": 0,
+    "user_sha": "e2d798a15d161648"
+   },
+   {
+    "max_tokens": 1800,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "generate",
+    "system_sha": "3efb752fca8bbd7d",
+    "temperature": 0,
+    "user_sha": "e2d798a15d161648"
+   }
+  ],
+  "config": {
+   "bm25_analyzer": "vi-fold",
+   "context_neighbors": false,
+   "context_tokens": 4000,
+   "controller_version": 3,
+   "deduplicate": false,
+   "focus_candidates": 20,
+   "focused_retrieval": "expand-select-v1",
+   "method": "hybrid",
+   "mode": "retry",
+   "model": "gpt-4o-mini",
+   "prompt_version": "grounded-json-v2",
+   "provider": "openai",
+   "rerank_candidates": null,
+   "rerank_model": null,
+   "top_k": 5
+  },
+  "embedding_calls": [
+   [
+    "6a4f5ae0f3cbd77f"
+   ],
+   [
+    "472791da203e3269"
+   ],
+   [
+    "7126a5189c7fc442"
+   ]
+  ],
+  "result": {
+   "answer": "Nonnegative weights [E1].",
+   "citations": [
+    [
+     "graph.pdf#p6:whole_page:0",
+     "E1",
+     "147d0c94a1ac362e"
+    ]
+   ],
+   "context_tokens": 161,
+   "evidence": [
+    [
+     "graph.pdf#p6:whole_page:0",
+     "E1",
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p2:whole_page:0",
+     "E2",
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p3:whole_page:0",
+     "E3",
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     "E4",
+     "7016917500f23946"
+    ],
+    [
+     "graph.pdf#p1:whole_page:0",
+     "E5",
+     "00eb5e8cca714cc4"
+    ]
+   ],
+   "initial_chunk_ids": [
+    "graph.pdf#p6:whole_page:0",
+    "graph.pdf#p2:whole_page:0",
+    "graph.pdf#p3:whole_page:0",
+    "graph.pdf#p4:whole_page:0",
+    "graph.pdf#p1:whole_page:0"
+   ],
+   "keys": [
+    "answer",
+    "citations",
+    "context_tokens",
+    "evidence",
+    "initial_chunk_ids",
+    "latency_ms",
+    "mode",
+    "model",
+    "pipeline_usage",
+    "retrieval_results",
+    "retrieval_stop",
+    "run_id",
+    "snapshot_id",
+    "status",
+    "trace",
+    "usage"
+   ],
+   "mode": "retry",
+   "model": "fake-model",
+   "pipeline_usage": {
+    "completion_tokens": 50,
+    "prompt_tokens": 1664,
+    "total_tokens": 1714
+   },
+   "retrieval_results": [
+    [
+     "graph.pdf#p6:whole_page:0",
+     null,
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p2:whole_page:0",
+     null,
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p3:whole_page:0",
+     null,
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     null,
+     "7016917500f23946"
+    ],
+    [
+     "graph.pdf#p1:whole_page:0",
+     null,
+     "00eb5e8cca714cc4"
+    ]
+   ],
+   "retrieval_stop": "no_retry_query",
+   "status": "answered",
+   "trace": [
+    {
+     "model": "fake-model",
+     "queries": [
+      "Dijkstra trong so canh",
+      "Dijkstra nonnegative edge weight requirement"
+     ],
+     "stage": "expand",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 128,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 138
+     }
+    },
+    {
+     "candidate_chunk_ids": [
+      "graph.pdf#p2:whole_page:0",
+      "graph.pdf#p6:whole_page:0",
+      "graph.pdf#p3:whole_page:0",
+      "graph.pdf#p4:whole_page:0",
+      "graph.pdf#p1:whole_page:0",
+      "graph.pdf#p5:whole_page:0",
+      "graph.pdf#p7:whole_page:0",
+      "graph.pdf#p8:whole_page:0",
+      "tree.pdf#p4:whole_page:0",
+      "tree.pdf#p1:whole_page:0",
+      "tree.pdf#p2:whole_page:0",
+      "tree.pdf#p3:whole_page:0"
+     ],
+     "stage": "retrieve_focus"
+    },
+    {
+     "model": "fake-model",
+     "selected": [
+      "graph.pdf#p6:whole_page:0"
+     ],
+     "stage": "select",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 402,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 412
+     }
+    },
+    {
+     "missing_query": "",
+     "model": "fake-model",
+     "stage": "coverage",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 339,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 349
+     }
+    },
+    {
+     "model": "fake-model",
+     "stage": "generate",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 368,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 378
+     },
+     "validation_errors": [
+      "uncited_paragraph"
+     ]
+    },
+    {
+     "model": "fake-model",
+     "stage": "repair",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 427,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 437
+     }
+    }
+   ],
+   "usage": {
+    "completion_tokens": 10,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "prompt_tokens": 427,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cached_tokens": 0
+    },
+    "total_tokens": 437
+   }
+  },
+  "retrieve_calls": [
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "What edge weights does Dijkstra require?",
+    "subject_ids": [
+     "a"
+    ]
+   },
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "Dijkstra trong so canh",
+    "subject_ids": [
+     "a"
+    ]
+   },
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "Dijkstra nonnegative edge weight requirement",
+    "subject_ids": [
+     "a"
+    ]
+   }
+  ]
+ },
+ "CH7b_c_repair_fail": {
+  "chat_calls": [
+   {
+    "max_tokens": 200,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "expand",
+    "system_sha": "1c5b4957014c9be1",
+    "temperature": 0,
+    "user_sha": "3503c3d448877156"
+   },
+   {
+    "max_tokens": 100,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "select",
+    "system_sha": "3ba367b9e68912a9",
+    "temperature": 0,
+    "user_sha": "1b40b42796576663"
+   },
+   {
+    "max_tokens": 450,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "coverage",
+    "system_sha": "bdec6557232e972d",
+    "temperature": 0,
+    "user_sha": "59d1fe3717e15e5f"
+   },
+   {
+    "max_tokens": 1800,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "generate",
+    "system_sha": "8b266317982787a9",
+    "temperature": 0,
+    "user_sha": "e2d798a15d161648"
+   },
+   {
+    "max_tokens": 1800,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "generate",
+    "system_sha": "3efb752fca8bbd7d",
+    "temperature": 0,
+    "user_sha": "e2d798a15d161648"
+   }
+  ],
+  "config": {
+   "bm25_analyzer": "vi-fold",
+   "context_neighbors": false,
+   "context_tokens": 4000,
+   "controller_version": 3,
+   "deduplicate": false,
+   "focus_candidates": 20,
+   "focused_retrieval": "expand-select-v1",
+   "method": "hybrid",
+   "mode": "retry",
+   "model": "gpt-4o-mini",
+   "prompt_version": "grounded-json-v2",
+   "provider": "openai",
+   "rerank_candidates": null,
+   "rerank_model": null,
+   "top_k": 5
+  },
+  "embedding_calls": [
+   [
+    "6a4f5ae0f3cbd77f"
+   ],
+   [
+    "472791da203e3269"
+   ],
+   [
+    "7126a5189c7fc442"
+   ]
+  ],
+  "result": {
+   "answer": "Câu trả lời của AI chưa gắn nguồn hợp lệ nên đã bị ẩn để tránh thông tin chưa kiểm chứng.",
+   "citations": [],
+   "context_tokens": 161,
+   "evidence": [
+    [
+     "graph.pdf#p6:whole_page:0",
+     "E1",
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p2:whole_page:0",
+     "E2",
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p3:whole_page:0",
+     "E3",
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     "E4",
+     "7016917500f23946"
+    ],
+    [
+     "graph.pdf#p1:whole_page:0",
+     "E5",
+     "00eb5e8cca714cc4"
+    ]
+   ],
+   "initial_chunk_ids": [
+    "graph.pdf#p6:whole_page:0",
+    "graph.pdf#p2:whole_page:0",
+    "graph.pdf#p3:whole_page:0",
+    "graph.pdf#p4:whole_page:0",
+    "graph.pdf#p1:whole_page:0"
+   ],
+   "keys": [
+    "answer",
+    "citations",
+    "context_tokens",
+    "evidence",
+    "initial_chunk_ids",
+    "latency_ms",
+    "mode",
+    "model",
+    "pipeline_usage",
+    "retrieval_results",
+    "retrieval_stop",
+    "run_id",
+    "snapshot_id",
+    "status",
+    "trace",
+    "usage",
+    "validation_errors"
+   ],
+   "mode": "retry",
+   "model": "fake-model",
+   "pipeline_usage": {
+    "completion_tokens": 50,
+    "prompt_tokens": 1664,
+    "total_tokens": 1714
+   },
+   "retrieval_results": [
+    [
+     "graph.pdf#p6:whole_page:0",
+     null,
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p2:whole_page:0",
+     null,
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p3:whole_page:0",
+     null,
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     null,
+     "7016917500f23946"
+    ],
+    [
+     "graph.pdf#p1:whole_page:0",
+     null,
+     "00eb5e8cca714cc4"
+    ]
+   ],
+   "retrieval_stop": "no_retry_query",
+   "status": "citation_rejected",
+   "trace": [
+    {
+     "model": "fake-model",
+     "queries": [
+      "Dijkstra trong so canh",
+      "Dijkstra nonnegative edge weight requirement"
+     ],
+     "stage": "expand",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 128,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 138
+     }
+    },
+    {
+     "candidate_chunk_ids": [
+      "graph.pdf#p2:whole_page:0",
+      "graph.pdf#p6:whole_page:0",
+      "graph.pdf#p3:whole_page:0",
+      "graph.pdf#p4:whole_page:0",
+      "graph.pdf#p1:whole_page:0",
+      "graph.pdf#p5:whole_page:0",
+      "graph.pdf#p7:whole_page:0",
+      "graph.pdf#p8:whole_page:0",
+      "tree.pdf#p4:whole_page:0",
+      "tree.pdf#p1:whole_page:0",
+      "tree.pdf#p2:whole_page:0",
+      "tree.pdf#p3:whole_page:0"
+     ],
+     "stage": "retrieve_focus"
+    },
+    {
+     "model": "fake-model",
+     "selected": [
+      "graph.pdf#p6:whole_page:0"
+     ],
+     "stage": "select",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 402,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 412
+     }
+    },
+    {
+     "missing_query": "",
+     "model": "fake-model",
+     "stage": "coverage",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 339,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 349
+     }
+    },
+    {
+     "model": "fake-model",
+     "stage": "generate",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 368,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 378
+     },
+     "validation_errors": [
+      "uncited_paragraph"
+     ]
+    },
+    {
+     "model": "fake-model",
+     "stage": "repair",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 427,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 437
+     }
+    }
+   ],
+   "usage": {
+    "completion_tokens": 10,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "prompt_tokens": 427,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cached_tokens": 0
+    },
+    "total_tokens": 437
+   },
+   "validation_errors": [
+    "missing_citation",
+    "uncited_paragraph"
+   ]
+  },
+  "retrieve_calls": [
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "What edge weights does Dijkstra require?",
+    "subject_ids": [
+     "a"
+    ]
+   },
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "Dijkstra trong so canh",
+    "subject_ids": [
+     "a"
+    ]
+   },
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "Dijkstra nonnegative edge weight requirement",
+    "subject_ids": [
+     "a"
+    ]
+   }
+  ]
+ },
+ "CH7c_c_insufficient": {
+  "chat_calls": [
+   {
+    "max_tokens": 200,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "expand",
+    "system_sha": "1c5b4957014c9be1",
+    "temperature": 0,
+    "user_sha": "3503c3d448877156"
+   },
+   {
+    "max_tokens": 100,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "select",
+    "system_sha": "3ba367b9e68912a9",
+    "temperature": 0,
+    "user_sha": "1b40b42796576663"
+   },
+   {
+    "max_tokens": 450,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "coverage",
+    "system_sha": "bdec6557232e972d",
+    "temperature": 0,
+    "user_sha": "59d1fe3717e15e5f"
+   },
+   {
+    "max_tokens": 1800,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "generate",
+    "system_sha": "8b266317982787a9",
+    "temperature": 0,
+    "user_sha": "e2d798a15d161648"
+   }
+  ],
+  "config": {
+   "bm25_analyzer": "vi-fold",
+   "context_neighbors": false,
+   "context_tokens": 4000,
+   "controller_version": 3,
+   "deduplicate": false,
+   "focus_candidates": 20,
+   "focused_retrieval": "expand-select-v1",
+   "method": "hybrid",
+   "mode": "retry",
+   "model": "gpt-4o-mini",
+   "prompt_version": "grounded-json-v2",
+   "provider": "openai",
+   "rerank_candidates": null,
+   "rerank_model": null,
+   "top_k": 5
+  },
+  "embedding_calls": [
+   [
+    "6a4f5ae0f3cbd77f"
+   ],
+   [
+    "472791da203e3269"
+   ],
+   [
+    "7126a5189c7fc442"
+   ]
+  ],
+  "result": {
+   "answer": "Chưa đủ bằng chứng để trả lời trong phạm vi đã chọn. Hãy bổ sung ngữ cảnh hoặc tài liệu.",
+   "citations": [],
+   "context_tokens": 161,
+   "evidence": [
+    [
+     "graph.pdf#p6:whole_page:0",
+     "E1",
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p2:whole_page:0",
+     "E2",
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p3:whole_page:0",
+     "E3",
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     "E4",
+     "7016917500f23946"
+    ],
+    [
+     "graph.pdf#p1:whole_page:0",
+     "E5",
+     "00eb5e8cca714cc4"
+    ]
+   ],
+   "initial_chunk_ids": [
+    "graph.pdf#p6:whole_page:0",
+    "graph.pdf#p2:whole_page:0",
+    "graph.pdf#p3:whole_page:0",
+    "graph.pdf#p4:whole_page:0",
+    "graph.pdf#p1:whole_page:0"
+   ],
+   "keys": [
+    "answer",
+    "citations",
+    "context_tokens",
+    "evidence",
+    "initial_chunk_ids",
+    "latency_ms",
+    "mode",
+    "model",
+    "pipeline_usage",
+    "retrieval_results",
+    "retrieval_stop",
+    "run_id",
+    "snapshot_id",
+    "status",
+    "trace",
+    "usage"
+   ],
+   "mode": "retry",
+   "model": "fake-model",
+   "pipeline_usage": {
+    "completion_tokens": 40,
+    "prompt_tokens": 1237,
+    "total_tokens": 1277
+   },
+   "retrieval_results": [
+    [
+     "graph.pdf#p6:whole_page:0",
+     null,
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p2:whole_page:0",
+     null,
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p3:whole_page:0",
+     null,
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     null,
+     "7016917500f23946"
+    ],
+    [
+     "graph.pdf#p1:whole_page:0",
+     null,
+     "00eb5e8cca714cc4"
+    ]
+   ],
+   "retrieval_stop": "no_retry_query",
+   "status": "insufficient_evidence",
+   "trace": [
+    {
+     "model": "fake-model",
+     "queries": [
+      "Dijkstra trong so canh",
+      "Dijkstra nonnegative edge weight requirement"
+     ],
+     "stage": "expand",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 128,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 138
+     }
+    },
+    {
+     "candidate_chunk_ids": [
+      "graph.pdf#p2:whole_page:0",
+      "graph.pdf#p6:whole_page:0",
+      "graph.pdf#p3:whole_page:0",
+      "graph.pdf#p4:whole_page:0",
+      "graph.pdf#p1:whole_page:0",
+      "graph.pdf#p5:whole_page:0",
+      "graph.pdf#p7:whole_page:0",
+      "graph.pdf#p8:whole_page:0",
+      "tree.pdf#p4:whole_page:0",
+      "tree.pdf#p1:whole_page:0",
+      "tree.pdf#p2:whole_page:0",
+      "tree.pdf#p3:whole_page:0"
+     ],
+     "stage": "retrieve_focus"
+    },
+    {
+     "model": "fake-model",
+     "selected": [
+      "graph.pdf#p6:whole_page:0"
+     ],
+     "stage": "select",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 402,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 412
+     }
+    },
+    {
+     "missing_query": "",
+     "model": "fake-model",
+     "stage": "coverage",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 339,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 349
+     }
+    },
+    {
+     "model": "fake-model",
+     "stage": "generate",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 368,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 378
+     }
+    }
+   ],
+   "usage": {
+    "completion_tokens": 10,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "prompt_tokens": 368,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cached_tokens": 0
+    },
+    "total_tokens": 378
+   }
+  },
+  "retrieve_calls": [
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "What edge weights does Dijkstra require?",
+    "subject_ids": [
+     "a"
+    ]
+   },
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "Dijkstra trong so canh",
+    "subject_ids": [
+     "a"
+    ]
+   },
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "Dijkstra nonnegative edge weight requirement",
+    "subject_ids": [
+     "a"
+    ]
+   }
+  ]
+ },
+ "CH7d_c_service_error": {
+  "chat_calls": [
+   {
+    "max_tokens": 200,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "expand",
+    "system_sha": "1c5b4957014c9be1",
+    "temperature": 0,
+    "user_sha": "3503c3d448877156"
+   }
+  ],
+  "config": {
+   "bm25_analyzer": "vi-fold",
+   "context_neighbors": false,
+   "context_tokens": 4000,
+   "controller_version": 3,
+   "deduplicate": false,
+   "focus_candidates": 20,
+   "focused_retrieval": "expand-select-v1",
+   "method": "hybrid",
+   "mode": "retry",
+   "model": "gpt-4o-mini",
+   "prompt_version": "grounded-json-v2",
+   "provider": "openai",
+   "rerank_candidates": null,
+   "rerank_model": null,
+   "top_k": 5
+  },
+  "embedding_calls": [
+   [
+    "6a4f5ae0f3cbd77f"
+   ]
+  ],
+  "result": {
+   "answer": "Dich vu sinh cau tra loi that bai (APITimeoutError)",
+   "citations": [],
+   "evidence": [],
+   "keys": [
+    "answer",
+    "citations",
+    "evidence",
+    "latency_ms",
+    "mode",
+    "pipeline_usage",
+    "run_id",
+    "snapshot_id",
+    "status",
+    "trace",
+    "usage"
+   ],
+   "mode": "retry",
+   "pipeline_usage": {},
+   "status": "service_error",
+   "trace": [
+    {
+     "stage": "expand"
+    }
+   ],
+   "usage": {}
+  },
+  "retrieve_calls": [
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "What edge weights does Dijkstra require?",
+    "subject_ids": [
+     "a"
+    ]
+   }
+  ]
+ },
+ "CH7e_c_parse_error": {
+  "chat_calls": [
+   {
+    "max_tokens": 200,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "expand",
+    "system_sha": "1c5b4957014c9be1",
+    "temperature": 0,
+    "user_sha": "3503c3d448877156"
+   },
+   {
+    "max_tokens": 100,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "select",
+    "system_sha": "3ba367b9e68912a9",
+    "temperature": 0,
+    "user_sha": "1b40b42796576663"
+   },
+   {
+    "max_tokens": 450,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "coverage",
+    "system_sha": "bdec6557232e972d",
+    "temperature": 0,
+    "user_sha": "59d1fe3717e15e5f"
+   },
+   {
+    "max_tokens": 1800,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "generate",
+    "system_sha": "8b266317982787a9",
+    "temperature": 0,
+    "user_sha": "e2d798a15d161648"
+   }
+  ],
+  "config": {
+   "bm25_analyzer": "vi-fold",
+   "context_neighbors": false,
+   "context_tokens": 4000,
+   "controller_version": 3,
+   "deduplicate": false,
+   "focus_candidates": 20,
+   "focused_retrieval": "expand-select-v1",
+   "method": "hybrid",
+   "mode": "retry",
+   "model": "gpt-4o-mini",
+   "prompt_version": "grounded-json-v2",
+   "provider": "openai",
+   "rerank_candidates": null,
+   "rerank_model": null,
+   "top_k": 5
+  },
+  "embedding_calls": [
+   [
+    "6a4f5ae0f3cbd77f"
+   ],
+   [
+    "472791da203e3269"
+   ],
+   [
+    "7126a5189c7fc442"
+   ]
+  ],
+  "result": {
+   "answer": "Model tra JSON khong hop le",
+   "citations": [],
+   "context_tokens": 161,
+   "evidence": [
+    [
+     "graph.pdf#p6:whole_page:0",
+     "E1",
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p2:whole_page:0",
+     "E2",
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p3:whole_page:0",
+     "E3",
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     "E4",
+     "7016917500f23946"
+    ],
+    [
+     "graph.pdf#p1:whole_page:0",
+     "E5",
+     "00eb5e8cca714cc4"
+    ]
+   ],
+   "initial_chunk_ids": [
+    "graph.pdf#p6:whole_page:0",
+    "graph.pdf#p2:whole_page:0",
+    "graph.pdf#p3:whole_page:0",
+    "graph.pdf#p4:whole_page:0",
+    "graph.pdf#p1:whole_page:0"
+   ],
+   "keys": [
+    "answer",
+    "citations",
+    "context_tokens",
+    "evidence",
+    "initial_chunk_ids",
+    "latency_ms",
+    "mode",
+    "pipeline_usage",
+    "retrieval_results",
+    "retrieval_stop",
+    "run_id",
+    "snapshot_id",
+    "status",
+    "trace",
+    "usage"
+   ],
+   "mode": "retry",
+   "pipeline_usage": {
+    "completion_tokens": 30,
+    "prompt_tokens": 869,
+    "total_tokens": 899
+   },
+   "retrieval_results": [
+    [
+     "graph.pdf#p6:whole_page:0",
+     null,
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p2:whole_page:0",
+     null,
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p3:whole_page:0",
+     null,
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     null,
+     "7016917500f23946"
+    ],
+    [
+     "graph.pdf#p1:whole_page:0",
+     null,
+     "00eb5e8cca714cc4"
+    ]
+   ],
+   "retrieval_stop": "no_retry_query",
+   "status": "service_error",
+   "trace": [
+    {
+     "model": "fake-model",
+     "queries": [
+      "Dijkstra trong so canh",
+      "Dijkstra nonnegative edge weight requirement"
+     ],
+     "stage": "expand",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 128,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 138
+     }
+    },
+    {
+     "candidate_chunk_ids": [
+      "graph.pdf#p2:whole_page:0",
+      "graph.pdf#p6:whole_page:0",
+      "graph.pdf#p3:whole_page:0",
+      "graph.pdf#p4:whole_page:0",
+      "graph.pdf#p1:whole_page:0",
+      "graph.pdf#p5:whole_page:0",
+      "graph.pdf#p7:whole_page:0",
+      "graph.pdf#p8:whole_page:0",
+      "tree.pdf#p4:whole_page:0",
+      "tree.pdf#p1:whole_page:0",
+      "tree.pdf#p2:whole_page:0",
+      "tree.pdf#p3:whole_page:0"
+     ],
+     "stage": "retrieve_focus"
+    },
+    {
+     "model": "fake-model",
+     "selected": [
+      "graph.pdf#p6:whole_page:0"
+     ],
+     "stage": "select",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 402,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 412
+     }
+    },
+    {
+     "missing_query": "",
+     "model": "fake-model",
+     "stage": "coverage",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 339,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 349
+     }
+    }
+   ],
+   "usage": {}
+  },
+  "retrieve_calls": [
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "What edge weights does Dijkstra require?",
+    "subject_ids": [
+     "a"
+    ]
+   },
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "Dijkstra trong so canh",
+    "subject_ids": [
+     "a"
+    ]
+   },
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "Dijkstra nonnegative edge weight requirement",
+    "subject_ids": [
+     "a"
+    ]
+   }
+  ]
+ },
+ "CH8a_baseline_retrieve": {
+  "chat_calls": [],
+  "config": {
+   "bm25_analyzer": "vi-fold",
+   "context_tokens": 4000,
+   "deduplicate": false,
+   "method": "hybrid",
+   "model": null,
+   "prompt_version": "grounded-json-v2",
+   "provider": null,
+   "rerank_candidates": null,
+   "rerank_model": null,
+   "top_k": 5
+  },
+  "embedding_calls": [
+   [
+    "1aafc0905976bf75"
+   ]
+  ],
+  "result": {
+   "answer": "Đã tìm thấy các đoạn bên dưới. Chưa sinh câu trả lời bằng LLM.",
+   "citations": [],
+   "context_tokens": 161,
+   "evidence": [
+    [
+     "graph.pdf#p2:whole_page:0",
+     "E1",
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p3:whole_page:0",
+     "E2",
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p6:whole_page:0",
+     "E3",
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p1:whole_page:0",
+     "E4",
+     "00eb5e8cca714cc4"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     "E5",
+     "7016917500f23946"
+    ]
+   ],
+   "keys": [
+    "answer",
+    "citations",
+    "context_tokens",
+    "evidence",
+    "latency_ms",
+    "retrieval_results",
+    "run_id",
+    "snapshot_id",
+    "status",
+    "usage"
+   ],
+   "retrieval_results": [
+    [
+     "graph.pdf#p2:whole_page:0",
+     null,
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p3:whole_page:0",
+     null,
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p6:whole_page:0",
+     null,
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p1:whole_page:0",
+     null,
+     "00eb5e8cca714cc4"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     null,
+     "7016917500f23946"
+    ]
+   ],
+   "status": "retrieved",
+   "usage": {}
+  },
+  "retrieve_calls": [
+   {
+    "deduplicate": false,
+    "k": 5,
+    "method": "hybrid",
+    "page": null,
+    "query": "Dijkstra nonnegative weights",
+    "subject_ids": [
+     "a"
+    ]
+   }
+  ]
+ },
+ "CH8b_baseline_generate": {
+  "chat_calls": [
+   {
+    "max_tokens": 1800,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "generate",
+    "system_sha": "fba3a2cd31cbb956",
+    "temperature": null,
+    "user_sha": "569b3e2a44dfb3d0"
+   }
+  ],
+  "config": {
+   "bm25_analyzer": "vi-fold",
+   "context_tokens": 4000,
+   "deduplicate": false,
+   "method": "hybrid",
+   "model": "gpt-4o-mini",
+   "prompt_version": "grounded-json-v2",
+   "provider": "openai",
+   "rerank_candidates": null,
+   "rerank_model": null,
+   "top_k": 5
+  },
+  "embedding_calls": [
+   [
+    "6a4f5ae0f3cbd77f"
+   ]
+  ],
+  "result": {
+   "answer": "Dijkstra requires nonnegative edge weights [E1].",
+   "citations": [
+    [
+     "graph.pdf#p2:whole_page:0",
+     "E1",
+     "33de7d6243a4939b"
+    ]
+   ],
+   "context_tokens": 161,
+   "evidence": [
+    [
+     "graph.pdf#p2:whole_page:0",
+     "E1",
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p3:whole_page:0",
+     "E2",
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p6:whole_page:0",
+     "E3",
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p1:whole_page:0",
+     "E4",
+     "00eb5e8cca714cc4"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     "E5",
+     "7016917500f23946"
+    ]
+   ],
+   "keys": [
+    "answer",
+    "citations",
+    "context_tokens",
+    "evidence",
+    "latency_ms",
+    "model",
+    "retrieval_results",
+    "run_id",
+    "snapshot_id",
+    "status",
+    "usage"
+   ],
+   "model": "fake-model",
+   "retrieval_results": [
+    [
+     "graph.pdf#p2:whole_page:0",
+     null,
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p3:whole_page:0",
+     null,
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p6:whole_page:0",
+     null,
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p1:whole_page:0",
+     null,
+     "00eb5e8cca714cc4"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     null,
+     "7016917500f23946"
+    ]
+   ],
+   "status": "answered",
+   "usage": {
+    "completion_tokens": 10,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "prompt_tokens": 332,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cached_tokens": 0
+    },
+    "total_tokens": 342
+   }
+  },
+  "retrieve_calls": [
+   {
+    "deduplicate": false,
+    "k": 5,
+    "method": "hybrid",
+    "page": null,
+    "query": "What edge weights does Dijkstra require?",
+    "subject_ids": [
+     "a"
+    ]
+   }
+  ]
+ },
+ "CH8c_retry_nofocus": {
+  "chat_calls": [
+   {
+    "max_tokens": 450,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "coverage",
+    "system_sha": "bdec6557232e972d",
+    "temperature": 0,
+    "user_sha": "43198fad13ee31e4"
+   },
+   {
+    "max_tokens": 450,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "coverage",
+    "system_sha": "bdec6557232e972d",
+    "temperature": 0,
+    "user_sha": "21fcbe80c0e75815"
+   },
+   {
+    "max_tokens": 1800,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "generate",
+    "system_sha": "8b266317982787a9",
+    "temperature": 0,
+    "user_sha": "558106695c7a5eab"
+   }
+  ],
+  "config": {
+   "bm25_analyzer": "vi-fold",
+   "context_neighbors": false,
+   "context_tokens": 4000,
+   "controller_version": 3,
+   "deduplicate": false,
+   "method": "hybrid",
+   "mode": "retry",
+   "model": "gpt-4o-mini",
+   "prompt_version": "grounded-json-v2",
+   "provider": "openai",
+   "rerank_candidates": null,
+   "rerank_model": null,
+   "top_k": 5
+  },
+  "embedding_calls": [
+   [
+    "6a4f5ae0f3cbd77f"
+   ],
+   [
+    "3c433ccf99595540"
+   ]
+  ],
+  "result": {
+   "answer": "Dijkstra requires nonnegative edge weights [E1].",
+   "citations": [
+    [
+     "graph.pdf#p2:whole_page:0",
+     "E1",
+     "33de7d6243a4939b"
+    ]
+   ],
+   "context_tokens": 191,
+   "evidence": [
+    [
+     "graph.pdf#p2:whole_page:0",
+     "E1",
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p3:whole_page:0",
+     "E2",
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p6:whole_page:0",
+     "E3",
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p1:whole_page:0",
+     "E4",
+     "00eb5e8cca714cc4"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     "E5",
+     "7016917500f23946"
+    ],
+    [
+     "graph.pdf#p7:whole_page:0",
+     "E6",
+     "763f14d34deef2d2"
+    ]
+   ],
+   "initial_chunk_ids": [
+    "graph.pdf#p2:whole_page:0",
+    "graph.pdf#p3:whole_page:0",
+    "graph.pdf#p6:whole_page:0",
+    "graph.pdf#p1:whole_page:0",
+    "graph.pdf#p4:whole_page:0"
+   ],
+   "keys": [
+    "answer",
+    "citations",
+    "context_tokens",
+    "evidence",
+    "initial_chunk_ids",
+    "latency_ms",
+    "mode",
+    "model",
+    "pipeline_usage",
+    "retrieval_results",
+    "retrieval_stop",
+    "run_id",
+    "snapshot_id",
+    "status",
+    "trace",
+    "usage"
+   ],
+   "mode": "retry",
+   "model": "fake-model",
+   "pipeline_usage": {
+    "completion_tokens": 30,
+    "prompt_tokens": 1099,
+    "total_tokens": 1129
+   },
+   "retrieval_results": [
+    [
+     "graph.pdf#p2:whole_page:0",
+     null,
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p3:whole_page:0",
+     null,
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p6:whole_page:0",
+     null,
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p1:whole_page:0",
+     null,
+     "00eb5e8cca714cc4"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     null,
+     "7016917500f23946"
+    ],
+    [
+     "graph.pdf#p7:whole_page:0",
+     null,
+     "763f14d34deef2d2"
+    ]
+   ],
+   "retrieval_stop": "no_retry_query",
+   "status": "answered",
+   "trace": [
+    {
+     "missing_query": "Bellman-Ford negative cycles",
+     "model": "fake-model",
+     "stage": "coverage",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 339,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 349
+     }
+    },
+    {
+     "method": "hybrid",
+     "new_chunk_ids": [
+      "graph.pdf#p7:whole_page:0"
+     ],
+     "page": null,
+     "query": "Bellman-Ford negative cycles",
+     "stage": "retrieve_more"
+    },
+    {
+     "missing_query": "",
+     "model": "fake-model",
+     "stage": "coverage",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 366,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 376
+     }
+    },
+    {
+     "model": "fake-model",
+     "stage": "generate",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 394,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 404
+     }
+    }
+   ],
+   "usage": {
+    "completion_tokens": 10,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "prompt_tokens": 394,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cached_tokens": 0
+    },
+    "total_tokens": 404
+   }
+  },
+  "retrieve_calls": [
+   {
+    "deduplicate": false,
+    "k": 5,
+    "method": "hybrid",
+    "page": null,
+    "query": "What edge weights does Dijkstra require?",
+    "subject_ids": [
+     "a"
+    ]
+   },
+   {
+    "deduplicate": false,
+    "k": 5,
+    "method": "hybrid",
+    "page": null,
+    "query": "Bellman-Ford negative cycles",
+    "subject_ids": [
+     "a"
+    ]
+   }
+  ]
+ },
+ "CH8d_neighbors": {
+  "chat_calls": [
+   {
+    "max_tokens": 1800,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "generate",
+    "system_sha": "fba3a2cd31cbb956",
+    "temperature": null,
+    "user_sha": "569b3e2a44dfb3d0"
+   }
+  ],
+  "config": {
+   "bm25_analyzer": "vi-fold",
+   "context_neighbors": true,
+   "context_tokens": 4000,
+   "controller_version": 3,
+   "deduplicate": false,
+   "method": "hybrid",
+   "mode": "neighbors",
+   "model": "gpt-4o-mini",
+   "prompt_version": "grounded-json-v2",
+   "provider": "openai",
+   "rerank_candidates": null,
+   "rerank_model": null,
+   "top_k": 5
+  },
+  "embedding_calls": [
+   [
+    "6a4f5ae0f3cbd77f"
+   ]
+  ],
+  "result": {
+   "answer": "Dijkstra requires nonnegative edge weights [E1].",
+   "citations": [
+    [
+     "graph.pdf#p2:whole_page:0",
+     "E1",
+     "33de7d6243a4939b"
+    ]
+   ],
+   "context_tokens": 161,
+   "evidence": [
+    [
+     "graph.pdf#p2:whole_page:0",
+     "E1",
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p3:whole_page:0",
+     "E2",
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p6:whole_page:0",
+     "E3",
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p1:whole_page:0",
+     "E4",
+     "00eb5e8cca714cc4"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     "E5",
+     "7016917500f23946"
+    ]
+   ],
+   "keys": [
+    "answer",
+    "citations",
+    "context_tokens",
+    "evidence",
+    "latency_ms",
+    "mode",
+    "model",
+    "retrieval_results",
+    "run_id",
+    "snapshot_id",
+    "status",
+    "trace",
+    "usage"
+   ],
+   "mode": "neighbors",
+   "model": "fake-model",
+   "retrieval_results": [
+    [
+     "graph.pdf#p2:whole_page:0",
+     null,
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p3:whole_page:0",
+     null,
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p6:whole_page:0",
+     null,
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p1:whole_page:0",
+     null,
+     "00eb5e8cca714cc4"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     null,
+     "7016917500f23946"
+    ]
+   ],
+   "status": "answered",
+   "trace": [],
+   "usage": {
+    "completion_tokens": 10,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "prompt_tokens": 332,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cached_tokens": 0
+    },
+    "total_tokens": 342
+   }
+  },
+  "retrieve_calls": [
+   {
+    "deduplicate": false,
+    "k": 5,
+    "method": "hybrid",
+    "page": null,
+    "query": "What edge weights does Dijkstra require?",
+    "subject_ids": [
+     "a"
+    ]
+   }
+  ]
+ },
+ "CH8e_closed_book": {
+  "chat_calls": [
+   {
+    "max_tokens": 1800,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "closed_book",
+    "system_sha": "088116a6bae2c61e",
+    "temperature": null,
+    "user_sha": "0e07d9bb42492671"
+   }
+  ],
+  "config": {
+   "bm25_analyzer": "vi-fold",
+   "context_neighbors": false,
+   "context_tokens": null,
+   "controller_version": 3,
+   "deduplicate": false,
+   "method": null,
+   "mode": "closed_book",
+   "model": "gpt-4o-mini",
+   "prompt_version": "grounded-json-v2",
+   "provider": "openai",
+   "rerank_candidates": null,
+   "rerank_model": null,
+   "top_k": null
+  },
+  "embedding_calls": [],
+  "result": {
+   "answer": "Nonnegative.",
+   "citations": [],
+   "evidence": [],
+   "keys": [
+    "answer",
+    "citations",
+    "evidence",
+    "latency_ms",
+    "mode",
+    "model",
+    "run_id",
+    "snapshot_id",
+    "status",
+    "trace",
+    "usage"
+   ],
+   "mode": "closed_book",
+   "model": "fake-model",
+   "status": "answered",
+   "trace": [],
+   "usage": {
+    "completion_tokens": 10,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "prompt_tokens": 79,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cached_tokens": 0
+    },
+    "total_tokens": 89
+   }
+  },
+  "retrieve_calls": []
+ },
+ "CH8f_long_context": {
+  "chat_calls": [
+   {
+    "max_tokens": 1800,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "generate",
+    "system_sha": "fba3a2cd31cbb956",
+    "temperature": null,
+    "user_sha": "1d69267c1e1b30f6"
+   }
+  ],
+  "config": {
+   "bm25_analyzer": "vi-fold",
+   "context_neighbors": false,
+   "context_tokens": 4000,
+   "controller_version": 3,
+   "deduplicate": false,
+   "long_context_tokens": 110000,
+   "method": null,
+   "mode": "long_context",
+   "model": "gpt-4o-mini",
+   "prompt_version": "grounded-json-v2",
+   "provider": "openai",
+   "rerank_candidates": null,
+   "rerank_model": null,
+   "top_k": 5
+  },
+  "embedding_calls": [],
+  "result": {
+   "answer": "Dijkstra requires nonnegative edge weights [E1].",
+   "citations": [
+    [
+     "graph.pdf#p1:whole_page:0",
+     "E1",
+     "00eb5e8cca714cc4"
+    ]
+   ],
+   "context_tokens": 365,
+   "evidence": [
+    [
+     "graph.pdf#p1:whole_page:0",
+     "E1",
+     "00eb5e8cca714cc4"
+    ],
+    [
+     "graph.pdf#p2:whole_page:0",
+     "E2",
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p3:whole_page:0",
+     "E3",
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     "E4",
+     "7016917500f23946"
+    ],
+    [
+     "graph.pdf#p5:whole_page:0",
+     "E5",
+     "7ba3bb577b282968"
+    ],
+    [
+     "graph.pdf#p6:whole_page:0",
+     "E6",
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p7:whole_page:0",
+     "E7",
+     "763f14d34deef2d2"
+    ],
+    [
+     "graph.pdf#p8:whole_page:0",
+     "E8",
+     "2fdb8d074fb1bdba"
+    ],
+    [
+     "tree.pdf#p1:whole_page:0",
+     "E9",
+     "dd7a63d4fb10bcb5"
+    ],
+    [
+     "tree.pdf#p2:whole_page:0",
+     "E10",
+     "ab857021c38a5ec2"
+    ],
+    [
+     "tree.pdf#p3:whole_page:0",
+     "E11",
+     "e6d93f76514fd83c"
+    ],
+    [
+     "tree.pdf#p4:whole_page:0",
+     "E12",
+     "f95bc398da502bdb"
+    ]
+   ],
+   "keys": [
+    "answer",
+    "citations",
+    "context_tokens",
+    "evidence",
+    "latency_ms",
+    "long_context",
+    "mode",
+    "model",
+    "retrieval_results",
+    "run_id",
+    "snapshot_id",
+    "status",
+    "trace",
+    "usage"
+   ],
+   "long_context": {
+    "included_chunks": 12,
+    "scope_chunks": 12
+   },
+   "mode": "long_context",
+   "model": "fake-model",
+   "retrieval_results": [],
+   "status": "answered",
+   "trace": [],
+   "usage": {
+    "completion_tokens": 10,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "prompt_tokens": 511,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cached_tokens": 0
+    },
+    "total_tokens": 521
+   }
+  },
+  "retrieve_calls": []
+ },
+ "CH8g_verified": {
+  "chat_calls": [
+   {
+    "max_tokens": 200,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "expand",
+    "system_sha": "1c5b4957014c9be1",
+    "temperature": 0,
+    "user_sha": "3503c3d448877156"
+   },
+   {
+    "max_tokens": 100,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "select",
+    "system_sha": "3ba367b9e68912a9",
+    "temperature": 0,
+    "user_sha": "1b40b42796576663"
+   },
+   {
+    "max_tokens": 450,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "coverage",
+    "system_sha": "bdec6557232e972d",
+    "temperature": 0,
+    "user_sha": "59d1fe3717e15e5f"
+   },
+   {
+    "max_tokens": 1800,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "generate",
+    "system_sha": "8b266317982787a9",
+    "temperature": 0,
+    "user_sha": "e2d798a15d161648"
+   },
+   {
+    "max_tokens": 1800,
+    "model": "gpt-4o-mini",
+    "response_format": {
+     "type": "json_object"
+    },
+    "stage": "verify",
+    "system_sha": "71718f87dc3b1b6f",
+    "temperature": 0,
+    "user_sha": "5e7eadc9881e516a"
+   }
+  ],
+  "config": {
+   "bm25_analyzer": "vi-fold",
+   "context_neighbors": false,
+   "context_tokens": 4000,
+   "controller_version": 3,
+   "deduplicate": false,
+   "focus_candidates": 20,
+   "focused_retrieval": "expand-select-v1",
+   "method": "hybrid",
+   "mode": "verified",
+   "model": "gpt-4o-mini",
+   "prompt_version": "grounded-json-v2",
+   "provider": "openai",
+   "rerank_candidates": null,
+   "rerank_model": null,
+   "top_k": 5
+  },
+  "embedding_calls": [
+   [
+    "6a4f5ae0f3cbd77f"
+   ],
+   [
+    "472791da203e3269"
+   ],
+   [
+    "7126a5189c7fc442"
+   ]
+  ],
+  "result": {
+   "answer": "Dijkstra requires nonnegative edge weights [E1].",
+   "citations": [
+    [
+     "graph.pdf#p6:whole_page:0",
+     "E1",
+     "147d0c94a1ac362e"
+    ]
+   ],
+   "context_tokens": 161,
+   "evidence": [
+    [
+     "graph.pdf#p6:whole_page:0",
+     "E1",
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p2:whole_page:0",
+     "E2",
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p3:whole_page:0",
+     "E3",
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     "E4",
+     "7016917500f23946"
+    ],
+    [
+     "graph.pdf#p1:whole_page:0",
+     "E5",
+     "00eb5e8cca714cc4"
+    ]
+   ],
+   "initial_chunk_ids": [
+    "graph.pdf#p6:whole_page:0",
+    "graph.pdf#p2:whole_page:0",
+    "graph.pdf#p3:whole_page:0",
+    "graph.pdf#p4:whole_page:0",
+    "graph.pdf#p1:whole_page:0"
+   ],
+   "keys": [
+    "answer",
+    "citations",
+    "context_tokens",
+    "evidence",
+    "initial_chunk_ids",
+    "latency_ms",
+    "mode",
+    "model",
+    "pipeline_usage",
+    "retrieval_results",
+    "retrieval_stop",
+    "run_id",
+    "snapshot_id",
+    "status",
+    "trace",
+    "usage",
+    "verified_claims"
+   ],
+   "mode": "verified",
+   "model": "fake-model",
+   "pipeline_usage": {
+    "completion_tokens": 50,
+    "prompt_tokens": 1571,
+    "total_tokens": 1621
+   },
+   "retrieval_results": [
+    [
+     "graph.pdf#p6:whole_page:0",
+     null,
+     "147d0c94a1ac362e"
+    ],
+    [
+     "graph.pdf#p2:whole_page:0",
+     null,
+     "33de7d6243a4939b"
+    ],
+    [
+     "graph.pdf#p3:whole_page:0",
+     null,
+     "fc5f4e25623d72fa"
+    ],
+    [
+     "graph.pdf#p4:whole_page:0",
+     null,
+     "7016917500f23946"
+    ],
+    [
+     "graph.pdf#p1:whole_page:0",
+     null,
+     "00eb5e8cca714cc4"
+    ]
+   ],
+   "retrieval_stop": "no_retry_query",
+   "status": "answered",
+   "trace": [
+    {
+     "model": "fake-model",
+     "queries": [
+      "Dijkstra trong so canh",
+      "Dijkstra nonnegative edge weight requirement"
+     ],
+     "stage": "expand",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 128,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 138
+     }
+    },
+    {
+     "candidate_chunk_ids": [
+      "graph.pdf#p2:whole_page:0",
+      "graph.pdf#p6:whole_page:0",
+      "graph.pdf#p3:whole_page:0",
+      "graph.pdf#p4:whole_page:0",
+      "graph.pdf#p1:whole_page:0",
+      "graph.pdf#p5:whole_page:0",
+      "graph.pdf#p7:whole_page:0",
+      "graph.pdf#p8:whole_page:0",
+      "tree.pdf#p4:whole_page:0",
+      "tree.pdf#p1:whole_page:0",
+      "tree.pdf#p2:whole_page:0",
+      "tree.pdf#p3:whole_page:0"
+     ],
+     "stage": "retrieve_focus"
+    },
+    {
+     "model": "fake-model",
+     "selected": [
+      "graph.pdf#p6:whole_page:0"
+     ],
+     "stage": "select",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 402,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 412
+     }
+    },
+    {
+     "missing_query": "",
+     "model": "fake-model",
+     "stage": "coverage",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 339,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 349
+     }
+    },
+    {
+     "model": "fake-model",
+     "stage": "generate",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 368,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 378
+     }
+    },
+    {
+     "model": "fake-model",
+     "stage": "verify",
+     "usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "prompt_tokens": 334,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 344
+     },
+     "verdict": "supported"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 10,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "prompt_tokens": 368,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cached_tokens": 0
+    },
+    "total_tokens": 378
+   },
+   "verified_claims": [
+    {
+     "block": 1,
+     "sources": [
+      {
+       "id": "E1",
+       "quote": "Do phuc tap cua Dijkstra voi hang doi uu tien"
+      }
+     ],
+     "text": "Nonnegative weights"
+    }
+   ]
+  },
+  "retrieve_calls": [
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "What edge weights does Dijkstra require?",
+    "subject_ids": [
+     "a"
+    ]
+   },
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "Dijkstra trong so canh",
+    "subject_ids": [
+     "a"
+    ]
+   },
+   {
+    "deduplicate": false,
+    "k": 20,
+    "method": "hybrid",
+    "page": null,
+    "query": "Dijkstra nonnegative edge weight requirement",
+    "subject_ids": [
+     "a"
+    ]
+   }
+  ]
+ }
+}

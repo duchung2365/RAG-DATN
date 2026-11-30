@@ -1,0 +1,325 @@
+{
+  "schema": 1,
+  "kind": "development_partial_ocr_source_correction_trial",
+  "created_at": "2026-11-16T08:45:36.245570+00:00",
+  "source_sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+  "output_directory": "runtime\\ocr_trials\\ktlt_recovery_20261116",
+  "selection_sha256": "0104562ad75bb03a3d314917d568c0f645b808f337832e6373828cd8f5954cd9",
+  "summary": {
+    "kind": "partial_ocr_assistant_corrected_trial",
+    "pages": [
+      8,
+      16,
+      24,
+      40,
+      47
+    ],
+    "source_pages": 49,
+    "regions_included": 8,
+    "regions_held_on_selected_pages": 2,
+    "chunks": 8,
+    "ocr_enabled": true,
+    "partial_coverage": true,
+    "document_approved": false,
+    "code_regions_evaluated": 0,
+    "production_ready": false,
+    "layout": "manual-regions"
+  },
+  "raw_ocr_calls": 10,
+  "metrics": [
+    {
+      "sample_id": "p08_body",
+      "arm": "rgb",
+      "char_edits": 12,
+      "reference_chars": 289,
+      "word_edits": 17,
+      "reference_words": 61
+    },
+    {
+      "sample_id": "p16_heading",
+      "arm": "rgb",
+      "char_edits": 1,
+      "reference_chars": 42,
+      "word_edits": 1,
+      "reference_words": 7
+    },
+    {
+      "sample_id": "p24_body",
+      "arm": "rgb",
+      "char_edits": 12,
+      "reference_chars": 475,
+      "word_edits": 15,
+      "reference_words": 101
+    },
+    {
+      "sample_id": "p40_body",
+      "arm": "rgb",
+      "char_edits": 3,
+      "reference_chars": 128,
+      "word_edits": 4,
+      "reference_words": 26
+    },
+    {
+      "sample_id": "p47_heading",
+      "arm": "rgb",
+      "char_edits": 1,
+      "reference_chars": 39,
+      "word_edits": 1,
+      "reference_words": 8
+    },
+    {
+      "sample_id": "p47_left_box",
+      "arm": "rgb",
+      "char_edits": 0,
+      "reference_chars": 41,
+      "word_edits": 0,
+      "reference_words": 10
+    },
+    {
+      "sample_id": "p47_right_top_box",
+      "arm": "rgb",
+      "char_edits": 11,
+      "reference_chars": 51,
+      "word_edits": 2,
+      "reference_words": 10
+    },
+    {
+      "sample_id": "p47_right_top_box",
+      "arm": "red_autocontrast",
+      "char_edits": 0,
+      "reference_chars": 51,
+      "word_edits": 0,
+      "reference_words": 10
+    },
+    {
+      "sample_id": "p47_right_bottom_box",
+      "arm": "rgb",
+      "char_edits": 5,
+      "reference_chars": 68,
+      "word_edits": 1,
+      "reference_words": 15
+    },
+    {
+      "sample_id": "p47_right_bottom_box",
+      "arm": "red_autocontrast",
+      "char_edits": 2,
+      "reference_chars": 68,
+      "word_edits": 2,
+      "reference_words": 15
+    }
+  ],
+  "validation": {
+    "errors": [],
+    "documents": 1,
+    "chunks": 8,
+    "chunks_by_version": {
+      "06268541a6754b418223a376acbbb638": 8
+    },
+    "no_text_regions": 0
+  },
+  "retrieval_checks": [
+    {
+      "query": "PC giữ địa chỉ lệnh và thanh ghi IR",
+      "expected_region": "p08_body",
+      "rank": 1,
+      "hits": [
+        {
+          "region": "p08_body",
+          "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=8"
+        },
+        {
+          "region": "p47_right_top_box",
+          "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=47"
+        },
+        {
+          "region": "p47_left_box",
+          "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=47"
+        }
+      ]
+    },
+    {
+      "query": "Programming paradigm",
+      "expected_region": "p16_heading",
+      "rank": 1,
+      "hits": [
+        {
+          "region": "p16_heading",
+          "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=16"
+        },
+        {
+          "region": "p24_body",
+          "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=24"
+        }
+      ]
+    },
+    {
+      "query": "Lớp có tính kế thừa cho phép mở rộng",
+      "expected_region": "p24_body",
+      "rank": 1,
+      "hits": [
+        {
+          "region": "p24_body",
+          "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=24"
+        },
+        {
+          "region": "p08_body",
+          "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=8"
+        },
+        {
+          "region": "p47_left_box",
+          "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=47"
+        }
+      ]
+    },
+    {
+      "query": "Sơ đồ phân cấp chức năng hierarchy chart",
+      "expected_region": "p40_body",
+      "rank": 1,
+      "hits": [
+        {
+          "region": "p40_body",
+          "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=40"
+        },
+        {
+          "region": "p24_body",
+          "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=24"
+        }
+      ]
+    },
+    {
+      "query": "Step 5 Test Solution",
+      "expected_region": "p47_heading",
+      "rank": 1,
+      "hits": [
+        {
+          "region": "p47_heading",
+          "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=47"
+        },
+        {
+          "region": "p40_body",
+          "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=40"
+        }
+      ]
+    },
+    {
+      "query": "Đảm bảo CT chạy thông và cho kq chính xác",
+      "expected_region": "p47_left_box",
+      "rank": 1,
+      "hits": [
+        {
+          "region": "p47_left_box",
+          "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=47"
+        },
+        {
+          "region": "p47_right_bottom_box",
+          "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=47"
+        },
+        {
+          "region": "p24_body",
+          "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=24"
+        }
+      ]
+    },
+    {
+      "query": "Debugging syntax logic errors",
+      "expected_region": "p47_right_top_box",
+      "rank": 1,
+      "hits": [
+        {
+          "region": "p47_right_top_box",
+          "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=47"
+        }
+      ]
+    },
+    {
+      "query": "phiên bản beta Users dùng thử thu thập phản hồi",
+      "expected_region": "p47_right_bottom_box",
+      "rank": 1,
+      "hits": [
+        {
+          "region": "p47_right_bottom_box",
+          "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=47"
+        }
+      ]
+    }
+  ],
+  "before": {
+    "db_sha256": "5586317489a6f43abe055f0ce77d9a463c0169d8c3a136cbdb9132fec194a561",
+    "active_snapshot": "7450bd841a704888abbc08bcb66aa730",
+    "status_counts": [
+      [
+        "needs_review",
+        49
+      ],
+      [
+        "processed",
+        143
+      ]
+    ]
+  },
+  "after": {
+    "db_sha256": "5586317489a6f43abe055f0ce77d9a463c0169d8c3a136cbdb9132fec194a561",
+    "active_snapshot": "7450bd841a704888abbc08bcb66aa730",
+    "status_counts": [
+      [
+        "needs_review",
+        49
+      ],
+      [
+        "processed",
+        143
+      ]
+    ]
+  },
+  "protected_experiments": {
+    "experiments\\20261106_ocr_ktlt_pilot.json": "43586b3921978586a4363ed34c66000af3d7d91e2558d55a1332342c0012bfdb",
+    "experiments\\20261106_ocr_ktlt_preprocess.json": "7486ac98180010b3d856cbb6e5ddf5511bd030dcdb45b4d1989f9f8bee0789ea",
+    "experiments\\20261106_ocr_ktlt_validation.json": "67a2f1d60358551ebb88f4620c8af38751a499aeec30dbd9b8317addab323e95"
+  },
+  "artifact_hashes": {
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\before.json": "86b0beb808152ce63c42620672682b6703fb9a1b78716a4b5a40526c60f65538",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\chunk_provenance.json": "24c70a554bd11b8a0269d8a0f27d4815bed9a3a183ab3180f0ee437af82c44d8",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\held_regions.json": "ba215dc51b052cb322be57e27f4baeb79d45862cccd18cdc13518e7ed40cb55d",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\original_08.png": "3814cfdfb1759b98a3827bb0e2ea8a77ebb24caf6d30efd7c8ca549be463e47f",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\original_16.png": "917de740e95f96fe07a074c0d83f132a2c3c193a5ebbacd527f9fd216c4c49fc",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\original_24.png": "281441b557d2a89b4b9b05fabc38254b337e307229b316ac6542644fcc37a73b",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\original_40.png": "204b140b02be7a1c6ce432d0fa3b91f0a4981bd517152eded46bc24dd4d8339c",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\original_47.png": "d5f408ff4acd0fece8a6150ec3f4c21fca6877da32234f20917a805b95e690f7",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\retrieval_checks.json": "3620ea9f1761e32f6591c8c4fe3b4661a66e22bbaad70e55d47b2380c15176f2",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\reviews.json": "8abad6dbe6fd173b51df2a9400bea14e74a001c61c71cf29a3277abe77f1a395",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\selection_frozen.json": "0104562ad75bb03a3d314917d568c0f645b808f337832e6373828cd8f5954cd9",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\artifact\\chunks.jsonl": "ab3889fa641f5b82b89dd356be0d1bf782ab2e5762fbbd806d716af6195da23f",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\artifact\\manifest.jsonl": "60c4b2f5e548daeedda1a272bb37cbf058853f20aa525a570586905f50518526",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\artifact\\regions.jsonl": "1070034ac3eabcac948150eaf52646fbff84f7277ebc76f48ebc62c364826e97",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\artifact\\summary.json": "5db1b5d80bc26aef441e9ab0cbd169920d94feaaae956049868d47eb9a79fc14",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\raw\\p08_body_rgb.json": "6ce85d76f2fabfde13dc4407fb5b2594f8e5793d7bc878434286e603d28514e3",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\raw\\p08_body_rgb.png": "97bda781376854bb3bf67ddf16d6d91273c60b223e94d8bcd4d391195e3b0bca",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\raw\\p16_heading_rgb.json": "3b125171c0df026833d243486e1da6f060e8971574bfb41064096ce1381f1b19",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\raw\\p16_heading_rgb.png": "e8577fe0a252235d2943f356c028c623ba2d8efcb64e25cda08e621555593402",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\raw\\p24_body_rgb.json": "2d1d31e944b0f85bd2a65661e457589eb8ad7d3f3427186d06072853235de412",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\raw\\p24_body_rgb.png": "de881ba1153973a16cf8f5fea79914264b544489be05d8981cc946d267dd5f39",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\raw\\p40_body_rgb.json": "cad0ec3f8dff469e7655d38a66528e71a6baca707d579b9866fb726596728a87",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\raw\\p40_body_rgb.png": "a8f5267a0b8c4c3d3ef27a65baca3d38ce5c8dc9b9a8cd11e2d0d618c90ebb30",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\raw\\p47_heading_rgb.json": "8cea1d076cc2519335b6307a6e4669dbb6d1f5c485762e12d88e92d52668fad5",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\raw\\p47_heading_rgb.png": "70da00ab2fadcd270f3f1bc565a7cfedd1bff5a6edeb3ec7efa7173e4142030c",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\raw\\p47_left_box_rgb.json": "432c93aa72807e377882968d6b5653ef15e4355290339b8de3c342cbb07ada06",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\raw\\p47_left_box_rgb.png": "b0cacbd70bd9d279ee3b440778185dedd5c21363a52e67cd0cb377251e21e4c8",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\raw\\p47_right_bottom_box_red_autocontrast.json": "ecb10e39de6f04b140348b2d49a69ab9abe78f21b9ea94280ecd355fea663a89",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\raw\\p47_right_bottom_box_red_autocontrast.png": "e3280d823e5d743ee9815dcf0e5733e306cac0569af4060fa5b639e94378b4e4",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\raw\\p47_right_bottom_box_rgb.json": "604952830eb1950cd2b758cd2b32713869dd49efd2ecf4d65fee43b9626067f4",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\raw\\p47_right_bottom_box_rgb.png": "34f752dfbd3d0277f7bfb28f265637a3f0894e394fe6c127352d1ae3684e5bf8",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\raw\\p47_right_top_box_red_autocontrast.json": "34407b9918d53a2927a94964771a015eaa244e58ee2eccbc1409e1dc313634af",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\raw\\p47_right_top_box_red_autocontrast.png": "105b691d6d3b337efd77d2ce462a63ba813b9fd1d9df65292f9728ca9c2ebb34",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\raw\\p47_right_top_box_rgb.json": "d28fc24f891dc86f2d64cd8c82b051a717ecf9f4bb6b07e7360a801825af94e3",
+    "runtime\\ocr_trials\\ktlt_recovery_20261116\\raw\\p47_right_top_box_rgb.png": "b52a6c0da38fb435b412652a41967e5eca565a23b48e729ec5936e6782132cb5"
+  },
+  "limitations": [
+    "Same previously seen development pages; not an independent benchmark.",
+    "Assistant source transcription is not independent human approval or measured OCR accuracy.",
+    "Only eight text regions; two diagrams held, 44 other pages unprocessed, no code evaluated.",
+    "BM25 checks are lexical smoke checks over a tiny trial corpus, not quality improvements over active retrieval.",
+    "URI page suffix checked programmatically; PDF viewer click-through not performed.",
+    "No application code, DB, active snapshot, source PDF, historical experiment or API call changed.",
+    "Production make_chunks still drops text_origin/review_id; retained in a trial sidecar only."
+  ]
+}

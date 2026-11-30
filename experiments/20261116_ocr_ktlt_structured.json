@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "kind": "development_code_and_diagram_source_recovery",
+  "source_sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+  "output_directory": "runtime\\ocr_trials\\ktlt_structured_20261116",
+  "raw_ocr_calls": 6,
+  "metrics": [
+    {
+      "region": "p12_assembly",
+      "char_edits": 9,
+      "reference_chars": 118,
+      "normalization": "NFC and collapse whitespace only; case and punctuation retained"
+    },
+    {
+      "region": "p12_machine",
+      "char_edits": 10,
+      "reference_chars": 76,
+      "normalization": "NFC and collapse whitespace only; case and punctuation retained"
+    },
+    {
+      "region": "p20_racket_top",
+      "char_edits": 41,
+      "reference_chars": 685,
+      "normalization": "NFC and collapse whitespace only; case and punctuation retained"
+    },
+    {
+      "region": "p20_racket_bottom",
+      "char_edits": 26,
+      "reference_chars": 380,
+      "normalization": "NFC and collapse whitespace only; case and punctuation retained"
+    }
+  ],
+  "summary": {
+    "pages_with_trial_content": [
+      8,
+      12,
+      16,
+      20,
+      24,
+      40,
+      47
+    ],
+    "source_pages": 49,
+    "regions": 14,
+    "chunks": 14,
+    "new_code_regions": 4,
+    "new_diagram_descriptions": 2,
+    "unresolved_relations": [
+      {
+        "source": "Wrap-Up",
+        "target": "Print Totals and Averages",
+        "reason": "Target label is visible but vertical connector is missing/gapped in the source image; position alone is insufficient."
+      }
+    ],
+    "production_ready": false,
+    "document_approved": false
+  },
+  "validation": {
+    "errors": [],
+    "documents": 1,
+    "chunks": 14,
+    "chunks_by_version": {
+      "06268541a6754b418223a376acbbb638": 14
+    },
+    "no_text_regions": 0
+  },
+  "integrity": {
+    "assembly_lines": 7,
+    "machine_words": [
+      "0x8d0b0000",
+      "0x8d0c0004",
+      "0x016c5020",
+      "0xad0a0008",
+      "0x21080004",
+      "0x2129ffff",
+      "0x1d20fff9"
+    ],
+    "racket_delimiters": {
+      "balanced": true,
+      "unclosed": [],
+      "unclosed_string": false
+    },
+    "assembly_fragments": {
+      "$t3": true,
+      "$t4": true,
+      "$t2": true,
+      "0($t0)": true,
+      "4($t0)": true,
+      "8($t0)": true,
+      "-1": true,
+      "bgtz $t1, loop": true
+    },
+    "confirmed_hierarchy_edges": 13,
+    "unresolved_hierarchy_edges": 1,
+    "executed_code": false
+  },
+  "retrieval_checks": [
+    {
+      "query": "loop lw $t3 bgtz $t1",
+      "expected": "p12_assembly",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=12"
+    },
+    {
+      "query": "0x8d0b0000 0x1d20fff9",
+      "expected": "p12_machine",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=12"
+    },
+    {
+      "query": "neighbours symbol first Node not found",
+      "expected": "p20_racket_top",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=20"
+    },
+    {
+      "query": "find-path/list empty nbrs",
+      "expected": "p20_racket_bottom",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=20"
+    },
+    {
+      "query": "PC 302 303 IR Lệnh i",
+      "expected": "p08_cpu",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=8"
+    },
+    {
+      "query": "Calculate Regular Time Pay Calculate Overtime Pay",
+      "expected": "p40_hierarchy",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=40"
+    }
+  ],
+  "before": {
+    "db_sha256": "5586317489a6f43abe055f0ce77d9a463c0169d8c3a136cbdb9132fec194a561",
+    "active_snapshot": "7450bd841a704888abbc08bcb66aa730",
+    "status_counts": [
+      [
+        "needs_review",
+        49
+      ],
+      [
+        "processed",
+        143
+      ]
+    ]
+  },
+  "after": {
+    "db_sha256": "5586317489a6f43abe055f0ce77d9a463c0169d8c3a136cbdb9132fec194a561",
+    "active_snapshot": "7450bd841a704888abbc08bcb66aa730",
+    "status_counts": [
+      [
+        "needs_review",
+        49
+      ],
+      [
+        "processed",
+        143
+      ]
+    ]
+  },
+  "protected_experiments": {
+    "experiments\\20261106_ocr_ktlt_pilot.json": "43586b3921978586a4363ed34c66000af3d7d91e2558d55a1332342c0012bfdb",
+    "experiments\\20261106_ocr_ktlt_preprocess.json": "7486ac98180010b3d856cbb6e5ddf5511bd030dcdb45b4d1989f9f8bee0789ea",
+    "experiments\\20261106_ocr_ktlt_validation.json": "67a2f1d60358551ebb88f4620c8af38751a499aeec30dbd9b8317addab323e95",
+    "experiments\\20261116_ocr_ktlt_recovery.json": "7211d52feacc6357842b0a356f050e461bd74a7fa5e93ae7d661cb07267a62fb"
+  },
+  "artifact_hashes": {
+    "runtime\\ocr_trials\\ktlt_structured_20261116\\assembly.asm": "7a26a1a0f5670f5a1b6592ece57fffa3d5ed03d129efba76910277ee5d90bcde",
+    "runtime\\ocr_trials\\ktlt_structured_20261116\\before.json": "24f34d7421497d741ef96462431ddf0d3fce2d4369e0ad4cd4fdc50c249bbce6",
+    "runtime\\ocr_trials\\ktlt_structured_20261116\\config.json": "3892c2d188ee3a8da709979fd802aba1629f421db2f4e40fcac50c9d0ead9ec8",
+    "runtime\\ocr_trials\\ktlt_structured_20261116\\diagram_relations.json": "a49d0e5ea7fc4170d32cf0bb1e0c506dc0a488bf0752a0c4a014460fb22cca31",
+    "runtime\\ocr_trials\\ktlt_structured_20261116\\machine_words.txt": "570f227491ea28902855d69adae7b7251b427eb5b89a5a02d91eae3faf935b6f",
+    "runtime\\ocr_trials\\ktlt_structured_20261116\\p08_cpu.png": "ff3cda2e974555c7305adb937ac6c0e7fc62d61de3e268092c9209d761b48bf3",
+    "runtime\\ocr_trials\\ktlt_structured_20261116\\p12_assembly.png": "6b61653c446c13892fb0ceafc97a8117603d4601b8b53c0f1c3c249769e75612",
+    "runtime\\ocr_trials\\ktlt_structured_20261116\\p12_machine.png": "5590a6f3df92b6b096f6577e3d0aa31fcf8aba4fc62940381313ea7c50af6d8b",
+    "runtime\\ocr_trials\\ktlt_structured_20261116\\p20_racket_bottom.png": "0c436908b74a662d12f64abce8db33a422e764910f18d11366b09b038b1cbce1",
+    "runtime\\ocr_trials\\ktlt_structured_20261116\\p20_racket_top.png": "2c7fc70466139531049a2e67d04656e3803f5516158be42606d5d2b44c74fb98",
+    "runtime\\ocr_trials\\ktlt_structured_20261116\\p40_hierarchy.png": "515b90cd9a0e3bc95189b03e6d55eca8e7b059b7f61fb58d863dd8f4a4429ff4",
+    "runtime\\ocr_trials\\ktlt_structured_20261116\\racket.rkt": "c4989d9b593bd9f0efbd705f61dd283d87fb367c75398332f973abfc669dd8a8",
+    "runtime\\ocr_trials\\ktlt_structured_20261116\\reference_frozen.json": "cb8bd6567d559ad751b1161f4decd29a8e2de65555dd5510fc84873892b66eb6",
+    "runtime\\ocr_trials\\ktlt_structured_20261116\\reviews.json": "d00dcaa06f0b5815bd4464140329118c922feb166ee7ca27e87664d3afd1c63b",
+    "runtime\\ocr_trials\\ktlt_structured_20261116\\selection.json": "4d7eab5ec874741959ec37647fe4b26bc1aec591e0c147a2c24866d3005b633b",
+    "runtime\\ocr_trials\\ktlt_structured_20261116\\artifact\\chunks.jsonl": "2b1c5a0352a9b5c459f100e026848406d3c936e5fc45097c5c7a5314115a77c4",
+    "runtime\\ocr_trials\\ktlt_structured_20261116\\artifact\\manifest.jsonl": "60c4b2f5e548daeedda1a272bb37cbf058853f20aa525a570586905f50518526",
+    "runtime\\ocr_trials\\ktlt_structured_20261116\\artifact\\regions.jsonl": "b21cae26c478d7eaa0496f373f2d3bc5f50ce732d086f494123178ded9663715",
+    "runtime\\ocr_trials\\ktlt_structured_20261116\\artifact\\summary.json": "9346f8a8c8bf89c347ff44878149ab7988d0668adbe4e151133395286f206c7d",
+    "runtime\\ocr_trials\\ktlt_structured_20261116\\raw\\p08_cpu.json": "f35c57d6ec13051431324a52188104785e7d629870a7b5887f8423e628571bb9",
+    "runtime\\ocr_trials\\ktlt_structured_20261116\\raw\\p12_assembly.json": "5708bfd29fd11d651908fd1c63a2dba6688ef188243e7bad013b5a786515d74f",
+    "runtime\\ocr_trials\\ktlt_structured_20261116\\raw\\p12_machine.json": "aca0204bc6fca00eaaed8821583c0225951e3b8b0a93ce8f14298016f4138caf",
+    "runtime\\ocr_trials\\ktlt_structured_20261116\\raw\\p20_racket_bottom.json": "9cfe941b4d67f64f15a20b314385340c02ac904b2a4c579587c0b5cc1c37c82a",
+    "runtime\\ocr_trials\\ktlt_structured_20261116\\raw\\p20_racket_top.json": "f8dac9718f64fae41e7d25397b2f6f19ed764fd9fd55a93087d46bc7d6767607",
+    "runtime\\ocr_trials\\ktlt_structured_20261116\\raw\\p40_hierarchy.json": "dfb3116ee986f9bc733be4eb21d709da020826de597998950d43162a19f5bb73"
+  },
+  "limitations": [
+    "Previously seen pages, not independent evaluation.",
+    "Assistant transcription and diagram descriptions; no independent human approval.",
+    "No Racket interpreter or assembler execution; balanced delimiters do not prove valid or correct code.",
+    "One diagram relation held; 42 pages have no recovery trial content.",
+    "Code text is still split by existing whitespace chunker; not syntax-aware chunking.",
+    "Tiny-corpus lexical retrieval probes, not benchmark scores or generation validation.",
+    "No source, registered artifact, DB, active snapshot, historical experiment, API or embedding change."
+  ]
+}

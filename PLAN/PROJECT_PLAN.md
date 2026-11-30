@@ -1,6 +1,8 @@
 ﻿# KẾ HOẠCH TỔNG HỢP — HỆ THỐNG RAG CHO TẤT CẢ CÁC MÔN ĐÃ HỌC
 
-Cập nhật: 16/10/2026.
+Cập nhật kế hoạch nâng cấp: **25/11/2026**. Phần nền tảng được lập ngày 16/10/2026.
+
+**Kế hoạch tiếp theo:** xem [mục 17 — Nâng cấp RAG có kiểm chứng](#17-kế-hoạch-nâng-cấp-rag-có-kiểm-chứng--25112026). [Mở bản HTML dễ đọc](RAG_NEXT_PLAN.html). Mục 17 là định hướng nâng cấp mới; các đoạn mô tả trạng thái chuẩn bị ở mục 15 là lịch sử tháng 10. Hiện trạng vận hành vẫn lấy từ [code/README.md](../code/README.md).
 
 Đây là tài liệu kế hoạch chính, hợp nhất định hướng, phạm vi, dữ liệu, công nghệ, kiến trúc, cấu trúc dự án, thực nghiệm và quản lý phát triển. Tài liệu không bao gồm lịch thực hiện, phân chia theo tuần hoặc hạn hoàn thành. Phạm vi mới là **tất cả các môn người dùng đã học**, thay cho giới hạn 2 môn hoặc 3–5 môn trong các bản cũ. Các bản cũ được gom trong backups/before_cleanup_20261016.zip để tham khảo lịch sử; khi có khác biệt về phạm vi, dùng tài liệu này.
 
@@ -335,7 +337,9 @@ Nguồn đã được các bản khảo sát ghi lại:
 
 Ý tưởng ban đầu nhắc tài liệu học RAG của Nir Diamant làm nguồn nhập môn; không coi đó là kết quả thực nghiệm hoặc bằng chứng rằng kỹ thuật nào chắc chắn tốt hơn. Giữ Simple RAG làm baseline và chỉ mở rộng khi có lý do đo được.
 
-## 15. Trạng thái và thông tin còn thiếu
+## 15. Trạng thái và thông tin còn thiếu — lịch sử 16/10/2026
+
+Các đoạn bên dưới được giữ để truy vết kế hoạch ban đầu, **không mô tả hiện trạng ứng dụng tháng 11**. Xem code/README.md cho kết quả đã có; mục 17 cho công việc tiếp theo.
 
 Đã có định hướng, lựa chọn công nghệ và prototype trích xuất/chia đoạn/BM25. Đã có 11 PDF Toán Rời Rạc, không phải corpus hoàn chỉnh cho tất cả môn. Chưa có ứng dụng hỏi đáp hoàn chỉnh, benchmark hoặc kết quả chất lượng được xác minh. Chưa xác nhận máy, môi trường, API key, ngân sách và model khả dụng.
 
@@ -353,4 +357,151 @@ Thông tin cần bổ sung vào thiết kế: danh mục môn đã học, tài l
 - `C:\Users\ADMIN\Downloads\soict_rag_project_idea.md`: bối cảnh ban đầu, câu hỏi nghiên cứu và nguyên tắc giữ baseline; đã đọc trong lần tổng hợp này.
 
 Quyết định phạm vi mới của người dùng được ưu tiên hơn các giới hạn số môn và lịch trong tài liệu cũ. File này đủ để đọc độc lập; các file nguồn lịch sử đã gom trong backups/before_cleanup_20261016.zip; xem code/README.md cho hiện trạng code và dữ liệu.
+
+## 17. Kế hoạch nâng cấp RAG có kiểm chứng — 25/11/2026
+
+### 17.1. Mục tiêu và phạm vi
+
+Phát triển hệ thống hỏi đáp học liệu đa môn với **truy xuất bổ sung có giới hạn và kiểm chứng bằng chứng**. Hệ thống cần tìm đủ nguồn cho từng ý của câu hỏi, kiểm tra các nhận định trong câu trả lời, thử tìm bổ sung khi thiếu và thông báo đúng phần chưa đủ căn cứ. Hội thoại nhiều lượt là phần hoàn thiện trải nghiệm sau khi luồng một câu hỏi được đo và kiểm tra.
+
+Tên đề tài đề xuất: **Nghiên cứu và xây dựng hệ thống hỏi đáp học liệu đa môn sử dụng RAG với truy xuất bổ sung và kiểm chứng bằng chứng.** Đây là hướng đề xuất để trao đổi với giảng viên, chưa phải tên đã được giảng viên phê duyệt.
+
+Năm bước đã có bản triển khai và thực nghiệm. Bản chat hiện chọn cấu hình tìm kiếm tự động theo mục 17.11. Mục 17.10 ghi lại các lần so sánh trước khi chọn mặc định.
+
+### 17.2. Nền tảng được kế thừa
+
+Theo hồ sơ công bố 16/11/2026: ứng dụng đã có quản lý học liệu, đọc PDF native/OCR cục bộ, BM25/dense/hybrid RRF, câu trả lời AI có nguồn, snapshot và bộ đánh giá. Kho hoạt động có 145 PDF, 5.969 đoạn, 17 môn có nội dung tra cứu. Đây là mốc hồ sơ được kế thừa, không phải số đo vận hành mới ngày 25/11.
+
+Reranker đã có bản thử nghiệm; chưa mặc định coi có hiệu quả trên kho mới. Lịch sử hội thoại đang được hiển thị nhưng chưa được dùng đầy đủ để hiểu câu hỏi tiếp nối. Kiểm tra mã citation chưa chứng minh từng nhận định được nguồn hỗ trợ. Luồng hỏi đáp chính vẫn tìm một lần rồi sinh câu trả lời; chưa có vòng tìm bổ sung dựa trên phần bằng chứng còn thiếu.
+
+### 17.3. Tài liệu tham khảo và phần sẽ áp dụng
+
+Nguồn: Nir Diamant, *RAG Made Simple: The Complete Visual Guide to Retrieval-Augmented Generation*, bản PDF 319 trang trên máy. Đường dẫn gốc: `C:\Users\ADMIN\Downloads\RAG Made Simple The Complete Visual Guide to Retrieval-Augmented Generation (Nir Diamant)_bibis.ir.pdf`. Các số trang dưới đây là **trang PDF**, không suy ra từ bản in khác. Kho ví dụ của tác giả: https://github.com/NirDiamant/RAG_Techniques.
+
+| Chương / trang PDF | Ý tưởng trong sách | Quyết định áp dụng |
+|---|---|---|
+| 22 / 278–296 — RAG Evaluation | Đo tìm kiếm, độ bám nguồn, mức trả lời đúng câu hỏi, độ đầy đủ, thời gian và chi phí | Làm bộ chẩn đoán trước; đo trước/sau từng thay đổi |
+| 8 / 110–120 — Context Enrichment Window | Tìm bằng đoạn nhỏ, đọc thêm đoạn lân cận | Thử mở rộng trong cùng vùng nội dung; giữ ánh xạ nguồn, bỏ chữ chồng lặp và giới hạn token |
+| 13 / 174–186 — Reranking | Xếp lại ứng viên trước khi sinh câu trả lời | Đánh giá tiếp bản thử nghiệm hiện có; không mặc định bật hoặc thay model |
+| 5 / 72–85 — Query Transformations | Viết lại, tìm kiến thức nền, tách truy vấn nhiều ý | Ưu tiên viết lại và tách phần cần tìm; giữ nguyên ý định và phạm vi môn |
+| 3 / 43–56 — Reliable RAG | Lọc bằng chứng, kiểm tra bám nguồn, chỉ ra đoạn hỗ trợ | Tách kiểm tra trước sinh và đối chiếu nhận định sau sinh |
+| 20 / 255–265 — Corrective RAG | Đánh giá kết quả tìm rồi chọn cách xử lý tiếp | Điều chỉnh thành tìm bổ sung trong kho đã chọn; tối đa hai vòng bổ sung ban đầu |
+| 7 / 99–109 — Contextual Chunk Headers | Bổ sung tên tài liệu/mục vào nội dung dùng tìm kiếm | Chỉ thử khi lỗi đến từ đoạn mất ngữ cảnh; thay embedding đầu vào cần chỉ mục thử nghiệm riêng |
+| 9 / 121–133 — Semantic Chunking | Chia theo thay đổi ý nghĩa | Chỉ thử nếu dữ liệu cho thấy chia đoạn là điểm nghẽn; ưu tiên ranh giới cấu trúc rõ của slide |
+| 16 / 211–221 — Multi-Modal RAG with Captioning | Mô tả hình để tìm kiếm bằng chữ | Nhánh sau; mô tả ảnh phải truy vết và kiểm tra, không tự coi là nội dung đúng |
+| 18 / 233–244 — Adaptive Retrieval | Chọn cách tìm theo loại câu hỏi | Chưa xây router phức tạp; ban đầu chỉ xét câu đơn giản, nhiều ý và phụ thuộc lịch sử |
+
+Các khuyến nghị và ví dụ trong sách là cơ sở thiết kế, không phải bằng chứng rằng cấu hình đó sẽ thắng trên học liệu của dự án. Không sao chép ngưỡng 0,3/0,7 của chương 20 thành xác suất đúng. Một đoạn có điểm cao chưa chứng minh đủ nguồn cho câu nhiều ý. Phần hội thoại cần thiết kế quản lý lịch sử riêng, không coi chương 5 đã cung cấp toàn bộ giải pháp.
+
+### 17.4. Luồng xử lý đề xuất
+
+1. Nhận câu hỏi, môn đã chọn và lịch sử liên quan (khi tính năng hội thoại được triển khai).
+2. Làm rõ câu hỏi; xác định các ý bắt buộc cần trả lời. Không thêm yêu cầu mà người dùng không hỏi.
+3. Truy xuất bằng phương pháp đã chọn; thử nghiệm rerank riêng; mở rộng ngữ cảnh nếu phù hợp.
+4. Kiểm tra bằng chứng cho từng ý. Nếu thiếu, viết truy vấn bổ sung cho phần thiếu và tìm trong cùng phạm vi/snapshot.
+5. Giới hạn ban đầu: tối đa hai vòng tìm bổ sung; dừng sớm nếu đủ nguồn, không có nguồn mới, hết ngân sách hoặc gặp lỗi dịch vụ. Giới hạn số truy vấn con/token/chi phí cụ thể phải chốt trước khi chạy thực nghiệm có API.
+6. Sinh câu trả lời từ nguồn hợp lệ; nêu rõ phần chưa có căn cứ nếu chỉ trả lời được một phần.
+7. Tách nhận định và đối chiếu với nguồn được dẫn: được hỗ trợ / mâu thuẫn / chưa đủ bằng chứng. Kiểm tra đoạn trích thực sự tồn tại trong nguồn bằng code.
+8. Cho phép tối đa một lần sửa bản trả lời ban đầu; kiểm tra lại. Nếu vẫn không đạt thì loại phần chưa có căn cứ hoặc từ chối, không lặp vô hạn.
+9. Ghi lại các truy vấn, ID bằng chứng, quyết định mỗi vòng, lý do dừng, token và độ trễ. Lỗi API/JSON phải phân biệt với thiếu bằng chứng.
+
+Ví dụ minh họa, không phải kết quả đã chạy: câu hỏi so sánh Presto và MapReduce về thực thi và lưu kết quả trung gian cần đủ nguồn cho bốn ô (hai hệ thống × hai khía cạnh). Nếu thiếu thông tin về kết quả trung gian của MapReduce thì tìm bổ sung đúng ô đó; không để nguồn Presto lấn hết ngữ cảnh.
+
+### 17.5. Thứ tự thực hiện và điều kiện chuyển bước
+
+| Bước | Công việc | Đầu ra cần có | Điều kiện để tiếp tục |
+|---|---|---|---|
+| 1. Đo bản hiện tại | Chọn khoảng 30 câu chẩn đoán, đối chiếu đáp án và nguồn; cố định cấu hình/snapshot | Bộ câu hỏi có nhãn, kết quả baseline và phân loại lỗi | Mỗi câu có phạm vi, khả năng trả lời và nguồn chuẩn; biết lỗi nằm ở đầu vào, tìm thiếu, xếp hạng, hiểu câu hỏi hay sinh câu trả lời |
+| 2. Lấy đủ ngữ cảnh | Thử mở rộng đoạn liền kề và đánh giá reranker hiện có thành hai thay đổi riêng | So sánh baseline / thêm ngữ cảnh / rerank; log nguồn và token | Giữ được phiên bản/trang/vùng, không lấy phần chưa duyệt, không làm mất phủ định hoặc điều kiện; chọn cấu hình bằng tập phát triển |
+| 3. Tìm bổ sung | Tách các ý bắt buộc, đánh giá đủ nguồn, viết truy vấn cho ý thiếu, dừng có giới hạn | Luồng có tối đa hai vòng bổ sung; có lý do tiếp tục/dừng | Đo tỷ lệ cứu được câu thiếu nguồn, lỗi mới, số vòng, token và thời gian; dừng đúng khi không có tiến triển |
+| 4. Kiểm chứng câu trả lời | Đối chiếu từng nhận định với nguồn, sửa một lần hoặc loại phần chưa đạt | Bản trả lời kèm ánh xạ nhận định–bằng chứng và log kiểm tra | Giảm nhận định thiếu nguồn mà không tăng từ chối nhầm quá mức; đối chiếu bộ kiểm tra với người chấm |
+| 5. Hội thoại nhiều lượt | Viết lại câu hỏi bằng lịch sử liên quan, nhận biết chuyển chủ đề và phạm vi môn | Chuỗi hội thoại có nguồn cho từng lượt | Hiểu đại từ/câu tiếp nối; không lẫn cuộc trò chuyện, không lấy câu trả lời cũ làm nguồn chuẩn |
+
+Trình tự trên là kế hoạch phát triển; không mặc định mọi biến thể sẽ được giữ. Nếu không cải thiện hoặc chi phí không hợp lý, giữ baseline và báo kết quả. Câu đã dùng chẩn đoán/chỉnh cấu hình không được gọi là tập kiểm tra độc lập.
+
+### 17.6. Thiết kế thực nghiệm
+
+**Bộ chẩn đoán khởi đầu đã chốt 30 câu trên 5 môn.** Bộ gồm 18 câu debug/dev được rà lại nguồn và 12 câu KTLT/Presto dựa trên hồ sơ tài liệu đã duyệt. Có 25 câu có đáp án với 28 nhóm bằng chứng, cùng 5 câu thiếu dữ kiện. Tập này dùng chẩn đoán và so sánh trong quá trình phát triển. Hội thoại sẽ đánh giá bằng bộ chuỗi riêng ở bước 5. [Bộ câu hỏi chẩn đoán](../data/benchmark/rag_next_diagnostic.json).
+
+**Bộ đánh giá mở rộng dự kiến: 100–150 câu đã đối chiếu**, nếu đủ công gán nhãn, trải trên các môn/loại tài liệu đại diện. Đây là quy mô dự kiến, không bảo đảm ý nghĩa thống kê hoặc đại diện toàn bộ 17 môn. Tách debug/dev/test; gom câu gần trùng và toàn bộ chuỗi hội thoại vào cùng split; không dùng đáp án chuẩn để truy xuất hay sinh câu trả lời.
+
+Các cấu hình so sánh:
+
+- A: baseline hiện tại được cố định.
+- B: A + mở rộng ngữ cảnh.
+- C: A + reranker hiện có (thử riêng, không gộp với B khi xác định tác động).
+- D: cấu hình được chọn trên dev + tìm bổ sung có giới hạn.
+- E: D + kiểm tra nhận định và sửa có giới hạn.
+- F: cấu hình được chọn + lịch sử hội thoại, đánh giá trên bộ chuỗi riêng.
+
+Giữ cùng corpus/snapshot, mô hình sinh, câu hỏi và ngân sách context khi so tác động; báo riêng mọi thay đổi ngân sách. Log toàn bộ chi phí của bước viết lại, kiểm tra, tìm bổ sung và sửa câu trả lời. Chạy lặp có kiểm soát cho so sánh chính khi ngân sách cho phép; báo biến động và số mẫu thực tế. Không dùng điểm benchmark cũ làm kết quả của kho/cấu hình mới.
+
+| Chỉ số | Cách hiểu và cách dùng |
+|---|---|
+| Recall@K theo nhóm bằng chứng và tỷ lệ đủ mọi nhóm bắt buộc | Có tìm được các phần cần thiết, đặc biệt đủ cả hai vế của câu so sánh không? |
+| MRR và độ liên quan của ứng viên | Đoạn hữu ích có xuất hiện sớm không? Nhãn relevance phải được đối chiếu |
+| Nhận định được nguồn hỗ trợ | Số nhận định có căn cứ / tổng nhận định thực chất trong câu trả lời; đối chiếu thêm đúng nguồn được dẫn |
+| Đúng và đầy đủ | So với đáp án/ý chuẩn; không thưởng cho câu trả lời ngắn nhưng bỏ hầu hết yêu cầu |
+| Từ chối đúng / từ chối nhầm | Báo riêng trên câu có thể và không thể trả lời; không coi từ chối mọi câu là đạt |
+| Hiệu quả tìm bổ sung | Số câu được cứu, câu bị làm xấu đi và số vòng cần dùng so với cùng câu ở baseline |
+| Độ trễ và chi phí | Thời gian tổng/thành phần, p50/p95 khi số mẫu phù hợp, token, số lần gọi; giá API phải ghi thời điểm nếu quy ra tiền |
+
+Bộ kiểm tra trực tuyến chỉ được dùng câu hỏi, bằng chứng và câu trả lời. Bộ đánh giá ngoại tuyến có thể dùng đáp án chuẩn. Không chuyển nguyên judge hiện tại có reference_answer vào luồng hỏi thật. LLM-as-judge cũng có thể sai; cần người chấm một tập mẫu độc lập và ghi mức bất đồng. Không coi tính nhất quán giữa nhiều lần AI trả lời là chứng minh đúng nguồn.
+
+### 17.7. Điểm tích hợp trong code
+
+| Module | Công việc dự kiến |
+|---|---|
+| `retrieval.py` | Lấy đoạn liền kề theo nguồn/vùng/vị trí; gộp và khử trùng các lượt tìm; dùng lại BM25/dense/hybrid và rerank |
+| `rag.py` | Viết lại/tách truy vấn, kiểm tra đủ bằng chứng, vòng tìm bổ sung, đối chiếu nhận định và giới hạn sửa |
+| `evaluate.py` | Bổ sung chấm theo nhóm bằng chứng, nhận định, độ đầy đủ, từ chối và so sánh biến thể |
+| `app.py` | Truyền lịch sử khi triển khai bước 5; hiển thị phần thiếu và nguồn rõ; giữ giao diện hiện có |
+| `storage.py` / `config.py` | Lưu vết các bước và cấu hình giới hạn; giữ nhất quán snapshot và tổng usage |
+| `ingestion.py` | Chỉ chỉnh nếu cần metadata vị trí bổ sung; thử chunking/header trong nhánh riêng khi có lỗi chứng minh nhu cầu |
+
+### 17.8. Phần để sau và giới hạn
+
+OCR tự duyệt, tự nhận bố cục, mô tả sơ đồ tự động và hỗ trợ Office là nhánh đầu vào riêng. Tiếp tục ghi nhận khoảng trống, không dùng kiểm tra bám nguồn để che lỗi nguồn: câu trả lời bám sát OCR hoặc mô tả ảnh sai vẫn có thể sai. Không nạp câu trả lời AI hay lượt thích trực tiếp thành kiến thức chuẩn.
+
+Chưa mở rộng đồng thời GraphRAG, multi-agent, fine-tuning, tìm kiếm web mặc định hoặc thay toàn bộ giao diện. Chỉ bổ sung khi phân tích lỗi chứng minh cần và có phép đo riêng. Chương 19 Explainable Retrieval giúp giải thích lý do chọn đoạn, không thay kiểm chứng nhận định.
+
+Đầu ra mong đợi: ứng dụng nâng cấp có kiểm tra và tìm bổ sung; bộ câu hỏi/nguồn chuẩn; kết quả so sánh và phân tích đánh đổi; kịch bản demo câu đơn giản, câu thiếu một phần bằng chứng, câu phải từ chối và hội thoại tiếp nối. Không tuyên bố thuật toán mới chỉ từ việc tích hợp kỹ thuật trong sách.
+
+### 17.9. Kết quả bước 1 — 25/11/2026
+
+Chạy Hybrid + OpenAI trên snapshot `6916b5ee0f4f455e80e66145eae6f421`, lấy 5 đoạn mỗi câu với ngân sách 4.000 token ngữ cảnh và tắt reranker. Giữ được đủ nhóm nguồn đã gán nhãn cho **23/25 câu có đáp án**. AI chấm **21/25 câu có đáp án là có căn cứ** và **5/5 câu thiếu dữ kiện được từ chối phù hợp**. Thời gian trả lời trung vị khoảng 2,58 giây, chưa gồm thời gian chấm. Model sinh và model chấm cùng cấu hình `gpt-4o-mini`. Đây là một lần chạy trên tập chẩn đoán. [Kết quả và câu trả lời](../experiments/20261125_rag_next_baseline.json).
+
+- **K01:** Đoạn mã đọc tên ở trang 33 đã có trong kho. Kết quả trả về các đoạn ở trang khác, nên bot từ chối nhầm.
+- **B01:** Bước tìm bỏ sót trang 26 ghi Presto không phải cơ sở dữ liệu. Bot còn suy diễn từ sơ đồ kết nối và trả lời ngược lại. Câu này dùng để kiểm cả bước tìm nguồn và bước kiểm chứng.
+- **C03/C04:** Khi đối chiếu, có ý AI chấm cho là thiếu nhưng thực tế xuất hiện trong câu trả lời hoặc nguồn. Giữ nguyên điểm chấm tự động và lưu nhận xét đối chiếu riêng.
+
+### 17.10. Triển khai và đánh giá bản nâng cấp
+
+Các biến thể thực nghiệm giữ phạm vi môn và snapshot trong cả lượt hỏi. Luồng tìm bổ sung dùng tối đa hai vòng và giữ các nguồn ban đầu trong ngân sách ngữ cảnh. Lần tìm thứ hai có thể chuyển sang từ khóa nếu lần trước không có đoạn mới. Biến thể kiểm chứng chọn mã đoạn để chương trình lấy nguyên văn. Bản nháp bị bác có thể sửa một lần.
+
+| Cấu hình trên 30 câu chẩn đoán | Đủ nguồn / 25 | Có căn cứ / 25 | Từ chối đúng / 5 | Trung vị |
+|---|---:|---:|---:|---:|
+| Bản gốc A | 23 | 21 | 5 | 2,58 giây |
+| B · Thêm đoạn trong cùng vùng | 23 | 21 | 5 | 2,63 giây |
+| C · Rerank top 10 | 23 | 22 | 5 | 3,90 giây |
+| D · Tìm bổ sung, giữ nguồn cũ | 24 | 24 | 5 | 5,95 giây |
+| E · D + kiểm chứng nhận định | 24 | 21 | 5 | 7,41 giây |
+
+Điểm có căn cứ chỉ tính câu đã trả lời và được AI chấm có căn cứ. Ví dụ bộ chấm từng gán nhãn có căn cứ cho lời từ chối ở K06. Phép tổng hợp đã sửa và giữ nhãn gốc để đối chiếu. Lần đo cặp dùng Hybrid, cùng snapshot, model sinh và model chấm `gpt-4o-mini`. Các kết quả là một lượt sinh mỗi cấu hình.
+
+Trên bộ kiểm tra lịch sử tách riêng gồm 31 câu có đáp án và một câu thiếu dữ kiện, bản gốc đạt **22/31** câu có căn cứ và bản kiểm chứng đạt **23/31**. Cả hai lấy đủ nguồn cho 23/31 câu và từ chối câu thiếu dữ kiện. Trung vị lần đo lần lượt **2,77 giây** và **7,72 giây**. Trên bộ 8 lượt hội thoại, phép so sánh có lịch sử tăng từ **5/8 lên 6/8** câu có căn cứ. Lần kiểm tra lại bản cuối có lịch sử cũng đạt **6/8**, gồm câu nhận ra hai vòng lặp và trình bày dưới dạng bảng.
+
+**Đối chiếu nguồn.** Tìm theo số trang đã cứu câu C++ K01. Bản kiểm chứng vẫn có thể chấp nhận sai B01 vì các đoạn sơ đồ chỉ nói về kết nối và trang 26 chứa định nghĩa chưa được tìm thấy. K06 cho thấy bộ kiểm chứng cũng có thể bác câu khi bằng chứng đã có. Đoạn liền kề và rerank tiếp tục có sẵn cho thực nghiệm.
+
+Các lần chạy đầy đủ đo cấu hình giữ nguồn ban đầu trước chỉnh sửa cuối ở nhánh tìm từ khóa và cách làm rõ hội thoại. Chỉnh sửa cuối được thử riêng trên các câu trọng điểm và bộ hội thoại, lưu chung với kết quả để phân biệt hai phạm vi đo. Tập mở rộng 100–150 câu vẫn là phần có điều kiện theo công gán nhãn.
+
+[Bộ hội thoại](../data/benchmark/rag_next_dialogue.json) · [Kết quả đầy đủ và lượt thử sau chỉnh sửa](../experiments/20261125_rag_next_final.json) · [Thử nghiệm lấy đoạn, rerank và kiểm chứng ban đầu](../experiments/20261125_rag_next_upgrade.json).
+
+### 17.11. Cấu hình tự động trong giao diện
+
+Người dùng chọn môn nếu cần thu hẹp phạm vi và nhập câu hỏi. Khi AI bật, ứng dụng chọn Hybrid nếu có FAISS và khóa embedding, đọc câu hỏi trước trong cùng phạm vi và tự tìm bổ sung khi cần. Nếu thiếu FAISS hoặc khóa embedding, tìm bằng từ khóa. Khi AI tắt hoặc thiếu khóa sinh, chỉ tìm từ khóa và hiển thị đoạn liên quan.
+
+Chốt mặc định ngày 29/11 sau khi đối chiếu lần chạy đã lưu ngày 25/11. Trên bộ kiểm tra 32 câu, Hybrid có tìm bổ sung đạt **23/31 câu có đáp án được AI chấm có căn cứ**, ngang phép đo có kiểm chứng từng ý và cao hơn bản tìm một lần **1 câu**. Thời gian trung vị lần lượt là **6,11 giây**, **7,72 giây** và **2,77 giây**. Cả ba từ chối câu thiếu dữ kiện.
+
+Trên bộ chẩn đoán, lần đo lại của cấu hình mặc định đưa đủ nhóm nguồn vào ngữ cảnh cho **24/25 câu** và đạt **21/25 câu có căn cứ**, so với **24/25 câu có căn cứ** ở lần đo tìm bổ sung trước đó. Câu C++ lấy đúng đoạn trang 33. Câu Presto vẫn phân loại sai do bỏ sót trang 26. Các phép đo dùng một lần sinh mỗi câu và AI chấm, nên chênh lệch nhỏ cần được hiểu cùng biến động giữa các lần chạy. [Kết quả đo lại cấu hình tự động](../experiments/20261125_rag_auto_selection.json).
 

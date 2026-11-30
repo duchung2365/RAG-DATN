@@ -16,6 +16,8 @@ class Settings:
     top_k: int = 5
     generation_provider: str = "openai"
     judge_model: str = "gpt-4o-mini"
+    # Evaluation-only long-context baseline; below a 128k window minus prompt and answer.
+    long_context_tokens: int = 110000
 
     @classmethod
     def from_env(cls, provider=None):
@@ -34,6 +36,7 @@ class Settings:
             int(os.environ.get("RAG_TOP_K", "5")),
             provider,
             os.environ.get("RAG_JUDGE_MODEL", "gpt-4o-mini"),
+            int(os.environ.get("RAG_LONG_CONTEXT_TOKENS", "110000")),
         )
 
 

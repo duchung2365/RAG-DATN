@@ -1,0 +1,2491 @@
+{
+  "snapshot_id": "6916b5ee0f4f455e80e66145eae6f421",
+  "chunks_sha256": "672d82724efa945cf7d987534e399d61dd85737b3f2cbc2e3a02adc86f7c2cae",
+  "dataset_version": "2026-10-23-debug-v1",
+  "split": "dev",
+  "method": "hybrid",
+  "judge_model": "gpt-4o-mini",
+  "generation_provider": "openai",
+  "generation_model": "gpt-4o-mini",
+  "top_k": 5,
+  "context_tokens": 4000,
+  "prompt_version": "grounded-json-v2",
+  "rerank_model": null,
+  "mode": "retry",
+  "long_context_tokens": null,
+  "use_neighbors": false,
+  "use_history": false,
+  "correctness": true,
+  "focused_retrieval": "expand-select-v1",
+  "summary": {
+    "questions": 4,
+    "graded": 3,
+    "not_sent": 1,
+    "judge_errors": 0,
+    "verdicts": {
+      "grounded": 3
+    },
+    "grounded_rate": 0.75,
+    "grounded_rate_ci95": [
+      0.25,
+      1.0
+    ],
+    "grounded_rate_of_graded": 1.0,
+    "supported_answers": 3,
+    "answerable_total": 4,
+    "judge_status_disagreements": 0,
+    "appropriate_refusal_rate": null,
+    "appropriate_refusal_rate_of_graded": null,
+    "note": "Giữ nhãn gốc của giám khảo. Câu từ chối không được tính là câu trả lời có căn cứ. Tỷ lệ chính chia cho mọi câu của split; lượt lỗi/bị chặn/không chấm tính là thất bại. *_of_graded chỉ dùng để chẩn đoán.",
+    "correctness_version": "reference-correctness-v1",
+    "correctness_counts": {
+      "correct": 3,
+      "incorrect": 1
+    },
+    "correct_rate": 0.75,
+    "correct_rate_ci95": [
+      0.25,
+      1.0
+    ]
+  },
+  "grades": [
+    {
+      "question_id": "O01",
+      "split": "dev",
+      "subject_ids": [
+        "it3100"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 83,
+        "prompt_tokens": 937,
+        "total_tokens": 1020,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "5e1ee5c49283469ba0af6b5cc8242bba",
+      "latency_ms": 2418.34,
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "context_coverage": 1.0,
+      "trace": [
+        {
+          "stage": "generate",
+          "usage": {
+            "completion_tokens": 83,
+            "prompt_tokens": 937,
+            "total_tokens": 1020,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "model": "gpt-4o-mini-2024-07-18",
+          "latency_ms": 1806.24
+        }
+      ],
+      "pipeline_usage": {
+        "completion_tokens": 83,
+        "prompt_tokens": 937,
+        "total_tokens": 1020
+      },
+      "retrieval_stop": "coverage_disabled",
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng ý đáp án tham khảo và các phát biểu đều được trích dẫn từ đoạn bằng chứng có trong tài liệu.",
+      "citation_support": {
+        "E1": "supports"
+      },
+      "judge_latency_ms": 1600.23,
+      "correctness": "correct",
+      "correctness_reason": "Câu trả lời nêu đúng việc giữ lại thông tin chung và loại bỏ thông tin cụ thể.",
+      "request_id": "dd6ec9f8e3d3447e9db12d399f499c8e",
+      "policy": "F_v3",
+      "policy_version": "m0-1",
+      "embedding_memo": true,
+      "context_chunk_ids": [
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:duoi_trai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:duoi_phai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_phai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_trai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0"
+      ],
+      "dropped": [],
+      "retrievals": [
+        {
+          "seq": 1,
+          "stage": "retrieve_pool",
+          "phase": null,
+          "method": "hybrid",
+          "k": 20,
+          "page": null,
+          "bm25": [
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:duoi_trai:0",
+              "rank": 1,
+              "score": 26.517632
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_phai:0",
+              "rank": 2,
+              "score": 8.094641
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:duoi_phai:0",
+              "rank": 3,
+              "score": 7.375884
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:12:duoi_trai:0",
+              "rank": 4,
+              "score": 6.932976
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0",
+              "rank": 5,
+              "score": 6.665561
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_phai:0",
+              "rank": 6,
+              "score": 6.143537
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:duoi_phai:0",
+              "rank": 7,
+              "score": 4.914516
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_phai:0",
+              "rank": 8,
+              "score": 4.64221
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:9:tren_phai:0",
+              "rank": 9,
+              "score": 3.630007
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:9:duoi_trai:0",
+              "rank": 10,
+              "score": 3.181973
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_trai:0",
+              "rank": 11,
+              "score": 3.174069
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_trai:0",
+              "rank": 12,
+              "score": 3.029712
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_trai:0",
+              "rank": 13,
+              "score": 2.994533
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:10:duoi_trai:0",
+              "rank": 14,
+              "score": 2.756471
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:1:tren_phai:0",
+              "rank": 15,
+              "score": 2.64384
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:duoi_trai:0",
+              "rank": 16,
+              "score": 2.6348
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:tren_trai:0",
+              "rank": 17,
+              "score": 2.405764
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:10:tren_trai:0",
+              "rank": 18,
+              "score": 2.357015
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:tren_trai:0",
+              "rank": 19,
+              "score": 2.3569
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_trai:0",
+              "rank": 20,
+              "score": 1.747721
+            }
+          ],
+          "dense": [
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:duoi_trai:0",
+              "rank": 1,
+              "score": 0.661433
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:duoi_phai:0",
+              "rank": 2,
+              "score": 0.520895
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_phai:0",
+              "rank": 3,
+              "score": 0.459213
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_trai:0",
+              "rank": 4,
+              "score": 0.392615
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_phai:0",
+              "rank": 5,
+              "score": 0.379823
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:tren_trai:0",
+              "rank": 6,
+              "score": 0.36547
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_trai:0",
+              "rank": 7,
+              "score": 0.364474
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_trai:0",
+              "rank": 8,
+              "score": 0.349494
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_phai:0",
+              "rank": 9,
+              "score": 0.348416
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_trai:0",
+              "rank": 10,
+              "score": 0.334424
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:tren_trai:0",
+              "rank": 11,
+              "score": 0.33287
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:tren_phai:0",
+              "rank": 12,
+              "score": 0.327781
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:1:duoi_trai:0",
+              "rank": 13,
+              "score": 0.324354
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:9:tren_phai:0",
+              "rank": 14,
+              "score": 0.324036
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:1:duoi_phai:0",
+              "rank": 15,
+              "score": 0.323904
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0",
+              "rank": 16,
+              "score": 0.323324
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:tren_phai:0",
+              "rank": 17,
+              "score": 0.321758
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:duoi_trai:0",
+              "rank": 18,
+              "score": 0.321456
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:tren_trai:0",
+              "rank": 19,
+              "score": 0.31911
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:duoi_phai:0",
+              "rank": 20,
+              "score": 0.318534
+            }
+          ],
+          "fused": [
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:duoi_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:9:tren_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:tren_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:tren_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:duoi_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:12:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:1:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:tren_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:1:duoi_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_phai:0"
+          ]
+        }
+      ],
+      "contexts": [
+        {
+          "seq": 1,
+          "stage": null,
+          "phase": null,
+          "included": [
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:duoi_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0"
+          ],
+          "dropped": [],
+          "used_tokens": 862,
+          "budget": 4000
+        }
+      ],
+      "calls": [
+        {
+          "call_id": "20d47bd22a644c9ba4704137453ee4c7",
+          "request_id": "dd6ec9f8e3d3447e9db12d399f499c8e",
+          "seq": 1,
+          "channel": "online",
+          "phase": null,
+          "stage": "retrieve_pool",
+          "kind": "embedding",
+          "provider": "openai",
+          "model_requested": "text-embedding-3-small",
+          "model_returned": "text-embedding-3-small",
+          "policy": "F_v3",
+          "policy_version": "m0-1",
+          "prompt_version": null,
+          "repair": false,
+          "status": "ok",
+          "usage": {
+            "input": 25,
+            "cached_input": 0,
+            "output": 0,
+            "total": 25
+          },
+          "usage_raw": {
+            "prompt_tokens": 25,
+            "total_tokens": 25
+          },
+          "missing_reason": null,
+          "provider_request": true,
+          "n_texts": 1,
+          "error_type": null,
+          "latency_ms": 351.34
+        },
+        {
+          "call_id": "2d73019fb57644ad879247fa47942d47",
+          "request_id": "dd6ec9f8e3d3447e9db12d399f499c8e",
+          "seq": 2,
+          "channel": "online",
+          "phase": null,
+          "stage": "generate",
+          "kind": "chat",
+          "provider": "openai",
+          "model_requested": "gpt-4o-mini",
+          "model_returned": "gpt-4o-mini-2024-07-18",
+          "policy": "F_v3",
+          "policy_version": "m0-1",
+          "prompt_version": "grounded-json-v3-fast",
+          "repair": false,
+          "status": "ok",
+          "usage": {
+            "input": 937,
+            "cached_input": 0,
+            "output": 83,
+            "total": 1020
+          },
+          "usage_raw": {
+            "completion_tokens": 83,
+            "prompt_tokens": 937,
+            "total_tokens": 1020,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "missing_reason": null,
+          "provider_request": true,
+          "n_texts": null,
+          "error_type": null,
+          "latency_ms": 1804.56
+        }
+      ],
+      "ledger_totals": {
+        "chat_requests": 1,
+        "embedding_requests": 1,
+        "embedding_texts": 1,
+        "judge_requests": 0,
+        "rerank_requests": 0,
+        "failed_requests": 0,
+        "usage_missing": 0,
+        "embedding_memo_hits": 0,
+        "chat_input_tokens": 937,
+        "chat_cached_input_tokens": 0,
+        "chat_output_tokens": 83,
+        "embedding_tokens": 25,
+        "judge_input_tokens": 0,
+        "judge_output_tokens": 0,
+        "rerank_input_tokens": 0,
+        "rerank_output_tokens": 0
+      },
+      "initial_chunk_ids": [
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:duoi_trai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:duoi_phai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_phai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_trai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0"
+      ],
+      "coverage": "full",
+      "missing": [],
+      "coverage_state": "valid",
+      "cap_flags": {
+        "enforced": true,
+        "chat_requests": 1,
+        "chat_cap_exceeded": false,
+        "embedding_requests": 1,
+        "embedding_cap_exceeded": false,
+        "chat_input_tokens": 937,
+        "prompt_soft_cap_exceeded": false,
+        "repairs_used": 0
+      },
+      "prompt_versions": {
+        "generate": "grounded-json-v3-fast"
+      },
+      "repairs_used": 0,
+      "schema": "grounded-json-v3-fast",
+      "effective_query_sha256": "362059ab9a9d2910905d972564edf3c61df761d247b11e81b7d47f36bde70d93",
+      "repetition": 2,
+      "protocol_role": "dev",
+      "status": "answered",
+      "answer": "Trừu tượng hóa giữ lại những thông tin/tính chất chung và loại bỏ đi các thông tin/tính chất cụ thể. Nó tập trung vào các đặc điểm cơ bản của thực thể và các đặc điểm phân biệt nó với các loại thực thể khác [E1].",
+      "citations": [
+        {
+          "evidence_id": "E1",
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:duoi_trai:0",
+          "page": 6,
+          "version": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23"
+        }
+      ],
+      "drafts": [
+        {
+          "stage": "generate",
+          "phase": null,
+          "validation_errors": []
+        }
+      ],
+      "judge_calls": [
+        {
+          "call_id": "3747bb14db014210aab6dc71541ee47e",
+          "request_id": "dd6ec9f8e3d3447e9db12d399f499c8e",
+          "seq": 1,
+          "channel": "eval",
+          "phase": null,
+          "stage": null,
+          "kind": "judge",
+          "provider": "openai",
+          "model_requested": "gpt-4o-mini",
+          "model_returned": "gpt-4o-mini-2024-07-18",
+          "policy": null,
+          "policy_version": null,
+          "prompt_version": null,
+          "repair": false,
+          "status": "ok",
+          "usage": {
+            "input": 605,
+            "cached_input": 0,
+            "output": 60,
+            "total": 665
+          },
+          "usage_raw": {
+            "completion_tokens": 60,
+            "prompt_tokens": 605,
+            "total_tokens": 665,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "missing_reason": null,
+          "provider_request": true,
+          "n_texts": null,
+          "error_type": null,
+          "latency_ms": 1598.43
+        },
+        {
+          "call_id": "94401e521a354d8e800497df187793fc",
+          "request_id": "dd6ec9f8e3d3447e9db12d399f499c8e",
+          "seq": 2,
+          "channel": "eval",
+          "phase": null,
+          "stage": null,
+          "kind": "judge",
+          "provider": "openai",
+          "model_requested": "gpt-4o-mini",
+          "model_returned": "gpt-4o-mini-2024-07-18",
+          "policy": null,
+          "policy_version": null,
+          "prompt_version": null,
+          "repair": false,
+          "status": "ok",
+          "usage": {
+            "input": 298,
+            "cached_input": 0,
+            "output": 33,
+            "total": 331
+          },
+          "usage_raw": {
+            "completion_tokens": 33,
+            "prompt_tokens": 298,
+            "total_tokens": 331,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "missing_reason": null,
+          "provider_request": true,
+          "n_texts": null,
+          "error_type": null,
+          "latency_ms": 1300.73
+        }
+      ],
+      "judge_totals": {
+        "chat_requests": 0,
+        "embedding_requests": 0,
+        "embedding_texts": 0,
+        "judge_requests": 2,
+        "rerank_requests": 0,
+        "failed_requests": 0,
+        "usage_missing": 0,
+        "embedding_memo_hits": 0,
+        "chat_input_tokens": 0,
+        "chat_cached_input_tokens": 0,
+        "chat_output_tokens": 0,
+        "embedding_tokens": 0,
+        "judge_input_tokens": 903,
+        "judge_output_tokens": 93,
+        "rerank_input_tokens": 0,
+        "rerank_output_tokens": 0
+      },
+      "judge_evidence_scope": "cited",
+      "context_gold_coverage": 1.0
+    },
+    {
+      "question_id": "O02",
+      "split": "dev",
+      "subject_ids": [
+        "it3100"
+      ],
+      "answerable": true,
+      "answer_status": "citation_rejected",
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 1078,
+        "total_tokens": 1147,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1024,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "2a66123b551249d28ac7661a878fb1b0",
+      "latency_ms": 4505.82,
+      "validation_errors": [
+        "missing_citation",
+        "uncited_paragraph"
+      ],
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "context_coverage": 1.0,
+      "trace": [
+        {
+          "stage": "generate",
+          "usage": {
+            "completion_tokens": 69,
+            "prompt_tokens": 997,
+            "total_tokens": 1066,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "model": "gpt-4o-mini-2024-07-18",
+          "latency_ms": 1758.44,
+          "validation_errors": [
+            "missing_citation",
+            "uncited_paragraph"
+          ]
+        },
+        {
+          "stage": "repair",
+          "usage": {
+            "completion_tokens": 69,
+            "prompt_tokens": 1078,
+            "total_tokens": 1147,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 1024,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "model": "gpt-4o-mini-2024-07-18",
+          "latency_ms": 1801.5
+        }
+      ],
+      "pipeline_usage": {
+        "completion_tokens": 138,
+        "prompt_tokens": 2075,
+        "total_tokens": 2213
+      },
+      "retrieval_stop": "coverage_disabled",
+      "graded": false,
+      "verdict": null,
+      "reason": "Chua du bang chung hoac loi dich vu; khong gui cham",
+      "correctness": "incorrect",
+      "correctness_reason": "Khong co cau tra loi",
+      "request_id": "67b0c9d12be74e6ba0600b707ae113a5",
+      "policy": "F_v3",
+      "policy_version": "m0-1",
+      "embedding_memo": true,
+      "context_chunk_ids": [
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_trai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_phai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_phai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_trai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0"
+      ],
+      "dropped": [],
+      "retrievals": [
+        {
+          "seq": 1,
+          "stage": "retrieve_pool",
+          "phase": null,
+          "method": "hybrid",
+          "k": 20,
+          "page": null,
+          "bm25": [
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_trai:0",
+              "rank": 1,
+              "score": 30.081663
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_phai:0",
+              "rank": 2,
+              "score": 7.312988
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:8:tren_trai:0",
+              "rank": 3,
+              "score": 6.600988
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:duoi_phai:0",
+              "rank": 4,
+              "score": 5.436355
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_phai:0",
+              "rank": 5,
+              "score": 4.853108
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:9:tren_phai:0",
+              "rank": 6,
+              "score": 4.655997
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_phai:0",
+              "rank": 7,
+              "score": 4.039495
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_trai:0",
+              "rank": 8,
+              "score": 3.736114
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0",
+              "rank": 9,
+              "score": 2.395382
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:9:duoi_trai:0",
+              "rank": 10,
+              "score": 1.321393
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:tren_trai:0",
+              "rank": 11,
+              "score": 1.007199
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:10:duoi_trai:0",
+              "rank": 12,
+              "score": 0.878346
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:11:tren_trai:0",
+              "rank": 13,
+              "score": 0.844839
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:1:duoi_phai:0",
+              "rank": 14,
+              "score": 0.844839
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:1:duoi_trai:0",
+              "rank": 15,
+              "score": 0.844839
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:tren_phai:0",
+              "rank": 16,
+              "score": 0.844839
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:tren_phai:0",
+              "rank": 17,
+              "score": 0.844839
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:duoi_phai:0",
+              "rank": 18,
+              "score": 0.844839
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:1:tren_phai:0",
+              "rank": 19,
+              "score": 0.838279
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:tren_trai:0",
+              "rank": 20,
+              "score": 0.837141
+            }
+          ],
+          "dense": [
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_trai:0",
+              "rank": 1,
+              "score": 0.599529
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_phai:0",
+              "rank": 2,
+              "score": 0.29051
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:12:tren_trai:0",
+              "rank": 3,
+              "score": 0.28979
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_phai:0",
+              "rank": 4,
+              "score": 0.265288
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_phai:0",
+              "rank": 5,
+              "score": 0.264005
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:12:tren_phai:0",
+              "rank": 6,
+              "score": 0.261724
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:duoi_phai:0",
+              "rank": 7,
+              "score": 0.256001
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_trai:0",
+              "rank": 8,
+              "score": 0.253181
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_phai:0",
+              "rank": 9,
+              "score": 0.248476
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:8:duoi_trai:0",
+              "rank": 10,
+              "score": 0.24757
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:12:duoi_trai:0",
+              "rank": 11,
+              "score": 0.243454
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:10:duoi_phai:0",
+              "rank": 12,
+              "score": 0.243118
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_trai:0",
+              "rank": 13,
+              "score": 0.237968
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:11:duoi_phai:0",
+              "rank": 14,
+              "score": 0.235173
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0",
+              "rank": 15,
+              "score": 0.235112
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_trai:0",
+              "rank": 16,
+              "score": 0.222987
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:duoi_trai:0",
+              "rank": 17,
+              "score": 0.216664
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:tren_phai:0",
+              "rank": 18,
+              "score": 0.213119
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:tren_phai:0",
+              "rank": 19,
+              "score": 0.211672
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:duoi_phai:0",
+              "rank": 20,
+              "score": 0.211522
+            }
+          ],
+          "fused": [
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:9:tren_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:8:tren_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:11:tren_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:tren_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:tren_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:1:duoi_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:1:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:duoi_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:duoi_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:tren_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:9:duoi_trai:0"
+          ]
+        }
+      ],
+      "contexts": [
+        {
+          "seq": 1,
+          "stage": null,
+          "phase": null,
+          "included": [
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0"
+          ],
+          "dropped": [],
+          "used_tokens": 936,
+          "budget": 4000
+        }
+      ],
+      "calls": [
+        {
+          "call_id": "390c8bed98d34dd394c6bdb011fd655c",
+          "request_id": "67b0c9d12be74e6ba0600b707ae113a5",
+          "seq": 1,
+          "channel": "online",
+          "phase": null,
+          "stage": "retrieve_pool",
+          "kind": "embedding",
+          "provider": "openai",
+          "model_requested": "text-embedding-3-small",
+          "model_returned": "text-embedding-3-small",
+          "policy": "F_v3",
+          "policy_version": "m0-1",
+          "prompt_version": null,
+          "repair": false,
+          "status": "ok",
+          "usage": {
+            "input": 33,
+            "cached_input": 0,
+            "output": 0,
+            "total": 33
+          },
+          "usage_raw": {
+            "prompt_tokens": 33,
+            "total_tokens": 33
+          },
+          "missing_reason": null,
+          "provider_request": true,
+          "n_texts": 1,
+          "error_type": null,
+          "latency_ms": 651.96
+        },
+        {
+          "call_id": "0d9b76c34e8d4294af319248cd4b4768",
+          "request_id": "67b0c9d12be74e6ba0600b707ae113a5",
+          "seq": 2,
+          "channel": "online",
+          "phase": null,
+          "stage": "generate",
+          "kind": "chat",
+          "provider": "openai",
+          "model_requested": "gpt-4o-mini",
+          "model_returned": "gpt-4o-mini-2024-07-18",
+          "policy": "F_v3",
+          "policy_version": "m0-1",
+          "prompt_version": "grounded-json-v3-fast",
+          "repair": false,
+          "status": "ok",
+          "usage": {
+            "input": 997,
+            "cached_input": 0,
+            "output": 69,
+            "total": 1066
+          },
+          "usage_raw": {
+            "completion_tokens": 69,
+            "prompt_tokens": 997,
+            "total_tokens": 1066,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "missing_reason": null,
+          "provider_request": true,
+          "n_texts": null,
+          "error_type": null,
+          "latency_ms": 1756.76
+        },
+        {
+          "call_id": "cc80e16928394dc3b11cedf165c3953e",
+          "request_id": "67b0c9d12be74e6ba0600b707ae113a5",
+          "seq": 3,
+          "channel": "online",
+          "phase": null,
+          "stage": "repair",
+          "kind": "chat",
+          "provider": "openai",
+          "model_requested": "gpt-4o-mini",
+          "model_returned": "gpt-4o-mini-2024-07-18",
+          "policy": "F_v3",
+          "policy_version": "m0-1",
+          "prompt_version": "grounded-json-v3-fast",
+          "repair": true,
+          "status": "ok",
+          "usage": {
+            "input": 1078,
+            "cached_input": 1024,
+            "output": 69,
+            "total": 1147
+          },
+          "usage_raw": {
+            "completion_tokens": 69,
+            "prompt_tokens": 1078,
+            "total_tokens": 1147,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 1024,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "missing_reason": null,
+          "provider_request": true,
+          "n_texts": null,
+          "error_type": null,
+          "latency_ms": 1799.88
+        }
+      ],
+      "ledger_totals": {
+        "chat_requests": 2,
+        "embedding_requests": 1,
+        "embedding_texts": 1,
+        "judge_requests": 0,
+        "rerank_requests": 0,
+        "failed_requests": 0,
+        "usage_missing": 0,
+        "embedding_memo_hits": 0,
+        "chat_input_tokens": 2075,
+        "chat_cached_input_tokens": 1024,
+        "chat_output_tokens": 138,
+        "embedding_tokens": 33,
+        "judge_input_tokens": 0,
+        "judge_output_tokens": 0,
+        "rerank_input_tokens": 0,
+        "rerank_output_tokens": 0
+      },
+      "initial_chunk_ids": [
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_trai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_phai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_phai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_trai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0"
+      ],
+      "coverage": "full",
+      "missing": [],
+      "coverage_state": "valid",
+      "cap_flags": {
+        "enforced": true,
+        "chat_requests": 2,
+        "chat_cap_exceeded": false,
+        "embedding_requests": 1,
+        "embedding_cap_exceeded": false,
+        "chat_input_tokens": 2075,
+        "prompt_soft_cap_exceeded": false,
+        "repairs_used": 1
+      },
+      "prompt_versions": {
+        "generate": "grounded-json-v3-fast"
+      },
+      "repairs_used": 1,
+      "schema": "grounded-json-v3-fast",
+      "effective_query_sha256": "ba0d7a874e0689e4865119b773662b225b94312fbfb41f8bd59c510cdf05c0b9",
+      "repetition": 2,
+      "protocol_role": "dev",
+      "status": "citation_rejected",
+      "answer": "Câu trả lời của AI chưa gắn nguồn hợp lệ nên đã bị ẩn để tránh thông tin chưa kiểm chứng.",
+      "citations": [],
+      "drafts": [
+        {
+          "stage": "generate",
+          "phase": null,
+          "validation_errors": [
+            "missing_citation",
+            "uncited_paragraph"
+          ]
+        },
+        {
+          "stage": "repair",
+          "phase": null,
+          "validation_errors": []
+        }
+      ],
+      "judge_calls": [],
+      "judge_totals": {
+        "chat_requests": 0,
+        "embedding_requests": 0,
+        "embedding_texts": 0,
+        "judge_requests": 0,
+        "rerank_requests": 0,
+        "failed_requests": 0,
+        "usage_missing": 0,
+        "embedding_memo_hits": 0,
+        "chat_input_tokens": 0,
+        "chat_cached_input_tokens": 0,
+        "chat_output_tokens": 0,
+        "embedding_tokens": 0,
+        "judge_input_tokens": 0,
+        "judge_output_tokens": 0,
+        "rerank_input_tokens": 0,
+        "rerank_output_tokens": 0
+      },
+      "judge_evidence_scope": "cited",
+      "context_gold_coverage": 1.0
+    },
+    {
+      "question_id": "O03",
+      "split": "dev",
+      "subject_ids": [
+        "it3100"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 150,
+        "prompt_tokens": 1004,
+        "total_tokens": 1154,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "1affddbc164a4a71a0a59e5dba0ce3a5",
+      "latency_ms": 3556.68,
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "context_coverage": 1.0,
+      "trace": [
+        {
+          "stage": "generate",
+          "usage": {
+            "completion_tokens": 150,
+            "prompt_tokens": 1004,
+            "total_tokens": 1154,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "model": "gpt-4o-mini-2024-07-18",
+          "latency_ms": 2690.35
+        }
+      ],
+      "pipeline_usage": {
+        "completion_tokens": 150,
+        "prompt_tokens": 1004,
+        "total_tokens": 1154
+      },
+      "retrieval_stop": "coverage_disabled",
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng ý đáp án tham khảo và các phát biểu đều được trích dẫn từ đoạn bằng chứng có trong tài liệu.",
+      "citation_support": {
+        "E1": "supports"
+      },
+      "judge_latency_ms": 1655.54,
+      "correctness": "correct",
+      "correctness_reason": "Nội dung câu trả lời đúng với các ý chính về nạp chồng và ghi đè phương thức.",
+      "request_id": "e8f9c43d1967452aad49e9a15743db12",
+      "policy": "F_v3",
+      "policy_version": "m0-1",
+      "embedding_memo": true,
+      "context_chunk_ids": [
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:duoi_trai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_trai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_trai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_phai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_phai:0"
+      ],
+      "dropped": [],
+      "retrievals": [
+        {
+          "seq": 1,
+          "stage": "retrieve_pool",
+          "phase": null,
+          "method": "hybrid",
+          "k": 20,
+          "page": null,
+          "bm25": [
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:duoi_trai:0",
+              "rank": 1,
+              "score": 21.287054
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:10:tren_trai:0",
+              "rank": 2,
+              "score": 12.599451
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_phai:0",
+              "rank": 3,
+              "score": 7.884079
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:10:duoi_phai:0",
+              "rank": 4,
+              "score": 7.517574
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_trai:0",
+              "rank": 5,
+              "score": 7.379778
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:duoi_phai:0",
+              "rank": 6,
+              "score": 5.417091
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:1:tren_phai:0",
+              "rank": 7,
+              "score": 4.754981
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_trai:0",
+              "rank": 8,
+              "score": 4.704235
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0",
+              "rank": 9,
+              "score": 4.522673
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:9:tren_phai:0",
+              "rank": 10,
+              "score": 4.178939
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_phai:0",
+              "rank": 11,
+              "score": 4.076462
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:10:duoi_trai:0",
+              "rank": 12,
+              "score": 4.048156
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:8:tren_phai:0",
+              "rank": 13,
+              "score": 3.916126
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:tren_trai:0",
+              "rank": 14,
+              "score": 3.817843
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:9:duoi_trai:0",
+              "rank": 15,
+              "score": 3.782116
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_phai:0",
+              "rank": 16,
+              "score": 3.493592
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_trai:0",
+              "rank": 17,
+              "score": 3.229408
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_trai:0",
+              "rank": 18,
+              "score": 3.174091
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:12:duoi_trai:0",
+              "rank": 19,
+              "score": 3.083635
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_trai:0",
+              "rank": 20,
+              "score": 2.516454
+            }
+          ],
+          "dense": [
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:duoi_trai:0",
+              "rank": 1,
+              "score": 0.426242
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_phai:0",
+              "rank": 2,
+              "score": 0.385109
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:tren_phai:0",
+              "rank": 3,
+              "score": 0.351218
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:1:duoi_phai:0",
+              "rank": 4,
+              "score": 0.350106
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:1:duoi_trai:0",
+              "rank": 5,
+              "score": 0.348717
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:11:tren_trai:0",
+              "rank": 6,
+              "score": 0.34809
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:duoi_phai:0",
+              "rank": 7,
+              "score": 0.347572
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:tren_phai:0",
+              "rank": 8,
+              "score": 0.347489
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_trai:0",
+              "rank": 9,
+              "score": 0.345696
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:duoi_trai:0",
+              "rank": 10,
+              "score": 0.341783
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:tren_trai:0",
+              "rank": 11,
+              "score": 0.338488
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:tren_trai:0",
+              "rank": 12,
+              "score": 0.337012
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_trai:0",
+              "rank": 13,
+              "score": 0.335684
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_phai:0",
+              "rank": 14,
+              "score": 0.334501
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:12:duoi_trai:0",
+              "rank": 15,
+              "score": 0.323806
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_trai:0",
+              "rank": 16,
+              "score": 0.322713
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0",
+              "rank": 17,
+              "score": 0.320683
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:11:duoi_phai:0",
+              "rank": 18,
+              "score": 0.318311
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_phai:0",
+              "rank": 19,
+              "score": 0.311704
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_trai:0",
+              "rank": 20,
+              "score": 0.311343
+            }
+          ],
+          "fused": [
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:tren_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:1:duoi_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:tren_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:1:tren_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:11:tren_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:1:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:tren_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:10:tren_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:12:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:duoi_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:tren_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:duoi_phai:0"
+          ]
+        }
+      ],
+      "contexts": [
+        {
+          "seq": 1,
+          "stage": null,
+          "phase": null,
+          "included": [
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_phai:0"
+          ],
+          "dropped": [],
+          "used_tokens": 926,
+          "budget": 4000
+        }
+      ],
+      "calls": [
+        {
+          "call_id": "347f05b0e74c431f9217520aaf179217",
+          "request_id": "e8f9c43d1967452aad49e9a15743db12",
+          "seq": 1,
+          "channel": "online",
+          "phase": null,
+          "stage": "retrieve_pool",
+          "kind": "embedding",
+          "provider": "openai",
+          "model_requested": "text-embedding-3-small",
+          "model_returned": "text-embedding-3-small",
+          "policy": "F_v3",
+          "policy_version": "m0-1",
+          "prompt_version": null,
+          "repair": false,
+          "status": "ok",
+          "usage": {
+            "input": 36,
+            "cached_input": 0,
+            "output": 0,
+            "total": 36
+          },
+          "usage_raw": {
+            "prompt_tokens": 36,
+            "total_tokens": 36
+          },
+          "missing_reason": null,
+          "provider_request": true,
+          "n_texts": 1,
+          "error_type": null,
+          "latency_ms": 605.65
+        },
+        {
+          "call_id": "470607b43d634141a40b9920eb9d570d",
+          "request_id": "e8f9c43d1967452aad49e9a15743db12",
+          "seq": 2,
+          "channel": "online",
+          "phase": null,
+          "stage": "generate",
+          "kind": "chat",
+          "provider": "openai",
+          "model_requested": "gpt-4o-mini",
+          "model_returned": "gpt-4o-mini-2024-07-18",
+          "policy": "F_v3",
+          "policy_version": "m0-1",
+          "prompt_version": "grounded-json-v3-fast",
+          "repair": false,
+          "status": "ok",
+          "usage": {
+            "input": 1004,
+            "cached_input": 0,
+            "output": 150,
+            "total": 1154
+          },
+          "usage_raw": {
+            "completion_tokens": 150,
+            "prompt_tokens": 1004,
+            "total_tokens": 1154,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "missing_reason": null,
+          "provider_request": true,
+          "n_texts": null,
+          "error_type": null,
+          "latency_ms": 2688.64
+        }
+      ],
+      "ledger_totals": {
+        "chat_requests": 1,
+        "embedding_requests": 1,
+        "embedding_texts": 1,
+        "judge_requests": 0,
+        "rerank_requests": 0,
+        "failed_requests": 0,
+        "usage_missing": 0,
+        "embedding_memo_hits": 0,
+        "chat_input_tokens": 1004,
+        "chat_cached_input_tokens": 0,
+        "chat_output_tokens": 150,
+        "embedding_tokens": 36,
+        "judge_input_tokens": 0,
+        "judge_output_tokens": 0,
+        "rerank_input_tokens": 0,
+        "rerank_output_tokens": 0
+      },
+      "initial_chunk_ids": [
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:duoi_trai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_trai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_trai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_phai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_phai:0"
+      ],
+      "coverage": "full",
+      "missing": [],
+      "coverage_state": "valid",
+      "cap_flags": {
+        "enforced": true,
+        "chat_requests": 1,
+        "chat_cap_exceeded": false,
+        "embedding_requests": 1,
+        "embedding_cap_exceeded": false,
+        "chat_input_tokens": 1004,
+        "prompt_soft_cap_exceeded": false,
+        "repairs_used": 0
+      },
+      "prompt_versions": {
+        "generate": "grounded-json-v3-fast"
+      },
+      "repairs_used": 0,
+      "schema": "grounded-json-v3-fast",
+      "effective_query_sha256": "14eda1f626bdcfef15f3aa9f0af7a07fd29fc7eeae4e39813901967c44a80a76",
+      "repetition": 2,
+      "protocol_role": "dev",
+      "status": "answered",
+      "answer": "Tài liệu minh họa đa hình qua nạp chồng và ghi đè phương thức như sau: Nạp chồng phương thức là khi có nhiều phương thức cùng tên nhưng hoạt động khác nhau, ví dụ như Add(int x, int y), Add(float x, float y), và Add(float x, float y, float z) [E1]. Ghi đè phương thức là khi một lớp con có thể định nghĩa lại phương thức của lớp cha, ví dụ, phương thức quẹt thẻ của Intern khác với phương thức quẹt thẻ của Staff [E1].",
+      "citations": [
+        {
+          "evidence_id": "E1",
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:duoi_trai:0",
+          "page": 7,
+          "version": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23"
+        }
+      ],
+      "drafts": [
+        {
+          "stage": "generate",
+          "phase": null,
+          "validation_errors": []
+        }
+      ],
+      "judge_calls": [
+        {
+          "call_id": "c6be472da54544aca92786937ac80cc5",
+          "request_id": "e8f9c43d1967452aad49e9a15743db12",
+          "seq": 1,
+          "channel": "eval",
+          "phase": null,
+          "stage": null,
+          "kind": "judge",
+          "provider": "openai",
+          "model_requested": "gpt-4o-mini",
+          "model_returned": "gpt-4o-mini-2024-07-18",
+          "policy": null,
+          "policy_version": null,
+          "prompt_version": null,
+          "repair": false,
+          "status": "ok",
+          "usage": {
+            "input": 724,
+            "cached_input": 0,
+            "output": 60,
+            "total": 784
+          },
+          "usage_raw": {
+            "completion_tokens": 60,
+            "prompt_tokens": 724,
+            "total_tokens": 784,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "missing_reason": null,
+          "provider_request": true,
+          "n_texts": null,
+          "error_type": null,
+          "latency_ms": 1653.83
+        },
+        {
+          "call_id": "5cd38a2510b14215b26c06622ec3d7ca",
+          "request_id": "e8f9c43d1967452aad49e9a15743db12",
+          "seq": 2,
+          "channel": "eval",
+          "phase": null,
+          "stage": null,
+          "kind": "judge",
+          "provider": "openai",
+          "model_requested": "gpt-4o-mini",
+          "model_returned": "gpt-4o-mini-2024-07-18",
+          "policy": null,
+          "policy_version": null,
+          "prompt_version": null,
+          "repair": false,
+          "status": "ok",
+          "usage": {
+            "input": 379,
+            "cached_input": 0,
+            "output": 35,
+            "total": 414
+          },
+          "usage_raw": {
+            "completion_tokens": 35,
+            "prompt_tokens": 379,
+            "total_tokens": 414,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "missing_reason": null,
+          "provider_request": true,
+          "n_texts": null,
+          "error_type": null,
+          "latency_ms": 1197.43
+        }
+      ],
+      "judge_totals": {
+        "chat_requests": 0,
+        "embedding_requests": 0,
+        "embedding_texts": 0,
+        "judge_requests": 2,
+        "rerank_requests": 0,
+        "failed_requests": 0,
+        "usage_missing": 0,
+        "embedding_memo_hits": 0,
+        "chat_input_tokens": 0,
+        "chat_cached_input_tokens": 0,
+        "chat_output_tokens": 0,
+        "embedding_tokens": 0,
+        "judge_input_tokens": 1103,
+        "judge_output_tokens": 95,
+        "rerank_input_tokens": 0,
+        "rerank_output_tokens": 0
+      },
+      "judge_evidence_scope": "cited",
+      "context_gold_coverage": 1.0
+    },
+    {
+      "question_id": "O04",
+      "split": "dev",
+      "subject_ids": [
+        "it3100"
+      ],
+      "answerable": true,
+      "answer_status": "answered",
+      "usage": {
+        "completion_tokens": 116,
+        "prompt_tokens": 1075,
+        "total_tokens": 1191,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model": "gpt-4o-mini-2024-07-18",
+      "run_id": "f3fadaf7a4ed4325a65abec31658be01",
+      "latency_ms": 3234.66,
+      "retrieval": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "context_coverage": 1.0,
+      "trace": [
+        {
+          "stage": "generate",
+          "usage": {
+            "completion_tokens": 116,
+            "prompt_tokens": 1075,
+            "total_tokens": 1191,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "model": "gpt-4o-mini-2024-07-18",
+          "latency_ms": 2471.61
+        }
+      ],
+      "pipeline_usage": {
+        "completion_tokens": 116,
+        "prompt_tokens": 1075,
+        "total_tokens": 1191
+      },
+      "retrieval_stop": "coverage_disabled",
+      "graded": true,
+      "verdict": "grounded",
+      "reason": "Câu trả lời đúng ý đáp án tham khảo và mọi phát biểu đều được trích dẫn từ đoạn bằng chứng tương ứng.",
+      "citation_support": {
+        "E1": "supports"
+      },
+      "judge_latency_ms": 1603.3,
+      "correctness": "correct",
+      "correctness_reason": "Câu trả lời nêu đúng sự khác biệt giữa thông điệp và phương thức.",
+      "request_id": "0df19e753f70498e8c3d794743f7b1c9",
+      "policy": "F_v3",
+      "policy_version": "m0-1",
+      "embedding_memo": true,
+      "context_chunk_ids": [
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_trai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_phai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:duoi_trai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_trai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0"
+      ],
+      "dropped": [],
+      "retrievals": [
+        {
+          "seq": 1,
+          "stage": "retrieve_pool",
+          "phase": null,
+          "method": "hybrid",
+          "k": 20,
+          "page": null,
+          "bm25": [
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_phai:0",
+              "rank": 1,
+              "score": 12.897841
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_trai:0",
+              "rank": 2,
+              "score": 10.325979
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0",
+              "rank": 3,
+              "score": 10.253276
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:duoi_trai:0",
+              "rank": 4,
+              "score": 10.181521
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:1:tren_phai:0",
+              "rank": 5,
+              "score": 8.10362
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:duoi_trai:0",
+              "rank": 6,
+              "score": 7.998385
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_trai:0",
+              "rank": 7,
+              "score": 6.433137
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:10:duoi_trai:0",
+              "rank": 8,
+              "score": 6.405622
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:8:duoi_phai:0",
+              "rank": 9,
+              "score": 5.925259
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_phai:0",
+              "rank": 10,
+              "score": 5.250044
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_trai:0",
+              "rank": 11,
+              "score": 4.907958
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_phai:0",
+              "rank": 12,
+              "score": 4.076462
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:10:tren_trai:0",
+              "rank": 13,
+              "score": 3.982265
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:tren_trai:0",
+              "rank": 14,
+              "score": 3.906311
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:tren_trai:0",
+              "rank": 15,
+              "score": 3.901533
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:12:duoi_trai:0",
+              "rank": 16,
+              "score": 3.083635
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_phai:0",
+              "rank": 17,
+              "score": 2.700355
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:9:duoi_trai:0",
+              "rank": 18,
+              "score": 2.640063
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_phai:0",
+              "rank": 19,
+              "score": 2.46323
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:tren_trai:0",
+              "rank": 20,
+              "score": 2.311464
+            }
+          ],
+          "dense": [
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_trai:0",
+              "rank": 1,
+              "score": 0.641222
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:duoi_trai:0",
+              "rank": 2,
+              "score": 0.469587
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_trai:0",
+              "rank": 3,
+              "score": 0.452853
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_phai:0",
+              "rank": 4,
+              "score": 0.44203
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_trai:0",
+              "rank": 5,
+              "score": 0.429767
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_phai:0",
+              "rank": 6,
+              "score": 0.40259
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_phai:0",
+              "rank": 7,
+              "score": 0.393452
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_phai:0",
+              "rank": 8,
+              "score": 0.385346
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0",
+              "rank": 9,
+              "score": 0.384507
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_phai:0",
+              "rank": 10,
+              "score": 0.3718
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:tren_trai:0",
+              "rank": 11,
+              "score": 0.360114
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:tren_trai:0",
+              "rank": 12,
+              "score": 0.359699
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:tren_trai:0",
+              "rank": 13,
+              "score": 0.358122
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:duoi_phai:0",
+              "rank": 14,
+              "score": 0.353885
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:tren_phai:0",
+              "rank": 15,
+              "score": 0.339063
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:tren_trai:0",
+              "rank": 16,
+              "score": 0.338716
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:tren_phai:0",
+              "rank": 17,
+              "score": 0.336448
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:11:tren_trai:0",
+              "rank": 18,
+              "score": 0.333919
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:duoi_phai:0",
+              "rank": 19,
+              "score": 0.33028
+            },
+            {
+              "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:1:duoi_phai:0",
+              "rank": 20,
+              "score": 0.329654
+            }
+          ],
+          "fused": [
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:duoi_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:tren_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:tren_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:1:tren_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:tren_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:8:duoi_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:2:tren_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:12:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:10:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:3:tren_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:11:tren_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:6:tren_phai:0"
+          ]
+        }
+      ],
+      "contexts": [
+        {
+          "seq": 1,
+          "stage": null,
+          "phase": null,
+          "included": [
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_phai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:duoi_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_trai:0",
+            "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0"
+          ],
+          "dropped": [],
+          "used_tokens": 1049,
+          "budget": 4000
+        }
+      ],
+      "calls": [
+        {
+          "call_id": "107332ccfb1d4f9f843367a98eb14566",
+          "request_id": "0df19e753f70498e8c3d794743f7b1c9",
+          "seq": 1,
+          "channel": "online",
+          "phase": null,
+          "stage": "retrieve_pool",
+          "kind": "embedding",
+          "provider": "openai",
+          "model_requested": "text-embedding-3-small",
+          "model_returned": "text-embedding-3-small",
+          "policy": "F_v3",
+          "policy_version": "m0-1",
+          "prompt_version": null,
+          "repair": false,
+          "status": "ok",
+          "usage": {
+            "input": 21,
+            "cached_input": 0,
+            "output": 0,
+            "total": 21
+          },
+          "usage_raw": {
+            "prompt_tokens": 21,
+            "total_tokens": 21
+          },
+          "missing_reason": null,
+          "provider_request": true,
+          "n_texts": 1,
+          "error_type": null,
+          "latency_ms": 467.1
+        },
+        {
+          "call_id": "6cac650defd54238924b62d7a45cba32",
+          "request_id": "0df19e753f70498e8c3d794743f7b1c9",
+          "seq": 2,
+          "channel": "online",
+          "phase": null,
+          "stage": "generate",
+          "kind": "chat",
+          "provider": "openai",
+          "model_requested": "gpt-4o-mini",
+          "model_returned": "gpt-4o-mini-2024-07-18",
+          "policy": "F_v3",
+          "policy_version": "m0-1",
+          "prompt_version": "grounded-json-v3-fast",
+          "repair": false,
+          "status": "ok",
+          "usage": {
+            "input": 1075,
+            "cached_input": 0,
+            "output": 116,
+            "total": 1191
+          },
+          "usage_raw": {
+            "completion_tokens": 116,
+            "prompt_tokens": 1075,
+            "total_tokens": 1191,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "missing_reason": null,
+          "provider_request": true,
+          "n_texts": null,
+          "error_type": null,
+          "latency_ms": 2469.97
+        }
+      ],
+      "ledger_totals": {
+        "chat_requests": 1,
+        "embedding_requests": 1,
+        "embedding_texts": 1,
+        "judge_requests": 0,
+        "rerank_requests": 0,
+        "failed_requests": 0,
+        "usage_missing": 0,
+        "embedding_memo_hits": 0,
+        "chat_input_tokens": 1075,
+        "chat_cached_input_tokens": 0,
+        "chat_output_tokens": 116,
+        "embedding_tokens": 21,
+        "judge_input_tokens": 0,
+        "judge_output_tokens": 0,
+        "rerank_input_tokens": 0,
+        "rerank_output_tokens": 0
+      },
+      "initial_chunk_ids": [
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_trai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_phai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:7:duoi_trai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:tren_trai:0",
+        "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:4:duoi_trai:0"
+      ],
+      "coverage": "full",
+      "missing": [],
+      "coverage_state": "valid",
+      "cap_flags": {
+        "enforced": true,
+        "chat_requests": 1,
+        "chat_cap_exceeded": false,
+        "embedding_requests": 1,
+        "embedding_cap_exceeded": false,
+        "chat_input_tokens": 1075,
+        "prompt_soft_cap_exceeded": false,
+        "repairs_used": 0
+      },
+      "prompt_versions": {
+        "generate": "grounded-json-v3-fast"
+      },
+      "repairs_used": 0,
+      "schema": "grounded-json-v3-fast",
+      "effective_query_sha256": "0f308cbf22828d9ec048a17416ce03c642f6d7991df8c017f23869e59d209651",
+      "repetition": 2,
+      "protocol_role": "dev",
+      "status": "answered",
+      "answer": "Thông điệp và phương thức khác nhau ở chỗ: Thông điệp được gửi từ đối tượng này đến đối tượng kia mà không bao gồm đoạn mã thực sự sẽ được thực thi, trong khi phương thức là thủ tục/hàm trong ngôn ngữ lập trình cấu trúc, thực thi dịch vụ được yêu cầu bởi thông điệp và là đoạn mã sẽ được thực thi để đáp ứng thông điệp đó [E1].",
+      "citations": [
+        {
+          "evidence_id": "E1",
+          "chunk_id": "bef9c44763584baeb3b19074dd32e266:1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23:5:duoi_trai:0",
+          "page": 5,
+          "version": "1fa57e6a3b112ca50bd5bbed4de9a917db4cedd0cb96365c588776a1f554cb23"
+        }
+      ],
+      "drafts": [
+        {
+          "stage": "generate",
+          "phase": null,
+          "validation_errors": []
+        }
+      ],
+      "judge_calls": [
+        {
+          "call_id": "3c30abd781894b7aa282cd0dd7dfa4ff",
+          "request_id": "0df19e753f70498e8c3d794743f7b1c9",
+          "seq": 1,
+          "channel": "eval",
+          "phase": null,
+          "stage": null,
+          "kind": "judge",
+          "provider": "openai",
+          "model_requested": "gpt-4o-mini",
+          "model_returned": "gpt-4o-mini-2024-07-18",
+          "policy": null,
+          "policy_version": null,
+          "prompt_version": null,
+          "repair": false,
+          "status": "ok",
+          "usage": {
+            "input": 633,
+            "cached_input": 0,
+            "output": 58,
+            "total": 691
+          },
+          "usage_raw": {
+            "completion_tokens": 58,
+            "prompt_tokens": 633,
+            "total_tokens": 691,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "missing_reason": null,
+          "provider_request": true,
+          "n_texts": null,
+          "error_type": null,
+          "latency_ms": 1601.59
+        },
+        {
+          "call_id": "de4da727d4524e7eb27532de32372707",
+          "request_id": "0df19e753f70498e8c3d794743f7b1c9",
+          "seq": 2,
+          "channel": "eval",
+          "phase": null,
+          "stage": null,
+          "kind": "judge",
+          "provider": "openai",
+          "model_requested": "gpt-4o-mini",
+          "model_returned": "gpt-4o-mini-2024-07-18",
+          "policy": null,
+          "policy_version": null,
+          "prompt_version": null,
+          "repair": false,
+          "status": "ok",
+          "usage": {
+            "input": 327,
+            "cached_input": 0,
+            "output": 30,
+            "total": 357
+          },
+          "usage_raw": {
+            "completion_tokens": 30,
+            "prompt_tokens": 327,
+            "total_tokens": 357,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "missing_reason": null,
+          "provider_request": true,
+          "n_texts": null,
+          "error_type": null,
+          "latency_ms": 1403.14
+        }
+      ],
+      "judge_totals": {
+        "chat_requests": 0,
+        "embedding_requests": 0,
+        "embedding_texts": 0,
+        "judge_requests": 2,
+        "rerank_requests": 0,
+        "failed_requests": 0,
+        "usage_missing": 0,
+        "embedding_memo_hits": 0,
+        "chat_input_tokens": 0,
+        "chat_cached_input_tokens": 0,
+        "chat_output_tokens": 0,
+        "embedding_tokens": 0,
+        "judge_input_tokens": 960,
+        "judge_output_tokens": 88,
+        "rerank_input_tokens": 0,
+        "rerank_output_tokens": 0
+      },
+      "judge_evidence_scope": "cited",
+      "context_gold_coverage": 1.0
+    }
+  ],
+  "instrumented": true,
+  "policy": "F_v3",
+  "policy_version": "m0-1",
+  "ledger_version": "ledger-v1",
+  "embedding_memo": true,
+  "repetition": 2,
+  "protocol_role": "dev",
+  "judge_evidence": "cited",
+  "judge_prompt_sha256": "80d9f0e4e9d773aafb9dd6e3e76465ea5b5aafe3a3d99bdb6e0e10df048a637e",
+  "correctness_prompt_sha256": "5b323e146f07c731e01186f35c88ef7487fa3ed9a663a98ea033bef1bab21719",
+  "authorization": {
+    "protocol_role": "dev",
+    "dataset_sha256": "797b1b4ab8b88584d094b0bb3163664274fbf2c07816345269895ebd9f647de8",
+    "manifest_sha256": "3134ab7b36fc60ed446d95c2ac15a49de93006d9689ec2bfc0a0f5a4985b5322",
+    "freeze_id": "freeze-6ae00d2c83fda2f4",
+    "snapshot_id": "6916b5ee0f4f455e80e66145eae6f421",
+    "question_ids": [
+      "O01",
+      "O02",
+      "O03",
+      "O04"
+    ]
+  },
+  "created_at": "2026-11-30T09:30:33.668102+00:00",
+  "dataset_sha256": "797b1b4ab8b88584d094b0bb3163664274fbf2c07816345269895ebd9f647de8",
+  "code_sha256": {
+    "config.py": "7a008d5209511c3f7c71055b1d70a6909f4592452dfa256b66320706f62a00fc",
+    "ingestion.py": "061d28b8ab79b48e01f1089ed0e274f000babe5183a126a55bf5746958b1f43d",
+    "retrieval.py": "3e05a4aa0128bdde91fa30d20c06e0f8751dfe23bf39a653c571a06f61e71f57",
+    "storage.py": "9bd67dadf4a2c49f856e5a224a9f06c1d455d90b46152fd72995176bc0714843",
+    "rag.py": "c5e7d6c5df6eb619b62128e75c72de255ea6895ebc289771a5d56dc6d9dc95ed",
+    "evaluate.py": "d74bdffd66a39fa5c60c9375fadd726084f1ad89950e9c5d64ac72105c1d2cfe"
+  },
+  "support_code_sha256": {
+    "errors.py": "0650308dd0f084b4ca0dea99bd516e94b2183c3c1f4fbae2614174f9748f1ff6",
+    "telemetry.py": "a2ebcfa4c8532f3efff6d235c5fd2cd8383f9e325cb738ebc92d4544961a23fd"
+  },
+  "prompt_sha256": {
+    "generate_v2": "fba3a2cd31cbb956560d733ca515a183e3fa227f7bb181ef146a8023ff066fea",
+    "generate_v3_fast": "07ad5efdedae39cf7d04586d61b041f34961e1b37a7609d12760214d8e532d79",
+    "closed_book": "088116a6bae2c61e0a0f78107f64548340c013e1e78dffdf6b9379799addefdf",
+    "expand": "f3188ea02cf8538f9aef2542069180870275d80152aa38cadb838fc5d1fa7141",
+    "select": "a0da4b05b940f5ef0fe19170687b0e714977d5fde96d9b345e16c85b52604600",
+    "verify": "963b4c9be6aaf3f285fe751152c585d25bcd0be7070dbdb976ea7d498ca31d82",
+    "judge": "80d9f0e4e9d773aafb9dd6e3e76465ea5b5aafe3a3d99bdb6e0e10df048a637e",
+    "correctness": "5b323e146f07c731e01186f35c88ef7487fa3ed9a663a98ea033bef1bab21719"
+  },
+  "git_head": "c2485186acd4a9ef481975938bf0dab5d5968500",
+  "git_dirty": false
+}

@@ -1,0 +1,320 @@
+{
+  "schema": 1,
+  "kind": "source_checked_prolog_example",
+  "source_sha256": "bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801",
+  "output_directory": "runtime\\ocr_trials\\ktlt_prolog_20261116",
+  "summary": {
+    "new_source_checked_pages": [
+      22
+    ],
+    "new_regions": 2,
+    "regions": 60,
+    "chunks": 60,
+    "pages_with_trial_regions": 45,
+    "page_status_counts": {
+      "excluded_non_learning": 2,
+      "main_text_source_checked": 30,
+      "partial_source_checked": 15,
+      "raw_only_held": 2
+    },
+    "held_pages": [
+      3,
+      4,
+      7,
+      11,
+      13,
+      14,
+      15,
+      28,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      46
+    ],
+    "new_ocr_calls": 0,
+    "production_ready": false,
+    "document_approved": false,
+    "inherited_source_spelling_notes": 1
+  },
+  "validation": {
+    "errors": [],
+    "documents": 1,
+    "chunks": 60,
+    "chunks_by_version": {
+      "06268541a6754b418223a376acbbb638": 60
+    },
+    "no_text_regions": 0
+  },
+  "integrity": {
+    "edge_facts": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "f"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "c",
+        "a"
+      ],
+      [
+        "d",
+        "e"
+      ],
+      [
+        "e",
+        "a"
+      ],
+      [
+        "e",
+        "c"
+      ]
+    ],
+    "variables": [
+      "Current",
+      "Elt",
+      "Finish",
+      "Hd",
+      "Next",
+      "Start",
+      "Target",
+      "Tl",
+      "Visited"
+    ],
+    "comparison_operators": [
+      "\\=="
+    ],
+    "rule_separators": 6,
+    "clause_terminators": 14,
+    "reviewed_delimiters": {
+      "balanced": true,
+      "unclosed": [],
+      "unclosed_quote": null
+    },
+    "raw_delimiters": {
+      "balanced": true,
+      "unclosed": [],
+      "unclosed_quote": null
+    },
+    "compiled_or_interpreted": false,
+    "algorithm_correctness_tested": false,
+    "raw_char_edits": 11,
+    "reference_chars": 506,
+    "normalization": "NFC and whitespace collapse only; case/operator/clause punctuation retained"
+  },
+  "base_experiment": "experiments\\20261116_ocr_ktlt_headers.json",
+  "base_experiment_sha256": "9f090fc68344d2639c1a99ce23921ec533f98a987c4f64b8d86155014f85836d",
+  "raw_ocr_input": "runtime\\ocr_trials\\ktlt_full_review_20261116\\raw\\p22.json",
+  "raw_ocr_sha256": "5c1be4f66340e041ce5de5eb31904b147844ad8ef5b521a1f54c613420773317",
+  "retrieval_checks": [
+    {
+      "query": "Prolog danh sách cạnh logic",
+      "expected": "p22_caption",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=22"
+    },
+    {
+      "query": "dumb_path Start Finish edge",
+      "expected": "p22_prolog_code",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=22"
+    },
+    {
+      "query": "smart_path Current Target Visited",
+      "expected": "p22_prolog_code",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=22"
+    },
+    {
+      "query": "non_member Elt Hd Tl",
+      "expected": "p22_prolog_code",
+      "rank": 1,
+      "source_uri": "file:///C:/Users/ADMIN/Desktop/KH%20DATN/runtime/sources/bb3e464968060557ce234b0b445a12862f9dde94cff987de27bb1b3eadffc801.pdf#page=22"
+    }
+  ],
+  "previous_rechecked": [
+    {
+      "query": "iostream cin cout cerr clog",
+      "expected": "p31_row_iostream",
+      "rank": 1
+    },
+    {
+      "query": "iomanip setw setprecision",
+      "expected": "p31_row_iomanip",
+      "rank": 1
+    },
+    {
+      "query": "fstream dịch vụ xử lý file người dùng",
+      "expected": "p31_row_fstream",
+      "rank": 1
+    },
+    {
+      "query": "cout ostream insertion operator",
+      "expected": "p32_prose_before_code",
+      "rank": 1
+    },
+    {
+      "query": "endl dòng mới tại cuối dòng",
+      "expected": "p32_prose_after_code",
+      "rank": 1
+    },
+    {
+      "query": "Xin chao C++ Gia tri cua str la",
+      "expected": "p32_cpp_code",
+      "rank": 1
+    },
+    {
+      "query": "cin bàn phím extraction operator",
+      "expected": "p33_prose_before_code",
+      "rank": 1
+    },
+    {
+      "query": "char ten 50 Nhap ten cua ban viet lien",
+      "expected": "p33_cpp_code",
+      "rank": 1
+    },
+    {
+      "query": "quản lý bộ nhớ kỹ thuật đệ quy",
+      "expected": "p02_main_text",
+      "rank": 1
+    },
+    {
+      "query": "ba thành phần mô thức cú pháp ngữ nghĩa",
+      "expected": "p10_main_text",
+      "rank": 1
+    },
+    {
+      "query": "biên dịch toàn bộ chương trình nguồn thành mã máy trước khi thực hiện",
+      "expected": "p14_main_text",
+      "rank": 1
+    },
+    {
+      "query": "dịch thực hiện từng dòng lệnh",
+      "expected": "p15_main_text",
+      "rank": 1
+    },
+    {
+      "query": "Declarative Assignment Program flow Module",
+      "expected": "p18_main_text",
+      "rank": 1
+    },
+    {
+      "query": "giá trị trả về không thể biến đổi",
+      "expected": "p19_main_text",
+      "rank": 1
+    },
+    {
+      "query": "axioms inference rules queries",
+      "expected": "p21_main_text",
+      "rank": 1
+    },
+    {
+      "query": "Dennis Ritchie HĐH Unix",
+      "expected": "p26_main_text",
+      "rank": 1
+    },
+    {
+      "query": "Bjarne Stroustrup template namespace",
+      "expected": "p27_main_text",
+      "rank": 1
+    },
+    {
+      "query": "cin ten tuoi",
+      "expected": "p34_main_text",
+      "rank": 1
+    },
+    {
+      "query": "IPO chart input output processing",
+      "expected": "p38_main_text",
+      "rank": 1
+    },
+    {
+      "query": "Desk check Structured walkthrough Test data",
+      "expected": "p45_main_text",
+      "rank": 1
+    },
+    {
+      "query": "Extreme programming XP coding testing",
+      "expected": "p46_main_text",
+      "rank": 1
+    },
+    {
+      "query": "dead code documentation",
+      "expected": "p48_main_text",
+      "rank": 1
+    }
+  ],
+  "before": {
+    "db_sha256": "5586317489a6f43abe055f0ce77d9a463c0169d8c3a136cbdb9132fec194a561",
+    "active_snapshot": "7450bd841a704888abbc08bcb66aa730",
+    "status_counts": [
+      [
+        "needs_review",
+        49
+      ],
+      [
+        "processed",
+        143
+      ]
+    ]
+  },
+  "after": {
+    "db_sha256": "5586317489a6f43abe055f0ce77d9a463c0169d8c3a136cbdb9132fec194a561",
+    "active_snapshot": "7450bd841a704888abbc08bcb66aa730",
+    "status_counts": [
+      [
+        "needs_review",
+        49
+      ],
+      [
+        "processed",
+        143
+      ]
+    ]
+  },
+  "protected_experiments": {
+    "experiments\\20261106_ocr_ktlt_pilot.json": "43586b3921978586a4363ed34c66000af3d7d91e2558d55a1332342c0012bfdb",
+    "experiments\\20261106_ocr_ktlt_preprocess.json": "7486ac98180010b3d856cbb6e5ddf5511bd030dcdb45b4d1989f9f8bee0789ea",
+    "experiments\\20261106_ocr_ktlt_validation.json": "67a2f1d60358551ebb88f4620c8af38751a499aeec30dbd9b8317addab323e95",
+    "experiments\\20261116_ocr_ktlt_full_review.json": "d07fdf72426bb0d2f95b35da764ae550a1c157383dacc1d97592f944103f450f",
+    "experiments\\20261116_ocr_ktlt_headers.json": "9f090fc68344d2639c1a99ce23921ec533f98a987c4f64b8d86155014f85836d",
+    "experiments\\20261116_ocr_ktlt_recovery.json": "7211d52feacc6357842b0a356f050e461bd74a7fa5e93ae7d661cb07267a62fb",
+    "experiments\\20261116_ocr_ktlt_structured.json": "4c49b6a227ec83df9c17e53a2c8088636e14d856897380d554f9d982c76bec95"
+  },
+  "artifact_hashes": {
+    "runtime\\ocr_trials\\ktlt_prolog_20261116\\before.json": "24f34d7421497d741ef96462431ddf0d3fce2d4369e0ad4cd4fdc50c249bbce6",
+    "runtime\\ocr_trials\\ktlt_prolog_20261116\\code_checks.json": "fba8ddb91b3d74efbece0a86f00182e352fb18e1a43593a9ad17739ef62f79d3",
+    "runtime\\ocr_trials\\ktlt_prolog_20261116\\original_22.png": "4a31e3eb734711848a388443458316da35b69fa392587d7bbbde801535331333",
+    "runtime\\ocr_trials\\ktlt_prolog_20261116\\p22.pl": "ae0a0cbda3a915cd15978463a80544c57c71f63b825154c147322b885ceed2fc",
+    "runtime\\ocr_trials\\ktlt_prolog_20261116\\page_inventory.json": "573d4b7782c0c324127796154f552664cb3436307df2304c702107369edcfe3a",
+    "runtime\\ocr_trials\\ktlt_prolog_20261116\\prolog_code.png": "44eef54a0df2527ba94fa11e4a196b71bbe190062642bee3d8e4a54d5d5faa39",
+    "runtime\\ocr_trials\\ktlt_prolog_20261116\\prolog_last_lines.png": "377f54e8fa267a4509c24fb4743b1c13f05e5c96d6797c233196059a031290f3",
+    "runtime\\ocr_trials\\ktlt_prolog_20261116\\retrieval_checks.json": "f346c7e8e02f9f1d961f6440bf54b786d07d03d35db72d32ec3faa04beb06f71",
+    "runtime\\ocr_trials\\ktlt_prolog_20261116\\reviews.json": "b02cf5b7b73a73ad2e92dcb6cc195e4f80388a54e37094a50d5ce9ac417dc451",
+    "runtime\\ocr_trials\\ktlt_prolog_20261116\\source_annotations.json": "485292cb645087e79e7a98f23a76bf6d7aff74af794f3a091f8fe8386a6a687f",
+    "runtime\\ocr_trials\\ktlt_prolog_20261116\\source_images.json": "31fa2975b66b71a1e9191860b93ad8f08f9eca2ad4936137e898397ce0c06d8b",
+    "runtime\\ocr_trials\\ktlt_prolog_20261116\\artifact\\chunks.jsonl": "7cae35f2e2c149b19af2e7f7b7286ed33852779ae8d1b9cd637ff306dd2ea5b6",
+    "runtime\\ocr_trials\\ktlt_prolog_20261116\\artifact\\manifest.jsonl": "60c4b2f5e548daeedda1a272bb37cbf058853f20aa525a570586905f50518526",
+    "runtime\\ocr_trials\\ktlt_prolog_20261116\\artifact\\regions.jsonl": "a9346f7b50bb9b132bbe374361380749d67d7ccd73cde4cffb55c66e6a3eb9cd",
+    "runtime\\ocr_trials\\ktlt_prolog_20261116\\artifact\\summary.json": "5b8c848bec41d09eb1914aca822cb4af7976db7856534a7f3755d3d9780f111d"
+  },
+  "limitations": [
+    "Assistant source transcription; not independent human approval.",
+    "No Prolog execution, parser validation or algorithm-correctness claim.",
+    "Literal source operator is \\==; no automatic replacement with \\=.",
+    "OCR comparison is post-hoc source transcription on an already seen page, not an independent benchmark.",
+    "BM25 lexical probes do not validate Prolog operator semantics or generated answers.",
+    "No new OCR, API, embedding, application code, DB, active snapshot, source PDF or historical experiment changes."
+  ]
+}

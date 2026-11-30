@@ -1,0 +1,1304 @@
+{
+ "audit_version": "auto-validation-v1.1",
+ "dataset_sha256": "d6d9d695f2629faa1a32ad3cf1c34f24163041263c890b9d7f81cdbd6096d53d",
+ "dataset_version": "2026-11-29-test-v3-draft",
+ "snapshot_id": "6916b5ee0f4f455e80e66145eae6f421",
+ "dataset_snapshot_matches": true,
+ "created_at": "2026-11-30T04:54:37.047944+00:00",
+ "questions": 156,
+ "decisions": {
+  "accept": 156
+ },
+ "hard_failures": {},
+ "soft_flags": {
+  "support_unchecked_crosslingual": 36,
+  "seen_document": 56,
+  "answer_in_question": 4,
+  "near_duplicate_internal": 2,
+  "toc_like_evidence": 2
+ },
+ "types_accepted": {
+  "single_passage_multi_fact": 51,
+  "multi_passage": 26,
+  "single_fact": 61,
+  "unanswerable": 18
+ },
+ "near_duplicate_pairs_internal": 1,
+ "near_duplicate_pairs_dev": 0,
+ "independent_llm_reviewer": "not_performed: no provider permission or budget (DEC-03)",
+ "items": {
+  "V3-it4409-1": {
+   "hard": [],
+   "soft": [
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it4409-2": {
+   "hard": [],
+   "soft": [
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it4409-3": {
+   "hard": [],
+   "soft": [
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it4409-4": {
+   "hard": [],
+   "soft": [
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it4409-5": {
+   "hard": [],
+   "soft": [
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it4409-6": {
+   "hard": [],
+   "soft": [
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it4409-7": {
+   "hard": [],
+   "soft": [
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it4409-8": {
+   "hard": [],
+   "soft": [
+    "seen_document",
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "multi_passage",
+   "primary_eligible": true
+  },
+  "V3-it3420-1": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3420-2": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3420-3": {
+   "hard": [],
+   "soft": [
+    "answer_in_question"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it3420-4": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it3420-5": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3420-6": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it3420-7": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "multi_passage",
+   "primary_eligible": true
+  },
+  "V3-it3420-8": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "multi_passage",
+   "primary_eligible": true
+  },
+  "V3-it3011-1": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3011-2": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3011-3": {
+   "hard": [],
+   "soft": [
+    "answer_in_question",
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it3011-4": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it3011-5": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it3011-6": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3011-7": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "multi_passage",
+   "primary_eligible": true
+  },
+  "V3-it3011-8": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "multi_passage",
+   "primary_eligible": true
+  },
+  "V3-it4785-1": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it4785-2": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it4785-3": {
+   "hard": [],
+   "soft": [
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it4785-4": {
+   "hard": [],
+   "soft": [
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it4785-5": {
+   "hard": [],
+   "soft": [
+    "seen_document",
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it4785-6": {
+   "hard": [],
+   "soft": [
+    "seen_document",
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it4785-7": {
+   "hard": [],
+   "soft": [
+    "seen_document",
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it4785-8": {
+   "hard": [],
+   "soft": [
+    "seen_document",
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "multi_passage",
+   "primary_eligible": true
+  },
+  "V3-it3100-1": {
+   "hard": [],
+   "soft": [
+    "near_duplicate_internal",
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3100-2": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it3100-3": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "multi_passage",
+   "primary_eligible": true
+  },
+  "V3-it3100-4": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3100-5": {
+   "hard": [],
+   "soft": [
+    "answer_in_question",
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3100-6": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3040-1": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3040-2": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3040-3": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3040-4": {
+   "hard": [],
+   "soft": [
+    "near_duplicate_internal",
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3040-5": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it3040-6": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3040-7": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "multi_passage",
+   "primary_eligible": true
+  },
+  "V3-it3040-8": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "multi_passage",
+   "primary_eligible": true
+  },
+  "V3-it4409-u1": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "unanswerable",
+   "primary_eligible": true
+  },
+  "V3-it3011-u2": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "unanswerable",
+   "primary_eligible": true
+  },
+  "V3-it3420-u3": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "unanswerable",
+   "primary_eligible": true
+  },
+  "V3-it4785-u4": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "unanswerable",
+   "primary_eligible": true
+  },
+  "V3-it3100-u5": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "unanswerable",
+   "primary_eligible": true
+  },
+  "V3-it3040-u6": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "unanswerable",
+   "primary_eligible": true
+  },
+  "V3-it3120-1": {
+   "hard": [],
+   "soft": [
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it3120-2": {
+   "hard": [],
+   "soft": [
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3120-3": {
+   "hard": [],
+   "soft": [
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3120-4": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3120-5": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it3120-6": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3120-7": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it3120-8": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "multi_passage",
+   "primary_eligible": true
+  },
+  "V3-it2000-1": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it2000-2": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it2000-3": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it2000-4": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it2000-5": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it2000-6": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it2000-7": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it2000-8": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "multi_passage",
+   "primary_eligible": true
+  },
+  "V3-toan-roi-rac-1": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-toan-roi-rac-2": {
+   "hard": [],
+   "soft": [
+    "seen_document",
+    "support_unchecked_crosslingual",
+    "toc_like_evidence"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-toan-roi-rac-3": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-toan-roi-rac-4": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-toan-roi-rac-5": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-toan-roi-rac-6": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-toan-roi-rac-7": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-toan-roi-rac-8": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "multi_passage",
+   "primary_eligible": true
+  },
+  "V3-it4931-1": {
+   "hard": [],
+   "soft": [
+    "seen_document",
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it4931-2": {
+   "hard": [],
+   "soft": [
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it4931-3": {
+   "hard": [],
+   "soft": [
+    "seen_document",
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it4931-4": {
+   "hard": [],
+   "soft": [
+    "seen_document",
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it4931-5": {
+   "hard": [],
+   "soft": [
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it4931-6": {
+   "hard": [],
+   "soft": [
+    "seen_document",
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it4931-7": {
+   "hard": [],
+   "soft": [
+    "seen_document",
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it4931-8": {
+   "hard": [],
+   "soft": [
+    "seen_document",
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "multi_passage",
+   "primary_eligible": true
+  },
+  "V3-it3070-1": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it3070-2": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3070-3": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3070-4": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3070-5": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3070-6": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3070-7": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it3070-8": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "multi_passage",
+   "primary_eligible": true
+  },
+  "V3-it4611-1": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it4611-2": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it4611-3": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it4611-4": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it4611-5": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it4611-6": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it4611-7": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it4611-8": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "multi_passage",
+   "primary_eligible": true
+  },
+  "V3-it3120-U1": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "unanswerable",
+   "primary_eligible": true
+  },
+  "V3-it2000-U2": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "unanswerable",
+   "primary_eligible": true
+  },
+  "V3-toan-roi-rac-U3": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "unanswerable",
+   "primary_eligible": true
+  },
+  "V3-it4931-U4": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "unanswerable",
+   "primary_eligible": true
+  },
+  "V3-it3070-U5": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "unanswerable",
+   "primary_eligible": true
+  },
+  "V3-it4611-U6": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "unanswerable",
+   "primary_eligible": true
+  },
+  "V3-it3090-1": {
+   "hard": [],
+   "soft": [
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it3090-2": {
+   "hard": [],
+   "soft": [
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3090-3": {
+   "hard": [],
+   "soft": [
+    "answer_in_question",
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3090-4": {
+   "hard": [],
+   "soft": [
+    "seen_document",
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "multi_passage",
+   "primary_eligible": true
+  },
+  "V3-it3090-5": {
+   "hard": [],
+   "soft": [
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it3090-6": {
+   "hard": [],
+   "soft": [
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it3090-7": {
+   "hard": [],
+   "soft": [
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it3090-8": {
+   "hard": [],
+   "soft": [
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "multi_passage",
+   "primary_eligible": true
+  },
+  "V3-it4172-1": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it4172-2": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it4172-3": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it4172-4": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it4172-5": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it4172-6": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it4172-7": {
+   "hard": [],
+   "soft": [
+    "toc_like_evidence"
+   ],
+   "decision": "accept",
+   "question_type": "multi_passage",
+   "primary_eligible": true
+  },
+  "V3-it4172-8": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it4210-1": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it4210-2": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "multi_passage",
+   "primary_eligible": true
+  },
+  "V3-it4210-3": {
+   "hard": [],
+   "soft": [
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it4210-4": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it4210-5": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it4210-6": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it4210-7": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it4210-8": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it3170-1": {
+   "hard": [],
+   "soft": [
+    "support_unchecked_crosslingual"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3170-2": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3170-3": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it3170-4": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3170-5": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it3170-6": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it3170-7": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it3170-8": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "multi_passage",
+   "primary_eligible": true
+  },
+  "V3-it3080-1": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it3080-2": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3080-3": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it3080-4": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3080-5": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "multi_passage",
+   "primary_eligible": true
+  },
+  "V3-it3080-6": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_passage_multi_fact",
+   "primary_eligible": true
+  },
+  "V3-it3080-7": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "single_fact",
+   "primary_eligible": true
+  },
+  "V3-it3080-8": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "multi_passage",
+   "primary_eligible": true
+  },
+  "V3-cross-1": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "multi_passage",
+   "primary_eligible": true
+  },
+  "V3-cross-2": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "multi_passage",
+   "primary_eligible": true
+  },
+  "V3-cross-3": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "multi_passage",
+   "primary_eligible": true
+  },
+  "V3-cross-4": {
+   "hard": [],
+   "soft": [
+    "seen_document"
+   ],
+   "decision": "accept",
+   "question_type": "multi_passage",
+   "primary_eligible": true
+  },
+  "V3-it3090-u1": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "unanswerable",
+   "primary_eligible": true
+  },
+  "V3-it3090-u2": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "unanswerable",
+   "primary_eligible": true
+  },
+  "V3-it4172-u3": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "unanswerable",
+   "primary_eligible": true
+  },
+  "V3-it4210-u4": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "unanswerable",
+   "primary_eligible": true
+  },
+  "V3-it3170-u5": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "unanswerable",
+   "primary_eligible": true
+  },
+  "V3-it3080-u6": {
+   "hard": [],
+   "soft": [],
+   "decision": "accept",
+   "question_type": "unanswerable",
+   "primary_eligible": true
+  }
+ }
+}

@@ -13,6 +13,8 @@ from pathlib import PurePosixPath
 from contextlib import closing
 
 DEFAULT_DB = Path(__file__).resolve().parents[1] / "runtime" / "app.sqlite3"
+# Reason prefix written by the native-text gate; anything else accepted is a manual review.
+AUTOMATED_REVIEW_PREFIX = "Automated development review"
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS subjects (
  subject_id TEXT PRIMARY KEY, name TEXT NOT NULL, course_code TEXT,
@@ -341,11 +343,20 @@ class Storage:
             check = validate_artifact(artifact)
             if check["errors"] or check["chunks_by_version"].get(version_id, 0) == 0:
                 raise ValueError("Artifact khong hop le hoac khong co chunk cho phien ban")
+            with (artifact / "regions.jsonl").open(encoding="utf-8") as stream:
+                if any(
+                    (row := json.loads(line)).get("review_status") == "pending"
+                    and row.get("version_id") == version_id
+                    for line in stream
+                ):
+                    raise ValueError("Con vung OCR can doi chieu truoc khi duyet")
         with self.connection:
             self.connection.execute("BEGIN IMMEDIATE")
             # Repeat lifecycle checks under the write lock, so publication cannot race rejection.
             if self.get_version(version_id)["status"] not in ("needs_review", "processed"):
                 raise ValueError("Trang thai phien ban da thay doi")
+            if self.artifact_for(version_id) != artifact:
+                raise ValueError("Artifact da thay doi; can kiem tra lai")
             if (
                 not accepted
                 and self.connection.execute(
@@ -362,6 +373,20 @@ class Storage:
                 "UPDATE document_versions SET status=?,updated_at=CURRENT_TIMESTAMP WHERE version_id=?",
                 ("processed" if accepted else "needs_review", version_id),
             )
+
+    def review_methods(self):
+        """Latest review per version: 'automatic' gate, 'manual' acceptance or 'rejected'."""
+        methods = {}
+        for version_id, accepted, reason in self.connection.execute(
+            "SELECT version_id, accepted, reason FROM version_reviews ORDER BY rowid"
+        ):
+            if not accepted:
+                methods[version_id] = "rejected"
+            elif reason.startswith(AUTOMATED_REVIEW_PREFIX):
+                methods[version_id] = "automatic"
+            else:
+                methods[version_id] = "manual"
+        return methods
 
     def active_snapshot_id(self):
         return self.connection.execute(
