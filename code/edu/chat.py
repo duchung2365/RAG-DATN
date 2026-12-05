@@ -49,6 +49,7 @@ def load_turns(store, conversation_id):
             result=json.loads(r["result_json"]),
             scope=json.loads(r["scope_json"]),
             answer_mode=r["answer_mode"],
+            message_id=r["message_id"],
         )
         for r in store.connection.execute(
             "SELECT * FROM messages WHERE conversation_id=? ORDER BY seq", (conversation_id,)

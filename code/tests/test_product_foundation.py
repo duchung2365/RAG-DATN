@@ -267,9 +267,10 @@ class ScopeAndChat(SharedStore):
             con.execute("INSERT INTO quiz_items VALUES('i','q',1)")
             con.execute(
                 "INSERT INTO quiz_item_versions(item_version_id,item_id,version_no,snapshot_id,"
-                "version_id,version_sha256,document_id,page,chunk_id,quote,question,options_json,"
+                "version_id,version_sha256,document_id,source_file,page,chunk_id,quote,question,"
+                "options_json,"
                 "answer_index,explanation,status,checks_json,schema_version,generator_json) "
-                "VALUES('v','i',1,?,?,'s','d',1,'c','q','Q','[]',0,'e','accepted_structural',"
+                "VALUES('v','i',1,?,?,'s','d','f.pdf',1,'c','q','Q','[]',0,'e','accepted_structural',"
                 "'{}','1','{}')",
                 (snapshot, version),
             )

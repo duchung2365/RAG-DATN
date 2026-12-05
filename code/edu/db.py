@@ -30,7 +30,8 @@ OLD_TABLES = (
 )
 SOURCE_REF = """snapshot_id TEXT NOT NULL REFERENCES snapshots(snapshot_id),
  version_id TEXT NOT NULL REFERENCES document_versions(version_id),
- version_sha256 TEXT NOT NULL, document_id TEXT NOT NULL, page INTEGER NOT NULL,
+ version_sha256 TEXT NOT NULL, document_id TEXT NOT NULL, source_file TEXT NOT NULL,
+ page INTEGER NOT NULL,
  chunk_id TEXT NOT NULL, char_start INTEGER, char_end INTEGER, quote TEXT NOT NULL"""
 # A list, not one script: executescript() would COMMIT and break the single transaction.
 V4_STATEMENTS = [

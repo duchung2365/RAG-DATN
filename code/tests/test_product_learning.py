@@ -1,0 +1,273 @@
+"""P2/P3: quiz checks + mutation report, generation (offline and gated live), immutable
+storage, server grading, rerun safety, Leitner schedule, stale sources, chat-to-quiz, progress.
+"""
+
+from datetime import datetime, timedelta, timezone
+import json
+import tempfile
+import unicodedata
+import unittest
+from unittest.mock import patch
+
+import m0_support as support
+import retrieval
+from edu import chat, generation, library, quality, quiz, review
+from edu import quiz_checks as checks
+
+NOW = datetime(2026, 12, 5, 8, 0, tzinfo=timezone.utc)
+
+
+def graph_version(store):
+    return next(d for d in library.documents(store, "a") if d["file"] == "graph.pdf")
+
+
+class Fresh(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.store, self.settings = support.build_store(self.tmp.name, dense=False)
+        library._CACHE.clear()
+        self.graph = graph_version(self.store)
+
+    def tearDown(self):
+        self.store.close()
+        self.tmp.cleanup()
+
+    def make_quiz(self, n=3, **kwargs):
+        kwargs.setdefault("live", False)
+        quiz_id, report = quiz.generate(
+            self.store, self.settings, n, version_ids=[self.graph["version_id"]], seed=7, **kwargs
+        )
+        return quiz_id, report
+
+
+class ChecksAndMutations(unittest.TestCase):
+    def test_code_layer_catches_every_code_fault_and_rejects_no_valid_fixture(self):
+        report = quality.mutation_report()
+        self.assertEqual(report["valid"]["false_reject_rate"], 0.0)
+        for kind, row in report["mutations"].items():
+            if row["expected_layer"].startswith("code"):
+                with self.subTest(kind):
+                    self.assertEqual(row["detection_rate"], 1.0)
+        # Honest limit: an implausible but wrong distractor is invisible to code.
+        self.assertEqual(report["mutations"]["implausible_distractor"]["detected"], 0)
+        self.assertIn("not run", report["semantic_layer"])
+
+    def test_quote_matching_survives_unicode_normalization_but_not_changed_marks(self):
+        chunk = dict(chunk_id="c", page=1, version_id="v", text="Khóa chính xác định bản ghi.")
+        item = dict(
+            question="Thành phần nào xác định bản ghi?",
+            options=["Khóa chính", "B", "C", "D"],
+            answer_index=0,
+            explanation="x",
+            chunk_id="c",
+            page=1,
+            quote=unicodedata.normalize("NFD", "Khóa  chính xác định"),
+        )
+        self.assertTrue(checks.check_item(item, chunk, {"v"})["passed"])
+        item["quote"] = "Khoa chinh xac dinh"  # marks removed = different text
+        self.assertIn("quote_not_in_chunk", checks.check_item(item, chunk, {"v"})["errors"])
+
+
+class QuizFlow(Fresh):
+    def test_offline_quiz_is_scoped_stored_immutable_and_hides_answers_before_submit(self):
+        quiz_id, report = self.make_quiz(3)
+        self.assertEqual(report["accepted"], 3)
+        self.assertEqual(report["generator"]["kind"], "offline_cloze")
+        hidden = quiz.items(self.store, quiz_id)
+        self.assertEqual(len(hidden), 3)
+        for item in hidden:
+            self.assertFalse({"answer_index", "explanation", "quote"} & set(item))
+        revealed = quiz.items(self.store, quiz_id, reveal=True)
+        self.assertTrue(all(r["version_id"] == self.graph["version_id"] for r in revealed))
+        self.assertTrue(all(r["status"] == "accepted_structural" for r in revealed))
+
+    def test_shortfall_is_reported_instead_of_lowering_the_bar(self):
+        quiz_id, report = self.make_quiz(30)
+        self.assertLess(report["accepted"], 30)
+        self.assertIn("không hạ tiêu chuẩn", report["reason"])
+        quiz_id, report = quiz.generate(
+            self.store,
+            self.settings,
+            3,
+            version_ids=[self.graph["version_id"]],
+            page_range=(40, 50),
+            live=False,
+        )
+        self.assertIsNone(quiz_id)
+
+    def test_submission_is_graded_on_server_and_idempotent_under_rerun(self):
+        quiz_id, _ = self.make_quiz(3)
+        items = quiz.items(self.store, quiz_id, reveal=True)
+        answers = {
+            items[0]["item_version_id"]: items[0]["answer_index"],
+            items[1]["item_version_id"]: (items[1]["answer_index"] + 1) % 4,
+        }  # third left blank
+        first = quiz.submit(self.store, quiz_id, "token-1", answers, NOW)
+        again = quiz.submit(self.store, quiz_id, "token-1", answers, NOW)
+        self.assertEqual(first, again)
+        count = lambda t: self.store.connection.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]  # noqa: E731
+        self.assertEqual((count("attempts"), count("attempt_answers")), (1, 3))
+        self.assertEqual(count("review_events"), 2)  # two wrong; the correct one stays out
+        result = quiz.attempt_result(self.store, first)
+        self.assertEqual((result["score"], result["total"]), (1, 3))
+        self.assertEqual([r["correct"] for r in result["items"]], [True, False, False])
+        notebook = review.wrong_notebook(self.store)
+        self.assertEqual(len(notebook), 2)
+        with self.assertRaises(ValueError):
+            quiz.submit(self.store, quiz_id, "token-2", {"not-an-item": 0}, NOW)
+
+    def test_leitner_schedule_and_rerun_safety(self):
+        quiz_id, _ = self.make_quiz(1)
+        ref = quiz.items(self.store, quiz_id)[0]["item_version_id"]
+        self.assertTrue(review.record(self.store, "quiz_item", ref, False, "e0", NOW))
+        state = lambda: self.store.connection.execute(  # noqa: E731
+            "SELECT box, due_at FROM review_state WHERE item_ref=?", (ref,)
+        ).fetchone()
+        self.assertEqual(state()["box"], 1)
+        self.assertEqual(state()["due_at"], review.iso(NOW + timedelta(days=1)))
+        boxes = []
+        for n in range(1, 6):
+            review.record(self.store, "quiz_item", ref, True, f"e{n}", NOW)
+            boxes.append(state()["box"])
+        self.assertEqual(boxes, [2, 3, 4, 5, 5])
+        self.assertEqual(state()["due_at"], review.iso(NOW + timedelta(days=16)))
+        self.assertFalse(review.record(self.store, "quiz_item", ref, False, "e5", NOW))
+        self.assertEqual(state()["box"], 5)
+        review.record(self.store, "quiz_item", ref, False, "e6", NOW)
+        self.assertEqual(state()["box"], 1)
+        self.assertEqual(len(review.queue(self.store, NOW)), 0)
+        self.assertEqual(len(review.queue(self.store, NOW + timedelta(days=1))), 1)
+
+    def test_withdrawn_source_makes_items_stale_and_blocks_new_generation(self):
+        quiz_id, _ = self.make_quiz(2)
+        items = quiz.items(self.store, quiz_id, reveal=True)
+        quiz.submit(self.store, quiz_id, "t", {i["item_version_id"]: 9 for i in items}, NOW)
+        conversation_result = chat.ask(
+            self.store,
+            self.settings,
+            "Dijkstra",
+            ["a"],
+            False,
+            "bm25",
+            None,
+            self.store.active_snapshot_id(),
+        )
+        retrieval.publish_corpus(
+            self.store, remove_document=self.graph["document_id"], reason="retired"
+        )
+        library._CACHE.clear()
+        self.assertEqual(library.source_status(self.store, self.graph["version_id"]), "withdrawn")
+        self.assertTrue(all(i["stale"] for i in quiz.items(self.store, quiz_id)))
+        later = NOW + timedelta(days=30)
+        self.assertEqual(review.queue(self.store, later), [])
+        self.assertEqual(review.summary(self.store, later)["stale"], 2)
+        with self.assertRaises(ValueError):
+            self.make_quiz(2)
+        graph_ids = {
+            r["chunk_id"]
+            for r in conversation_result["evidence"]
+            if r["version_id"] == self.graph["version_id"]
+        }
+        self.assertTrue(graph_ids)
+        only_graph = dict(
+            conversation_result,
+            evidence=[r for r in conversation_result["evidence"] if r["chunk_id"] in graph_ids],
+        )
+        quiz_id, report = quiz.from_turn(self.store, self.settings, only_graph, live=False)
+        self.assertIsNone(quiz_id)
+        self.assertIn("không còn trong kho", report["reason"])
+        # History keeps its original provenance.
+        result = quiz.attempt_result(
+            self.store,
+            self.store.connection.execute("SELECT attempt_id FROM attempts").fetchone()[0],
+        )
+        self.assertTrue(all(r["version_id"] == self.graph["version_id"] for r in result["items"]))
+
+    def test_chat_turn_evidence_becomes_a_quiz_without_new_retrieval(self):
+        result = chat.ask(
+            self.store,
+            self.settings,
+            "Dijkstra shortest path",
+            ["a"],
+            False,
+            "bm25",
+            None,
+            self.store.active_snapshot_id(),
+        )
+        with patch.object(retrieval, "retrieve", side_effect=AssertionError("no retrieval")):
+            quiz_id, report = quiz.from_turn(
+                self.store, self.settings, result, n=2, seed=3, live=False
+            )
+        self.assertIsNotNone(quiz_id, report)
+        allowed = {r["chunk_id"] for r in result["evidence"]}
+        stored = quiz.items(self.store, quiz_id, reveal=True)
+        self.assertTrue(all(r["chunk_id"] in allowed for r in stored))
+
+    def test_progress_by_document_and_page_range_uses_real_attempts_only(self):
+        self.assertEqual(review.progress(self.store, NOW), [])
+        quiz_id, _ = self.make_quiz(3)
+        items = quiz.items(self.store, quiz_id, reveal=True)
+        quiz.submit(
+            self.store, quiz_id, "p", {i["item_version_id"]: i["answer_index"] for i in items}, NOW
+        )
+        (row,) = review.progress(self.store, NOW)
+        self.assertEqual((row["answered"], row["correct"], row["page_count"]), (3, 3, 8))
+        self.assertEqual(row["pages_practiced"], len({i["page"] for i in items}))
+        self.assertEqual(sum(r["answered"] for r in row["ranges"]), 3)
+
+
+class LiveGeneration(Fresh):
+    def fake_item(self, system, user):
+        text = user.split("\n", 1)[1].rsplit("\n</tai_lieu>", 1)[0]
+        sentence = text.split("\n")[0]
+        return {
+            "items": [
+                dict(
+                    question="Theo tài liệu, phát biểu nào được nêu trong đoạn?",
+                    options=[sentence, "Sai một", "Sai hai", "Sai ba"],
+                    answer_index=0,
+                    explanation="Theo đoạn trích.",
+                    quote=sentence,
+                )
+            ]
+        }
+
+    def test_live_generation_is_off_by_default(self):
+        with patch.dict(
+            "os.environ", {"OPENAI_API_KEY": "test-only", "EDURAG_LIVE_GENERATION": "1"}
+        ):
+            self.assertFalse(generation.live_allowed(self.settings))  # OD1 not granted in config
+
+    def test_product_cap_zero_blocks_live_generation_before_any_request(self):
+        client = support.FakeClient({"unknown": [self.fake_item] * 10})
+        with patch.object(generation, "live_allowed", return_value=True):
+            quiz_id, report = self.make_quiz(2, client=client, live=True)
+        self.assertIsNone(quiz_id)
+        self.assertEqual(client.calls, [])
+
+    def test_live_items_get_semantic_proxy_status_and_provenance(self):
+        verdict = {"supported": True, "single_correct": True, "ambiguous": False, "note": ""}
+        client = support.FakeClient({"unknown": [self.fake_item, verdict] * 4})
+        with (
+            patch.object(generation, "live_allowed", return_value=True),
+            patch("edu.budget.daily_caps", return_value={"product": 100_000}),
+        ):
+            quiz_id, report = self.make_quiz(2, client=client, live=True)
+        self.assertIsNotNone(quiz_id, report)
+        stored = quiz.items(self.store, quiz_id, reveal=True)
+        self.assertTrue(all(r["status"] == "reviewed_automatic" for r in stored))
+        generator = json.loads(
+            self.store.connection.execute("SELECT generator_json FROM quiz_sets").fetchone()[0]
+        )
+        self.assertEqual(generator["kind"], "live")
+        prompts = {support.sha(quiz.LIVE_SYSTEM), support.sha(quiz.SEMANTIC_SYSTEM)}
+        self.assertEqual({c["system_sha"] for c in client.calls}, prompts)
+        used = self.store.connection.execute(
+            "SELECT settled_tokens, requests FROM usage_daily WHERE channel='product'"
+        ).fetchone()
+        self.assertEqual(used["requests"], len(client.calls))
+        self.assertGreater(used["settled_tokens"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

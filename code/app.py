@@ -7,6 +7,7 @@ import math
 from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from types import SimpleNamespace
 import re
 import threading
 import time
@@ -23,6 +24,7 @@ from edu.budget import BudgetGate
 from edu.db import is_v4
 from retrieval import publish_corpus
 from storage import Storage
+import learning_ui
 
 
 @st.cache_resource
@@ -604,7 +606,7 @@ def render_search(store, settings, subjects, hero):
         )
     workspace = st.container(key="search_workspace")
     with workspace:
-        for turn in turns:
+        for n, turn in enumerate(turns):
             with st.chat_message("user"):
                 st.write(turn["question"])
             with st.chat_message("assistant"):
@@ -615,6 +617,13 @@ def render_search(store, settings, subjects, hero):
                     question=turn["question"],
                     can_generate=generation_ready,
                     answer_mode=turn.get("answer_mode"),
+                )
+                learning_ui.turn_actions(
+                    store,
+                    settings,
+                    turn["question"],
+                    turn["result"],
+                    turn.get("message_id") or f"{chat_id}_{n}",
                 )
         suggestions = st.empty()
         if not turns and ready:
@@ -1368,6 +1377,16 @@ def render_research():
     st.caption("Chi tiết: research/RAG_FINAL_RESEARCH_REPORT.md.")
 
 
+LEARNING_PAGES = {
+    "Thư viện": learning_ui.render_library,
+    "Luyện tập": learning_ui.render_practice,
+    "Ôn tập": learning_ui.render_review,
+    "Tiến độ": learning_ui.render_progress,
+    "Ghi chú": learning_ui.render_notes,
+}
+PAGES = ["Tra cứu", *LEARNING_PAGES, "Quản lý", "Nghiên cứu"]
+
+
 def main():
     st.set_page_config(
         page_title="Tra cứu học liệu",
@@ -1385,7 +1404,7 @@ def main():
         st.divider()
         page = st.radio(
             "Trang",
-            ["Tra cứu", "Quản lý", "Nghiên cứu"],
+            PAGES,
             label_visibility="collapsed",
             key="page",
         )
@@ -1404,6 +1423,11 @@ def main():
                     )
                     st.title("Tra cứu học liệu")
             render_search(store, settings, subjects, hero)
+        elif page in LEARNING_PAGES:
+            tools = SimpleNamespace(
+                source_server=source_server, page_thumbnail=page_thumbnail, origin_note=origin_note
+            )
+            LEARNING_PAGES[page](store, settings, tools)
         elif page == "Quản lý":
             st.title("Quản lý học liệu")
             render_management(store, subjects)
