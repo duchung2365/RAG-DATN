@@ -18,8 +18,9 @@ import streamlit as st
 
 from config import ROOT, Settings, has_key
 from ingestion import ingest_one, load_pymupdf, register_catalogue, validate_artifact
-from errors import IntegrityError
-from rag import answer_question
+from edu import chat
+from edu.budget import BudgetGate
+from edu.db import is_v4
 from retrieval import publish_corpus
 from storage import Storage
 
@@ -81,7 +82,7 @@ FEEDBACK_LABELS = {
 }
 # Answer modes shown in the UI. "Chuẩn" is the default reference path (C); "Tiết kiệm" is the
 # research policy W12 (research/RAG_FINAL_RESEARCH_REPORT.md: cheaper, quality not proven equal).
-ANSWER_MODES = {"Chuẩn": None, "Tiết kiệm": "W12"}
+ANSWER_MODES = chat.ANSWER_MODES
 STEP_LABELS = {
     "rewrite": "Diễn giải câu hỏi theo các câu trước",
     "expand": "AI viết thêm 2 cách hỏi (tiếng Việt, tiếng Anh)",
@@ -531,9 +532,10 @@ def render_search(store, settings, subjects, hero):
     active_subjects = {r["subject_id"] for r in store.coverage() if r["active_documents"]}
     labels = {s["subject_id"]: s["name"] for s in subjects if s["subject_id"] in active_subjects}
     ready = bool(snapshot and snapshot["config"]["chunks"])
+    persist = is_v4(store)  # v3 databases keep the old in-session history
     conversations = st.session_state.setdefault("conversations", {})
     chat_id = st.session_state.setdefault("active_chat", uuid.uuid4().hex)
-    turns = conversations.setdefault(chat_id, [])
+    turns = chat.load_turns(store, chat_id) if persist else conversations.setdefault(chat_id, [])
     generation_ready = has_key("openai" if settings.generation_provider == "openai" else "deepseek")
     dense_ready = bool(snapshot and snapshot["config"]["dense"] and has_key("openai"))
     with st.container(key="chat_tools", horizontal=True, vertical_alignment="center", gap="medium"):
@@ -559,9 +561,10 @@ def render_search(store, settings, subjects, hero):
             label_visibility="collapsed",
             disabled=not (enabled and generation_ready),
             help=(
-                "Chuẩn: tìm kỹ, AI chọn và kiểm tra tài liệu (mặc định). "
-                "Tiết kiệm: lấy thẳng 12 đoạn đầu, ít lần gọi AI hơn, khoảng 1/3 token; "
-                "chất lượng chưa được chứng minh ngang Chuẩn (xem trang Nghiên cứu)."
+                "Chuẩn: tìm kỹ, AI chọn và kiểm tra tài liệu (mặc định, Policy C). "
+                "Tiết kiệm (thử nghiệm): lấy thẳng 12 đoạn đầu, ít lần gọi AI hơn, khoảng 1/3 token. "
+                "Nghiên cứu held-out chưa kết luận được chất lượng ngang Chuẩn và độ trễ p95 cao hơn; "
+                "xem trang Nghiên cứu."
             ),
         )
     generate = bool(enabled and generation_ready)
@@ -571,6 +574,15 @@ def render_search(store, settings, subjects, hero):
         st.caption(
             f"AI chưa sẵn sàng: thiếu khóa {settings.generation_provider.title()}. Hiện chỉ tìm tài liệu."
         )
+    elif generate and persist:
+        quota = BudgetGate(store, "qa").usage()
+        st.caption(
+            f"Ngân sách AI hôm nay: đã dùng {quota['used']:,} / {quota['cap']:,} token.".replace(
+                ",", "."
+            )
+        )
+    elif generate:
+        st.caption("Cơ sở dữ liệu chưa nâng cấp v4: chưa có trần ngân sách theo ngày.")
     with st.sidebar:
         st.button("Cuộc trò chuyện mới", on_click=new_chat, use_container_width=True)
         selected = st.multiselect(
@@ -629,38 +641,23 @@ def render_search(store, settings, subjects, hero):
         hero.empty()
         suggestions.empty()
         scope = sorted(selected)
-        recent = []
-        for turn in reversed(turns[-4:]):
-            if turn.get("scope") != scope:
-                break
-            if turn["question"] != question:  # a re-asked turn is not its own context
-                recent.append(turn["question"])
         with workspace:
             with st.chat_message("user"):
                 st.write(question)
             with st.chat_message("assistant"):
                 thinking = st.empty()
                 thinking.markdown(THINKING, unsafe_allow_html=True)
-                options = dict(
-                    mode="retry" if generate else "baseline",
-                    history=list(reversed(recent)) if generate else (),
-                    snapshot_id=snapshot["snapshot_id"],
+                result = chat.ask(
+                    store,
+                    settings,
+                    question,
+                    selected or None,
+                    generate,
+                    method,
+                    mode_label,
+                    snapshot["snapshot_id"],
+                    chat.recent_history(turns, scope, question),
                 )
-                policy = ANSWER_MODES.get(mode_label)
-                if policy:
-                    options["policy"] = policy
-                try:
-                    result = answer_question(
-                        store, question, selected or None, method, generate, settings, **options
-                    )
-                except IntegrityError:
-                    # Research policies fail closed on a source/version mismatch; say so plainly.
-                    result = dict(
-                        status="service_error",
-                        answer="Nguồn trích dẫn không khớp phiên bản tài liệu nên câu trả lời đã bị chặn.",
-                        evidence=[],
-                        run_id=None,
-                    )
                 thinking.empty()
                 render_results(
                     store,
@@ -671,16 +668,28 @@ def render_search(store, settings, subjects, hero):
                     can_generate=generation_ready,
                     answer_mode=mode_label,
                 )
-        turns.append(dict(question=question, result=result, scope=scope, answer_mode=mode_label))
-        conversations[chat_id] = conversations.pop(chat_id)
+        if persist:
+            chat.save_turn(store, chat_id, question, scope, mode_label, result)
+        else:
+            turns.append(
+                dict(question=question, result=result, scope=scope, answer_mode=mode_label)
+            )
+            conversations[chat_id] = conversations.pop(chat_id)
         st.session_state["result"] = result
-    history = [(key, rows) for key, rows in reversed(list(conversations.items())) if rows]
+    if persist:
+        history = [(r["conversation_id"], r["title"]) for r in chat.list_conversations(store)]
+    else:
+        history = [
+            (key, rows[0]["question"])
+            for key, rows in reversed(list(conversations.items()))
+            if rows
+        ]
     if history:
         with history_slot:
             st.caption("Cuộc trò chuyện")
-            for key, rows in history[:20]:
+            for key, title in history[:20]:
                 st.button(
-                    rows[0]["question"][:45],
+                    title[:45],
                     key=f"history_{key}",
                     on_click=select_chat,
                     args=(key,),

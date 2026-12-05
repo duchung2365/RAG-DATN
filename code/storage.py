@@ -92,7 +92,7 @@ class Storage:
         self.connection.row_factory = sqlite3.Row
         self.connection.execute("PRAGMA foreign_keys = ON")
         version = self.connection.execute("PRAGMA user_version").fetchone()[0]
-        if version not in (0, 1, 2, 3):
+        if version not in (0, 1, 2, 3, 4):
             self.connection.close()
             raise ValueError("Phien ban schema SQLite chua duoc ho tro")
         self.connection.executescript(SCHEMA)
@@ -101,7 +101,13 @@ class Storage:
         }
         if "immutable_path" not in columns:
             self.connection.execute("ALTER TABLE document_versions ADD COLUMN immutable_path TEXT")
-        self.connection.execute("PRAGMA user_version = 3")
+        if version == 0:
+            # A new database starts at v4; an existing v3 one is only upgraded by edu.db migrate.
+            from edu.db import apply_v4
+
+            apply_v4(self.connection)
+        elif version < 4:
+            self.connection.execute("PRAGMA user_version = 3")
         self.connection.commit()
 
     def close(self):
@@ -683,11 +689,19 @@ def restore_backup(archive, destination):
                     con.execute(
                         f"UPDATE {table} SET {column}=? WHERE rowid=?", (remap(value), rowid)
                     )
-            for rowid, value in con.execute("SELECT rowid,result_json FROM query_runs").fetchall():
-                con.execute(
-                    "UPDATE query_runs SET result_json=? WHERE rowid=?",
-                    (json.dumps(remap(json.loads(value)), ensure_ascii=False), rowid),
-                )
+            tables = {
+                r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")
+            }
+            for table in ("query_runs", "messages"):  # messages exist from schema v4
+                if table not in tables:
+                    continue
+                for rowid, value in con.execute(
+                    f"SELECT rowid,result_json FROM {table}"
+                ).fetchall():
+                    con.execute(
+                        f"UPDATE {table} SET result_json=? WHERE rowid=?",
+                        (json.dumps(remap(json.loads(value)), ensure_ascii=False), rowid),
+                    )
             for snapshot_id, artifact in con.execute(
                 "SELECT snapshot_id,artifact_path FROM snapshots"
             ).fetchall():

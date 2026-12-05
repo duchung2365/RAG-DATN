@@ -21,6 +21,8 @@ _LEDGER = ContextVar("rag_usage_ledger", default=None)
 _STAGE = ContextVar("rag_ledger_stage", default=None)
 _PHASE = ContextVar("rag_ledger_phase", default=None)
 _ATTRS = ContextVar("rag_ledger_attrs", default=None)
+# Product spending gate (edu.budget.BudgetGate); independent of the research ledger.
+_GATE = ContextVar("rag_budget_gate", default=None)
 
 
 class Ledger:
@@ -72,11 +74,27 @@ def active():
     return _LEDGER.get()
 
 
-def before_request(kind):
-    """Enforce the active policy budget before a provider request is sent."""
+def before_request(kind, estimate=0):
+    """Enforce the active policy budget and product gate before a provider request is sent.
+
+    estimate is a conservative token count reserved by the gate until the call settles.
+    """
     ledger = _LEDGER.get()
     if ledger is not None and ledger.budget is not None:
         ledger.budget.check(kind, ledger)
+    gate = _GATE.get()
+    if gate is not None:
+        gate.reserve(kind, estimate)
+
+
+@contextmanager
+def gated(gate):
+    token = _GATE.set(gate)
+    try:
+        yield gate
+    finally:
+        _GATE.reset(token)
+        gate.release_pending()
 
 
 def count_requests(ledger, kind):
@@ -174,6 +192,9 @@ def record_call(
     error_type=None,
 ):
     """Append one provider-request event to the active ledger (no-op without one)."""
+    gate = _GATE.get()
+    if gate is not None:
+        gate.settle(kind, normalize_usage(raw_usage))
     ledger = _LEDGER.get()
     if ledger is None:
         return None

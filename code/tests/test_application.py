@@ -1461,7 +1461,12 @@ class ApplicationTests(unittest.TestCase):
             self.assertEqual(answer.call_args.args[3], "hybrid")
             self.assertEqual(
                 answer.call_args.kwargs,
-                {"mode": "retry", "history": ["First question"], "snapshot_id": active},
+                {
+                    "mode": "retry",
+                    "history": ["First question"],
+                    "snapshot_id": active,
+                    "instrument": True,
+                },
             )
             app.multiselect(key="search_subjects").set_value(["a"]).run(timeout=30)
             app.chat_input(key="chat_prompt").set_value("New scope").run(timeout=30)
@@ -1545,13 +1550,17 @@ class ApplicationTests(unittest.TestCase):
             app.chat_input(key="chat_prompt").set_value("Default question").run(timeout=30)
             # The default mode keeps the reference call unchanged (policy C path).
             self.assertNotIn("policy", answer.call_args.kwargs)
-            app.segmented_control(key="answer_mode").set_value("Tiết kiệm").run(timeout=30)
+            app.segmented_control(key="answer_mode").set_value("Tiết kiệm (thử nghiệm)").run(
+                timeout=30
+            )
             app.chat_input(key="chat_prompt").set_value("Saving question").run(timeout=30)
             self.assertEqual(answer.call_args.kwargs["policy"], "W12")
             self.assertEqual(answer.call_args.kwargs["mode"], "retry")
             labels = [e.label for e in app.expander]
             self.assertIn("Chế độ Chuẩn · 2 lần gọi AI · 1.050 token · 2,1 giây", labels)
-            self.assertIn("Chế độ Tiết kiệm · 2 lần gọi AI · 1.050 token · 2,1 giây", labels)
+            self.assertIn(
+                "Chế độ Tiết kiệm (thử nghiệm) · 2 lần gọi AI · 1.050 token · 2,1 giây", labels
+            )
             steps = [m.value for m in app.markdown]
             self.assertIn(
                 "2. Tìm theo các cách hỏi và gộp kết quả — 2 đoạn ứng viên, 0,0 giây", steps
@@ -1584,7 +1593,9 @@ class ApplicationTests(unittest.TestCase):
             app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run(
                 timeout=30
             )
-            app.segmented_control(key="answer_mode").set_value("Tiết kiệm").run(timeout=30)
+            app.segmented_control(key="answer_mode").set_value("Tiết kiệm (thử nghiệm)").run(
+                timeout=30
+            )
             app.chat_input(key="chat_prompt").set_value("Question").run(timeout=30)
             self.assertEqual(len(app.exception), 0)
             self.assertIn("không khớp phiên bản", app.error[0].value)

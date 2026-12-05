@@ -186,6 +186,9 @@ def embed_texts(texts, client=None):
     try:
         for start in range(0, len(texts), 16):
             batch = texts[start : start + 16]
+            telemetry.before_request(
+                "embedding", sum(len(encoding.encode(t, disallowed_special=())) for t in batch)
+            )
             started = time.perf_counter()
             try:
                 response = client.embeddings.create(
@@ -503,7 +506,9 @@ def publish_corpus(
     return store.get_snapshot(snapshot_id)
 
 
-def snapshot_chunks(store, snapshot_id=None, subject_ids=None):
+def snapshot_chunks(
+    store, snapshot_id=None, subject_ids=None, version_ids=None, page_range=None, chunk_ids=None
+):
     snapshot = store.get_snapshot(snapshot_id)
     if snapshot is None:
         return None, []
@@ -520,6 +525,18 @@ def snapshot_chunks(store, snapshot_id=None, subject_ids=None):
         if not selected <= known:
             raise ValueError("Mon khong ton tai")
         chunks = [r for r in chunks if selected.intersection(r["subject_ids"])]
+    # Product scope (document/page/chunk); None keeps the reference behavior unchanged.
+    if version_ids is not None:
+        allowed = set(version_ids)
+        if not allowed <= allowed_versions:
+            raise IntegrityError("Phien ban tai lieu khong nam trong snapshot dang dung")
+        chunks = [r for r in chunks if r["version_id"] in allowed]
+    if page_range is not None:
+        first, last = page_range
+        chunks = [r for r in chunks if first <= r["page"] <= last]
+    if chunk_ids is not None:
+        wanted = set(chunk_ids)
+        chunks = [r for r in chunks if r["chunk_id"] in wanted]
     return snapshot, chunks
 
 
@@ -534,12 +551,14 @@ def retrieve(
     deduplicate=False,
     page=None,
     analyzer=DEFAULT_BM25_ANALYZER,
+    version_ids=None,
+    page_range=None,
 ):
     if not query.strip() or k < 1:
         raise ValueError("Can cau hoi khong rong va k duong")
     if method not in ("bm25", "dense", "hybrid"):
         raise ValueError("Phuong phap khong hop le")
-    snapshot, chunks = snapshot_chunks(store, snapshot_id, subject_ids)
+    snapshot, chunks = snapshot_chunks(store, snapshot_id, subject_ids, version_ids, page_range)
     if page is not None:
         chunks = [row for row in chunks if row["page"] == page]
     if not snapshot or not chunks:

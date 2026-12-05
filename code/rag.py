@@ -177,7 +177,9 @@ def request_json(settings, messages, max_tokens, client=None, deterministic=Fals
     provider = settings.generation_provider
     if provider not in ("openai", "deepseek"):
         raise ValueError(f"Dich vu {provider} khong ho tro")
-    telemetry.before_request("chat")
+    # Conservative reservation: ~2 chars per token for the prompt plus the full output cap.
+    estimate = sum(len(str(m.get("content", ""))) for m in messages) // 2 + max_tokens
+    telemetry.before_request("chat", estimate)
     owned = client is None
     if owned:
         from openai import OpenAI
