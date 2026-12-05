@@ -14,7 +14,7 @@ import uuid
 
 from edu import generation, library
 from edu import quiz_checks as checks
-from edu.quiz import missing_pages
+from edu.quiz import _shape, boilerplate, missing_pages
 
 SCHEMA_VERSION = "summary-v1"
 PROMPT_VERSION = "summary-live-v1"
@@ -52,13 +52,17 @@ def _sentences(text):
     return [re.sub(r"\s+", " ", p).strip() for p in parts if 30 <= len(p.strip()) <= 300]
 
 
-def offline_points(batch, weights):
-    """Per page, the sentence with the highest document-level term weight."""
+def offline_points(batch, weights, repeated=frozenset()):
+    """Per page, the sentence with the highest document-level term weight (no headers)."""
     best = {}
     for row in batch:
         for sentence in _sentences(row["text"]):
             tokens = checks.content_tokens(sentence)
-            if len(tokens) < 4 or re.search(r"https?://|www\.|^(source|nguồn)", sentence, re.I):
+            if (
+                len(tokens) < 4
+                or _shape(sentence) in repeated
+                or re.search(r"https?://|www\.|^(source|nguồn)", sentence, re.I)
+            ):
                 continue
             score = sum(weights[t] for t in set(tokens)) / len(set(tokens)) ** 0.5
             if row["page"] not in best or score > best[row["page"]][0]:
@@ -124,13 +128,14 @@ def summarize(store, settings, version_id, page_range, live=None, client=None):
         return json.loads(row["content_json"]), True
     chunks = sorted(chunks, key=lambda r: (r["page"], r.get("char_start") or 0))
     weights = Counter(t for r in chunks for t in set(checks.content_tokens(r["text"])))
+    repeated = boilerplate(chunks)
     sections, failed = [], 0
     for batch in batches(chunks):
         try:
             points = (
                 live_points(store, settings, batch, client)
                 if live
-                else offline_points(batch, weights)
+                else offline_points(batch, weights, repeated)
             )
         except (RuntimeError, ValueError, PermissionError):
             failed += 1

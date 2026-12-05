@@ -505,3 +505,9 @@ Chốt mặc định ngày 29/11 sau khi đối chiếu lần chạy đã lưu n
 
 Trên bộ chẩn đoán, lần đo lại của cấu hình mặc định đưa đủ nhóm nguồn vào ngữ cảnh cho **24/25 câu** và đạt **21/25 câu có căn cứ**, so với **24/25 câu có căn cứ** ở lần đo tìm bổ sung trước đó. Câu C++ lấy đúng đoạn trang 33. Câu Presto vẫn phân loại sai do bỏ sót trang 26. Các phép đo dùng một lần sinh mỗi câu và AI chấm, nên chênh lệch nhỏ cần được hiểu cùng biến động giữa các lần chạy. [Kết quả đo lại cấu hình tự động](../experiments/20261125_rag_auto_selection.json).
 
+
+## 18. Sản phẩm hỗ trợ học tập EduRAG — 05/12/2026
+
+Lõi RAG (Policy C) được mở rộng thành vòng học khép kín, gồm Thư viện, Luyện tập, Ôn tập, Tiến độ và Ghi chú, trên nhánh `product/p0-foundation`. Trạng thái: **COMPLETE_LOCAL_MOCK · LIVE_VALIDATION_PENDING**. Mọi nội dung sinh hiện chạy offline và có nhãn. Sinh bằng AI, người duyệt câu hỏi và nâng cấp DB chính đang chờ quyết định của chủ dự án.
+
+Chi tiết: [Báo cáo hoàn thành](../product/PRODUCT_COMPLETION_REPORT.md) · [Chất lượng](../product/PRODUCT_QUALITY_REPORT.md) · [Hướng dẫn sử dụng và migration](../product/PRODUCT_USER_GUIDE.md).

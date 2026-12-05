@@ -115,15 +115,118 @@ def mutation_report(base_path=BASE):
     )
 
 
+DEV_DOCUMENTS = ("01 02 Introduction RDB",)  # titles used while tuning offline heuristics
+
+
+def select_batch(store, per_subject=1, min_pages=10):
+    """Fixed rule, chosen before any run: per subject, the documents with >= min_pages pages
+    and the smallest version sha256, excluding the documents used to tune the heuristics."""
+    from edu import library
+
+    picked = {}
+    for subject in library.subjects(store):
+        docs = [
+            d
+            for d in library.documents(store, subject["subject_id"])
+            if d["page_count"] >= min_pages and d["title"] not in DEV_DOCUMENTS
+        ]
+        for d in sorted(docs, key=lambda d: d["version_sha256"])[:per_subject]:
+            picked[d["version_sha256"]] = d
+    return [
+        dict(version_sha256=d["version_sha256"], title=d["title"], pages=d["page_count"])
+        for d in sorted(picked.values(), key=lambda d: d["version_sha256"])
+    ]
+
+
+def offline_batch(store, settings, manifest, n=10, max_pages=40):
+    """Run the offline generators on the manifest. Reports acceptance and shortfalls only:
+    validator acceptance is not accuracy, and no item here was reviewed by a person."""
+    from edu import flashcards, library, quiz, summary
+
+    by_sha = {d["version_sha256"]: d for d in library.documents(store)}
+    rows, samples = [], []
+    for entry in manifest:
+        doc = by_sha.get(entry["version_sha256"])
+        if doc is None:
+            rows.append(dict(entry, error="not_active"))
+            continue
+        pages = (1, min(doc["page_count"], max_pages))
+        quiz_id, report = quiz.generate(
+            store, settings, n, version_ids=[doc["version_id"]], page_range=pages, live=False
+        )
+        content, _ = summary.summarize(store, settings, doc["version_id"], pages, live=False)
+        _, cards = flashcards.create(store, settings, doc["version_id"], pages, n=n, live=False)
+        items = quiz.items(store, quiz_id, reveal=True) if quiz_id else []
+        rows.append(
+            dict(
+                entry,
+                page_range=list(pages),
+                quiz_requested=n,
+                quiz_accepted=report["accepted"],
+                quiz_tried=report.get("tried"),
+                quiz_rejected=report.get("rejected", {}),
+                missing_pages=len(report.get("missing_pages", [])),
+                summary_points=sum(len(s["points"]) for s in content["sections"]),
+                summary_page_coverage=content["page_coverage"],
+                cards_requested=n,
+                cards_accepted=cards["accepted"],
+            )
+        )
+        samples += [
+            dict(
+                title=doc["title"],
+                page=i["page"],
+                question=i["question"],
+                options=i["options"],
+                answer_index=i["answer_index"],
+                quote=i["quote"],
+                reviewer_verdict=None,  # filled by a person, never by the tool
+            )
+            for i in items
+        ]
+    totals = {
+        key: sum(r.get(key, 0) for r in rows)
+        for key in ("quiz_requested", "quiz_accepted", "cards_requested", "cards_accepted")
+    }
+    report = dict(
+        generator="offline (cloze / extractive / definition), no model",
+        note=(
+            "Acceptance = passed automatic structural/provenance/lexical checks. It is not "
+            "accuracy; human review is pending (reviewer_verdict is empty)."
+        ),
+        documents=rows,
+        totals=totals,
+    )
+    return report, samples
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Bao cao validator quiz tu mutation fixtures")
-    parser.add_argument("--out", required=True)
+    parser = argparse.ArgumentParser(description="Bao cao chat luong quiz (mutation, lo offline)")
+    parser.add_argument("--out", required=True, help="thu muc dau ra")
+    parser.add_argument("--db", help="ban sao DB v4 de chay lo offline; bo trong = chi mutation")
     args = parser.parse_args()
     out = Path(args.out)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(
-        json.dumps(mutation_report(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
-    )
+    out.mkdir(parents=True, exist_ok=True)
+
+    def dump(name, payload):
+        text = json.dumps(payload, ensure_ascii=False, indent=1) + "\n"
+        (out / name).write_text(text, encoding="utf-8")
+
+    dump("mutation_report.json", mutation_report())
+    if args.db:
+        from config import Settings
+        from storage import Storage
+
+        with Storage(args.db) as store:
+            manifest_path = out / "batch_manifest.json"
+            if manifest_path.exists():  # fixed once, then reused; never re-picked after a run
+                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            else:
+                manifest = select_batch(store)
+                dump("batch_manifest.json", manifest)
+            report, samples = offline_batch(store, Settings.from_env(), manifest)
+        dump("offline_batch_report.json", report)
+        dump("offline_batch_items_for_review.json", samples)
     print(out)
 
 

@@ -1492,3 +1492,7 @@ Khớp với xác nhận của người dùng: các bản nén chỉ đang đư�
 
 **Trạng thái sau kiểm tra:** chưa đăng ký danh mục, chưa nạp tài liệu mới, chưa đổi code/DB, chưa chạy OCR hoặc gọi API. Hai artifact cũ vẫn tổng 435 chunk. DB chính vẫn schema v1, 0 môn/tài liệu/version ở lần kiểm tra chỉ đọc trong phiên trước. Metadata chỉ mục Toán Rời Rạc đọc được: `text-embedding-3-small`, 1536 chiều, 417 chunk; checksum chunks khớp ở lần đối chiếu trước. Không dùng kết quả kiểm tra kho nguồn để tuyên bố DB hoặc toàn kho đã tra cứu được.
 
+
+## Sản phẩm học tập EduRAG (05/12/2026)
+
+Các trang Thư viện, Luyện tập, Ôn tập, Tiến độ và Ghi chú (`learning_ui.py`) gọi service trong `edu/`. Các trang này cần DB schema v4: tạo mới thì tự có v4; DB v3 phải nâng cấp bằng `python -m edu.db migrate --db <đường dẫn>`. Hỏi đáp vẫn dùng Policy C, có thêm trần token theo ngày (`product/PRODUCT_BUDGET.json`). Sinh quiz, tóm tắt và thẻ hiện chạy offline, có nhãn. Hướng dẫn: [`product/PRODUCT_USER_GUIDE.md`](../product/PRODUCT_USER_GUIDE.md).

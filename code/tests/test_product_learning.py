@@ -271,3 +271,21 @@ class LiveGeneration(Fresh):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Boilerplate(unittest.TestCase):
+    def test_repeated_slide_footer_never_becomes_a_question(self):
+        footer = "IT4611 - Các hệ thống phân tán và Ứng dụng trong thực tế {}"
+        body = "Kiến trúc client server tách phần giao diện khỏi phần xử lý dữ liệu trên máy chủ."
+        chunks = [
+            dict(
+                chunk_id=f"c{p}",
+                version_id="v",
+                page=p,
+                text=footer.format(p) + "\n" + (body if p == 2 else f"Nội dung riêng trang {p}."),
+            )
+            for p in range(1, 6)
+        ]
+        items = list(quiz.offline_items(chunks))
+        self.assertTrue(items)
+        self.assertTrue(all("IT4611" not in i["quote"] for i in items))

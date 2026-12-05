@@ -1,0 +1,2340 @@
+[
+ {
+  "title": "bai 3 tin hieu roi rac .7m",
+  "page": 1,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ _____ THÔNG»",
+  "options": [
+   "rect3",
+   "TUYẾN",
+   "TRUYỀN",
+   "rect𝑁n"
+  ],
+  "answer_index": 2,
+  "quote": "TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "bai 3 tin hieu roi rac .7m",
+  "page": 3,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Sau khi học xong bài này, các em sẽ nắm được những vấn _____:»",
+  "options": [
+   "đềsau",
+   "vềnhà",
+   "chữnhật",
+   "period"
+  ],
+  "answer_index": 0,
+  "quote": "Sau khi học xong bài này, các em sẽ nắm được những vấn đềsau:",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "bai 3 tin hieu roi rac .7m",
+  "page": 8,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «0 ≤n ≤𝑁−1 = ቊ1, 0 ≤n ≤2 rect𝑁n ቊ1, 0, n < 0 _____ n = 0, n < 0»",
+  "options": [
+   "THÔNG",
+   "TUYẾN",
+   "rect3",
+   "TRƯỜNG"
+  ],
+  "answer_index": 2,
+  "quote": "0 ≤n ≤𝑁−1 = ቊ1, 0 ≤n ≤2 rect𝑁n ቊ1, 0, n < 0 rect3 n = 0, n < 0",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "bai 3 tin hieu roi rac .7m",
+  "page": 12,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Tính năng _____ và công suất của tín hiệu u(n)»",
+  "options": [
+   "vẽcác",
+   "Proakis",
+   "chỉxác",
+   "lượng"
+  ],
+  "answer_index": 3,
+  "quote": "Tính năng lượng và công suất của tín hiệu u(n)",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "bai 3 tin hieu roi rac .7m",
+  "page": 13,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «x(n) tuần hoàn với chu ỳN N > 0 khi và _____»",
+  "options": [
+   "chỉkhi",
+   "sốphép",
+   "aperiodic",
+   "nguyên"
+  ],
+  "answer_index": 0,
+  "quote": "x(n) tuần hoàn với chu ỳN N > 0 khi và chỉkhi",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "bai 3 tin hieu roi rac .7m",
+  "page": 18,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «một tín hiệu rời rạc bất kì x(n) luôn có _____ biểu diễn:»",
+  "options": [
+   "Kỹthuật",
+   "period",
+   "chỉxác",
+   "thểđược"
+  ],
+  "answer_index": 3,
+  "quote": "một tín hiệu rời rạc bất kì x(n) luôn có thểđược biểu diễn:",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "bai 3 tin hieu roi rac .7m",
+  "page": 20,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Tín hiệu rời rạc có thểđược biểu diễn bằng đồthị, hàm số, bảng _____ dãy»",
+  "options": [
+   "Trung",
+   "sốhoặc",
+   "Algorithms",
+   "thống"
+  ],
+  "answer_index": 1,
+  "quote": "Tín hiệu rời rạc có thểđược biểu diễn bằng đồthị, hàm số, bảng sốhoặc dãy",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "bai 3 tin hieu roi rac .7m",
+  "page": 21,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «thực hiện phép đảo trục trên tín hiệu x1(n) _____ được tín hiệu x2(n).»",
+  "options": [
+   "Digital",
+   "vẽcác",
+   "period",
+   "đểthu"
+  ],
+  "answer_index": 3,
+  "quote": "thực hiện phép đảo trục trên tín hiệu x1(n) đểthu được tín hiệu x2(n).",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "bai 3 tin hieu roi rac .7m",
+  "page": 22,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Hãy xác định và _____ tín hiệu sau, từđó hãy nhận xét vai trò của từng phép»",
+  "options": [
+   "vẽcác",
+   "chỉkhi",
+   "vềnhà",
+   "sốtín"
+  ],
+  "answer_index": 0,
+  "quote": "Hãy xác định và vẽcác tín hiệu sau, từđó hãy nhận xét vai trò của từng phép",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "bai 3 tin hieu roi rac .7m",
+  "page": 23,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Nguyễn Quốc _____ (2008), Xử lý tín hiệu và lọc số, Tập 1, Nhà xuất bản Khoa học và Kỹ»",
+  "options": [
+   "chỉxác",
+   "đểthu",
+   "Trung",
+   "Proakis"
+  ],
+  "answer_index": 2,
+  "quote": "Nguyễn Quốc Trung (2008), Xử lý tín hiệu và lọc số, Tập 1, Nhà xuất bản Khoa học và Kỹ",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "week3-chap2-advanced-data-structures 1.8m",
+  "page": 4,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Range _____ Query (cấu trúc truy vấn phần tử nhỏ nhất trên đoạn con)»",
+  "options": [
+   "Minimum",
+   "Suppose",
+   "traversed",
+   "subsegment"
+  ],
+  "answer_index": 0,
+  "quote": "Range Minimum Query (cấu trúc truy vấn phần tử nhỏ nhất trên đoạn con)",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "week3-chap2-advanced-data-structures 1.8m",
+  "page": 7,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Calculate M[i,j] as the index of the smallest element of the _____ starting from aj and»",
+  "options": [
+   "subsequence",
+   "represents",
+   "structure",
+   "maximum"
+  ],
+  "answer_index": 0,
+  "quote": "Calculate M[i,j] as the index of the smallest element of the subsequence starting from aj and",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "week3-chap2-advanced-data-structures 1.8m",
+  "page": 11,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «return the _____ value in the sequence ai, ai+1, .»",
+  "options": [
+   "smallest",
+   "techniques",
+   "largest",
+   "Operation"
+  ],
+  "answer_index": 2,
+  "quote": "return the largest value in the sequence ai, ai+1, .",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "week3-chap2-advanced-data-structures 1.8m",
+  "page": 13,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «full _____ tree (cấu trúc cây nhị phân đầy đủ)»",
+  "options": [
+   "binary",
+   "traverse",
+   "deduced",
+   "sequence"
+  ],
+  "answer_index": 0,
+  "quote": "full binary tree (cấu trúc cây nhị phân đầy đủ)",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "week3-chap2-advanced-data-structures 1.8m",
+  "page": 15,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «// [L, R] and [i, j] are disjoint → not _____»",
+  "options": [
+   "traversed",
+   "function",
+   "smallest",
+   "found"
+  ],
+  "answer_index": 3,
+  "quote": "// [L, R] and [i, j] are disjoint → not found",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "week3-chap2-advanced-data-structures 1.8m",
+  "page": 16,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «// propagate from the node (id, L, R) by the _____:»",
+  "options": [
+   "number",
+   "Preprocess",
+   "there",
+   "update"
+  ],
+  "answer_index": 3,
+  "quote": "// propagate from the node (id, L, R) by the update:",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "week3-chap2-advanced-data-structures 1.8m",
+  "page": 17,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «The number of nodes on the segment tree is less than or _____ to 4n»",
+  "options": [
+   "exercise",
+   "propagate",
+   "largest",
+   "equal"
+  ],
+  "answer_index": 3,
+  "quote": "The number of nodes on the segment tree is less than or equal to 4n",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "week3-chap2-advanced-data-structures 1.8m",
+  "page": 18,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «., [Lq, Rq] over-lap with segment [i, j] must be ≤ 2 _____ otherwise,»",
+  "options": [
+   "child",
+   "because",
+   "among",
+   "segments"
+  ],
+  "answer_index": 1,
+  "quote": "., [Lq, Rq] over-lap with segment [i, j] must be ≤ 2 because otherwise,",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "week3-chap2-advanced-data-structures 1.8m",
+  "page": 19,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «We will traverse at most 4 nodes on each level of the tree (prove by _____).»",
+  "options": [
+   "induction",
+   "current",
+   "sequence",
+   "series"
+  ],
+  "answer_index": 0,
+  "quote": "We will traverse at most 4 nodes on each level of the tree (prove by induction).",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "week3-chap2-advanced-data-structures 1.8m",
+  "page": 20,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Starting from the root node, at each level k, we only visit at most one child node _____ the»",
+  "options": [
+   "sequence",
+   "series",
+   "recursive",
+   "because"
+  ],
+  "answer_index": 3,
+  "quote": "Starting from the root node, at each level k, we only visit at most one child node because the",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "c04-requirements-2",
+  "page": 4,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Các yêu cầu đối với hệ thống _____ lai:»",
+  "options": [
+   "Çuvµo",
+   "tương",
+   "nhiên",
+   "thèng"
+  ],
+  "answer_index": 1,
+  "quote": "Các yêu cầu đối với hệ thống tương lai:",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "c04-requirements-2",
+  "page": 5,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Lập kế hoạch (nhân sự, tài _____, lịch biểu)»",
+  "options": [
+   "include",
+   "chính",
+   "Phỏng",
+   "nghiệp"
+  ],
+  "answer_index": 1,
+  "quote": "Lập kế hoạch (nhân sự, tài chính, lịch biểu)",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "c04-requirements-2",
+  "page": 6,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: « Khi hết hạn đăng ký, cán bộ _____ quản sinh, dựa vào thông tin thu gom được,»",
+  "options": [
+   "phòng",
+   "thiệu",
+   "chính",
+   "thiếu"
+  ],
+  "answer_index": 0,
+  "quote": " Khi hết hạn đăng ký, cán bộ phòng quản sinh, dựa vào thông tin thu gom được,",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "c04-requirements-2",
+  "page": 7,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: « Khi đã hoàn tất việc xếp lớp, _____ quản sinh thông báo cho từng thầy»",
+  "options": [
+   "chuỗi",
+   "trình",
+   "phòng",
+   "Khách"
+  ],
+  "answer_index": 2,
+  "quote": " Khi đã hoàn tất việc xếp lớp, phòng quản sinh thông báo cho từng thầy",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "c04-requirements-2",
+  "page": 8,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Diễn tả lại môi trường và nhu cầu của HT _____»",
+  "options": [
+   "chuỗi",
+   "thông",
+   "chuyển",
+   "Khách"
+  ],
+  "answer_index": 1,
+  "quote": "Diễn tả lại môi trường và nhu cầu của HT thông",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "c04-requirements-2",
+  "page": 11,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Ca SD phải là tập hợp của nhiều _____ hành động»",
+  "options": [
+   "chuỗi",
+   "người",
+   "nghiệp",
+   "trình"
+  ],
+  "answer_index": 0,
+  "quote": "Ca SD phải là tập hợp của nhiều chuỗi hành động",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "c04-requirements-2",
+  "page": 14,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Ca sö dông nµy b¾t ®Çu khi ng­êi ThÇy gi¸o ®¨ng nhËp hÖ _____ §KMH vµ nhËp mËt khÈu cña»",
+  "options": [
+   "chính",
+   "trình",
+   "thèng",
+   "Nghiên"
+  ],
+  "answer_index": 2,
+  "quote": "Ca sö dông nµy b¾t ®Çu khi ng­êi ThÇy gi¸o ®¨ng nhËp hÖ thèng §KMH vµ nhËp mËt khÈu cña",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "c04-requirements-2",
+  "page": 15,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «IF ‘thêm’ được chọn C-1:Thêm một lớp _____»",
+  "options": [
+   "nhanh",
+   "giảng",
+   "khung",
+   "chiều"
+  ],
+  "answer_index": 1,
+  "quote": "IF ‘thêm’ được chọn C-1:Thêm một lớp giảng",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "c04-requirements-2",
+  "page": 18,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Nếu thông tin trao đổi là một _____ thì dùng mũi tên»",
+  "options": [
+   "chiều",
+   "Kháchhàng",
+   "extend",
+   "thiết"
+  ],
+  "answer_index": 0,
+  "quote": "Nếu thông tin trao đổi là một chiều thì dùng mũi tên",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "c04-requirements-2",
+  "page": 6,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: « Đây là một thí dụ sử dụng _____ suốt trong bài giảng này.»",
+  "options": [
+   "Thầygiáo",
+   "chuỗi",
+   "xuyên",
+   "thống"
+  ],
+  "answer_index": 2,
+  "quote": " Đây là một thí dụ sử dụng xuyên suốt trong bài giảng này.",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "IT3011 Week11 searching 2.3m",
+  "page": 4,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Hiểu được khái niệm _____ toán tìm kiếm tuần tự và tìm kiếm nhị phân»",
+  "options": [
+   "thểso",
+   "thuật",
+   "Nhanh",
+   "tuyến"
+  ],
+  "answer_index": 1,
+  "quote": "Hiểu được khái niệm thuật toán tìm kiếm tuần tự và tìm kiếm nhị phân",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "IT3011 Week11 searching 2.3m",
+  "page": 7,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Bắt đầu từ phần tử đầu tiên, _____ qua từng phần tử cho đến khi tìm được»",
+  "options": [
+   "người",
+   "nghĩa",
+   "duyệt",
+   "nhỏhơn"
+  ],
+  "answer_index": 2,
+  "quote": "Bắt đầu từ phần tử đầu tiên, duyệt qua từng phần tử cho đến khi tìm được",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "IT3011 Week11 searching 2.3m",
+  "page": 10,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Nếu x tìm thấy _____ thứi của dãy (x = a[i])»",
+  "options": [
+   "huống",
+   "nhỏhơn",
+   "ởvịtrí",
+   "trình"
+  ],
+  "answer_index": 2,
+  "quote": "Nếu x tìm thấy ởvịtrí thứi của dãy (x = a[i])",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "IT3011 Week11 searching 2.3m",
+  "page": 15,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Tình huống (2) và (3) xảy ra chỉkhi 𝑥nhỏhơn (lớn hơn) phần _____ của»",
+  "options": [
+   "tửởgiữa",
+   "dữliệu",
+   "tửcủa",
+   "trung"
+  ],
+  "answer_index": 0,
+  "quote": "Tình huống (2) và (3) xảy ra chỉkhi 𝑥nhỏhơn (lớn hơn) phần tửởgiữa của",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "IT3011 Week11 searching 2.3m",
+  "page": 20,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «int binarySearch(_____ a[], int size, int x) Độ phức tạp:»",
+  "options": [
+   "ổcứng",
+   "float",
+   "người",
+   "Giảsửx"
+  ],
+  "answer_index": 1,
+  "quote": "int binarySearch(float a[], int size, int x) Độ phức tạp:",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "IT3011 Week11 searching 2.3m",
+  "page": 21,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «int binarySearch(float a[], int _____, int upper, float x)»",
+  "options": [
+   "trung",
+   "lower",
+   "chẳng",
+   "Nhược"
+  ],
+  "answer_index": 1,
+  "quote": "int binarySearch(float a[], int lower, int upper, float x)",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "IT3011 Week11 searching 2.3m",
+  "page": 22,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Nhanh hơn tìm kiếm _____ tính, đặc biệt đối với các mảng lớn.»",
+  "options": [
+   "vịtrí",
+   "tuyến",
+   "scanf",
+   "chỉkhi"
+  ],
+  "answer_index": 1,
+  "quote": "Nhanh hơn tìm kiếm tuyến tính, đặc biệt đối với các mảng lớn.",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "IT3011 Week11 searching 2.3m",
+  "page": 26,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «tất cả các thao tác đều được thực hiện với thời gian O(h), trong đó h là _____ cao»",
+  "options": [
+   "define",
+   "thểso",
+   "trước",
+   "chiều"
+  ],
+  "answer_index": 3,
+  "quote": "tất cả các thao tác đều được thực hiện với thời gian O(h), trong đó h là chiều cao",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "IT3011 Week11 searching 2.3m",
+  "page": 27,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «(Tất cảcác khoá của các nút trong cây con trái (phải) của x đều _____»",
+  "options": [
+   "trường",
+   "nhỏhơn",
+   "vịtrí",
+   "quảhơn"
+  ],
+  "answer_index": 1,
+  "quote": "(Tất cảcác khoá của các nút trong cây con trái (phải) của x đều nhỏhơn",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "IT3011 Week11 searching 2.3m",
+  "page": 34,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Độ phức tạp _____ bình của thao tác với BST»",
+  "options": [
+   "ngoài",
+   "cảcác",
+   "search",
+   "trung"
+  ],
+  "answer_index": 3,
+  "quote": "Độ phức tạp trung bình của thao tác với BST",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "lec 8-backend-student 2.5m",
+  "page": 2,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «By the end of this lesson, _____ will be able to:»",
+  "options": [
+   "environment",
+   "validation",
+   "students",
+   "status"
+  ],
+  "answer_index": 2,
+  "quote": "By the end of this lesson, students will be able to:",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "lec 8-backend-student 2.5m",
+  "page": 7,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Runs in the browser (HTML, CSS, _____, React).»",
+  "options": [
+   "open-source",
+   "NoSQL",
+   "TRUYỀN",
+   "JavaScript"
+  ],
+  "answer_index": 3,
+  "quote": "Runs in the browser (HTML, CSS, JavaScript, React).",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "lec 8-backend-student 2.5m",
+  "page": 12,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «libuv _____ async I/O tasks in the background»",
+  "options": [
+   "Install",
+   "compatible",
+   "performs",
+   "status"
+  ],
+  "answer_index": 2,
+  "quote": "libuv performs async I/O tasks in the background",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "lec 8-backend-student 2.5m",
+  "page": 15,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Node.js runs _____ in a single main thread.»",
+  "options": [
+   "PATCH",
+   "Low-level",
+   "MySQL",
+   "JavaScript"
+  ],
+  "answer_index": 3,
+  "quote": "Node.js runs JavaScript in a single main thread.",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "lec 8-backend-student 2.5m",
+  "page": 17,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Does every function after being put into Event _____»",
+  "options": [
+   "Global",
+   "Layer",
+   "object",
+   "Queue"
+  ],
+  "answer_index": 3,
+  "quote": "Does every function after being put into Event Queue",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "lec 8-backend-student 2.5m",
+  "page": 18,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «V8 runs the code inside the Call Stack (_____)»",
+  "options": [
+   "Provides",
+   "synchronous",
+   "applications",
+   "Script"
+  ],
+  "answer_index": 1,
+  "quote": "V8 runs the code inside the Call Stack (synchronous)",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "lec 8-backend-student 2.5m",
+  "page": 19,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «No DOM, No BOM (Browser APIs like _____())»",
+  "options": [
+   "functions",
+   "without",
+   "breaking",
+   "alert"
+  ],
+  "answer_index": 3,
+  "quote": "No DOM, No BOM (Browser APIs like alert())",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "lec 8-backend-student 2.5m",
+  "page": 20,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Official _____ module system used to organize code into»",
+  "options": [
+   "JavaScript",
+   "RESTful",
+   "PostgreSQL",
+   "Non-blocking"
+  ],
+  "answer_index": 0,
+  "quote": "Official JavaScript module system used to organize code into",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "lec 8-backend-student 2.5m",
+  "page": 23,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Enables you to install, update, and _____ libraries.»",
+  "options": [
+   "manage",
+   "Result",
+   "installed",
+   "Manager"
+  ],
+  "answer_index": 0,
+  "quote": "Enables you to install, update, and manage libraries.",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "lec 8-backend-student 2.5m",
+  "page": 24,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Contains both your direct dependencies and all _____»",
+  "options": [
+   "adoption",
+   "nested",
+   "patterns",
+   "created"
+  ],
+  "answer_index": 1,
+  "quote": "Contains both your direct dependencies and all nested",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "ch01 3.9m",
+  "page": 5,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Trường Công Nghệ Thông Tin và _____ Thông»",
+  "options": [
+   "chính",
+   "ngoại",
+   "Truyền",
+   "terminal"
+  ],
+  "answer_index": 2,
+  "quote": "Trường Công Nghệ Thông Tin và Truyền Thông",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "ch01 3.9m",
+  "page": 8,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Cấu trúc phân lớp của hệ _____ tính toán»",
+  "options": [
+   "display",
+   "thống",
+   "Users",
+   "Người"
+  ],
+  "answer_index": 1,
+  "quote": "Cấu trúc phân lớp của hệ thống tính toán",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "ch01 3.9m",
+  "page": 9,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Sơ đồ kiến trúc của một hệ _____ máy tính»",
+  "options": [
+   "khoảng",
+   "Vịtrí",
+   "thống",
+   "nhiệm"
+  ],
+  "answer_index": 2,
+  "quote": "Sơ đồ kiến trúc của một hệ thống máy tính",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "ch01 3.9m",
+  "page": 11,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Các thành phần của một hệ thống tính toán (_____ 2002)»",
+  "options": [
+   "Silberschatz",
+   "Application",
+   "Andrew",
+   "terminal"
+  ],
+  "answer_index": 0,
+  "quote": "Các thành phần của một hệ thống tính toán (Silberschatz 2002)",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "ch01 3.9m",
+  "page": 12,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Các thành phần của một hệ thống tính toán (_____ 2001)»",
+  "options": [
+   "nhiều",
+   "Robert",
+   "Tanenbaum",
+   "Memory"
+  ],
+  "answer_index": 2,
+  "quote": "Các thành phần của một hệ thống tính toán (Tanenbaum 2001)",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "ch01 3.9m",
+  "page": 13,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Các thành phần của một hệ _____ tính toán»",
+  "options": [
+   "loader",
+   "Motors",
+   "khoảng",
+   "thống"
+  ],
+  "answer_index": 3,
+  "quote": "Các thành phần của một hệ thống tính toán",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "ch01 3.9m",
+  "page": 14,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «nằm giữa phần cứng của hệ thống và các chương _____ ứng dụng»",
+  "options": [
+   "trình",
+   "thành",
+   "Patrick",
+   "Operating"
+  ],
+  "answer_index": 0,
+  "quote": "nằm giữa phần cứng của hệ thống và các chương trình ứng dụng",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "ch01 3.9m",
+  "page": 15,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «có thể thực hiện các chương _____ ứng dụng»",
+  "options": [
+   "Access",
+   "paper",
+   "triển",
+   "trình"
+  ],
+  "answer_index": 3,
+  "quote": "có thể thực hiện các chương trình ứng dụng",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "ch01 3.9m",
+  "page": 18,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Mỗi chương _____ (CT) đang thực hiện nghĩ nó sở»",
+  "options": [
+   "Truyền",
+   "Tanenbaum",
+   "vềhệđiều",
+   "trình"
+  ],
+  "answer_index": 3,
+  "quote": "Mỗi chương trình (CT) đang thực hiện nghĩ nó sở",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "ch01 3.9m",
+  "page": 20,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Mở rộng hệ thống →hệ thống _____ như có những đặc»",
+  "options": [
+   "khiển",
+   "tranh",
+   "dường",
+   "nghiệm"
+  ],
+  "answer_index": 2,
+  "quote": "Mở rộng hệ thống →hệ thống dường như có những đặc",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "chap0 1.7m",
+  "page": 2,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Cây và bài toán cây _____ nhỏ nhất trên đồ thị»",
+  "options": [
+   "symmetric",
+   "khung",
+   "Hamilton",
+   "tương"
+  ],
+  "answer_index": 1,
+  "quote": "Cây và bài toán cây khung nhỏ nhất trên đồ thị",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "chap0 1.7m",
+  "page": 3,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Thông _____ phải có một tập vũ trụ U mà tất cả các phần tử được xét trong nó.»",
+  "options": [
+   "thường",
+   "complement",
+   "Company",
+   "thuộc"
+  ],
+  "answer_index": 0,
+  "quote": "Thông thường phải có một tập vũ trụ U mà tất cả các phần tử được xét trong nó.",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "chap0 1.7m",
+  "page": 5,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «đảm bảo rằng mọi phần tử _____ vùng biểu diễn tập A cũng nằm trong vùng»",
+  "options": [
+   "thuộc",
+   "Rosen",
+   "bijection",
+   "Concrete"
+  ],
+  "answer_index": 0,
+  "quote": "đảm bảo rằng mọi phần tử thuộc vùng biểu diễn tập A cũng nằm trong vùng",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "chap0 1.7m",
+  "page": 6,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «là tập hợp các phần tử của A không _____ vào B.»",
+  "options": [
+   "diagrams",
+   "Company",
+   "Prentice",
+   "thuộc"
+  ],
+  "answer_index": 3,
+  "quote": "là tập hợp các phần tử của A không thuộc vào B.",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "chap0 1.7m",
+  "page": 8,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Bộ có thứ tự(ordered pair) là một bộ gồm 2 _____ phần (a,b) trong đó thứ»",
+  "options": [
+   "chuyên",
+   "thành",
+   "lượng",
+   "thuyết"
+  ],
+  "answer_index": 1,
+  "quote": "Bộ có thứ tự(ordered pair) là một bộ gồm 2 thành phần (a,b) trong đó thứ",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "chap0 1.7m",
+  "page": 9,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Một quan hệ nhị phân R được gọi là quan hệ tương _____ nếu R có tính»",
+  "options": [
+   "Patashnik",
+   "Concrete",
+   "Cartesian",
+   "đương"
+  ],
+  "answer_index": 3,
+  "quote": "Một quan hệ nhị phân R được gọi là quan hệ tương đương nếu R có tính",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "chap0 1.7m",
+  "page": 11,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Ánh xạ f từ X vào Y được gọi là song ánh (_____), nếu nó vừa»",
+  "options": [
+   "complement",
+   "bijection",
+   "Huỳnh",
+   "Patashnik"
+  ],
+  "answer_index": 1,
+  "quote": "Ánh xạ f từ X vào Y được gọi là song ánh (bijection), nếu nó vừa",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "chap0 1.7m",
+  "page": 9,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Tích đề các của n tập A1, A2, …, An được định _____:»",
+  "options": [
+   "Applied",
+   "nghĩa",
+   "Knuth",
+   "Prentice"
+  ],
+  "answer_index": 1,
+  "quote": "Tích đề các của n tập A1, A2, …, An được định nghĩa:",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "chap0 1.7m",
+  "page": 11,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «X Y được gọi là đơn ánh (injection hoặc _____)»",
+  "options": [
+   "Addison-Wesley",
+   "one-to-one",
+   "McGraw",
+   "Đề-các"
+  ],
+  "answer_index": 1,
+  "quote": "X Y được gọi là đơn ánh (injection hoặc one-to-one)",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "chap0 1.7m",
+  "page": 4,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «tử của tập thứ hai và ngược lại, _____ là»",
+  "options": [
+   "Luồng",
+   "Descartes",
+   "Graham",
+   "nghĩa"
+  ],
+  "answer_index": 3,
+  "quote": "tử của tập thứ hai và ngược lại, nghĩa là",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "06 entity relationship model",
+  "page": 5,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Upon _____ of this lesson, students will be able to:»",
+  "options": [
+   "phone",
+   "taught",
+   "completion",
+   "divided"
+  ],
+  "answer_index": 2,
+  "quote": "Upon completion of this lesson, students will be able to:",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "06 entity relationship model",
+  "page": 9,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «is a thing in the real world with an independent _____.»",
+  "options": [
+   "information",
+   "Model",
+   "Indexing",
+   "existence"
+  ],
+  "answer_index": 3,
+  "quote": "is a thing in the real world with an independent existence.",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "06 entity relationship model",
+  "page": 10,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Entity sets have _____ attributes, which are properties of the»",
+  "options": [
+   "subjects",
+   "phone",
+   "associated",
+   "enroll"
+  ],
+  "answer_index": 2,
+  "quote": "Entity sets have associated attributes, which are properties of the",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "06 entity relationship model",
+  "page": 14,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «One or more attributes whose values are _____ for each»",
+  "options": [
+   "thing",
+   "distinct",
+   "contained",
+   "state"
+  ],
+  "answer_index": 1,
+  "quote": "One or more attributes whose values are distinct for each",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "06 entity relationship model",
+  "page": 15,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Relationships are _____ among two or more entity sets.»",
+  "options": [
+   "connections",
+   "faculty",
+   "Transaction",
+   "lecturers"
+  ],
+  "answer_index": 0,
+  "quote": "Relationships are connections among two or more entity sets.",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "06 entity relationship model",
+  "page": 20,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «The information about students includes student _____ (uniquely»",
+  "options": [
+   "identification",
+   "attribute",
+   "diagrammatic",
+   "derivable"
+  ],
+  "answer_index": 0,
+  "quote": "The information about students includes student identification (uniquely",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "06 entity relationship model",
+  "page": 23,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «For each entity set, create a relation that _____ all the simple»",
+  "options": [
+   "study",
+   "university",
+   "Composite",
+   "includes"
+  ],
+  "answer_index": 3,
+  "quote": "For each entity set, create a relation that includes all the simple",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "06 entity relationship model",
+  "page": 28,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «For each multivalued attribute A, create a new relation R _____ an»",
+  "options": [
+   "including",
+   "denoted",
+   "verbs",
+   "diagrammatic"
+  ],
+  "answer_index": 0,
+  "quote": "For each multivalued attribute A, create a new relation R including an",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "06 entity relationship model",
+  "page": 31,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «How many _____ of relationship have we just»",
+  "options": [
+   "connected",
+   "kinds",
+   "approach",
+   "Lesson"
+  ],
+  "answer_index": 1,
+  "quote": "How many kinds of relationship have we just",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "06 entity relationship model",
+  "page": 32,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «What is the type of attributes _____ by double ovals in»",
+  "options": [
+   "particular",
+   "denoted",
+   "birth",
+   "straight"
+  ],
+  "answer_index": 1,
+  "quote": "What is the type of attributes denoted by double ovals in",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "bai 01 - tong quan oop 2.0m",
+  "page": 2,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «v Thể hiện các _____ phần của bài toán là các “đối»",
+  "options": [
+   "trường",
+   "thành",
+   "thuật",
+   "chuẩn"
+  ],
+  "answer_index": 1,
+  "quote": "v Thể hiện các thành phần của bài toán là các “đối",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "bai 01 - tong quan oop 2.0m",
+  "page": 5,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Chương _____ phần mềm có thể coi là một tập hợp»",
+  "options": [
+   "trình",
+   "Microsoft",
+   "bytecode",
+   "nguyên"
+  ],
+  "answer_index": 0,
+  "quote": "Chương trình phần mềm có thể coi là một tập hợp",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "bai 01 - tong quan oop 2.0m",
+  "page": 6,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «§ (cấu trúc dữ liệu + giải _____ = Chương trình)»",
+  "options": [
+   "trường",
+   "thuật",
+   "swing",
+   "Intern"
+  ],
+  "answer_index": 1,
+  "quote": "§ (cấu trúc dữ liệu + giải thuật = Chương trình)",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "bai 01 - tong quan oop 2.0m",
+  "page": 7,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «§ Phương thức quẹt thẻ của _____ khác với phương thức quẹt thẻ»",
+  "options": [
+   "embedded",
+   "Intern",
+   "platform",
+   "desktop"
+  ],
+  "answer_index": 1,
+  "quote": "§ Phương thức quẹt thẻ của Intern khác với phương thức quẹt thẻ",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "bai 01 - tong quan oop 2.0m",
+  "page": 8,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «JRE = JVM + Java runtime library (trên _____)»",
+  "options": [
+   "import",
+   "machine",
+   "desktop",
+   "Linux"
+  ],
+  "answer_index": 2,
+  "quote": "JRE = JVM + Java runtime library (trên desktop)",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "bai 01 - tong quan oop 2.0m",
+  "page": 9,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «§ Mã nguồn được biên dịch thành _____ rồi được»",
+  "options": [
+   "bytecode",
+   "swing",
+   "Clound",
+   "trước"
+  ],
+  "answer_index": 0,
+  "quote": "§ Mã nguồn được biên dịch thành bytecode rồi được",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "bai 01 - tong quan oop 2.0m",
+  "page": 10,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Hàng trăm lớp được viết _____ với nhiều các»",
+  "options": [
+   "trước",
+   "Clound",
+   "Tương",
+   "School"
+  ],
+  "answer_index": 0,
+  "quote": "Hàng trăm lớp được viết trước với nhiều các",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "bai 01 - tong quan oop 2.0m",
+  "page": 2,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «phần mềm (cấu trúc dữ liệu + giải _____) dựa trên nền»",
+  "options": [
+   "thường",
+   "Phiên",
+   "desktop",
+   "thuật"
+  ],
+  "answer_index": 3,
+  "quote": "phần mềm (cấu trúc dữ liệu + giải thuật) dựa trên nền",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "bai 01 - tong quan oop 2.0m",
+  "page": 3,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «thể mà thông _____ chúng ta có thể sờ, nhìn»",
+  "options": [
+   "tools",
+   "public",
+   "structures",
+   "thường"
+  ],
+  "answer_index": 3,
+  "quote": "thể mà thông thường chúng ta có thể sờ, nhìn",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "bai 01 - tong quan oop 2.0m",
+  "page": 5,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «§ Thủ tục/hàm trong ngôn ngữ lập _____ cấu trúc.»",
+  "options": [
+   "trình",
+   "Chương",
+   "James",
+   "nhiều"
+  ],
+  "answer_index": 0,
+  "quote": "§ Thủ tục/hàm trong ngôn ngữ lập trình cấu trúc.",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "4.6 presto 4.4m",
+  "page": 4,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «We couldn’t _____ data in HDFS directly using»",
+  "options": [
+   "aggregation",
+   "platform",
+   "single",
+   "visualize"
+  ],
+  "answer_index": 3,
+  "quote": "We couldn’t visualize data in HDFS directly using",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "4.6 presto 4.4m",
+  "page": 5,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «HDFS trao đổi hai chiều với Hive, nhãn Daily/_____ Batch.»",
+  "options": [
+   "History",
+   "Service",
+   "Hourly",
+   "people"
+  ],
+  "answer_index": 2,
+  "quote": "HDFS trao đổi hai chiều với Hive, nhãn Daily/Hourly Batch.",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "4.6 presto 4.4m",
+  "page": 6,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Sơ đồ nêu hạn chế của nền tảng HDFS/Hive rồi sao chép kết quả sang _____ để phục vụ Dashboard/Commercial BI Tools.»",
+  "options": [
+   "Stage-1",
+   "inter-worker",
+   "GROUP",
+   "PostgreSQL"
+  ],
+  "answer_index": 3,
+  "quote": "Sơ đồ nêu hạn chế của nền tảng HDFS/Hive rồi sao chép kết quả sang PostgreSQL để phục vụ Dashboard/Commercial BI Tools.",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "4.6 presto 4.4m",
+  "page": 7,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Phần dưới giữ Hive cho Daily/_____ Batch và thêm Presto:»",
+  "options": [
+   "Hourly",
+   "regions",
+   "Server",
+   "thích"
+  ],
+  "answer_index": 0,
+  "quote": "Phần dưới giữ Hive cho Daily/Hourly Batch và thêm Presto:",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "4.6 presto 4.4m",
+  "page": 8,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «HDFS vẫn nối với Hive cho Daily/_____ Batch;»",
+  "options": [
+   "Scaled",
+   "Hourly",
+   "chuyển",
+   "leader"
+  ],
+  "answer_index": 1,
+  "quote": "HDFS vẫn nối với Hive cho Daily/Hourly Batch;",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "4.6 presto 4.4m",
+  "page": 9,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Presto nhận kết nối từ HDFS, Cassandra, _____ và ô 'Commertial DBs';»",
+  "options": [
+   "Stage-0",
+   "Stage-1",
+   "MySQL",
+   "HashBuild"
+  ],
+  "answer_index": 2,
+  "quote": "Presto nhận kết nối từ HDFS, Cassandra, MySQL và ô 'Commertial DBs';",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "4.6 presto 4.4m",
+  "page": 10,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «MapReduce and Hive are still _____ for ETL»",
+  "options": [
+   "đường",
+   "thread",
+   "necessary",
+   "optimization"
+  ],
+  "answer_index": 2,
+  "quote": "MapReduce and Hive are still necessary for ETL",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "4.6 presto 4.4m",
+  "page": 11,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Actively used by 1,000+ _____ who run 30,000+ queries»",
+  "options": [
+   "executes",
+   "between",
+   "traditional",
+   "employees"
+  ],
+  "answer_index": 3,
+  "quote": "Actively used by 1,000+ employees who run 30,000+ queries",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "4.6 presto 4.4m",
+  "page": 13,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Hình có Client, Coordinator, ba Worker, Discovery _____, Connector Plugin và Storage / Metadata.»",
+  "options": [
+   "Service",
+   "columns",
+   "cases",
+   "workers"
+  ],
+  "answer_index": 0,
+  "quote": "Hình có Client, Coordinator, ba Worker, Discovery Service, Connector Plugin và Storage / Metadata.",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "4.6 presto 4.4m",
+  "page": 14,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Phần nổi bật gồm Discovery _____, Coordinator và các Worker, được liên kết bằng các đường nét chấm trong sơ đồ.»",
+  "options": [
+   "Motivation",
+   "result",
+   "speed",
+   "Service"
+  ],
+  "answer_index": 3,
+  "quote": "Phần nổi bật gồm Discovery Service, Coordinator và các Worker, được liên kết bằng các đường nét chấm trong sơ đồ.",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "Bai 2-Gioi thieu chung ve CNTT",
+  "page": 1,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Viện Công nghệ thông tin và _____ thông»",
+  "options": [
+   "người",
+   "nghiệm",
+   "Truyền",
+   "Compilers"
+  ],
+  "answer_index": 2,
+  "quote": "Viện Công nghệ thông tin và Truyền thông",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "Bai 2-Gioi thieu chung ve CNTT",
+  "page": 3,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Tin học (Informatics / _____) là ngành khoa»",
+  "options": [
+   "Output",
+   "Computing",
+   "trang",
+   "hướng"
+  ],
+  "answer_index": 1,
+  "quote": "Tin học (Informatics / Computing) là ngành khoa",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "Bai 2-Gioi thieu chung ve CNTT",
+  "page": 4,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Máy tính (_____) là thiết bị thực hiện»",
+  "options": [
+   "Computers",
+   "Input",
+   "Knowledge",
+   "thanh"
+  ],
+  "answer_index": 0,
+  "quote": "Máy tính (Computers) là thiết bị thực hiện",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "Bai 2-Gioi thieu chung ve CNTT",
+  "page": 7,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Giải các bài toán/vấn đề phức tạp với số _____»",
+  "options": [
+   "Knowledge",
+   "Operating",
+   "lượng",
+   "Truyền"
+  ],
+  "answer_index": 2,
+  "quote": "Giải các bài toán/vấn đề phức tạp với số lượng",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "Bai 2-Gioi thieu chung ve CNTT",
+  "page": 12,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Được đặt ẩn trong thiết bị khác để điều _____»",
+  "options": [
+   "khiển",
+   "Drivers",
+   "nguyên",
+   "người"
+  ],
+  "answer_index": 0,
+  "quote": "Được đặt ẩn trong thiết bị khác để điều khiển",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "Bai 2-Gioi thieu chung ve CNTT",
+  "page": 13,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Ngành CNTT _____ cứu, xây dựng để tạo ra»",
+  "options": [
+   "tương",
+   "System",
+   "chuyển",
+   "nghiên"
+  ],
+  "answer_index": 3,
+  "quote": "Ngành CNTT nghiên cứu, xây dựng để tạo ra",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "Bai 2-Gioi thieu chung ve CNTT",
+  "page": 15,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Là thành phần quan trọng nhất của hệ _____»",
+  "options": [
+   "nghìn",
+   "Processor",
+   "nghiệp",
+   "thống"
+  ],
+  "answer_index": 3,
+  "quote": "Là thành phần quan trọng nhất của hệ thống",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "Bai 2-Gioi thieu chung ve CNTT",
+  "page": 16,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Là các qui tắc hay hướng dẫn cho _____ dùng»",
+  "options": [
+   "Mobile",
+   "phương",
+   "trang",
+   "người"
+  ],
+  "answer_index": 3,
+  "quote": "Là các qui tắc hay hướng dẫn cho người dùng",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "Bai 2-Gioi thieu chung ve CNTT",
+  "page": 17,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Chương _____ là dãy các lệnh để yêu cầu máy»",
+  "options": [
+   "Server",
+   "nghiệp",
+   "triệu",
+   "trình"
+  ],
+  "answer_index": 3,
+  "quote": "Chương trình là dãy các lệnh để yêu cầu máy",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "Bai 2-Gioi thieu chung ve CNTT",
+  "page": 18,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Phần mềm hệ _____ cho phép các phần mềm»",
+  "options": [
+   "trung",
+   "Cloud",
+   "Program",
+   "thống"
+  ],
+  "answer_index": 3,
+  "quote": "Phần mềm hệ thống cho phép các phần mềm",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "chuong 6 - đai so boole v3 4.9m",
+  "page": 4,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Chương 6 Đại số Boole và các cổng _____ cơ bản»",
+  "options": [
+   "logic",
+   "trịđiện",
+   "chỉkhi",
+   "Closed"
+  ],
+  "answer_index": 0,
+  "quote": "Chương 6 Đại số Boole và các cổng logic cơ bản",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "chuong 6 - đai so boole v3 4.9m",
+  "page": 5,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Do George Boole đưa ra vào năm 1984, được gọi là đại _____ hay đại»",
+  "options": [
+   "thuật",
+   "sốlogic",
+   "nghĩa",
+   "thẳng"
+  ],
+  "answer_index": 1,
+  "quote": "Do George Boole đưa ra vào năm 1984, được gọi là đại sốlogic hay đại",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "chuong 6 - đai so boole v3 4.9m",
+  "page": 6,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Các giá trị0, 1 không tượng trưng cho các con _____ mà tượng trưng»",
+  "options": [
+   "thẳng",
+   "sốthực",
+   "phương",
+   "nguyên"
+  ],
+  "answer_index": 1,
+  "quote": "Các giá trị0, 1 không tượng trưng cho các con sốthực mà tượng trưng",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "chuong 6 - đai so boole v3 4.9m",
+  "page": 7,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Mạch _____ (mạch số) hoạt động dựa trên chế độ nhị phân:»",
+  "options": [
+   "giữnguyên",
+   "trịchỉlấy",
+   "logic",
+   "level"
+  ],
+  "answer_index": 2,
+  "quote": "Mạch logic (mạch số) hoạt động dựa trên chế độ nhị phân:",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "chuong 6 - đai so boole v3 4.9m",
+  "page": 8,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «một rong có , vềmặt giá _____ giá trị0 hoặc 1.»",
+  "options": [
+   "cụcho",
+   "Boole",
+   "tương",
+   "trịchỉlấy"
+  ],
+  "answer_index": 3,
+  "quote": "một rong có , vềmặt giá trịchỉlấy giá trị0 hoặc 1.",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "chuong 6 - đai so boole v3 4.9m",
+  "page": 10,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Quy tắc của phép cộng đại số _____ tự cổng OR như sau:»",
+  "options": [
+   "tương",
+   "Education",
+   "nghiên",
+   "Boole"
+  ],
+  "answer_index": 0,
+  "quote": "Quy tắc của phép cộng đại số tương tự cổng OR như sau:",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "chuong 6 - đai so boole v3 4.9m",
+  "page": 11,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Quy tắc của phép nhân đại số _____ tự cổng AND như sau:»",
+  "options": [
+   "Wiley",
+   "tương",
+   "ngang",
+   "Digital"
+  ],
+  "answer_index": 1,
+  "quote": "Quy tắc của phép nhân đại số tương tự cổng AND như sau:",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "chuong 6 - đai so boole v3 4.9m",
+  "page": 13,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Khái niệm biểu thức tương _____, bù, đối ngẫu»",
+  "options": [
+   "Wiley",
+   "Seventh",
+   "đương",
+   "Education"
+  ],
+  "answer_index": 2,
+  "quote": "Khái niệm biểu thức tương đương, bù, đối ngẫu",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "chuong 6 - đai so boole v3 4.9m",
+  "page": 14,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Bảng thật/Bảng trạng thái mô tả _____ diễn 1 hàm logic n biến,»",
+  "options": [
+   "giữnguyên",
+   "Đểbiểu",
+   "False",
+   "thẳng"
+  ],
+  "answer_index": 1,
+  "quote": "Bảng thật/Bảng trạng thái mô tả Đểbiểu diễn 1 hàm logic n biến,",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "chuong 6 - đai so boole v3 4.9m",
+  "page": 15,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Hai biểu thức được gọi là tương _____ nếu biểu thức này bằng 1 khi»",
+  "options": [
+   "False",
+   "Chứng",
+   "đương",
+   "ngược"
+  ],
+  "answer_index": 2,
+  "quote": "Hai biểu thức được gọi là tương đương nếu biểu thức này bằng 1 khi",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "Chapter 5.2. Material design",
+  "page": 2,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «This slide is based on _____ Android code labs»",
+  "options": [
+   "practices",
+   "health",
+   "typeface",
+   "Google"
+  ],
+  "answer_index": 3,
+  "quote": "This slide is based on Google Android code labs",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "Chapter 5.2. Material design",
+  "page": 7,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «convey how _____ move, interact, and exist in»",
+  "options": [
+   "objects",
+   "space",
+   "Programing",
+   "selection"
+  ],
+  "answer_index": 0,
+  "quote": "convey how objects move, interact, and exist in",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "Chapter 5.2. Material design",
+  "page": 16,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Bundle fonts as _____ in app package (APK)»",
+  "options": [
+   "https",
+   "resources",
+   "cellular",
+   "weights"
+  ],
+  "answer_index": 1,
+  "quote": "Bundle fonts as resources in app package (APK)",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "Chapter 5.2. Material design",
+  "page": 17,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «○Improves the overall system health, saves _____ data, phone»",
+  "options": [
+   "language",
+   "cellular",
+   "Sizing",
+   "spacing"
+  ],
+  "answer_index": 1,
+  "quote": "○Improves the overall system health, saves cellular data, phone",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "Chapter 5.2. Material design",
+  "page": 21,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Android Studio _____ a color palette for you»",
+  "options": [
+   "alignment",
+   "Fonts",
+   "creates",
+   "people"
+  ],
+  "answer_index": 2,
+  "quote": "Android Studio creates a color palette for you",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "Chapter 5.2. Material design",
+  "page": 27,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Elements align to a grid with _____ spacing»",
+  "options": [
+   "classic",
+   "consistent",
+   "surface",
+   "resource"
+  ],
+  "answer_index": 1,
+  "quote": "Elements align to a grid with consistent spacing",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "Chapter 5.2. Material design",
+  "page": 30,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Material Design has _____ on the use and»",
+  "options": [
+   "pixels",
+   "guidelines",
+   "drive",
+   "interaction"
+  ],
+  "answer_index": 1,
+  "quote": "Material Design has guidelines on the use and",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "embedded system-2024.2-chap4 4.2m",
+  "page": 1,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Truyền _____ nối tiếp (Ghép nối nối tiếp)»",
+  "options": [
+   "chiều",
+   "thông",
+   "thanh",
+   "luồng"
+  ],
+  "answer_index": 1,
+  "quote": "Truyền thông nối tiếp (Ghép nối nối tiếp)",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "embedded system-2024.2-chap4 4.2m",
+  "page": 2,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «l Truyền nhận đồng thời _____ bit dữ liệu.»",
+  "options": [
+   "Hardware",
+   "thành",
+   "write",
+   "nhiều"
+  ],
+  "answer_index": 3,
+  "quote": "l Truyền nhận đồng thời nhiều bit dữ liệu.",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "embedded system-2024.2-chap4 4.2m",
+  "page": 3,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «❑Serial _____ Interface, rất thông dụng để ghép nối các ngoại vi»",
+  "options": [
+   "Thuờng",
+   "gyroscope",
+   "Timeout",
+   "Peripherals"
+  ],
+  "answer_index": 3,
+  "quote": "❑Serial Peripherals Interface, rất thông dụng để ghép nối các ngoại vi",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "embedded system-2024.2-chap4 4.2m",
+  "page": 4,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «❑Ghép nối một Master và _____ Slave đồng thời»",
+  "options": [
+   "Circuit",
+   "nhiều",
+   "thành",
+   "parity"
+  ],
+  "answer_index": 1,
+  "quote": "❑Ghép nối một Master và nhiều Slave đồng thời",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "embedded system-2024.2-chap4 4.2m",
+  "page": 7,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «❑Đọc tài liệu _____ tìm hiểu các hàm sau»",
+  "options": [
+   "AngleX",
+   "UM1725",
+   "uint8_t",
+   "uint32_t"
+  ],
+  "answer_index": 1,
+  "quote": "❑Đọc tài liệu UM1725 tìm hiểu các hàm sau",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "embedded system-2024.2-chap4 4.2m",
+  "page": 8,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «❑Một số linh kiện ghép nối qua _____ SPI»",
+  "options": [
+   "ngoại",
+   "chương",
+   "chuẩn",
+   "touch"
+  ],
+  "answer_index": 2,
+  "quote": "❑Một số linh kiện ghép nối qua chuẩn SPI",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "embedded system-2024.2-chap4 4.2m",
+  "page": 9,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «RC522 RFID _____ Một số loại tag RFID 13.56 MHz»",
+  "options": [
+   "duplex",
+   "module",
+   "chương",
+   "command"
+  ],
+  "answer_index": 1,
+  "quote": "RC522 RFID module Một số loại tag RFID 13.56 MHz",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "embedded system-2024.2-chap4 4.2m",
+  "page": 10,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Full-Duplex Master với các _____ số dưới đây»",
+  "options": [
+   "nhanh",
+   "thông",
+   "reads",
+   "chuẩn"
+  ],
+  "answer_index": 1,
+  "quote": "Full-Duplex Master với các thông số dưới đây",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "embedded system-2024.2-chap4 4.2m",
+  "page": 12,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «cung cấp hàm điều khiển _____ ngoại vi SPI»",
+  "options": [
+   "fonts",
+   "write",
+   "receiver",
+   "module"
+  ],
+  "answer_index": 3,
+  "quote": "cung cấp hàm điều khiển module ngoại vi SPI",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "embedded system-2024.2-chap4 4.2m",
+  "page": 13,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «❑Tự thêm code vào _____ để đọc mã thẻ RFID và gửi về»",
+  "options": [
+   "Address",
+   "receiver",
+   "project",
+   "controller"
+  ],
+  "answer_index": 2,
+  "quote": "❑Tự thêm code vào project để đọc mã thẻ RFID và gửi về",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "01-tongquan-kientruc 4.5m",
+  "page": 4,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Sau khi học xong _____ này, các bạn sẽ nắm được»",
+  "options": [
+   "chương",
+   "Networked",
+   "chuyển",
+   "tảbằng"
+  ],
+  "answer_index": 0,
+  "quote": "Sau khi học xong chương này, các bạn sẽ nắm được",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "01-tongquan-kientruc 4.5m",
+  "page": 8,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Không phụthuộc lẫn nhau, có _____ các máy tính có kiến»",
+  "options": [
+   "computers",
+   "thểlà",
+   "nghiên",
+   "tranh"
+  ],
+  "answer_index": 1,
+  "quote": "Không phụthuộc lẫn nhau, có thểlà các máy tính có kiến",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "01-tongquan-kientruc 4.5m",
+  "page": 15,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Che giấu sự khác nhau trong biểu diễn dữ liệu và Truy cập cách thức truy cập tài _____.»",
+  "options": [
+   "Email",
+   "chính",
+   "thửvới",
+   "nguyên"
+  ],
+  "answer_index": 3,
+  "quote": "Che giấu sự khác nhau trong biểu diễn dữ liệu và Truy cập cách thức truy cập tài nguyên.",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "01-tongquan-kientruc 4.5m",
+  "page": 16,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Cho phép các thành phần có _____ sản xuất bởi»",
+  "options": [
+   "trưng",
+   "Client",
+   "nhiệm",
+   "thểđược"
+  ],
+  "answer_index": 3,
+  "quote": "Cho phép các thành phần có thểđược sản xuất bởi",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "01-tongquan-kientruc 4.5m",
+  "page": 18,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Qui mô vùng địa lý có tài _____ và NSD thay đổi»",
+  "options": [
+   "nguyên",
+   "machines",
+   "Hệthống",
+   "thếgiới"
+  ],
+  "answer_index": 0,
+  "quote": "Qui mô vùng địa lý có tài nguyên và NSD thay đổi",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "01-tongquan-kientruc 4.5m",
+  "page": 20,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Điểm điểm, tốc độthấp, không tin cậy, _____ đổi»",
+  "options": [
+   "độtrễthay",
+   "Maarten",
+   "Thếhệthứba",
+   "khảchuyển"
+  ],
+  "answer_index": 0,
+  "quote": "Điểm điểm, tốc độthấp, không tin cậy, độtrễthay đổi",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "01-tongquan-kientruc 4.5m",
+  "page": 22,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Xem xét tổchức của một _____ Tán à tách biệt»",
+  "options": [
+   "Cont1",
+   "HệPhân",
+   "P1-R2",
+   "CoreOS"
+  ],
+  "answer_index": 1,
+  "quote": "Xem xét tổchức của một HệPhân Tán à tách biệt",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "01-tongquan-kientruc 4.5m",
+  "page": 24,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Chức năng trên hệ thống được phân rã _____ các»",
+  "options": [
+   "đểhiểu",
+   "thành",
+   "Physical",
+   "logic"
+  ],
+  "answer_index": 1,
+  "quote": "Chức năng trên hệ thống được phân rã thành các",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "01-tongquan-kientruc 4.5m",
+  "page": 25,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «IT4611 - Các hệ _____ phân tán và Ứng dụng»",
+  "options": [
+   "Swarm",
+   "Cloud",
+   "thống",
+   "độtrong"
+  ],
+  "answer_index": 2,
+  "quote": "IT4611 - Các hệ thống phân tán và Ứng dụng",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "01-tongquan-kientruc 4.5m",
+  "page": 27,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Web Console _____ interface layer interface interface app»",
+  "options": [
+   "P1-R2",
+   "MobileUser",
+   "P2-R2",
+   "P2-R1Pod1"
+  ],
+  "answer_index": 1,
+  "quote": "Web Console MobileUser interface layer interface interface app",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "IT3080-Huong-dan-thuc-hanh Mang may tinh 20210405",
+  "page": 1,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «VIỆN CÔNG NGHỆ THÔNG TIN VÀ _____ THÔNG»",
+  "options": [
+   "UPDATE",
+   "TRUYỀN",
+   "CONFIG",
+   "GLOBAL"
+  ],
+  "answer_index": 1,
+  "quote": "VIỆN CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "IT3080-Huong-dan-thuc-hanh Mang may tinh 20210405",
+  "page": 3,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Tuân thủ các quy định tại _____ thực hành»",
+  "options": [
+   "option",
+   "đường",
+   "phòng",
+   "restart"
+  ],
+  "answer_index": 2,
+  "quote": "Tuân thủ các quy định tại phòng thực hành",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "IT3080-Huong-dan-thuc-hanh Mang may tinh 20210405",
+  "page": 4,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «dây trước khi kết nối với _____ bị mạng phải được bấm»",
+  "options": [
+   "thiết",
+   "packets",
+   "Protocols",
+   "ports"
+  ],
+  "answer_index": 0,
+  "quote": "dây trước khi kết nối với thiết bị mạng phải được bấm",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "IT3080-Huong-dan-thuc-hanh Mang may tinh 20210405",
+  "page": 5,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «đầu còn lại cũng bấm chuẩn _____, tương tự như vậy nếu một đầu bạn bấm chuẩn»",
+  "options": [
+   "MAKERTING",
+   "lab05",
+   "CONFIG",
+   "T568A"
+  ],
+  "answer_index": 3,
+  "quote": "đầu còn lại cũng bấm chuẩn T568A, tương tự như vậy nếu một đầu bạn bấm chuẩn",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "IT3080-Huong-dan-thuc-hanh Mang may tinh 20210405",
+  "page": 6,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Làm quen với Cisco IOS với phần mềm _____ hoặc GNS3.»",
+  "options": [
+   "PacketTracer",
+   "Berners-Lee",
+   "MARKETING",
+   "three-handshake"
+  ],
+  "answer_index": 0,
+  "quote": "Làm quen với Cisco IOS với phần mềm PacketTracer hoặc GNS3.",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "IT3080-Huong-dan-thuc-hanh Mang may tinh 20210405",
+  "page": 7,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Dùng lệnh end để trở về kiểu _____ EXEC»",
+  "options": [
+   "sg-router",
+   "PRIVILEGIED",
+   "Hanoi-eth0",
+   "MARKETING"
+  ],
+  "answer_index": 1,
+  "quote": "Dùng lệnh end để trở về kiểu PRIVILEGIED EXEC",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "IT3080-Huong-dan-thuc-hanh Mang may tinh 20210405",
+  "page": 8,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Với bài thực hành này, Sinh viên được _____ bị kỹ năng thực hành về định tuyến nội»",
+  "options": [
+   "trang",
+   "option",
+   "nghĩa",
+   "Putty"
+  ],
+  "answer_index": 0,
+  "quote": "Với bài thực hành này, Sinh viên được trang bị kỹ năng thực hành về định tuyến nội",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "IT3080-Huong-dan-thuc-hanh Mang may tinh 20210405",
+  "page": 9,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «một trong các giao diện còn lại tùy vào địa chỉ đích của gói tin, sao cho gói tin _____»",
+  "options": [
+   "trung",
+   "hướng",
+   "ifconfig",
+   "dhcpd"
+  ],
+  "answer_index": 1,
+  "quote": "một trong các giao diện còn lại tùy vào địa chỉ đích của gói tin, sao cho gói tin hướng",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "IT3080-Huong-dan-thuc-hanh Mang may tinh 20210405",
+  "page": 10,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «dòng của bảng định tuyến xem địa chỉ Y với mặt nạ của dòng có _____ mạng đích của»",
+  "options": [
+   "quyền",
+   "route",
+   "debugging",
+   "thuộc"
+  ],
+  "answer_index": 3,
+  "quote": "dòng của bảng định tuyến xem địa chỉ Y với mặt nạ của dòng có thuộc mạng đích của",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "IT3080-Huong-dan-thuc-hanh Mang may tinh 20210405",
+  "page": 11,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Khởi động lại dịch vụ DHCP _____ để áp dụng cấu hình trên bằng lệnh:»",
+  "options": [
+   "Prompt",
+   "segment",
+   "server",
+   "until"
+  ],
+  "answer_index": 2,
+  "quote": "Khởi động lại dịch vụ DHCP server để áp dụng cấu hình trên bằng lệnh:",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "lec1. ktlt 9.7m",
+  "page": 2,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Học phần Kỹ thuật lập trình trang bị cho sinh viên những kỹ thuật cơ bản nhất mà một lập trình viên chuyên _____ cần phải nắm vững để viết mã nguồn hiệu quả.»",
+  "options": [
+   "Nhiều",
+   "fstream",
+   "luồng",
+   "nghiệp"
+  ],
+  "answer_index": 3,
+  "quote": "Học phần Kỹ thuật lập trình trang bị cho sinh viên những kỹ thuật cơ bản nhất mà một lập trình viên chuyên nghiệp cần phải nắm vững để viết mã nguồn hiệu quả.",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "lec1. ktlt 9.7m",
+  "page": 5,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Hoạt động của _____ trình máy tính và ngôn ngữ lập trình»",
+  "options": [
+   "Process",
+   "luồng",
+   "ngoài",
+   "chương"
+  ],
+  "answer_index": 3,
+  "quote": "Hoạt động của chương trình máy tính và ngôn ngữ lập trình",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "lec1. ktlt 9.7m",
+  "page": 6,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Tập hợp các lệnh chỉ dẫn cho máy tính thực hiện _____ vụ»",
+  "options": [
+   "Design",
+   "question",
+   "between",
+   "nhiệm"
+  ],
+  "answer_index": 3,
+  "quote": "Tập hợp các lệnh chỉ dẫn cho máy tính thực hiện nhiệm vụ",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "lec1. ktlt 9.7m",
+  "page": 7,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Sơ đồ hoạt động chương trình máy tính trên _____ 7:»",
+  "options": [
+   "solution",
+   "trang",
+   "https",
+   "control"
+  ],
+  "answer_index": 1,
+  "quote": "Sơ đồ hoạt động chương trình máy tính trên trang 7:",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "lec1. ktlt 9.7m",
+  "page": 8,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Bắt đầu mỗi chu trình lệnh, CPU nhận lệnh từ bộ nhớ _____.»",
+  "options": [
+   "thường",
+   "Redmond",
+   "Document",
+   "chính"
+  ],
+  "answer_index": 3,
+  "quote": "Bắt đầu mỗi chu trình lệnh, CPU nhận lệnh từ bộ nhớ chính.",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "lec1. ktlt 9.7m",
+  "page": 9,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Ngôn ngữ lập trình là một hệ thống các ký hiệu dùng để liên lạc, trao đổi với máy tính nhằm thực thi một _____ vụ tính toán.»",
+  "options": [
+   "Tutorial",
+   "Results",
+   "nhiệm",
+   "Planning"
+  ],
+  "answer_index": 2,
+  "quote": "Ngôn ngữ lập trình là một hệ thống các ký hiệu dùng để liên lạc, trao đổi với máy tính nhằm thực thi một nhiệm vụ tính toán.",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "lec1. ktlt 9.7m",
+  "page": 10,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Mô thức lập trình là những _____ tắc chung cơ bản, dùng bởi LTV để xây dựng chương trình.»",
+  "options": [
+   "nguyên",
+   "Start",
+   "produces",
+   "Concurrent"
+  ],
+  "answer_index": 0,
+  "quote": "Mô thức lập trình là những nguyên tắc chung cơ bản, dùng bởi LTV để xây dựng chương trình.",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "lec1. ktlt 9.7m",
+  "page": 11,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Máy tính chỉ nhận các tín hiệu điện tử - có, không có - _____ ứng với các dòng bits.»",
+  "options": [
+   "thành",
+   "tương",
+   "Support",
+   "thanh"
+  ],
+  "answer_index": 1,
+  "quote": "Máy tính chỉ nhận các tín hiệu điện tử - có, không có - tương ứng với các dòng bits.",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "lec1. ktlt 9.7m",
+  "page": 13,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Thay vì dựa trên phần cứng (_____) cần tìm cơ chế dựa trên vấn đề (problem-oriented) để tạo chương trình»",
+  "options": [
+   "machine-oriented",
+   "find-path",
+   "Object-oriented",
+   "x21080004"
+  ],
+  "answer_index": 0,
+  "quote": "Thay vì dựa trên phần cứng (machine-oriented) cần tìm cơ chế dựa trên vấn đề (problem-oriented) để tạo chương trình",
+  "reviewer_verdict": null
+ },
+ {
+  "title": "lec1. ktlt 9.7m",
+  "page": 14,
+  "question": "Điền vào chỗ trống trong câu trích từ tài liệu: «Chương trình thực hiện biên dịch toàn bộ chương trình nguồn thành mã máy _____ khi thực hiện»",
+  "options": [
+   "trước",
+   "Results",
+   "rules",
+   "thiệu"
+  ],
+  "answer_index": 0,
+  "quote": "Chương trình thực hiện biên dịch toàn bộ chương trình nguồn thành mã máy trước khi thực hiện",
+  "reviewer_verdict": null
+ }
+]

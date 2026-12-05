@@ -507,7 +507,9 @@ def render_quiz(store, settings, tools, quiz_id, by_sha):
 def render_attempt(store, tools, attempt_id, by_sha):
     result = quiz.attempt_result(store, attempt_id)
     score, total = result["score"], result["total"]
-    st.metric("Kết quả", f"{score}/{total}", f"{score / total:.0%} đúng" if total else None)
+    st.metric("Kết quả", f"{score}/{total}")
+    if total:
+        st.caption(f"Đúng {score / total:.0%} số câu. Câu bỏ trống được tính là sai.")
     for n, item in enumerate(result["items"], 1):
         with st.container(border=True):
             mark = "✅" if item["correct"] else "❌"

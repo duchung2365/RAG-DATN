@@ -31,3 +31,25 @@
 **Bằng chứng:** bản sao `runtime/product_demo/app.sqlite3` migrate thành công (19 môn, 192 tài liệu, 345 query_runs giữ nguyên; snapshot 6916b5ee…), hash DB chính trước/sau = `9b3d256a…8ffd`.
 
 **Câu hỏi:** *Nếu migration hỏng giữa chừng?* — Transaction rollback (test giả lập số bản ghi thay đổi ⇒ DB vẫn v3, không có bảng mới); ngoài ra có file backup và `edu.db.restore_from`.
+
+## P2 — Luyện tập
+
+**Đã xây dựng:** sinh đề (offline cloze có nhãn; live qua `generation.live_json`, cần 3 điều kiện mới chạy), kiểm tra 3 tầng, câu hỏi lưu bất biến, chấm phía server, chat → quiz từ evidence đã lưu (không truy xuất lại).
+
+**Quy tắc:** một câu chỉ được lưu khi quote nằm nguyên văn trong chunk nguồn, đúng trang, thuộc phiên bản đang hoạt động. Thiếu câu thì báo thiếu kèm lý do loại, không hạ chuẩn. Nộp lại cùng `submission_token` thì trả về bài cũ.
+
+**Câu hỏi:** *Validator có thay người duyệt được không?* — Không. Distractor vô lý bị loại 0/10, đảo phủ định chỉ gắn cờ (quality report §2).
+
+## P3 — Ôn tập
+
+**Quy tắc:** câu đúng ngay lần đầu trong bài không vào hàng đợi. Câu sai vào hộp 1. Đúng thì lên hộp, sai thì về hộp 1, khoảng cách 1/2/4/8/16 ngày. `event_key` duy nhất nên Streamlit rerun không cộng lịch hai lần. Nguồn bị rút thì mục đó được liệt kê nhưng không bao giờ đến hạn.
+
+## P4 — Chất lượng
+
+**Bằng chứng:** mutation report, lô 17 tài liệu chọn bằng manifest cố định, AppTest kiểm trang không chứa đáp án trước khi nộp. Ảnh chụp thật phát hiện câu hỏi sinh từ footer slide; đã thêm `quiz.boilerplate` (câu lặp trên ≥3 trang bị loại) kèm test.
+
+**Câu hỏi:** *167/170 là độ chính xác?* — Không. Đó là số câu qua validator. Công cụ tự xem 10 câu mẫu thì chỉ khoảng 4 câu có giá trị học tập.
+
+## P5 — Mở rộng
+
+Tóm tắt duyệt hết các chunk của khoảng trang theo thứ tự (khác top-k của hỏi đáp), mỗi ý có số trang. Kết quả thiếu thì không cache. Thẻ ghi nhớ có trích dẫn nguyên văn và tự vào hàng đợi ôn. Dashboard chỉ hiện token, không quy ra tiền vì chưa có bảng giá.

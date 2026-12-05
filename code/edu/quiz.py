@@ -60,6 +60,19 @@ def _sentences(text):
     return [re.sub(r"\s+", " ", p).strip() for p in parts if 40 <= len(p.strip()) <= 260]
 
 
+def _shape(sentence):
+    return re.sub(r"\d+", "#", checks.fold(sentence))
+
+
+def boilerplate(chunks, min_pages=3):
+    """Sentence shapes (digits ignored) repeated on >= min_pages pages: slide headers/footers."""
+    pages = defaultdict(set)
+    for row in chunks:
+        for sentence in _sentences(row["text"]):
+            pages[_shape(sentence)].add((row["version_id"], row["page"]))
+    return {shape for shape, seen in pages.items() if len(seen) >= min_pages}
+
+
 def stratified(chunks, seed):
     """Round-robin over pages (in page order), shuffled within a page: spreads the quiz."""
     rng = random.Random(seed)
@@ -85,9 +98,10 @@ def offline_items(chunks, seed=0):
         for t in terms:
             forms.setdefault(t.casefold(), t)
     vocabulary = sorted(forms.values())
+    repeated = boilerplate(chunks)
     for row in stratified(chunks, seed):
         for sentence in _sentences(row["text"]):
-            if len(sentence.split()) < 8:
+            if len(sentence.split()) < 8 or _shape(sentence) in repeated:
                 continue  # too little context to make the blank answerable
             terms = [t for t in _terms(sentence)[1:] if sentence.count(t) == 1 and len(t) >= 5]
             if not terms:
