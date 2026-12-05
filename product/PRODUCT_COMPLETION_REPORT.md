@@ -18,8 +18,8 @@ Nhánh `product/p0-foundation`, chỉ commit cục bộ (OD4), chưa merge, chư
 
 ## Kiểm chứng
 
-- 227 test pass, 227 subtests pass. Ruff sạch.
-- DB chính `runtime/app.sqlite3` vẫn ở v3, hash `9b3d256a…8ffd`, không đổi.
+- 233 test pass, 227 subtests pass. Ruff sạch.
+- DB chính `runtime/app.sqlite3` vẫn ở v3 (192 tài liệu, 345 query_runs), chưa migrate. Hash file đổi `9b3d256a…` → `9eafbd2d…` do một phiên Streamlit (không do công cụ khởi động) mở DB lúc 23:01; nội dung logic không đổi (xem báo cáo chất lượng §5).
 - Chi tiết số liệu: [PRODUCT_QUALITY_REPORT.md](PRODUCT_QUALITY_REPORT.md).
 
 ## Chưa làm / đang chờ
@@ -29,7 +29,7 @@ Nhánh `product/p0-foundation`, chỉ commit cục bộ (OD4), chưa merge, chư
 | Sinh quiz, tóm tắt, thẻ bằng AI; tầng kiểm tra ngữ nghĩa | OD1 chưa cho gửi học liệu | Chủ dự án cấp quyền + trần `product` > 0 |
 | Người duyệt câu hỏi, pilot với người học | Không được giả mạo human validation | Người duyệt điền `reviewer_verdict` trong `offline_batch_items_for_review.json` |
 | Nâng cấp DB chính | OD3 | Chủ dự án chạy theo PRODUCT_USER_GUIDE §3 |
-| Chất lượng câu hỏi offline | Heuristic cloze: khoảng 4/10 câu mẫu có giá trị học tập (công cụ tự xem) | Live generation hoặc cải thiện heuristic |
+| Chất lượng câu hỏi offline | Cloze-v3: 118/170 câu, 14/17 tài liệu; tự xem ~13/20 câu tốt. Còn cụm chung chung, câu cụt; 1 tài liệu font TCVN3 bị vỡ chữ khi trích | Live generation, người duyệt, chuyển mã TCVN3 ở ingest |
 | Nhiều người dùng, xác thực, triển khai | Ngoài phạm vi (chỉ chạy 127.0.0.1) | — |
 
 ## Tài liệu

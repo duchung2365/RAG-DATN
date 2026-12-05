@@ -118,9 +118,10 @@ def mutation_report(base_path=BASE):
 DEV_DOCUMENTS = ("01 02 Introduction RDB",)  # titles used while tuning offline heuristics
 
 
-def select_batch(store, per_subject=1, min_pages=10):
+def select_batch(store, per_subject=1, min_pages=10, offset=0):
     """Fixed rule, chosen before any run: per subject, the documents with >= min_pages pages
-    and the smallest version sha256, excluding the documents used to tune the heuristics."""
+    and the smallest version sha256, excluding the documents used to tune the heuristics.
+    offset=1 gives the development set (next document per subject), disjoint from offset=0."""
     from edu import library
 
     picked = {}
@@ -130,7 +131,7 @@ def select_batch(store, per_subject=1, min_pages=10):
             for d in library.documents(store, subject["subject_id"])
             if d["page_count"] >= min_pages and d["title"] not in DEV_DOCUMENTS
         ]
-        for d in sorted(docs, key=lambda d: d["version_sha256"])[:per_subject]:
+        for d in sorted(docs, key=lambda d: d["version_sha256"])[offset : offset + per_subject]:
             picked[d["version_sha256"]] = d
     return [
         dict(version_sha256=d["version_sha256"], title=d["title"], pages=d["page_count"])

@@ -7,13 +7,13 @@ import uuid
 from edu import generation, library, review
 from edu import quiz_checks as checks
 from edu.db import LOCAL_USER
-from edu.quiz import stratified
+from edu.quiz import _technical, _usable, clean_line, stratified
 
 SCHEMA_VERSION = "card-v1"
 PROMPT_VERSION = "card-live-v1"
 OFFLINE = dict(
     kind="offline_definition",
-    version="definition-v1",
+    version="definition-v2",
     model=None,
     label="Offline – không dùng AI (câu dạng “X là …”, “X: …”)",
 )
@@ -31,10 +31,15 @@ LIVE_SYSTEM = (
 )
 
 
+HEADING = re.compile(r"(chương|chapter|bài|lecture|part|phần|section|week|tuần|slide)\b", re.I)
+OPENERS = set("đây this that it these those there we you in use have write nếu khi ta giả".split())
+TERM_CHARS = re.compile(r"[\w\s\-+#./()]+")
+
+
 def offline_cards(chunks, seed=0):
     for row in stratified(chunks, seed):
         for line in re.split(r"\n+|(?<=[.!?])\s+|\s*[•▪●]\s*", row["text"]):
-            line = re.sub(r"\s+", " ", line).strip(" •▪●-")
+            line = clean_line(line).rstrip(" -")
             match = DEFINITION.match(line)
             if not match:
                 continue
@@ -44,6 +49,14 @@ def offline_cards(chunks, seed=0):
                 or term.isdigit()
                 or NOISE.search(line)
                 or checks.fold(term) in {"source", "nguon", "email", "link", "ref"}
+                or not _usable(line)  # headings, citations, copyright lines, fragments
+                or len(match["definition"].split()) < 3
+                or HEADING.match(term)  # "Chương 6: Tính chịu lỗi" is a title, not a term
+                or term.split()[0].casefold() in OPENERS  # "Đây là…", "This work is…"
+                or not TERM_CHARS.fullmatch(term)  # symbols such as "(u,v) ∈ E"
+                or not re.search(r"[^\W\d_]{2}", term)
+                # A lowercase start is a sentence fragment ("documents that"), unless technical.
+                or (term[0].islower() and not _technical(term.split()[0]))
             ):
                 continue
             yield dict(

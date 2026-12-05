@@ -16,7 +16,7 @@ from edu.db import LOCAL_USER
 
 OFFLINE = dict(
     kind="offline_cloze",
-    version="cloze-v1",
+    version="cloze-v3",
     model=None,
     label="Offline – không dùng AI (điền từ còn thiếu từ câu gốc)",
 )
@@ -55,9 +55,66 @@ def _technical(term):
     return any(c.isdigit() or c in "-+#" for c in term) or any(c.isupper() for c in term[1:])
 
 
+LATIN = re.compile(r"[A-Za-z][A-Za-z0-9\-+#]*")  # no Vietnamese syllables: they are word fragments
+NOISE = re.compile(
+    r"\.{4,}|…\s*…|\?\s*$|https?://|www\.|[{};=]|//|\bedition\b|\bprentice\b|\bwiley\b|\bpress\b|"
+    r"nhà xuất bản|\bnxb\b|\bisbn\b|et al\.|\(\d{4}\)|slides? (is |are )?based on|"
+    r"copyright|©|all rights reserved|licensed under",
+    re.IGNORECASE,
+)
+# A plain-ASCII word shaped like one Vietnamese syllable (onset + vowels + coda), e.g. "nhau".
+VIET_SYLLABLE = re.compile(
+    r"(ngh|ng|nh|ch|gh|gi|kh|ph|qu|th|tr|[bcdghklmnpqrstvx])?[aeiouy]{1,3}(ng|nh|ch|[cmnpt])?",
+    re.IGNORECASE,
+)
+FUNCTION_WORDS = set(
+    "into they them their there that this these those with from have been will also when then "
+    "than some such each which other only over more most used using same thing what where "
+    "your yours first second called sent next size another many make made like just very well "
+    "include includes including based following example examples page slide slides".split()
+)
+DANGLING = set(
+    "the a an of to and or in on for with by that is are as at from into than early "
+    "của và các là có cho với hệ ít những một này nên khi".split()
+)
+
+
+def _usable(sentence):
+    """A self-contained prose line: no heading, citation, table of contents, code or fragment."""
+    letters = [c for c in sentence if c.isalpha()]
+    if not letters or sum(c.isupper() for c in letters) > 0.6 * len(letters):
+        return False
+    if NOISE.search(sentence) or sentence.rstrip()[-1] in "-,(/&":
+        return False
+    words = sentence.split()
+    if sum(any(c.isdigit() for c in w) for w in words) > 0.3 * len(words):
+        return False  # a table row, not a sentence
+    return sentence.rstrip(" .!?:;").split()[-1].casefold() not in DANGLING
+
+
+def _near(a, b):
+    """Same word up to punctuation/case, or one is a prefix of the other (CortexM, Cortex-M)."""
+    a, b = (re.sub(r"[^0-9a-z]", "", w.casefold()) for w in (a, b))
+    return a.startswith(b) or b.startswith(a)
+
+
+def _kind(word):
+    case = "upper" if word.isupper() else "title" if word[0].isupper() else "lower"
+    return case, _technical(word)
+
+
+LEADING_MARKS = re.compile(r"^[\s-❑§•▪●➢►–-]+")  # PDF symbol-font bullets
+
+
+def clean_line(text):
+    """Collapse whitespace and drop leading bullet glyphs; the result stays a verbatim
+    substring of the chunk after quiz_checks.normalize."""
+    return LEADING_MARKS.sub("", re.sub(r"\s+", " ", text)).strip()
+
+
 def _sentences(text):
     parts = re.split(r"(?<=[.!?;:])\s+|\n+|\s*[•▪●]\s*", text)
-    return [re.sub(r"\s+", " ", p).strip() for p in parts if 40 <= len(p.strip()) <= 260]
+    return [line for line in map(clean_line, parts) if 40 <= len(line) <= 260]
 
 
 def _shape(sentence):
@@ -88,41 +145,134 @@ def stratified(chunks, seed):
                 yield queue.pop()
 
 
-def offline_items(chunks, seed=0):
-    """Extractive cloze items: blank one specific term of a source sentence."""
+VI_STOP = set(
+    "của và các là có được cho với những một trong này khi thì để đã sẽ không cũng như theo từ "
+    "đến ra vào nào tại bởi nên hay hoặc nhiều mỗi rất đó đây ta chúng người cần phải sau trước "
+    "trên dưới giữa về lại vẫn còn thể bằng nếu mà hai ba gì nhau tất cả việc cách sự".split()
+)
+WORD = re.compile(r"[^\W\d_]+")
+
+
+def _vi_phrases(sentence):
+    """Two-syllable Vietnamese candidates (e.g. "điều khiển"): lowercase syllables, at least
+    one diacritic, no function word. Vietnamese writes spaces between syllables, not words, so
+    a single syllable is never a term; cohesion() later drops pairs that cut a word."""
+    words = WORD.findall(sentence)
+    out = []
+    for first, second in zip(words, words[1:]):
+        phrase = f"{first} {second}"
+        if (
+            first.islower()
+            and second.islower()
+            and min(len(first), len(second)) >= 2
+            and not phrase.isascii()
+            and first not in VI_STOP
+            and second not in VI_STOP
+            and phrase in sentence
+        ):
+            out.append(phrase)
+    return out
+
+
+def _cohesive_phrases(texts):
+    """Pairs (a, b) seen more often than any pair (b, c) after them or (z, a) before them:
+    "chế độ" survives, the cut "ở chế" / "phép biến" (of "biến đổi") does not."""
+    pairs = Counter()
+    for text in texts:
+        words = [w.casefold() for w in WORD.findall(text)]
+        pairs.update(zip(words, words[1:]))
+    starts, ends = defaultdict(int), defaultdict(int)
+    for (a, b), n in pairs.items():
+        starts[a] = max(starts[a], n)
+        ends[b] = max(ends[b], n)
+    return {f"{a} {b}" for (a, b), n in pairs.items() if n >= starts[b] and n >= ends[a]}
+
+
+def offline_items(chunks, seed=0, context=None):
+    """Extractive cloze items: blank one topical term of a usable source sentence.
+
+    The answer is a Latin-script term (technical-looking or recurring in the document) or a
+    recurring two-syllable Vietnamese term; single Vietnamese syllables are never blanked.
+    Distractors are terms of the same kind from usable prose of the same scope.
+    context: the wider chunks (e.g. whole documents of a chat turn's evidence) that define the
+    vocabulary, recurring terms and headers; questions still come only from `chunks`.
+    """
+    context = context or chunks
     rng = random.Random(seed)
+    repeated = boilerplate(context)
+
+    def usable(sentence):
+        return len(sentence.split()) >= 8 and _shape(sentence) not in repeated and _usable(sentence)
+
+    # Recurrence counts the whole text (a term is topical if the document repeats it); the
+    # distractor vocabulary comes only from usable prose (never citations, headers or tables).
     df, forms = Counter(), {}
-    for row in chunks:
-        terms = _terms(row["text"])
-        df.update({t.casefold() for t in terms})
-        for t in terms:
-            forms.setdefault(t.casefold(), t)
-    vocabulary = sorted(forms.values())
-    repeated = boilerplate(chunks)
+    for row in context:
+        df.update({t.casefold() for t in _terms(row["text"]) if LATIN.fullmatch(t)})
+        df.update({p for s in _sentences(row["text"]) for p in _vi_phrases(s)})
+        for sentence in filter(usable, _sentences(row["text"])):
+            for t in _terms(sentence):
+                if LATIN.fullmatch(t):
+                    forms.setdefault(t.casefold(), t)
+            for phrase in _vi_phrases(sentence):
+                forms.setdefault(phrase, phrase)
+
+    def kind(term):
+        return ("vi2", False) if " " in term else _kind(term)
+
+    cohesive = _cohesive_phrases(s for row in context for s in _sentences(row["text"]))
+
+    def topical(term):
+        if " " in term:
+            return df[term] >= 3 and term.casefold() in cohesive
+        if term.casefold() in FUNCTION_WORDS or VIET_SYLLABLE.fullmatch(term) or len(term) < 4:
+            return False
+        return _technical(term) or df[term.casefold()] >= 2
+
+    def near(a, b):
+        if " " in a:  # Vietnamese phrases: no shared syllable ("điều khiển" / "điều kiện")
+            return bool(set(a.split()) & set(b.split()))
+        return _near(a, b)
+
+    vocabulary = sorted(w for w in forms.values() if topical(w))
+    used = set()  # one question per answer term: no three blanks of the same word
     for row in stratified(chunks, seed):
         for sentence in _sentences(row["text"]):
-            if len(sentence.split()) < 8 or _shape(sentence) in repeated:
-                continue  # too little context to make the blank answerable
-            terms = [t for t in _terms(sentence)[1:] if sentence.count(t) == 1 and len(t) >= 5]
-            if not terms:
+            if not usable(sentence):
+                continue  # too little context, a slide header/footer, or not prose
+            body = sentence.split(" ", 1)[1]  # never blank the first word
+            latin = [t for t in _terms(body) if LATIN.fullmatch(t)]
+            candidates = [
+                t
+                for t in latin + _vi_phrases(body)
+                if sentence.count(t) == 1 and topical(t) and t.casefold() not in used
+            ]
+            if not candidates:
                 continue
-            # Prefer technical-looking terms (inner capitals, digits, -/+), then rarer, longer.
-            term = min(terms, key=lambda t: (not _technical(t), df[t.casefold()], -len(t), t))
-            sentence_words = {t.casefold() for t in _terms(sentence)}
+            # Technical terms first, then Latin terms, then what the document repeats most.
+            term = min(
+                candidates,
+                key=lambda t: (not _technical(t), " " in t, -df[t.casefold()], -len(t), t),
+            )
             pool = [
                 w
                 for w in vocabulary
-                if w.casefold() not in sentence_words
-                and len(w) >= 5
+                if w.casefold() not in sentence.casefold()
                 and abs(len(w) - len(term)) <= max(4, len(term) // 2)
-                and checks.fold(w) != checks.fold(term)
-                and _technical(w) == _technical(term)
+                and not near(w, term)
+                and kind(w) == kind(term)
             ]
-            if len(pool) < 3:
+            distractors = []
+            for w in rng.sample(pool, len(pool)):
+                if not any(near(w, d) for d in distractors):
+                    distractors.append(w)
+                if len(distractors) == 3:
+                    break
+            if len(distractors) < 3:
                 continue
-            distractors = rng.sample(pool, 3)
             options = [term, *distractors]
             rng.shuffle(options)
+            used.add(term.casefold())
             blanked = sentence.replace(term, "_____", 1)
             yield dict(
                 question=f"Điền vào chỗ trống trong câu trích từ tài liệu: «{blanked}»",
@@ -207,8 +357,12 @@ def generate(
     snapshot, chunks = library.scoped_chunks(
         store, subject_ids=subject_ids, version_ids=version_ids, page_range=page_range
     )
+    context = None
     if chunk_ids is not None:
-        chunks = [r for r in chunks if r["chunk_id"] in set(chunk_ids)]
+        picked = [r for r in chunks if r["chunk_id"] in set(chunk_ids)]
+        versions = {r["version_id"] for r in picked}
+        context = [r for r in chunks if r["version_id"] in versions]  # distractor vocabulary
+        chunks = picked
     if snapshot is None or not chunks:
         return None, dict(requested=n, accepted=0, reason="Phạm vi đã chọn không có nội dung.")
     by_id = {r["chunk_id"]: r for r in chunks}
@@ -228,7 +382,9 @@ def generate(
     )
     generator.update(validator=checks.VALIDATOR_VERSION, schema=checks.SCHEMA_VERSION, seed=seed)
     source = (
-        live_items(store, settings, chunks, seed, client) if live else offline_items(chunks, seed)
+        live_items(store, settings, chunks, seed, client)
+        if live
+        else offline_items(chunks, seed, context)
     )
     accepted, rejected, tried = [], Counter(), 0
     for item in source:

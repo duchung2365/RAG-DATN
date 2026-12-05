@@ -1,12 +1,13 @@
 """P4/P5: summaries, notes, flashcards, usage, and end-to-end UI journeys on the learning pages."""
 
+from datetime import timedelta
 import os
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 
-import m0_support as support
+from test_product_learning import build_learning_store, graph_version
 from edu import budget, chat, flashcards, library, notes, quiz, review, summary, usage
 
 APP = str(Path(__file__).resolve().parents[1] / "app.py")
@@ -15,10 +16,8 @@ APP = str(Path(__file__).resolve().parents[1] / "app.py")
 class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        self.store, self.settings = support.build_store(self.tmp.name, dense=False)
-        library._CACHE.clear()
-        docs = library.documents(self.store, "a")
-        self.graph = next(d for d in docs if d["file"] == "graph.pdf")
+        self.store, self.settings = build_learning_store(self.tmp.name)
+        self.graph = graph_version(self.store)
 
     def tearDown(self):
         self.store.close()
@@ -80,6 +79,20 @@ class Services(Base):
         (row,) = usage.daily(self.store)
         self.assertEqual((row["channel"], row["used"], row["requests"]), ("qa", 60, 1))
         self.assertNotIn("cost", " ".join(row))
+
+    def test_offline_cards_skip_titles_openers_fragments_and_symbols(self):
+        lines = [
+            "Chương 6: Tính chịu lỗi trong hệ phân tán hiện đại",
+            "Đây là tài liệu được biên soạn cho sinh viên năm nhất",
+            "documents that are stored on the Internet and accessed",
+            "Write retrieval statement in SQL: from simple queries to",
+            "(u,v)  E: ta nói v kề với u trong đồ thị",
+            "Kafka topic is a stream of records kept by the brokers.",
+        ]
+        rows = [dict(chunk_id=f"c{n}", page=n, version_id="v", text=t) for n, t in enumerate(lines)]
+        cards = list(flashcards.offline_cards(rows))
+        self.assertEqual([c["term"] for c in cards], ["Kafka topic"])
+        self.assertTrue(flashcards.valid(cards[0], rows[-1]))  # quote still verbatim
 
 
 class Journeys(Base):
@@ -175,6 +188,58 @@ class Journeys(Base):
             self.assertEqual(len(app.exception), 0)
         (row,) = [q for q in quiz.list_quizzes(self.store) if q["origin"] == "chat"]
         self.assertGreater(row["accepted_n"], 0)
+
+    def test_review_session_grades_due_items_and_cards_once_then_asks_ai(self):
+        quiz_id, _ = quiz.generate(
+            self.store, self.settings, 2, version_ids=[self.graph["version_id"]], seed=7, live=False
+        )
+        items = quiz.items(self.store, quiz_id, reveal=True)
+        past = review.utcnow() - timedelta(days=2)  # wrong two days ago: due again today
+        quiz.submit(self.store, quiz_id, "t", {i["item_version_id"]: None for i in items}, now=past)
+        flashcards.create(self.store, self.settings, self.graph["version_id"], (1, 8), 2, False)
+        due = review.queue(self.store)
+        self.assertGreaterEqual(len(due), 3)
+        events = "SELECT COUNT(*) FROM review_events"
+        before = self.store.connection.execute(events).fetchone()[0]
+        with self.env():
+            app = self.go(self.app().run(timeout=30), "Ôn tập")
+            for entry in due:
+                if entry["kind"] == "quiz_item":
+                    app.radio(key=f"rv_{entry['ref']}").set_value(entry["answer_index"]).run()
+                    next(b for b in app.button if b.label == "Kiểm tra").click().run(timeout=30)
+                else:
+                    app.toggle(key=f"flip_{entry['ref']}").set_value(True).run()
+                    next(b for b in app.button if b.label == "Nhớ rồi").click().run(timeout=30)
+                self.assertEqual(len(app.exception), 0, [e.value for e in app.exception])
+            app.run()  # a plain rerun must not grade anything again
+            self.assertIn("Không còn mục nào cần ôn", self.text(app))
+            after = self.store.connection.execute(events).fetchone()[0]
+            self.assertEqual(after - before, len(due))
+            self.assertEqual(review.queue(self.store), [])
+            # Wrong notebook -> "Hỏi AI về câu này" opens Q&A with the question answered.
+            app.tabs[1].run()
+            next(b for b in app.button if b.label == "Hỏi AI về câu này").click().run(timeout=30)
+            self.assertEqual(len(app.exception), 0, [e.value for e in app.exception])
+            self.assertEqual(app.radio(key="page").value, "Tra cứu")
+            self.assertTrue(
+                any(
+                    "Giải thích giúp tôi" in m.markdown[0].value
+                    for m in app.chat_message
+                    if m.markdown
+                )
+            )
+
+    def test_notes_page_adds_searches_and_deletes(self):
+        with self.env():
+            app = self.go(self.app().run(timeout=30), "Ghi chú")
+            app.text_input[0].set_value("Dijkstra")
+            app.text_area[0].set_value("Chỉ dùng khi trọng số không âm.")
+            next(b for b in app.button if b.label == "Lưu").click().run(timeout=30)
+            self.assertEqual(len(notes.list_notes(self.store)), 1)
+            app.text_input(key="note_query").set_value("không âm").run()
+            self.assertIn("Dijkstra", self.text(app))
+            next(b for b in app.button if b.label == "Xóa").click().run(timeout=30)
+            self.assertEqual(notes.list_notes(self.store), [])
 
 
 if __name__ == "__main__":

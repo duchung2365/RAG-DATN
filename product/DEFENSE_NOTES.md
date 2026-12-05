@@ -50,6 +50,10 @@
 
 **Câu hỏi:** *167/170 là độ chính xác?* — Không. Đó là số câu qua validator. Công cụ tự xem 10 câu mẫu thì chỉ khoảng 4 câu có giá trị học tập.
 
+**Cải thiện generator (cloze-v3).** Tách lô phát triển (13 tài liệu, `dev_manifest.json`) khỏi lô đánh giá (17 tài liệu). Chỉ khuyết thuật ngữ Latin hoặc cụm tiếng Việt 2 âm tiết lặp lại và không cắt ngang từ (so tần suất cặp âm tiết liền kề). Bỏ câu trích dẫn, hàng bảng, câu cụt. Distractor cùng loại, không gần trùng. Lô đánh giá: v1 167/170 (~4/10 tốt) → v2 65/170 (7/17 tài liệu) → v3 118/170 (14/17 tài liệu, tự xem ~13/20 tốt).
+
+**Câu hỏi:** *Sao số câu giảm mà lại tốt hơn?* — Vì generator không còn hạ chuẩn để đủ số câu. Thiếu thì báo thiếu. Lô đánh giá đã chạy ba lần, điều này được ghi rõ trong báo cáo.
+
 ## P5 — Mở rộng
 
 Tóm tắt duyệt hết các chunk của khoảng trang theo thứ tự (khác top-k của hỏi đáp), mỗi ý có số trang. Kết quả thiếu thì không cache. Thẻ ghi nhớ có trích dẫn nguyên văn và tự vào hàng đợi ôn. Dashboard chỉ hiện token, không quy ra tiền vì chưa có bảng giá.

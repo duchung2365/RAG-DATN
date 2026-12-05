@@ -11,14 +11,14 @@
     24
    ],
    "quiz_requested": 10,
-   "quiz_accepted": 10,
-   "quiz_tried": 10,
+   "quiz_accepted": 0,
+   "quiz_tried": 0,
    "quiz_rejected": {},
    "missing_pages": 0,
-   "summary_points": 24,
+   "summary_points": 23,
    "summary_page_coverage": 1.0,
    "cards_requested": 10,
-   "cards_accepted": 7
+   "cards_accepted": 5
   },
   {
    "version_sha256": "014cd2e785985dd52a51b8731328fc3eb4175bdfdfa44a16ada8f4f7746f2aea",
@@ -29,16 +29,14 @@
     21
    ],
    "quiz_requested": 10,
-   "quiz_accepted": 10,
-   "quiz_tried": 11,
-   "quiz_rejected": {
-    "duplicate_item": 1
-   },
+   "quiz_accepted": 8,
+   "quiz_tried": 8,
+   "quiz_rejected": {},
    "missing_pages": 2,
-   "summary_points": 16,
+   "summary_points": 12,
    "summary_page_coverage": 0.905,
    "cards_requested": 10,
-   "cards_accepted": 10
+   "cards_accepted": 7
   },
   {
    "version_sha256": "1111bd7e2689165227b6f2610fb6e1fdb4598e2c294fdae06979cf980fe611ce",
@@ -49,8 +47,8 @@
     22
    ],
    "quiz_requested": 10,
-   "quiz_accepted": 10,
-   "quiz_tried": 10,
+   "quiz_accepted": 8,
+   "quiz_tried": 8,
    "quiz_rejected": {},
    "missing_pages": 0,
    "summary_points": 21,
@@ -67,14 +65,14 @@
     40
    ],
    "quiz_requested": 10,
-   "quiz_accepted": 10,
-   "quiz_tried": 10,
+   "quiz_accepted": 4,
+   "quiz_tried": 4,
    "quiz_rejected": {},
    "missing_pages": 2,
-   "summary_points": 36,
+   "summary_points": 26,
    "summary_page_coverage": 0.95,
    "cards_requested": 10,
-   "cards_accepted": 7
+   "cards_accepted": 6
   },
   {
    "version_sha256": "19655fd9438b15e5dcd7e359ac612bdd5a58957b54ccdd83e441155a7006a48e",
@@ -89,7 +87,7 @@
    "quiz_tried": 10,
    "quiz_rejected": {},
    "missing_pages": 0,
-   "summary_points": 32,
+   "summary_points": 31,
    "summary_page_coverage": 1.0,
    "cards_requested": 10,
    "cards_accepted": 10
@@ -103,16 +101,14 @@
     40
    ],
    "quiz_requested": 10,
-   "quiz_accepted": 10,
-   "quiz_tried": 12,
-   "quiz_rejected": {
-    "duplicate_item": 2
-   },
+   "quiz_accepted": 9,
+   "quiz_tried": 9,
+   "quiz_rejected": {},
    "missing_pages": 2,
    "summary_points": 37,
    "summary_page_coverage": 0.95,
    "cards_requested": 10,
-   "cards_accepted": 10
+   "cards_accepted": 6
   },
   {
    "version_sha256": "1cbad6526645c863abc3d8cd19ed2462b394bdce5f6f1e0e8eb824db5f24465f",
@@ -123,8 +119,8 @@
     11
    ],
    "quiz_requested": 10,
-   "quiz_accepted": 10,
-   "quiz_tried": 10,
+   "quiz_accepted": 0,
+   "quiz_tried": 0,
    "quiz_rejected": {},
    "missing_pages": 0,
    "summary_points": 12,
@@ -142,12 +138,10 @@
    ],
    "quiz_requested": 10,
    "quiz_accepted": 10,
-   "quiz_tried": 11,
-   "quiz_rejected": {
-    "duplicate_item": 1
-   },
+   "quiz_tried": 10,
+   "quiz_rejected": {},
    "missing_pages": 1,
-   "summary_points": 27,
+   "summary_points": 26,
    "summary_page_coverage": 0.971,
    "cards_requested": 10,
    "cards_accepted": 10
@@ -165,10 +159,10 @@
    "quiz_tried": 10,
    "quiz_rejected": {},
    "missing_pages": 0,
-   "summary_points": 13,
+   "summary_points": 12,
    "summary_page_coverage": 1.0,
    "cards_requested": 10,
-   "cards_accepted": 10
+   "cards_accepted": 9
   },
   {
    "version_sha256": "27a90351a5b91841cfd11481c38caa61f6c712efcb3c62743371e6114b5eed39",
@@ -198,13 +192,15 @@
    ],
    "quiz_requested": 10,
    "quiz_accepted": 10,
-   "quiz_tried": 10,
-   "quiz_rejected": {},
+   "quiz_tried": 11,
+   "quiz_rejected": {
+    "answer_in_question": 1
+   },
    "missing_pages": 0,
    "summary_points": 22,
    "summary_page_coverage": 1.0,
    "cards_requested": 10,
-   "cards_accepted": 10
+   "cards_accepted": 7
   },
   {
    "version_sha256": "4ba4ed9f2f9a63d6ca7680eda705fcab98d6a2cb747b4607c222a7ad802705aa",
@@ -215,16 +211,14 @@
     40
    ],
    "quiz_requested": 10,
-   "quiz_accepted": 10,
-   "quiz_tried": 11,
-   "quiz_rejected": {
-    "duplicate_item": 1
-   },
+   "quiz_accepted": 5,
+   "quiz_tried": 5,
+   "quiz_rejected": {},
    "missing_pages": 2,
-   "summary_points": 36,
+   "summary_points": 34,
    "summary_page_coverage": 0.95,
    "cards_requested": 10,
-   "cards_accepted": 10
+   "cards_accepted": 9
   },
   {
    "version_sha256": "56789f30dd52ffa541a8a9469b61d7bce701d2b281c5021b61aa7a1b551b8e28",
@@ -235,14 +229,14 @@
     35
    ],
    "quiz_requested": 10,
-   "quiz_accepted": 7,
-   "quiz_tried": 7,
+   "quiz_accepted": 4,
+   "quiz_tried": 4,
    "quiz_rejected": {},
    "missing_pages": 0,
-   "summary_points": 21,
+   "summary_points": 15,
    "summary_page_coverage": 1.0,
    "cards_requested": 10,
-   "cards_accepted": 5
+   "cards_accepted": 3
   },
   {
    "version_sha256": "6cbddc694b2fd00a1228f23f3c3a04d2245cb568602d78d77361bc839cd09b0a",
@@ -271,11 +265,11 @@
     40
    ],
    "quiz_requested": 10,
-   "quiz_accepted": 10,
-   "quiz_tried": 10,
+   "quiz_accepted": 0,
+   "quiz_tried": 0,
    "quiz_rejected": {},
    "missing_pages": 1,
-   "summary_points": 26,
+   "summary_points": 24,
    "summary_page_coverage": 0.975,
    "cards_requested": 10,
    "cards_accepted": 10
@@ -293,7 +287,7 @@
    "quiz_tried": 10,
    "quiz_rejected": {},
    "missing_pages": 0,
-   "summary_points": 43,
+   "summary_points": 41,
    "summary_page_coverage": 1.0,
    "cards_requested": 10,
    "cards_accepted": 10
@@ -311,7 +305,7 @@
    "quiz_tried": 10,
    "quiz_rejected": {},
    "missing_pages": 5,
-   "summary_points": 32,
+   "summary_points": 31,
    "summary_page_coverage": 0.875,
    "cards_requested": 10,
    "cards_accepted": 10
@@ -319,8 +313,8 @@
  ],
  "totals": {
   "quiz_requested": 170,
-  "quiz_accepted": 167,
+  "quiz_accepted": 118,
   "cards_requested": 170,
-  "cards_accepted": 159
+  "cards_accepted": 142
  }
 }

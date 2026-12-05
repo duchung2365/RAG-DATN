@@ -17,11 +17,11 @@ Nghiên cứu RAG (M0–M4) cho ra một lõi hỏi đáp có kiểm chứng (Po
 | Người học có thấy đáp án trước khi nộp? | Không. Service không trả đáp án khi chưa nộp, chấm theo đáp án trong DB. | `quiz.items(reveal=False)`, AppTest J3 |
 | Tài liệu bị rút thì sao? | Câu hỏi và thẻ cũ được đánh dấu "nguồn không còn hoạt động", không đưa vào lượt ôn, không sinh câu mới từ nguồn đó. | `test_withdrawn_source_makes_items_stale…` |
 | Chi phí kiểm soát thế nào? | Trần theo ngày: đặt trước trước khi gửi, đối soát theo usage thật; usage không rõ thì tính trọn phần đặt trước. Đây là trần bảo thủ, không tuyệt đối. | `edu/budget.py`, test BudgetGate |
-| Dữ liệu cũ có an toàn? | DB chính không bị chạm (hash không đổi). Migration chỉ cộng thêm bảng, một transaction, có backup và hoàn tác. | User guide §3 |
+| Dữ liệu cũ có an toàn? | DB chính chưa bị migrate, vẫn v3, dữ liệu giữ nguyên (chạy app mở DB thì hash file có thể đổi). Migration chỉ cộng thêm bảng, một transaction, có backup và hoàn tác. | User guide §3 |
 | Có production-ready không? | Không. Đây là bản cục bộ cho một người dùng, chưa có xác thực nhiều người, chưa đo tải, chưa có pilot. | Completion report |
 
 ## Không được nói
 
 - "Câu hỏi đã được chuyên gia hoặc giảng viên xác nhận" (chưa có người duyệt).
-- "Độ chính xác quiz 98%" (167/170 chỉ là số câu qua validator).
+- "Độ chính xác quiz 69%" hay "98%" (118/170, 167/170 chỉ là số câu qua validator).
 - "W12 tốt hơn" (kết quả M4 inconclusive).

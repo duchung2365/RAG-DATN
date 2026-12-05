@@ -587,6 +587,11 @@ def render_search(store, settings, subjects, hero):
         st.caption("Cơ sở dữ liệu chưa nâng cấp v4: chưa có trần ngân sách theo ngày.")
     with st.sidebar:
         st.button("Cuộc trò chuyện mới", on_click=new_chat, use_container_width=True)
+        # Other pages may preset subjects; drop any that are no longer searchable.
+        if "search_subjects" in st.session_state:
+            st.session_state["search_subjects"] = [
+                s for s in st.session_state["search_subjects"] if s in labels
+            ]
         selected = st.multiselect(
             "Môn học",
             list(labels),

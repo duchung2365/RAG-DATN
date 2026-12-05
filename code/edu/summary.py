@@ -14,7 +14,7 @@ import uuid
 
 from edu import generation, library
 from edu import quiz_checks as checks
-from edu.quiz import _shape, boilerplate, missing_pages
+from edu.quiz import _shape, _usable, boilerplate, clean_line, missing_pages
 
 SCHEMA_VERSION = "summary-v1"
 PROMPT_VERSION = "summary-live-v1"
@@ -22,7 +22,7 @@ BATCH_CHARS = 6000  # ~3k tokens of source per request
 MAX_PAGES = 60
 OFFLINE = dict(
     kind="offline_extractive",
-    version="extractive-v1",
+    version="extractive-v2",
     model=None,
     label="Offline – không dùng AI (trích câu tiêu biểu từng trang)",
 )
@@ -49,7 +49,7 @@ def batches(chunks):
 
 def _sentences(text):
     parts = re.split(r"(?<=[.!?;])\s+|\n+|\s*[•▪●]\s*", text)
-    return [re.sub(r"\s+", " ", p).strip() for p in parts if 30 <= len(p.strip()) <= 300]
+    return [line for line in map(clean_line, parts) if 30 <= len(line) <= 300]
 
 
 def offline_points(batch, weights, repeated=frozenset()):
@@ -61,7 +61,8 @@ def offline_points(batch, weights, repeated=frozenset()):
             if (
                 len(tokens) < 4
                 or _shape(sentence) in repeated
-                or re.search(r"https?://|www\.|^(source|nguồn)", sentence, re.I)
+                or not _usable(sentence)  # headings, citations, copyright, fragments
+                or re.search(r"https?://|www\.|^(source|nguồn)\b", sentence, re.I)
             ):
                 continue
             score = sum(weights[t] for t in set(tokens)) / len(set(tokens)) ** 0.5

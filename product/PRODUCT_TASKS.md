@@ -13,7 +13,9 @@ Trạng thái: [x] xong · [~] đang làm · [ ] chưa · [P] chờ quyền
 ## P3 Review
 - [x] Sổ câu sai, Leitner 5 hộp, phiên ôn, tiến độ, stale
 ## P4 Quality & UX
-- [x] Mutation report, lô offline 17 tài liệu, AppTest J1–J3, trạng thái rỗng/lỗi, 7 ảnh chụp thực tế
+- [x] Mutation report, lô offline 17 tài liệu, AppTest J1–J5, trạng thái rỗng/lỗi, 7 ảnh chụp thực tế
+- [x] Tách lô phát triển (dev_manifest) khỏi lô đánh giá; generator cloze-v3, thẻ definition-v2, tóm tắt extractive-v2
+- [ ] Chuyển mã font TCVN3 ở ingest (c04-requirements-2 vỡ chữ) — ngoài phạm vi lần này
 - [P] Người duyệt mẫu câu hỏi, pilot người học
 ## P5 Extended
 - [x] Tóm tắt, ghi chú, thẻ ghi nhớ, dashboard token

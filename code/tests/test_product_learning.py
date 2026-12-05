@@ -3,6 +3,7 @@ storage, server grading, rerun safety, Leitner schedule, stale sources, chat-to-
 """
 
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 import json
 import tempfile
 import unicodedata
@@ -17,15 +18,48 @@ from edu import quiz_checks as checks
 NOW = datetime(2026, 12, 5, 8, 0, tzinfo=timezone.utc)
 
 
+# A lecture-like document for the learning features: prose sentences and recurring terms,
+# as in real slides. The research fixture (m0_support.CORPUS) stays untouched.
+LECTURE = [
+    "The Dijkstra algorithm computes shortest paths from one source vertex in a weighted graph.\n"
+    "Every edge weight must be nonnegative for Dijkstra to return correct distances.",
+    "Relaxation is the step that lowers a distance estimate along one edge of the graph.\n"
+    "The Bellman-Ford algorithm relaxes every edge repeatedly and detects negative cycles.",
+    "A minimum spanning tree connects all vertices of the graph with the smallest total weight.\n"
+    "Kruskal and Prim are two greedy algorithms that build a minimum spanning tree.",
+    "Kruskal sorts every edge by weight and uses a Union-Find structure to avoid cycles.\n"
+    "The Union-Find structure merges two vertex sets in nearly constant amortized time.",
+    "Prim grows the spanning tree from one vertex using a priority queue of candidate edges.\n"
+    "The priority queue always returns the lightest edge that leaves the current tree.",
+    "Breadth first search visits the vertices level by level using a FIFO queue structure.\n"
+    "Depth first search uses a stack and records discovery and finishing times of vertices.",
+    "A DAG is a directed graph that contains no directed cycle between its vertices.\n"
+    "Topological sort orders the vertices of a DAG so that every edge points forward.",
+    "Ford-Fulkerson finds a maximum flow by augmenting paths in the residual graph.\n"
+    "The residual graph shows how much extra flow each edge of the network can carry.",
+]
+
+
+def build_learning_store(base):
+    store, settings = support.build_store(base, dense=False)
+    info = support.ingestion.ingest_one(
+        store, support.make_pdf(Path(base) / "lecture.pdf", LECTURE), ["a"], "page-text"
+    )
+    store.review_version(info["version_id"], True, "Synthetic lecture fixture verified")
+    retrieval.publish_corpus(store, [info["version_id"]])
+    library._CACHE.clear()
+    return store, settings
+
+
 def graph_version(store):
-    return next(d for d in library.documents(store, "a") if d["file"] == "graph.pdf")
+    """The practice document of the learning tests (lecture.pdf, subject a, 8 pages)."""
+    return next(d for d in library.documents(store, "a") if d["file"] == "lecture.pdf")
 
 
 class Fresh(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        self.store, self.settings = support.build_store(self.tmp.name, dense=False)
-        library._CACHE.clear()
+        self.store, self.settings = build_learning_store(self.tmp.name)
         self.graph = graph_version(self.store)
 
     def tearDown(self):
@@ -269,23 +303,64 @@ class LiveGeneration(Fresh):
         self.assertGreater(used["settled_tokens"], 0)
 
 
-if __name__ == "__main__":
-    unittest.main()
+class OfflineCloze(unittest.TestCase):
+    def chunks(self, lines):
+        return [
+            dict(chunk_id=f"c{p}", version_id="v", page=p, text=text)
+            for p, text in enumerate(lines, 1)
+        ]
 
-
-class Boilerplate(unittest.TestCase):
     def test_repeated_slide_footer_never_becomes_a_question(self):
         footer = "IT4611 - Các hệ thống phân tán và Ứng dụng trong thực tế {}"
-        body = "Kiến trúc client server tách phần giao diện khỏi phần xử lý dữ liệu trên máy chủ."
-        chunks = [
-            dict(
-                chunk_id=f"c{p}",
-                version_id="v",
-                page=p,
-                text=footer.format(p) + "\n" + (body if p == 2 else f"Nội dung riêng trang {p}."),
+        terms = ["client-server", "peer-to-peer", "publish-subscribe", "round-robin", "two-phase"]
+        items = list(
+            quiz.offline_items(
+                self.chunks(
+                    footer.format(p)
+                    + f"\nMô hình {term} được dùng để tổ chức các tiến trình trong hệ thống."
+                    for p, term in enumerate(terms, 1)
+                )
             )
-            for p in range(1, 6)
-        ]
-        items = list(quiz.offline_items(chunks))
+        )
         self.assertTrue(items)
         self.assertTrue(all("IT4611" not in i["quote"] for i in items))
+
+    def test_vietnamese_syllables_citations_and_table_rows_are_never_blanked(self):
+        lines = [
+            "Các dòng điện trong transistor được điều khiển bởi dòng điện ở cực gốc nhau.",
+            "Microelectronics circuit analysis and design, 4th edition, Prentice Hall (2010).",
+            "20160001 IT4866 20172 7 9 IT1110 Tin học đại cương 4 60 điểm",
+            "6.7 CÁC THAO TÁC SOẠN SLIDE TRÌNH CHIẾU TRONG PHẦN MỀM TRÌNH DIỄN",
+        ]
+        lines.append(
+            "Transistor npn và transistor pnp có cách phân cực diode khác nhau trong mạch."
+        )
+        items = list(quiz.offline_items(self.chunks(lines * 2)))
+        for item in items:
+            self.assertIn(item["quote"], (lines[0], lines[-1]))
+            self.assertFalse({"circuit", "edition", "analysis", "IT1110"} & set(item["options"]))
+            answer = item["options"][item["answer_index"]]
+            self.assertIsNone(quiz.VIET_SYLLABLE.fullmatch(answer), answer)
+
+    def test_answer_and_distractors_are_whole_terms_of_the_same_kind_and_not_near_copies(self):
+        lines = [
+            f"Bộ vi điều khiển {chip} được dùng trong bài thực hành về ngoại vi và ngắt."
+            for chip in ("Cortex-M4", "CortexM4", "ESP-32", "AVR-8", "MSP-430", "PIC-16")
+        ]
+        items = list(quiz.offline_items(self.chunks(lines)))
+        self.assertTrue(items)
+        for item in items:
+            answer = item["options"][item["answer_index"]]
+            others = [o for o in item["options"] if o != answer]
+            self.assertTrue(all(quiz._kind(o) == quiz._kind(answer) for o in others))
+            self.assertFalse(any(quiz._near(o, answer) for o in others), item["options"])
+
+    def test_vietnamese_phrases_must_not_cut_a_word(self):
+        # "chế độ" recurs; "ở chế" only appears because of it, so it is never a term.
+        self.assertIn("chế độ", quiz._cohesive_phrases(["ở chế độ khuếch đại"] * 2 + ["chế độ"]))
+        self.assertNotIn("ở chế", quiz._cohesive_phrases(["ở chế độ khuếch đại"] * 2 + ["chế độ"]))
+        self.assertNotIn("n đối", quiz._vi_phrases("n đối tượng"))  # single-letter syllable
+
+
+if __name__ == "__main__":
+    unittest.main()
