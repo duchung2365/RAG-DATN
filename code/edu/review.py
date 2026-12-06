@@ -151,12 +151,23 @@ def wrong_notebook(store):
     ]
 
 
+WEAK = 0.7  # a page range below this quiz accuracy is offered for re-practice
+
+
 def progress(store, now=None, bucket=10):
-    """Per document and page range, from real attempts and review states only."""
+    """Per document and page range, from real attempts and review states only. Flashcard
+    reviews are counted per document too, kept apart from quiz results."""
     now = now or utcnow()
     docs = {d["version_id"]: d for d in library.documents(store)}
     per_doc = defaultdict(
-        lambda: dict(answered=0, correct=0, pages=set(), buckets=defaultdict(lambda: [0, 0]))
+        lambda: dict(
+            answered=0,
+            correct=0,
+            pages=set(),
+            buckets=defaultdict(lambda: [0, 0]),
+            card_reviews=0,
+            card_recalled=0,
+        )
     )
     for r in store.connection.execute(
         """SELECT v.version_id, v.source_file, v.page, a.correct FROM attempt_answers a
@@ -172,6 +183,16 @@ def progress(store, now=None, bucket=10):
         start = (r["page"] - 1) // bucket * bucket + 1
         entry["buckets"][start][0] += 1
         entry["buckets"][start][1] += r["correct"]
+    for r in store.connection.execute(
+        """SELECT f.version_id, f.source_file, e.correct FROM review_events e
+        JOIN flashcards f ON f.card_id=e.item_ref
+        WHERE e.item_kind='flashcard' AND e.user_id=?""",
+        (LOCAL_USER,),
+    ):
+        entry = per_doc[r["version_id"]]
+        entry["file"] = r["source_file"]
+        entry["card_reviews"] += 1
+        entry["card_recalled"] += r["correct"]
     boxes = defaultdict(lambda: defaultdict(int))
     due = defaultdict(int)
     for item in queue(store, now, due_only=False, kind="quiz_item"):
@@ -192,14 +213,22 @@ def progress(store, now=None, bucket=10):
                 active=doc is not None,
                 answered=entry["answered"],
                 correct=entry["correct"],
-                accuracy=entry["correct"] / entry["answered"],
+                accuracy=entry["correct"] / entry["answered"] if entry["answered"] else None,
+                card_reviews=entry["card_reviews"],
+                card_recalled=entry["card_recalled"],
                 pages_practiced=len(entry["pages"]),
                 page_count=pages,
                 coverage=len(entry["pages"]) / pages if pages else None,
                 boxes=dict(boxes[version_id]),
                 due=due[version_id],
                 ranges=[
-                    dict(first=start, last=start + bucket - 1, answered=a, correct=c)
+                    dict(
+                        first=start,
+                        last=start + bucket - 1,
+                        answered=a,
+                        correct=c,
+                        weak=doc is not None and c / a < WEAK,
+                    )
                     for start, (a, c) in sorted(entry["buckets"].items())
                 ],
             )
@@ -215,7 +244,14 @@ def summary(store, now=None):
         "WHERE user_id=?",
         (LOCAL_USER,),
     ).fetchone()
+    cards = store.connection.execute(
+        "SELECT COUNT(*), COALESCE(SUM(correct),0) FROM review_events "
+        "WHERE user_id=? AND item_kind='flashcard'",
+        (LOCAL_USER,),
+    ).fetchone()
     return dict(
+        card_reviews=cards[0],
+        card_recalled=cards[1],
         attempts=totals[0],
         correct=totals[1],
         answered=totals[2],

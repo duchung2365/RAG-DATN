@@ -408,6 +408,36 @@ class Journeys(Base):
                 )
             )
 
+    def test_full_learning_loop_from_library_to_weak_range_practice(self):
+        """J6: Library -> summary -> quiz -> grade + explanation -> review -> progress ->
+        re-practice the weak page range, in one session."""
+        with self.env():
+            app = self.go(self.app().run(timeout=30), "Thư viện")
+            app.button(key=f"open_{self.graph['version_id']}").click().run(timeout=30)
+            next(b for b in app.button if b.label == "Tóm tắt khoảng trang").click().run(timeout=30)
+            self.assertIn("Offline", " ".join(c.value for c in app.caption))
+            next(b for b in app.button if b.label == "Tạo đề luyện tập").click().run(timeout=30)
+            next(b for b in app.button if b.label == "Tạo đề").click().run(timeout=30)
+            next(b for b in app.button if b.label == "Làm bài ngay").click().run(timeout=30)
+            self.assertEqual(len(app.exception), 0, [e.value for e in app.exception])
+            (quiz_id,) = [q["quiz_id"] for q in quiz.list_quizzes(self.store)]
+            items = quiz.items(self.store, quiz_id, reveal=True)
+            for item in items:  # every answer wrong
+                key = f"ans_{quiz_id}_{item['item_version_id']}"
+                app.radio(key=key).set_value((item["answer_index"] + 1) % 4)
+            next(b for b in app.button if b.label == "Nộp bài").click().run(timeout=30)
+            self.assertIn("Giải thích", self.text(app))
+            self.go(app, "Ôn tập")
+            self.assertEqual(app.metric[1].value, str(len(items)))  # all wrong items scheduled
+            self.go(app, "Tiến độ")
+            self.assertIn("Phần cần luyện lại", self.text(app))
+            next(b for b in app.button if b.label == "Luyện lại phần này").click().run(timeout=30)
+            self.assertEqual(len(app.exception), 0, [e.value for e in app.exception])
+            self.assertEqual(app.radio(key="page").value, "Luyện tập")
+        titles = [q["title"] for q in quiz.list_quizzes(self.store)]
+        self.assertEqual(len(titles), 2)
+        self.assertTrue(any(t.startswith("Luyện lại") for t in titles), titles)
+
     def test_notes_page_adds_searches_and_deletes(self):
         with self.env():
             app = self.go(self.app().run(timeout=30), "Ghi chú")
