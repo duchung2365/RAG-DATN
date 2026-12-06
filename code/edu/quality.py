@@ -7,8 +7,10 @@ about real-world accuracy, and the semantic layer is not run without API permiss
 """
 
 import argparse
+from collections import Counter
 import copy
 import json
+import time
 from pathlib import Path
 
 from edu import quiz_checks as checks
@@ -123,10 +125,15 @@ def mutation_report(base_path=BASE):
 DEV_DOCUMENTS = ("01 02 Introduction RDB",)  # titles used while tuning offline heuristics
 
 
-def select_batch(store, per_subject=1, min_pages=10, offset=0):
+OFFSETS = {"batch": 0, "dev": 1, "holdout": 2}
+
+
+def select_batch(store, per_subject=1, min_pages=10, offset=0, exclude=frozenset()):
     """Fixed rule, chosen before any run: per subject, the documents with >= min_pages pages
     and the smallest version sha256, excluding the documents used to tune the heuristics.
-    offset=1 gives the development set (next document per subject), disjoint from offset=0."""
+    offset=1 gives the development set, offset=2 the holdout. exclude: version sha256s and
+    titles already in another set (a document listed under two subjects could otherwise
+    land in two sets)."""
     from edu import library
 
     picked = {}
@@ -134,7 +141,9 @@ def select_batch(store, per_subject=1, min_pages=10, offset=0):
         docs = [
             d
             for d in library.documents(store, subject["subject_id"])
-            if d["page_count"] >= min_pages and d["title"] not in DEV_DOCUMENTS
+            if d["page_count"] >= min_pages
+            and d["title"] not in DEV_DOCUMENTS
+            and not {d["version_sha256"], d["title"]} & set(exclude)
         ]
         for d in sorted(docs, key=lambda d: d["version_sha256"])[offset : offset + per_subject]:
             picked[d["version_sha256"]] = d
@@ -144,12 +153,29 @@ def select_batch(store, per_subject=1, min_pages=10, offset=0):
     ]
 
 
-def offline_batch(store, settings, manifest, n=10, max_pages=40):
-    """Run the offline generators on the manifest. Reports acceptance and shortfalls only:
-    validator acceptance is not accuracy, and no item here was reviewed by a person."""
-    from edu import flashcards, library, quiz, summary
+def _citations_hold(by_chunk, active, chunk_id, page, quote):
+    """Independent re-check of one stored citation: the chunk exists in the active snapshot,
+    on that page, of an active version, and contains the quote verbatim (normalized)."""
+    chunk = by_chunk.get(chunk_id)
+    return (
+        chunk is not None
+        and chunk["page"] == page
+        and chunk["version_id"] in active
+        and checks.normalize(quote) in checks.normalize(chunk["text"])
+    )
+
+
+def offline_batch(store, settings, manifest, n=10, max_pages=40, live=False):
+    """Run the generators (offline by default) on the manifest. Reports acceptance, rejection
+    reasons, citation integrity, latency and tokens: validator acceptance is not accuracy,
+    and no item here was reviewed by a person."""
+    from edu import budget, flashcards, library, quiz, summary
 
     by_sha = {d["version_sha256"]: d for d in library.documents(store)}
+    active = library.active_version_ids(store)
+    by_chunk = {r["chunk_id"]: r for r in library.scoped_chunks(store)[1]}
+    gate = budget.BudgetGate(store, "product")
+    tokens_before = gate.total_used()
     rows, samples = [], []
     for entry in manifest:
         doc = by_sha.get(entry["version_sha256"])
@@ -157,25 +183,63 @@ def offline_batch(store, settings, manifest, n=10, max_pages=40):
             rows.append(dict(entry, error="not_active"))
             continue
         pages = (1, min(doc["page_count"], max_pages))
+        vid = doc["version_id"]
+        timer = time.perf_counter()
         quiz_id, report = quiz.generate(
-            store, settings, n, version_ids=[doc["version_id"]], page_range=pages, live=False
+            store, settings, n, version_ids=[vid], page_range=pages, live=live
         )
-        content, _ = summary.summarize(store, settings, doc["version_id"], pages, live=False)
-        _, cards = flashcards.create(store, settings, doc["version_id"], pages, n=n, live=False)
+        quiz_ms = (time.perf_counter() - timer) * 1000
+        timer = time.perf_counter()
+        try:
+            content, _ = summary.summarize(store, settings, vid, pages, live=live)
+        except ValueError as error:  # quarantined (TCVN3) or inactive source
+            content = dict(sections=[], page_coverage=0.0, error=str(error))
+        summary_ms = (time.perf_counter() - timer) * 1000
+        timer = time.perf_counter()
+        deck, cards = flashcards.create(store, settings, vid, pages, n=n, live=live)
+        cards_ms = (time.perf_counter() - timer) * 1000
         items = quiz.items(store, quiz_id, reveal=True) if quiz_id else []
+        points = [p for s in content["sections"] for p in s["points"]]
+        stored_cards = flashcards.cards(store, deck) if deck else []
         rows.append(
             dict(
                 entry,
                 page_range=list(pages),
+                quarantined=bool(report.get("quarantined")),
                 quiz_requested=n,
                 quiz_accepted=report["accepted"],
                 quiz_tried=report.get("tried"),
                 quiz_rejected=report.get("rejected", {}),
+                quiz_generator=report.get("generator", {}).get("kind"),
+                quiz_citations_ok=sum(
+                    _citations_hold(by_chunk, active, i["chunk_id"], i["page"], i["quote"])
+                    for i in items
+                ),
                 missing_pages=len(report.get("missing_pages", [])),
-                summary_points=sum(len(s["points"]) for s in content["sections"]),
+                summary_points=len(points),
+                summary_citations_ok=sum(
+                    all(
+                        _citations_hold(
+                            by_chunk,
+                            active,
+                            c["chunk_id"],
+                            by_chunk.get(c["chunk_id"], {}).get("page"),
+                            p["text"],
+                        )
+                        for c in p["citations"]
+                    )
+                    for p in points
+                ),
                 summary_page_coverage=content["page_coverage"],
                 cards_requested=n,
                 cards_accepted=cards["accepted"],
+                cards_citations_ok=sum(
+                    _citations_hold(by_chunk, active, c["chunk_id"], c["page"], c["quote"])
+                    for c in stored_cards
+                ),
+                latency_ms=dict(
+                    quiz=round(quiz_ms), summary=round(summary_ms), cards=round(cards_ms)
+                ),
             )
         )
         samples += [
@@ -190,18 +254,42 @@ def offline_batch(store, settings, manifest, n=10, max_pages=40):
             )
             for i in items
         ]
-    totals = {
-        key: sum(r.get(key, 0) for r in rows)
-        for key in ("quiz_requested", "quiz_accepted", "cards_requested", "cards_accepted")
-    }
+    keys = (
+        "quiz_requested",
+        "quiz_accepted",
+        "quiz_citations_ok",
+        "summary_points",
+        "summary_citations_ok",
+        "cards_requested",
+        "cards_accepted",
+        "cards_citations_ok",
+    )
+    totals = {key: sum(r.get(key, 0) for r in rows) for key in keys}
+    rejected = Counter()
+    for r in rows:
+        rejected.update(r.get("quiz_rejected", {}))
+    latencies = sorted(v for r in rows for v in r.get("latency_ms", {}).values())
     report = dict(
-        generator="offline (cloze / extractive / definition), no model",
+        generator="live (AI) with offline fallback" if live else "offline, no model",
+        versions=dict(
+            quiz=quiz.OFFLINE["version"],
+            quiz_live=quiz.LIVE_PROMPT_VERSION,
+            semantic=quiz.SEMANTIC_PROMPT_VERSION,
+            validator=checks.VALIDATOR_VERSION,
+            summary=summary.OFFLINE["version"],
+            cards=flashcards.OFFLINE["version"],
+        ),
         note=(
             "Acceptance = passed automatic structural/provenance/lexical checks. It is not "
-            "accuracy; human review is pending (reviewer_verdict is empty)."
+            "accuracy; correctness, uniqueness, distractor quality and usefulness need a "
+            "semantic judge (live) or a person. reviewer_verdict is empty."
         ),
         documents=rows,
         totals=totals,
+        quiz_rejected=dict(rejected),
+        product_tokens=gate.total_used() - tokens_before,
+        latency_ms_median=latencies[len(latencies) // 2] if latencies else None,
+        latency_ms_max=latencies[-1] if latencies else None,
     )
     return report, samples
 
@@ -210,6 +298,8 @@ def main():
     parser = argparse.ArgumentParser(description="Bao cao chat luong quiz (mutation, lo offline)")
     parser.add_argument("--out", required=True, help="thu muc dau ra")
     parser.add_argument("--db", help="ban sao DB v4 de chay lo offline; bo trong = chi mutation")
+    parser.add_argument("--set", default="batch", choices=sorted(OFFSETS), help="lo tai lieu")
+    parser.add_argument("--live", action="store_true", help="chi khi D1 da cap (OD1)")
     args = parser.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -224,15 +314,24 @@ def main():
         from storage import Storage
 
         with Storage(args.db) as store:
-            manifest_path = out / "batch_manifest.json"
+            manifest_path = out / f"{args.set}_manifest.json"
             if manifest_path.exists():  # fixed once, then reused; never re-picked after a run
                 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
             else:
-                manifest = select_batch(store)
-                dump("batch_manifest.json", manifest)
-            report, samples = offline_batch(store, Settings.from_env(), manifest)
-        dump("offline_batch_report.json", report)
-        dump("offline_batch_items_for_review.json", samples)
+                used = set()
+                for other in out.glob("*_manifest.json"):
+                    for d in json.loads(other.read_text(encoding="utf-8")):
+                        used |= {d["version_sha256"], d["title"]}
+                manifest = select_batch(store, offset=OFFSETS[args.set], exclude=used)
+                dump(manifest_path.name, manifest)
+            if args.set == "dev":
+                print(manifest_path)
+                return  # the development set is for tuning, never reported as evaluation
+            report, samples = offline_batch(store, Settings.from_env(), manifest, live=args.live)
+        prefix = "offline_batch" if args.set == "batch" else args.set
+        mode = "_live" if args.live else ""
+        dump(f"{prefix}{mode}_report.json", report)
+        dump(f"{prefix}{mode}_items_for_review.json", samples)
     print(out)
 
 

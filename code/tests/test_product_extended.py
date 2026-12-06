@@ -16,6 +16,7 @@ from edu import (
     chat,
     flashcards,
     generation,
+    quality,
     library,
     notes,
     quiz,
@@ -107,6 +108,23 @@ class Services(Base):
         cards = list(flashcards.offline_cards(rows))
         self.assertEqual([c["term"] for c in cards], ["Kafka topic"])
         self.assertTrue(flashcards.valid(cards[0], rows[-1]))  # quote still verbatim
+
+
+class Evaluation(Base):
+    def test_batch_rechecks_every_citation_reports_latency_and_spends_no_tokens(self):
+        doc = self.graph
+        manifest = [dict(version_sha256=doc["version_sha256"], title=doc["title"], pages=8)]
+        report, samples = quality.offline_batch(self.store, self.settings, manifest, n=3)
+        totals = report["totals"]
+        self.assertGreater(totals["quiz_accepted"], 0)
+        self.assertEqual(totals["quiz_citations_ok"], totals["quiz_accepted"])
+        self.assertEqual(totals["summary_citations_ok"], totals["summary_points"])
+        self.assertEqual(totals["cards_citations_ok"], totals["cards_accepted"])
+        self.assertEqual(report["product_tokens"], 0)
+        self.assertEqual(set(report["documents"][0]["latency_ms"]), {"quiz", "summary", "cards"})
+        self.assertTrue(all(s["reviewer_verdict"] is None for s in samples))
+        picked = quality.select_batch(self.store, min_pages=1, exclude={doc["version_sha256"]})
+        self.assertNotIn(doc["version_sha256"], {d["version_sha256"] for d in picked})
 
 
 class StaleSources(Base):
