@@ -1,36 +1,41 @@
-# Báo cáo hoàn thành sản phẩm EduRAG — 05/12/2026
+# Báo cáo hoàn thành sản phẩm EduRAG — 06/12/2026
 
-**Trạng thái: COMPLETE_LOCAL_MOCK · LIVE_VALIDATION_PENDING.** Không phải production-ready.
+**Software Verification PASS · Live AI Validation PENDING (D1) · Human Quality Validation PENDING (D2) · USER_PILOT_PENDING.** Không phải production-ready.
 
-Nhánh `product/p0-foundation`, chỉ commit cục bộ (OD4), chưa merge, chưa push.
+Nhánh `product/p0-foundation`, chỉ commit cục bộ (D4), chưa merge, chưa push. Báo cáo tổng hợp cuối: [BAO_CAO_TONG_HOP_FINAL.md](BAO_CAO_TONG_HOP_FINAL.md).
 
 ## Đã giao
 
 | Giai đoạn | Nội dung | Trạng thái |
 |---|---|---|
-| P0 | Service layer `code/edu/`, BudgetGate (qa 300k/ngày, product 0), nhãn W12 thử nghiệm, Policy C và golden giữ nguyên | Xong |
-| P1 | Schema v4 + migration trên bản sao, hội thoại bền vững, Thư viện (đọc trang, mở PDF đúng trang, tìm trong tài liệu), bộ lọc phạm vi | Xong |
-| P2 | Sinh quiz (offline có nhãn; live có cổng nhưng tắt), kiểm tra 3 tầng, lưu bất biến, làm bài, chấm phía server, giải thích có nguồn, chat → quiz | Xong (offline) |
-| P3 | Sổ câu sai, Leitner 5 hộp, phiên ôn, tiến độ theo tài liệu và khoảng trang, nguồn stale | Xong |
-| P4 | Mutation report, lô đánh giá offline 17 tài liệu, E2E AppTest, trạng thái rỗng/lỗi, 7 ảnh chụp thực tế | Xong; 2 lỗi phát hiện qua ảnh chụp đã sửa |
-| P5 | Tóm tắt theo khoảng trang (cache), thẻ ghi nhớ, ghi chú, dashboard token | Xong (offline) |
-| P6 | Tài liệu: kiến trúc, hướng dẫn sử dụng + migration, chất lượng, demo, bảo vệ; cập nhật PROJECT_PLAN, README | Xong |
+| P0 | Service layer `code/edu/`, BudgetGate, Policy C và golden giữ nguyên | Xong |
+| P1 | Schema v4 + migration trên bản sao, hội thoại bền vững, Thư viện, lọc phạm vi | Xong |
+| P2 | Quiz offline + live có cổng, kiểm tra 3 tầng, lưu bất biến, chấm phía server, giải thích có nguồn, chat → quiz | Xong |
+| P3 | Sổ câu sai, Leitner 5 hộp, phiên ôn, tiến độ, stale | Xong |
+| P4 | Mutation report, lô dev/đánh giá tách riêng, cloze-v3, AppTest, ảnh chụp | Xong |
+| P5 | Tóm tắt, thẻ ghi nhớ, ghi chú, dashboard token | Xong |
+| P6 | Tài liệu, cập nhật PROJECT_PLAN/README | Xong |
+| P7 | Live quiz/tóm tắt/thẻ + tầng ngữ nghĩa, fallback offline, trần ngày + tổng, test fake provider | Code + test xong; chạy thật chờ D1 |
+| P8 | Đóng băng + holdout 11 tài liệu, chạy offline một lần | Xong (offline); live chờ D1; người duyệt chờ D2 |
+| P9 | Vòng khép kín đến *Luyện lại phần này*, thẻ tách khỏi quiz, J6 + UI thật | Xong; pilot USER_PILOT_PENDING |
+| P10 | Escape markdown, cách ly TCVN3, distractor gần trùng, `edu/text.py`, migration dưới khoá EXCLUSIVE | Xong; migrate DB chính chờ D3 |
 
 ## Kiểm chứng
 
-- 233 test pass, 227 subtests pass. Ruff sạch.
-- DB chính `runtime/app.sqlite3` vẫn ở v3 (192 tài liệu, 345 query_runs), chưa migrate. Hash file đổi `9b3d256a…` → `9eafbd2d…` do một phiên Streamlit (không do công cụ khởi động) mở DB lúc 23:01; nội dung logic không đổi (xem báo cáo chất lượng §5).
-- Chi tiết số liệu: [PRODUCT_QUALITY_REPORT.md](PRODUCT_QUALITY_REPORT.md).
+- 243 test + 228 subtest pass, Ruff sạch (06/12).
+- Holdout offline: 57/110 câu, citation 57/57; tóm tắt 221/221; thẻ 75/75; 0 token; trung vị 42 ms. Chi tiết: [PRODUCT_QUALITY_REPORT.md](PRODUCT_QUALITY_REPORT.md) §3b.
+- DB chính `runtime/app.sqlite3` vẫn v3, chưa migrate.
 
 ## Chưa làm / đang chờ
 
-| Việc | Lý do | Cần gì |
-|---|---|---|
-| Sinh quiz, tóm tắt, thẻ bằng AI; tầng kiểm tra ngữ nghĩa | OD1 chưa cho gửi học liệu | Chủ dự án cấp quyền + trần `product` > 0 |
-| Người duyệt câu hỏi, pilot với người học | Không được giả mạo human validation | Người duyệt điền `reviewer_verdict` trong `offline_batch_items_for_review.json` |
-| Nâng cấp DB chính | OD3 | Chủ dự án chạy theo PRODUCT_USER_GUIDE §3 |
-| Chất lượng câu hỏi offline | Cloze-v3: 118/170 câu, 14/17 tài liệu; tự xem ~13/20 câu tốt. Còn cụm chung chung, câu cụt; 1 tài liệu font TCVN3 bị vỡ chữ khi trích | Live generation, người duyệt, chuyển mã TCVN3 ở ingest |
-| Nhiều người dùng, xác thực, triển khai | Ngoài phạm vi (chỉ chạy 127.0.0.1) | — |
+| Việc | Cần gì |
+|---|---|
+| Live AI trên holdout (ngưỡng ≥80% câu dùng được) | D1: quyền gửi học liệu + ngân sách |
+| Người duyệt câu hỏi | D2: điền `reviewer_verdict` theo rubric |
+| Pilot người học | Người tham gia |
+| Migrate DB chính | D3 |
+| Chuyển mã TCVN3 ở ingest (hiện chỉ cách ly) | Ngoài phạm vi |
+| Nhiều người dùng, xác thực, triển khai | Ngoài phạm vi (chỉ 127.0.0.1) |
 
 ## Tài liệu
 

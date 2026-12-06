@@ -14,6 +14,7 @@ Chuẩn bị:
 | 5 | 4:00 | Luyện tập | *Làm bài*, cố ý chọn sai một câu, *Nộp bài* | Trước khi nộp, trang không chứa đáp án. Chấm phía server, nộp lại không bị chấm hai lần. |
 | 6 | 5:30 | Ôn tập | Xem *Sổ câu sai*, phiên ôn | Câu sai vào hộp 1 của Leitner, đến hạn sau 1 ngày. Có thể *Ôn trước hạn*. |
 | 7 | 6:30 | Tiến độ | Bảng theo tài liệu, tab *Chi phí AI* | Chỉ tính từ bài đã nộp. Token lấy từ sổ ngân sách, trần hỏi đáp 300k/ngày. |
-| 8 | 7:30 | — | Kết | Trạng thái: COMPLETE_LOCAL_MOCK + LIVE_VALIDATION_PENDING. Nêu giới hạn chất lượng của generator offline. |
+| 7b | 7:00 | Tiến độ → *Phần cần luyện lại* | Bấm *Luyện lại phần này* | Khoảng trang đúng dưới 70% sinh đề mới đúng phạm vi đó; thiếu câu thì báo. Vòng học khép kín. |
+| 8 | 7:30 | — | Kết | Software Verification PASS; Live AI, người duyệt, pilot đều PENDING. Nêu kết quả holdout offline và giới hạn generator. |
 
 Nếu bị hỏi "cho xem AI sinh câu hỏi", trả lời: chưa được cấp quyền gửi học liệu (OD1). Đường live đã có code, có cổng ngân sách và có test bằng client giả, nhưng chưa từng chạy với provider thật.

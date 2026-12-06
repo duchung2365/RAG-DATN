@@ -2,7 +2,7 @@
 
 ## Phạm vi và cách làm
 
-- Phản hồi bản phản biện về `BAO_CAO_TONG_HOP.md`.
+- Phản hồi bản phản biện về `BAO_CAO_TONG_HOP.md` (bản nháp đó đã được thay bằng `BAO_CAO_TONG_HOP_FINAL.md`).
 - Mọi kết luận dựa trên source code, test, artifact chất lượng và nhật ký `query_runs` trong DB chính. DB chính chỉ được đọc (`mode=ro`).
 - Không gọi API trả phí, không gửi học liệu ra ngoài, không migrate, không push hay merge.
 - Các lệnh kiểm chứng ghi ở cuối mỗi mục để chạy lại được.

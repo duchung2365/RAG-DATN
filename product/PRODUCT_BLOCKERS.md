@@ -2,6 +2,7 @@
 
 | ID | Mô tả | Loại | Ảnh hưởng | Cách gỡ |
 |---|---|---|---|---|
-| B-1 | Chưa có quyền gửi học liệu tới OpenAI cho sinh quiz/tóm tắt (OD1) | Quyền | Không có pilot live, semantic proxy không chạy thật → LIVE_VALIDATION_PENDING | Chủ dự án cấp quyền + trần token |
-| B-2 | DB chính chưa migrate v4 (OD3) | Quyền | Sản phẩm trên DB chính chỉ dùng được sau khi chủ dự án chạy migrate | Làm theo hướng dẫn migration |
-| B-3 | Chưa có người duyệt câu hỏi / pilot người học | Nhân lực | Không công bố được độ chính xác quiz | Điền `reviewer_verdict` trong `product/quality/offline_batch_items_for_review.json` |
+| D1 | Chưa có quyền gửi học liệu tới provider + ngân sách cho sinh nội dung | Quyền | Live AI Validation PENDING: chưa có câu live, chưa đo token/độ trễ thật, tầng ngữ nghĩa chỉ chạy với fake provider | Chủ dự án đặt `product_live_generation_permitted: true`, trần `product` ngày và tổng > 0 trong `PRODUCT_BUDGET.json`, `EDURAG_LIVE_GENERATION=1`, rồi chạy `python -m edu.quality --out ../product/quality --db <bản sao> --set holdout --live` |
+| D2 | Không có người duyệt câu hỏi (không bắt buộc) | Nhân lực | Human Quality Validation PENDING: không công bố được độ đúng/độ hữu ích | Người duyệt điền `reviewer_verdict` trong `quality/holdout_items_for_review.json` theo `quality/REVIEW_RUBRIC.md` |
+| D3 | DB chính chưa migrate v4 | Quyền | Trang học tập chỉ chạy trên bản sao | Chủ dự án làm theo `PRODUCT_USER_GUIDE.md` §3 |
+| — | Không có người tham gia pilot | Nhân lực | USER_PILOT_PENDING | — |

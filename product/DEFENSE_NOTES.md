@@ -57,3 +57,17 @@
 ## P5 — Mở rộng
 
 Tóm tắt duyệt hết các chunk của khoảng trang theo thứ tự (khác top-k của hỏi đáp), mỗi ý có số trang. Kết quả thiếu thì không cache. Thẻ ghi nhớ có trích dẫn nguyên văn và tự vào hàng đợi ôn. Dashboard chỉ hiện token, không quy ra tiền vì chưa có bảng giá.
+
+## P7–P10 (06/12)
+
+**P7 Live AI.** Quiz, tóm tắt, thẻ có đường live qua `generation.live_json`, chỉ chạy khi đủ 3 điều kiện (cờ trong PRODUCT_BUDGET, biến môi trường, key). Câu live qua tầng ngữ nghĩa `mcq-proxy-v2` (đáp án đúng, duy nhất, distractor hợp lý). Lỗi provider ⇒ `semantic_unavailable`, câu bị loại. Live không ra kết quả ⇒ fallback offline có nhãn. Tất cả kiểm bằng fake provider; chưa chạy provider thật (D1).
+
+**Câu hỏi:** *Trần ngân sách có thật sự chặn?* — Đặt trước trước mỗi lần gửi, tính cả yêu cầu đang bay ở phiên khác, có trần ngày và trần tổng. Không tuyệt đối: yêu cầu đã gửi thì không thu hồi được.
+
+**P8 Holdout.** Chốt mọi phiên bản và rubric ở commit 6ccbea5, rồi mới chạy. 11 tài liệu không trùng dev/đánh giá. Offline: 57/110 câu, citation 57/57. Không chỉnh rồi chạy lại trên holdout này.
+
+**Câu hỏi:** *Sao không tự chấm 57 câu?* — Agent tự chấm không phải người duyệt độc lập; rubric ghi rõ HUMAN_REVIEW_PENDING.
+
+**P9 Vòng học.** Tiến độ liệt kê khoảng trang đúng dưới 70%, nút *Luyện lại phần này* tạo đề đúng khoảng đó. Thẻ thống kê riêng. Kiểm tra UI thật phát hiện đề luyện lại thiếu câu nhưng không báo, đã sửa.
+
+**P10 Độ tin cậy.** Escape markdown; cách ly TCVN3; `distractor_near_copy` (giữ dấu `.`/`,` để "4,2 ms" ≠ "42 ms"); luật "lạc đề" bị bỏ vì loại nhầm 5/10; migration giữ khoá EXCLUSIVE trước khi backup (trước đó có khe mất dữ liệu nếu phiên khác ghi sau backup).

@@ -9,17 +9,18 @@ app.py (Tra cứu, Quản lý, Nghiên cứu, điều hướng)      learning_ui
                                ▼
 code/edu/  (thuần Python, có test bảo đảm không import streamlit)
   chat.py        hỏi đáp → rag.answer_question (Policy C, instrument=True) / W12; lưu hội thoại
-  budget.py      BudgetGate: đặt trước (BEGIN IMMEDIATE) → đối soát usage thật; kênh qa / product
-  library.py     môn → tài liệu → trang; trạng thái nguồn; scoped_chunks (lọc version/trang/chunk)
+  budget.py      BudgetGate: đặt trước (BEGIN IMMEDIATE) → đối soát usage thật; kênh qa / product; trần ngày + trần tổng mọi ngày
+  library.py     môn → tài liệu → trang; trạng thái nguồn; scoped_chunks; quarantine (cách ly trang TCVN3)
+  text.py        heuristic văn bản dùng chung: thuật ngữ, câu, boilerplate, cụm tiếng Việt, phát hiện TCVN3
   generation.py  cổng gọi AI cho sinh nội dung: cần cờ PRODUCT_BUDGET + EDURAG_LIVE_GENERATION=1 + key
   quiz_checks.py kiểm tra 3 tầng: cấu trúc · nguồn (quote nguyên văn trong chunk, đúng trang, nguồn còn hoạt động) · từ vựng
-  quiz.py        sinh (offline cloze / live), lưu bất biến, chấm phía server, chat → quiz
-  review.py      Leitner 5 hộp (1/2/4/8/16 ngày), hàng đợi, sổ câu sai, tiến độ
+  quiz.py        sinh (offline cloze / live + tầng ngữ nghĩa; live hỏng → fallback offline có nhãn), lưu bất biến, chấm, chat → quiz
+  review.py      Leitner 5 hộp (1/2/4/8/16 ngày), hàng đợi, sổ câu sai, tiến độ, khoảng trang yếu (< 70%), thống kê thẻ riêng
   summary.py     tóm tắt theo khoảng trang (duyệt hết chunk theo thứ tự, theo lô), cache theo phiên bản
   flashcards.py  thẻ thuật ngữ có trích dẫn nguyên văn → vào hàng đợi ôn
   notes.py       ghi chú tự viết / câu trả lời AI / tóm tắt, kèm nguồn
   usage.py       số liệu ngân sách theo ngày và ledger theo lượt hỏi
-  quality.py     báo cáo mutation + lô đánh giá offline
+  quality.py     báo cáo mutation + lô dev / đánh giá / holdout (manifest loại trừ lẫn nhau), --live
   db.py          schema v4 (chỉ cộng thêm) + migrate/copy/restore
                                ▼
 lõi RAG giữ nguyên: rag.py · retrieval.py (thêm tham số lọc mặc định None) · telemetry.py (thêm móc gate) · storage.py
@@ -44,3 +45,6 @@ lõi RAG giữ nguyên: rag.py · retrieval.py (thêm tham số lọc mặc đ�
 - Lọc phạm vi xảy ra trước xếp hạng; hai tài liệu cùng môn không lẫn nhau (bm25/hybrid/dense).
 - DB v3 không tự nâng cấp khi mở; migration một transaction, có kiểm số bản ghi và rollback.
 - Không có lời gọi mạng trong test (conftest chặn socket).
+- Văn bản học liệu/generator hiển thị qua `learning_ui.safe()`: markdown bị escape, không render ảnh/link ngoài.
+- Lỗi tầng ngữ nghĩa (provider hỏng, JSON sai) không bao giờ làm câu được chấp nhận; trần ngân sách dừng live và chuyển offline.
+- Migration giữ `BEGIN EXCLUSIVE` từ trước khi chép backup đến COMMIT; DB đang bị phiên khác dùng thì từ chối.
