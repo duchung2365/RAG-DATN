@@ -14,7 +14,8 @@ import uuid
 
 from edu import generation, library
 from edu import quiz_checks as checks
-from edu.quiz import _shape, _usable, boilerplate, clean_line, missing_pages
+from edu.quiz import missing_pages
+from edu.text import boilerplate, clean_line, shape, usable
 
 SCHEMA_VERSION = "summary-v1"
 PROMPT_VERSION = "summary-live-v1"
@@ -60,8 +61,8 @@ def offline_points(batch, weights, repeated=frozenset()):
             tokens = checks.content_tokens(sentence)
             if (
                 len(tokens) < 4
-                or _shape(sentence) in repeated
-                or not _usable(sentence)  # headings, citations, copyright, fragments
+                or shape(sentence) in repeated
+                or not usable(sentence)  # headings, citations, copyright, fragments
                 or re.search(r"https?://|www\.|^(source|nguồn)\b", sentence, re.I)
             ):
                 continue
@@ -123,6 +124,8 @@ def summarize(store, settings, version_id, page_range, live=None, client=None):
     snapshot, chunks = library.scoped_chunks(
         store, version_ids=[version_id], page_range=(first, last)
     )
+    if library.quarantine(chunks)[1]:
+        raise ValueError("Tai lieu dung ma chu cu (TCVN3), chu trich ra bi loi; khong tom tat")
     key = cache_key(doc, (first, last), snapshot["snapshot_id"], generator)
     row = store.connection.execute("SELECT * FROM summaries WHERE cache_key=?", (key,)).fetchone()
     if row is not None:
@@ -142,6 +145,9 @@ def summarize(store, settings, version_id, page_range, live=None, client=None):
             failed += 1
             points = []
         sections.append(dict(pages=[batch[0]["page"], batch[-1]["page"]], points=points))
+    if live and failed == len(sections):  # every live batch failed: labelled offline fallback
+        content, hit = summarize(store, settings, version_id, (first, last), live=False)
+        return dict(content, live_failed_batches=failed), hit
     missing = missing_pages(chunks, [doc], (first, last))
     total = min(last, doc["page_count"]) - first + 1
     content = dict(

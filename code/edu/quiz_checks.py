@@ -9,7 +9,7 @@ import re
 import unicodedata
 
 SCHEMA_VERSION = "mcq-v1"
-VALIDATOR_VERSION = "quiz-checks-v1"
+VALIDATOR_VERSION = "quiz-checks-v2"
 OPTIONS = 4
 QUESTION_CHARS = (12, 500)
 OPTION_CHARS = (1, 200)
@@ -43,6 +43,7 @@ CHECK_MATRIX = {
     "unit_mismatch": "code_partial",
     "answer_unsupported": "proxy",
     "multiple_correct_suspect": "proxy",
+    "distractor_near_copy": "proxy",
     "negated_question": "flag_only",
 }
 HARD = {k for k, v in CHECK_MATRIX.items() if v != "flag_only"}
@@ -138,9 +139,26 @@ def lexical(item, chunk):
             if normalize(option) in source and normalize(option) in normalize(item["quote"]):
                 errors.append("multiple_correct_suspect")
                 break
+    errors += distractors(item, chunk)
     if NEGATION.search(item["question"]) and not NEGATION.search(source):
         errors.append("negated_question")
     return errors
+
+
+def _alnum(text):
+    return "".join(c for c in fold(text) if c.isalnum() or c in ".,")  # 4,2 ms != 42 ms
+
+
+def distractors(item, chunk):
+    """Proxy only: a near copy of another option ("Cortex-M4" / "CortexM4"). Whether a
+    distractor is plausible needs the semantic layer (an off-topic word-overlap rule was tried
+    and rejected 5/10 valid fixtures, so it is not used)."""
+    keys = [_alnum(o) for o in item["options"]]
+    for i, a in enumerate(keys):
+        for b in keys[i + 1 :]:
+            if min(len(a), len(b)) >= 2 and (a.startswith(b) or b.startswith(a)):
+                return ["distractor_near_copy"]
+    return []
 
 
 def check_item(item, chunk, active_version_ids):

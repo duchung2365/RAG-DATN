@@ -5,6 +5,7 @@ app.py owns (PDF server, thumbnails) are passed in as `tools` to avoid importing
 """
 
 from pathlib import Path
+import re
 import uuid
 
 import pandas as pd
@@ -21,7 +22,19 @@ STATUS_BADGE = {
 }
 
 
+# Streamlit renders Markdown (and :color[] / $LaTeX$ directives) in markdown, captions, labels.
+MARKDOWN = re.compile(r"([\\`*_{}\[\]()#+\-.!|<>~$=^:])")
+
+
 # ---------- shared helpers ----------
+
+
+def safe(text):
+    """Text from course material or generators, shown literally: a PDF line such as
+    ![x](http://host/t.png) never renders an image, link or directive (no external fetch)."""
+    return MARKDOWN.sub(r"\\\1", str(text))
+
+
 def goto(page, **state):
     """Callback: switch page and preset widget state for the next run."""
     st.session_state["page"] = page
@@ -52,7 +65,7 @@ def source_path_for(sha, docs_by_sha):
 
 def source_line(tools, file, page, sha, docs_by_sha, stale=False, key=""):
     cols = st.columns([4, 1.4])
-    text = f"Nguồn: **{file}** · trang {page}"
+    text = f"Nguồn: **{safe(file)}** · trang {page}"
     if stale:
         text += " · :orange[nguồn không còn hoạt động]"
     cols[0].markdown(text)
@@ -101,7 +114,7 @@ def document_picker(store, subject_id, key):
         "Tài liệu",
         ids,
         key=key,
-        format_func=lambda v: f"{by_id[v]['title']} · {by_id[v]['page_count']} trang",
+        format_func=lambda v: f"{safe(by_id[v]['title'])} · {by_id[v]['page_count']} trang",
     )
     return by_id[chosen]
 
@@ -183,7 +196,7 @@ def render_library(store, settings, tools):
     for row_start in range(0, len(shown), 3):
         for column, doc in zip(st.columns(3), shown[row_start : row_start + 3]):
             with column.container(border=True):
-                st.markdown(f"**{doc['title']}**")
+                st.markdown(f"**{safe(doc['title'])}**")
                 st.caption(
                     f"{doc['page_count']} trang · {doc['chunks']} đoạn · "
                     f"{REVIEW_LABELS.get(doc['review'], 'Chưa rõ cách duyệt')}"
@@ -200,7 +213,12 @@ def render_library(store, settings, tools):
 
 def render_document(store, settings, tools, doc, by_sha):
     st.button("← Danh sách tài liệu", on_click=goto, args=("Thư viện",), kwargs=dict(lib_doc=None))
-    st.subheader(doc["title"])
+    st.subheader(safe(doc["title"]))
+    if library.quarantine(library.scoped_chunks(store, version_ids=[doc["version_id"]])[1])[1]:
+        st.warning(
+            "Tài liệu dùng mã chữ cũ (TCVN3) nên chữ trích ra bị lỗi. Bạn vẫn đọc được PDF gốc, "
+            "nhưng quiz, tóm tắt và thẻ ghi nhớ không dùng tài liệu này."
+        )
     subjects = doc["subject_ids"]
     st.caption(
         f"{doc['file']} · {doc['page_count']} trang · phiên bản {doc['version_sha256'][:12]} · "
@@ -327,7 +345,7 @@ def render_summary_tool(store, settings, tools, doc):
     for section in content["sections"]:
         for point in section["points"]:
             cited = ", ".join(str(c["page"]) for c in point["citations"])
-            st.markdown(f"- {point['text']} *(tr. {cited})*")
+            st.markdown(f"- {safe(point['text'])} *(tr. {cited})*")
     if st.button("Lưu tóm tắt vào ghi chú", key="sum_save"):
         notes.add(
             store,
@@ -439,7 +457,7 @@ def render_quiz_list(store):
     for row in quizzes:
         with st.container(border=True):
             left, right = st.columns([4, 1])
-            left.markdown(f"**{row['title']}**")
+            left.markdown(f"**{safe(row['title'])}**")
             best = f" · điểm cao nhất {row['best']:.0%}" if row["best"] is not None else ""
             origin = "từ hội thoại" if row["origin"] == "chat" else "từ tài liệu"
             left.caption(
@@ -464,7 +482,7 @@ def render_quiz(store, settings, tools, quiz_id, by_sha):
     if title is None:
         st.error("Đề không tồn tại.")
         return
-    st.subheader(title[0])
+    st.subheader(safe(title[0]))
     attempt_id = st.session_state.get(f"attempt_{quiz_id}")
     if attempt_id:
         render_attempt(store, tools, attempt_id, by_sha)
@@ -479,14 +497,14 @@ def render_quiz(store, settings, tools, quiz_id, by_sha):
     token = st.session_state.setdefault(f"token_{quiz_id}", uuid.uuid4().hex)
     with st.form(f"quiz_{quiz_id}"):
         for n, item in enumerate(items, 1):
-            st.markdown(f"**Câu {n}.** {item['question']}")
+            st.markdown(f"**Câu {n}.** {safe(item['question'])}")
             if item["stale"]:
                 st.caption(":orange[Nguồn của câu này không còn hoạt động.]")
             st.radio(
                 "Chọn đáp án",
                 range(len(item["options"])),
                 index=None,
-                format_func=lambda i, o=item["options"]: f"{'ABCD'[i]}. {o[i]}",
+                format_func=lambda i, o=item["options"]: f"{'ABCD'[i]}. {safe(o[i])}",
                 key=f"ans_{quiz_id}_{item['item_version_id']}",
                 label_visibility="collapsed",
             )
@@ -513,18 +531,18 @@ def render_attempt(store, tools, attempt_id, by_sha):
     for n, item in enumerate(result["items"], 1):
         with st.container(border=True):
             mark = "✅" if item["correct"] else "❌"
-            st.markdown(f"{mark} **Câu {n}.** {item['question']}")
+            st.markdown(f"{mark} **Câu {n}.** {safe(item['question'])}")
             for i, option in enumerate(item["options"]):
                 tag = ""
                 if i == item["answer_index"]:
                     tag = " — **đáp án đúng**"
                 elif i == item["chosen"]:
                     tag = " — bạn chọn"
-                st.markdown(f"{'ABCD'[i]}. {option}{tag}")
+                st.markdown(f"{'ABCD'[i]}. {safe(option)}{tag}")
             if item["chosen"] is None:
                 st.caption("Bạn chưa chọn đáp án cho câu này.")
-            st.markdown(f"**Giải thích:** {item['explanation']}")
-            st.caption(f"Trích nguyên văn: «{item['quote']}»")
+            st.markdown(f"**Giải thích:** {safe(item['explanation'])}")
+            st.caption(f"Trích nguyên văn: «{safe(item['quote'])}»")
             label, color = STATUS_BADGE.get(item["status"], (item["status"], "gray"))
             st.badge(label, color=color)
             source_line(
@@ -550,9 +568,9 @@ def render_decks(store):
         st.info("Chưa có bộ thẻ nào. Mở một tài liệu trong Thư viện → tab “Thẻ ghi nhớ”.")
         return
     for deck in decks:
-        with st.expander(f"{deck['deck']} · {deck['cards']} thẻ"):
+        with st.expander(f"{safe(deck['deck'])} · {deck['cards']} thẻ"):
             for card in flashcards.cards(store, deck["deck"]):
-                st.markdown(f"**{card['term']}** — {card['definition']}")
+                st.markdown(f"**{safe(card['term'])}** — {safe(card['definition'])}")
                 st.caption(
                     f"Trang {card['page']}"
                     + (" · nguồn không còn hoạt động" if card["stale"] else "")
@@ -612,13 +630,13 @@ def render_review_session(store, tools, by_sha):
     key = f"review:{session_id}:{entry['kind']}:{entry['ref']}"
     with st.container(border=True):
         if entry["kind"] == "quiz_item":
-            st.markdown(f"**{entry['question']}**")
+            st.markdown(f"**{safe(entry['question'])}**")
             choice = st.radio(
                 "Đáp án",
                 range(4),
                 index=None,
                 key=f"rv_{entry['ref']}",
-                format_func=lambda i, o=entry["options"]: f"{'ABCD'[i]}. {o[i]}",
+                format_func=lambda i, o=entry["options"]: f"{'ABCD'[i]}. {safe(o[i])}",
                 label_visibility="collapsed",
             )
             if st.button("Kiểm tra", type="primary", disabled=choice is None, key=f"rvc_{key}"):
@@ -628,10 +646,10 @@ def render_review_session(store, tools, by_sha):
                 st.session_state["review_last"] = entry
                 st.rerun()
         else:
-            st.markdown(f"### {entry['term']}")
+            st.markdown(f"### {safe(entry['term'])}")
             if st.toggle("Lật thẻ", key=f"flip_{entry['ref']}"):
-                st.markdown(entry["definition"])
-                st.caption(f"«{entry['quote']}»")
+                st.markdown(safe(entry["definition"]))
+                st.caption(f"«{safe(entry['quote'])}»")
                 remembered, forgot = st.columns(2)
                 for column, label, correct in (
                     (remembered, "Nhớ rồi", True),
@@ -662,9 +680,9 @@ def render_notebook(store, tools, by_sha):
         with st.expander(
             f"{row['question'][:110]} — sai {row['wrong']}/{row['answered']} lần · {box}{due}"
         ):
-            st.markdown(f"**Đáp án đúng:** {row['options'][row['answer_index']]}")
-            st.markdown(f"**Giải thích:** {row['explanation']}")
-            st.caption(f"«{row['quote']}» · đề: {row['quiz_title']}")
+            st.markdown(f"**Đáp án đúng:** {safe(row['options'][row['answer_index']])}")
+            st.markdown(f"**Giải thích:** {safe(row['explanation'])}")
+            st.caption(f"«{safe(row['quote'])}» · đề: {safe(row['quiz_title'])}")
             source_line(
                 tools, row["source_file"], row["page"], row["version_sha256"], by_sha, row["stale"]
             )
@@ -730,7 +748,7 @@ def render_progress(store, settings, tools):
                 },
             )
             for r in rows:
-                with st.expander(f"{r['title']} · theo khoảng trang"):
+                with st.expander(f"{safe(r['title'])} · theo khoảng trang"):
                     st.dataframe(
                         pd.DataFrame(
                             [
@@ -821,9 +839,9 @@ def render_notes(store, settings, tools):
         )
     for row in rows:
         with st.container(border=True):
-            st.markdown(f"**{row['title']}**")
+            st.markdown(f"**{safe(row['title'])}**")
             st.caption(f"{notes.KINDS[row['kind']]} · {row['created_at'][:16]}")
-            st.markdown(row["body"])
+            st.markdown(safe(row["body"]))
             if row["sources"]:
                 st.caption(
                     "Nguồn: "

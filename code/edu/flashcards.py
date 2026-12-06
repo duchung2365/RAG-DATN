@@ -7,7 +7,7 @@ import uuid
 from edu import generation, library, review
 from edu import quiz_checks as checks
 from edu.db import LOCAL_USER
-from edu.quiz import _technical, _usable, clean_line, stratified
+from edu.text import clean_line, stratified, technical, usable
 
 SCHEMA_VERSION = "card-v1"
 PROMPT_VERSION = "card-live-v1"
@@ -49,14 +49,14 @@ def offline_cards(chunks, seed=0):
                 or term.isdigit()
                 or NOISE.search(line)
                 or checks.fold(term) in {"source", "nguon", "email", "link", "ref"}
-                or not _usable(line)  # headings, citations, copyright lines, fragments
+                or not usable(line)  # headings, citations, copyright lines, fragments
                 or len(match["definition"].split()) < 3
                 or HEADING.match(term)  # "Chương 6: Tính chịu lỗi" is a title, not a term
                 or term.split()[0].casefold() in OPENERS  # "Đây là…", "This work is…"
                 or not TERM_CHARS.fullmatch(term)  # symbols such as "(u,v) ∈ E"
                 or not re.search(r"[^\W\d_]{2}", term)
                 # A lowercase start is a sentence fragment ("documents that"), unless technical.
-                or (term[0].islower() and not _technical(term.split()[0]))
+                or (term[0].islower() and not technical(term.split()[0]))
             ):
                 continue
             yield dict(
@@ -95,6 +95,14 @@ def valid(card, chunk):
 def create(store, settings, version_id, page_range, n=10, live=None, client=None, seed=0):
     """Returns (deck name or None, report). Cards enter review box 1 at once."""
     snapshot, chunks = library.scoped_chunks(store, version_ids=[version_id], page_range=page_range)
+    chunks, quarantined = library.quarantine(chunks)
+    if quarantined:
+        return None, dict(
+            requested=n,
+            accepted=0,
+            reason="Tài liệu dùng mã chữ cũ (TCVN3), chữ trích ra bị lỗi nên không dùng để sinh nội dung: "
+            + ", ".join(quarantined),
+        )
     if not chunks:
         return None, dict(requested=n, accepted=0, reason="Phạm vi đã chọn không có nội dung.")
     live = generation.live_allowed(settings) if live is None else live
@@ -125,6 +133,9 @@ def create(store, settings, version_id, page_range, n=10, live=None, client=None
     report = dict(requested=n, accepted=len(accepted), rejected=rejected, generator=generator)
     if len(accepted) < n:
         report["reason"] = f"Chỉ tìm được {len(accepted)}/{n} thẻ có định nghĩa rõ trong tài liệu."
+    if live and not accepted:  # live produced nothing usable: labelled offline fallback
+        deck, fallback = create(store, settings, version_id, page_range, n, live=False, seed=seed)
+        return deck, dict(fallback, live_attempt=report)
     if not accepted:
         return None, report
     file = by_id[accepted[0]["chunk_id"]]["file"]

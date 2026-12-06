@@ -1,5 +1,6 @@
 """P4/P5: summaries, notes, flashcards, usage, and end-to-end UI journeys on the learning pages."""
 
+from contextlib import ExitStack
 from datetime import timedelta
 import os
 from pathlib import Path
@@ -7,8 +8,21 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+import m0_support as support
+import retrieval
 from test_product_learning import build_learning_store, graph_version
-from edu import budget, chat, flashcards, library, notes, quiz, review, summary, usage
+from edu import (
+    budget,
+    chat,
+    flashcards,
+    generation,
+    library,
+    notes,
+    quiz,
+    review,
+    summary,
+    usage,
+)
 
 APP = str(Path(__file__).resolve().parents[1] / "app.py")
 
@@ -93,6 +107,171 @@ class Services(Base):
         cards = list(flashcards.offline_cards(rows))
         self.assertEqual([c["term"] for c in cards], ["Kafka topic"])
         self.assertTrue(flashcards.valid(cards[0], rows[-1]))  # quote still verbatim
+
+
+class StaleSources(Base):
+    def test_withdrawn_source_stales_cards_and_cached_summaries(self):
+        vid = self.graph["version_id"]
+        deck, _ = flashcards.create(self.store, self.settings, vid, (1, 8), 2, live=False)
+        summary.summarize(self.store, self.settings, vid, (1, 8))  # cached while active
+        retrieval.publish_corpus(
+            self.store, remove_document=self.graph["document_id"], reason="retired"
+        )
+        library._CACHE.clear()
+        self.assertTrue(all(c["stale"] for c in flashcards.cards(self.store, deck)))
+        later = review.utcnow() + timedelta(days=30)
+        self.assertEqual(review.queue(self.store, later, kind="flashcard"), [])  # never due
+        with self.assertRaises(ValueError):  # the cache is not served for a retired source
+            summary.summarize(self.store, self.settings, vid, (1, 8))
+        with self.assertRaises(ValueError):
+            flashcards.create(self.store, self.settings, vid, (1, 8), 2, live=False)
+
+
+class LegacyEncoding(Base):
+    def test_tcvn3_documents_are_quarantined_from_every_generator(self):
+        rows = [
+            dict(
+                version_id="old", file="c04.pdf", text="®ã, ta cã thÓ nhËn ®Þnh ®­îc c¸c ca sö dông"
+            ),
+            dict(version_id="new", file="ok.pdf", text="Trường áp dụng chế độ học theo tín chỉ."),
+        ]
+        kept, files = library.quarantine(rows)
+        self.assertEqual(([r["file"] for r in kept], files), (["ok.pdf"], ["c04.pdf"]))
+        vid = self.graph["version_id"]
+        with patch("edu.library.legacy_encoded", return_value=True):
+            quiz_id, report = quiz.generate(self.store, self.settings, 2, version_ids=[vid])
+            deck, card_report = flashcards.create(self.store, self.settings, vid, (1, 8), 2)
+            with self.assertRaises(ValueError):
+                summary.summarize(self.store, self.settings, vid, (1, 8))
+        self.assertEqual((quiz_id, deck), (None, None))
+        self.assertIn("TCVN3", report["reason"])
+        self.assertIn("TCVN3", card_report["reason"])
+
+
+class LiveWithFakeProvider(Base):
+    """Live paths with a scripted provider: no network, every request through the gate."""
+
+    def live(self, script):
+        client = support.FakeClient({"unknown": script})
+        context = ExitStack()
+        context.enter_context(patch.object(generation, "live_allowed", return_value=True))
+        context.enter_context(patch("edu.budget.daily_caps", return_value={"product": 200_000}))
+        context.enter_context(patch("edu.budget.total_caps", return_value={"product": 200_000}))
+        return client, context
+
+    def charged(self):
+        return self.store.connection.execute(
+            "SELECT requests, settled_tokens, reserved_tokens FROM usage_daily "
+            "WHERE channel='product'"
+        ).fetchone()
+
+    def test_live_summary_keeps_only_cited_points_and_charges_every_request(self):
+        def reply(system, user):
+            return {
+                "points": [
+                    dict(text="Ý có nguồn.", evidence=["E1"]),
+                    dict(text="Ý bịa không nguồn.", evidence=[]),
+                    dict(text="Ý dẫn mã lạ.", evidence=["E99"]),
+                ]
+            }
+
+        client, context = self.live([reply] * 20)
+        with context:
+            content, _ = summary.summarize(
+                self.store,
+                self.settings,
+                self.graph["version_id"],
+                (1, 8),
+                live=True,
+                client=client,
+            )
+        points = [p for s in content["sections"] for p in s["points"]]
+        self.assertEqual(content["generator"]["kind"], "live")
+        self.assertEqual({p["text"] for p in points}, {"Ý có nguồn."})
+        self.assertTrue(all(p["citations"] for p in points))
+        requests, settled, reserved = self.charged()
+        self.assertEqual((requests, reserved), (len(client.calls), 0))
+        self.assertGreater(settled, 0)
+
+    def test_live_summary_partial_failure_is_not_cached_and_total_failure_falls_back(self):
+        client, context = self.live([support.ProviderFailure("down")] * 20)
+        with context:
+            content, _ = summary.summarize(
+                self.store,
+                self.settings,
+                self.graph["version_id"],
+                (1, 8),
+                live=True,
+                client=client,
+            )
+        self.assertEqual(content["generator"]["kind"], "offline_extractive")  # labelled fallback
+        self.assertGreater(content["live_failed_batches"], 0)
+        rows = self.store.connection.execute("SELECT generator_json FROM summaries").fetchall()
+        self.assertTrue(all("offline" in r[0] for r in rows))  # the failed live run is not cached
+
+    def test_live_cards_reject_unquoted_or_injected_cards(self):
+        def reply(system, user):
+            sentence = user.split("\n")[1].split(". ")[0]
+            return {
+                "cards": [
+                    dict(term="Thật", definition="định nghĩa có nguồn", quote=sentence),
+                    dict(term="Bịa", definition="không có trong tài liệu", quote="Câu không có."),
+                ]
+            }
+
+        client, context = self.live([reply] * 20)
+        with context:
+            deck, report = flashcards.create(
+                self.store, self.settings, self.graph["version_id"], (1, 8), 3, True, client
+            )
+        self.assertEqual(report["generator"]["kind"], "live")
+        self.assertEqual({c["term"] for c in flashcards.cards(self.store, deck)}, {"Thật"})
+        self.assertGreater(report["rejected"], 0)
+
+    def test_live_failures_fall_back_offline_with_a_label(self):
+        client, context = self.live([support.ProviderFailure("down")] * 40)
+        with context:
+            deck, report = flashcards.create(
+                self.store, self.settings, self.graph["version_id"], (1, 8), 2, True, client
+            )
+            quiz_id, quiz_report = quiz.generate(
+                self.store,
+                self.settings,
+                2,
+                version_ids=[self.graph["version_id"]],
+                seed=7,
+                live=True,
+                client=client,
+            )
+        self.assertEqual(report["generator"]["kind"], "offline_definition")
+        self.assertEqual(report["live_attempt"]["accepted"], 0)
+        self.assertEqual(quiz_report["generator"]["kind"], "offline_cloze")
+        self.assertIsNotNone(quiz_id)
+
+    def test_semantic_check_failure_never_accepts_an_unchecked_item(self):
+        item = dict(
+            question="Theo tài liệu, thuật toán nào tìm đường đi ngắn nhất?",
+            options=["Dijkstra", "Kruskal", "Prim", "Ford-Fulkerson"],
+            answer_index=0,
+            explanation="Theo đoạn trích.",
+        )
+
+        def generate(system, user):
+            return {"items": [dict(item, quote=user.split("\n")[1].split(". ")[0])]}
+
+        client, context = self.live([generate, support.ProviderFailure("down")] * 12)
+        with context:
+            _, report = quiz.generate(
+                self.store,
+                self.settings,
+                2,
+                version_ids=[self.graph["version_id"]],
+                seed=7,
+                live=True,
+                client=client,
+            )
+        self.assertIn("semantic_unavailable", report["live_attempt"]["rejected"])
+        self.assertEqual(report["generator"]["kind"], "offline_cloze")
 
 
 class Journeys(Base):
@@ -233,11 +412,15 @@ class Journeys(Base):
         with self.env():
             app = self.go(self.app().run(timeout=30), "Ghi chú")
             app.text_input[0].set_value("Dijkstra")
-            app.text_area[0].set_value("Chỉ dùng khi trọng số không âm.")
+            # A body copied from a PDF with an image link must render literally (no fetch).
+            app.text_area[0].set_value("Chỉ dùng khi trọng số không âm. ![t](http://x.test/t.png)")
             next(b for b in app.button if b.label == "Lưu").click().run(timeout=30)
             self.assertEqual(len(notes.list_notes(self.store)), 1)
             app.text_input(key="note_query").set_value("không âm").run()
             self.assertIn("Dijkstra", self.text(app))
+            bodies = [m.value for m in app.markdown if "http" in m.value]
+            self.assertTrue(bodies)
+            self.assertTrue(all("![" not in b and "](" not in b for b in bodies), bodies)
             next(b for b in app.button if b.label == "Xóa").click().run(timeout=30)
             self.assertEqual(notes.list_notes(self.store), [])
 

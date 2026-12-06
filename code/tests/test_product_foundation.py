@@ -4,6 +4,7 @@ Synthetic corpus only (m0_support); network is blocked by conftest.
 """
 
 from contextlib import closing
+from datetime import datetime
 import json
 from pathlib import Path
 import sqlite3
@@ -152,6 +153,18 @@ class BudgetGateTests(SharedStore):
         first.reserve("chat", 100)
         first.settle("chat", dict(input=20, output=5, total=25, cached_input=0))
         self.assertEqual(first.usage()["used"], 625)
+
+    def test_total_cap_spans_days_and_counts_in_flight_requests(self):
+        days = iter(["2026-12-01", "2026-12-02", "2026-12-02"])
+        clock = lambda: datetime.strptime(next(days), "%Y-%m-%d")  # noqa: E731
+        gate = BudgetGate(self.store, "product", cap_tokens=500, total_cap_tokens=700, clock=clock)
+        gate.reserve("chat", 400)
+        gate.settle("chat", dict(input=300, output=100, total=400, cached_input=0))
+        gate.reserve("chat", 250)  # day 2, in flight: 650 of 700 used
+        with self.assertRaises(BudgetExceeded):
+            gate.reserve("chat", 100)  # daily cap left (250), total cap not
+        self.assertEqual(gate.total_used(), 650)
+        self.assertEqual(gate.usage("2026-12-02")["remaining"], 50)
 
     def test_gate_does_not_change_reference_answers(self):
         golden = json.loads(GOLDEN.read_text(encoding="utf-8"))

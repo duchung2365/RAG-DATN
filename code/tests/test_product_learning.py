@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 import m0_support as support
 import retrieval
-from edu import chat, generation, library, quality, quiz, review
+from edu import chat, generation, library, quality, quiz, review, text
 from edu import quiz_checks as checks
 
 NOW = datetime(2026, 12, 5, 8, 0, tzinfo=timezone.utc)
@@ -276,15 +276,19 @@ class LiveGeneration(Fresh):
         client = support.FakeClient({"unknown": [self.fake_item] * 10})
         with patch.object(generation, "live_allowed", return_value=True):
             quiz_id, report = self.make_quiz(2, client=client, live=True)
-        self.assertIsNone(quiz_id)
         self.assertEqual(client.calls, [])
+        self.assertEqual(report["live_attempt"]["accepted"], 0)  # nothing was sent
+        self.assertEqual(report["generator"]["kind"], "offline_cloze")  # labelled fallback
 
     def test_live_items_get_semantic_proxy_status_and_provenance(self):
-        verdict = {"supported": True, "single_correct": True, "ambiguous": False, "note": ""}
+        verdict = dict(
+            supported=True, single_correct=True, ambiguous=False, distractors_plausible=True
+        )
         client = support.FakeClient({"unknown": [self.fake_item, verdict] * 4})
         with (
             patch.object(generation, "live_allowed", return_value=True),
             patch("edu.budget.daily_caps", return_value={"product": 100_000}),
+            patch("edu.budget.total_caps", return_value={"product": 100_000}),
         ):
             quiz_id, report = self.make_quiz(2, client=client, live=True)
         self.assertIsNotNone(quiz_id, report)
@@ -340,7 +344,7 @@ class OfflineCloze(unittest.TestCase):
             self.assertIn(item["quote"], (lines[0], lines[-1]))
             self.assertFalse({"circuit", "edition", "analysis", "IT1110"} & set(item["options"]))
             answer = item["options"][item["answer_index"]]
-            self.assertIsNone(quiz.VIET_SYLLABLE.fullmatch(answer), answer)
+            self.assertIsNone(text.VIET_SYLLABLE.fullmatch(answer), answer)
 
     def test_answer_and_distractors_are_whole_terms_of_the_same_kind_and_not_near_copies(self):
         lines = [
@@ -352,14 +356,14 @@ class OfflineCloze(unittest.TestCase):
         for item in items:
             answer = item["options"][item["answer_index"]]
             others = [o for o in item["options"] if o != answer]
-            self.assertTrue(all(quiz._kind(o) == quiz._kind(answer) for o in others))
-            self.assertFalse(any(quiz._near(o, answer) for o in others), item["options"])
+            self.assertTrue(all(text.kind(o) == text.kind(answer) for o in others))
+            self.assertFalse(any(text.near(o, answer) for o in others), item["options"])
 
     def test_vietnamese_phrases_must_not_cut_a_word(self):
         # "chế độ" recurs; "ở chế" only appears because of it, so it is never a term.
-        self.assertIn("chế độ", quiz._cohesive_phrases(["ở chế độ khuếch đại"] * 2 + ["chế độ"]))
-        self.assertNotIn("ở chế", quiz._cohesive_phrases(["ở chế độ khuếch đại"] * 2 + ["chế độ"]))
-        self.assertNotIn("n đối", quiz._vi_phrases("n đối tượng"))  # single-letter syllable
+        self.assertIn("chế độ", text.cohesive_phrases(["ở chế độ khuếch đại"] * 2 + ["chế độ"]))
+        self.assertNotIn("ở chế", text.cohesive_phrases(["ở chế độ khuếch đại"] * 2 + ["chế độ"]))
+        self.assertNotIn("n đối", text.vi_phrases("n đối tượng"))  # single-letter syllable
 
 
 if __name__ == "__main__":

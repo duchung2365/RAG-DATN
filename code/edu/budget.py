@@ -29,15 +29,27 @@ def daily_caps():
         return dict(DEFAULT_CAPS)
 
 
+def total_caps():
+    """Optional cap over all days per channel ("total_caps_tokens"); absent = no total cap."""
+    try:
+        caps = json.loads(CONFIG.read_text(encoding="utf-8")).get("total_caps_tokens", {})
+        return {k: int(v) for k, v in caps.items()}
+    except (OSError, ValueError, TypeError, AttributeError):
+        return {}
+
+
 def today(clock=None):
     return (clock or (lambda: datetime.now(timezone.utc)))().strftime("%Y-%m-%d")
 
 
 class BudgetGate:
-    def __init__(self, store, channel, cap_tokens=None, clock=None):
+    def __init__(self, store, channel, cap_tokens=None, clock=None, total_cap_tokens=None):
         self.connection = store.connection
         self.channel = channel
         self.cap = daily_caps().get(channel, 0) if cap_tokens is None else int(cap_tokens)
+        self.total_cap = (
+            total_caps().get(channel) if total_cap_tokens is None else int(total_cap_tokens)
+        )
         self.clock = clock
         self.pending = []  # (kind, date, estimate) in request order
         self.stopped = False
@@ -56,15 +68,28 @@ class BudgetGate:
             (date or today(self.clock), self.channel),
         ).fetchone()
         used = (row["settled_tokens"] + row["reserved_tokens"]) if row else 0
+        remaining = self.cap - used
+        if self.total_cap is not None:
+            remaining = min(remaining, self.total_cap - self.total_used())
         return dict(
             channel=self.channel,
             cap=self.cap,
             used=used,
-            remaining=max(self.cap - used, 0),
+            remaining=max(remaining, 0),
             requests=row["requests"] if row else 0,
             unknown_usage=row["unknown_usage_count"] if row else 0,
             stopped=row["stopped_count"] if row else 0,
+            total_cap=self.total_cap,
+            total_used=self.total_used(),
         )
+
+    def total_used(self):
+        """Settled plus in-flight tokens of this channel over every day."""
+        return self.connection.execute(
+            "SELECT COALESCE(SUM(settled_tokens+reserved_tokens),0) FROM usage_daily "
+            "WHERE channel=?",
+            (self.channel,),
+        ).fetchone()[0]
 
     def can_start(self, tokens):
         return self.usage()["remaining"] >= tokens
@@ -75,7 +100,10 @@ class BudgetGate:
         self.connection.execute("BEGIN IMMEDIATE")
         try:
             row = self._row(date)
-            if row["settled_tokens"] + row["reserved_tokens"] + estimate > self.cap:
+            over_total = (
+                self.total_cap is not None and self.total_used() + estimate > self.total_cap
+            )
+            if row["settled_tokens"] + row["reserved_tokens"] + estimate > self.cap or over_total:
                 self.connection.execute(
                     "UPDATE usage_daily SET stopped_count=stopped_count+1 "
                     "WHERE date_utc=? AND channel=?",
@@ -83,7 +111,8 @@ class BudgetGate:
                 )
                 self.connection.commit()
                 self.stopped = True
-                raise BudgetExceeded("Vuot tran ngan sach ngay cua kenh " + self.channel)
+                scope = "tong" if over_total else "ngay"
+                raise BudgetExceeded(f"Vuot tran ngan sach {scope} cua kenh {self.channel}")
             self.connection.execute(
                 "UPDATE usage_daily SET reserved_tokens=reserved_tokens+?, requests=requests+1 "
                 "WHERE date_utc=? AND channel=?",

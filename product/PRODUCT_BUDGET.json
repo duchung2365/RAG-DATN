@@ -1,6 +1,7 @@
 {
   "daily_caps_tokens": {"qa": 300000, "product": 0},
+  "total_caps_tokens": {"product": 0},
   "product_live_generation_permitted": false,
-  "notes": "qa = hoi dap Policy C (OD-B). product = sinh quiz/tom tat/flashcard/judge; 0 vi OD1 chua cap. Khong tu tang.",
+  "notes": "qa = hoi dap Policy C (OD-B). product = sinh quiz/tom tat/flashcard/judge; 0 vi OD1 chua cap. Khong tu tang. total_caps_tokens = tran cong don moi ngay (tinh ca request dang chay).",
   "spent_by_agent_tokens": 0
 }

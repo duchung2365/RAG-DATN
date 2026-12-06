@@ -30,6 +30,7 @@ EXPECTED_LAYER = {
     "multiple_correct": "semantic (proxy partial)",
     "negation_flip": "semantic",
     "implausible_distractor": "semantic (weak)",
+    "near_copy_distractor": "code_partial",
 }
 
 
@@ -69,6 +70,10 @@ def _mutants(item, chunk):
     )
     yield "negation_flip", edit(question="Phát biểu nào KHÔNG đúng: " + item["question"]), chunk
     yield "implausible_distractor", edit(options=[*item["options"][:3], "Con mèo màu xanh"]), chunk
+    others = [n for n in range(len(item["options"])) if n != item["answer_index"]]
+    near_copy = list(item["options"])
+    near_copy[others[0]] = answer + " (mở rộng)"  # same option with a suffix
+    yield "near_copy_distractor", edit(options=near_copy), chunk
     numbers = checks._numbers(answer)
     if any(unit for _, unit in numbers):
         number, unit = next((n, u) for n, u in numbers if u)

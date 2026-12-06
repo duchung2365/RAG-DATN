@@ -4,6 +4,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import retrieval
+from edu.text import legacy_encoded
 
 _CACHE = {}
 
@@ -107,3 +108,14 @@ SOURCE_STATUS_LABELS = {
     "withdrawn": "Đã rút khỏi kho",
     "inactive": "Không còn hoạt động",
 }
+
+
+def quarantine(chunks):
+    """Drops whole documents whose extracted text is legacy-encoded (TCVN3): generators must
+    not quote garbled text. Returns (kept chunks, sorted file names dropped)."""
+    texts = defaultdict(list)
+    for row in chunks:
+        texts[row["version_id"]].append(row["text"])
+    bad = {v for v, parts in texts.items() if legacy_encoded("\n".join(parts))}
+    files = sorted({r["file"] for r in chunks if r["version_id"] in bad})
+    return [r for r in chunks if r["version_id"] not in bad], files

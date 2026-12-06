@@ -1,5 +1,5 @@
 {
- "validator": "quiz-checks-v1",
+ "validator": "quiz-checks-v2",
  "schema": "mcq-v1",
  "fixtures": "quiz_mutation_base.json",
  "fixture_note": "Synthetic, hand-written by the agent for validator tests. Not course material, not human-validated.",
@@ -59,6 +59,16 @@
     "duplicate_options": 1
    },
    "expected_layer": "semantic (proxy partial)",
+   "detection_rate": 1.0
+  },
+  "near_copy_distractor": {
+   "n": 10,
+   "detected": 10,
+   "flagged": 0,
+   "by": {
+    "distractor_near_copy": 10
+   },
+   "expected_layer": "code_partial",
    "detection_rate": 1.0
   },
   "negation_flip": {
