@@ -452,6 +452,11 @@ class Journeys(Base):
             next(b for b in app.button if b.label == "Luyện lại phần này").click().run(timeout=30)
             self.assertEqual(len(app.exception), 0, [e.value for e in app.exception])
             self.assertEqual(app.radio(key="page").value, "Luyện tập")
+            weak = quiz.list_quizzes(self.store)[0]
+            shortfall = f"Đã tạo {weak['accepted_n']}/5 câu" in " ".join(
+                c.value for c in app.caption
+            )
+            self.assertEqual(shortfall, weak["accepted_n"] < 5)  # a short quiz says so
         titles = [q["title"] for q in quiz.list_quizzes(self.store)]
         self.assertEqual(len(titles), 2)
         self.assertTrue(any(t.startswith("Luyện lại") for t in titles), titles)

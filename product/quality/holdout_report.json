@@ -1,0 +1,336 @@
+{
+ "generator": "offline, no model",
+ "versions": {
+  "quiz": "cloze-v3",
+  "quiz_live": "mcq-live-v1",
+  "semantic": "mcq-proxy-v2",
+  "validator": "quiz-checks-v2",
+  "summary": "extractive-v2",
+  "cards": "definition-v2"
+ },
+ "note": "Acceptance = passed automatic structural/provenance/lexical checks. It is not accuracy; correctness, uniqueness, distractor quality and usefulness need a semantic judge (live) or a person. reviewer_verdict is empty.",
+ "documents": [
+  {
+   "version_sha256": "285aba4168628f82d79d594c6e781e8f7e407df32cf3bfc9efee68da189a3237",
+   "title": "bai 19 bo loc so fir pha tuyen tinh .6m",
+   "pages": 18,
+   "page_range": [
+    1,
+    18
+   ],
+   "quarantined": false,
+   "quiz_requested": 10,
+   "quiz_accepted": 3,
+   "quiz_tried": 3,
+   "quiz_rejected": {},
+   "quiz_generator": "offline_cloze",
+   "quiz_citations_ok": 3,
+   "missing_pages": 0,
+   "summary_points": 18,
+   "summary_citations_ok": 18,
+   "summary_page_coverage": 1.0,
+   "cards_requested": 10,
+   "cards_accepted": 8,
+   "cards_citations_ok": 8,
+   "latency_ms": {
+    "quiz": 40,
+    "summary": 23,
+    "cards": 43
+   }
+  },
+  {
+   "version_sha256": "4681aece0dc5f7c0c978ae9e4cc12d0b39f79916167ab674fb72851505c96075",
+   "title": "Bai 1-Gioi-thieu-Truong-CNTTTT-va-CTDT",
+   "pages": 23,
+   "page_range": [
+    1,
+    23
+   ],
+   "quarantined": false,
+   "quiz_requested": 10,
+   "quiz_accepted": 0,
+   "quiz_tried": 0,
+   "quiz_rejected": {},
+   "quiz_generator": "offline_cloze",
+   "quiz_citations_ok": 0,
+   "missing_pages": 0,
+   "summary_points": 11,
+   "summary_citations_ok": 11,
+   "summary_page_coverage": 1.0,
+   "cards_requested": 10,
+   "cards_accepted": 3,
+   "cards_citations_ok": 3,
+   "latency_ms": {
+    "quiz": 33,
+    "summary": 24,
+    "cards": 24
+   }
+  },
+  {
+   "version_sha256": "623bb8eb46d11cb2a72f93dcb1f151dda2d83915e3007711a0067e1f2b66e29e",
+   "title": "08 Normalization",
+   "pages": 29,
+   "page_range": [
+    1,
+    29
+   ],
+   "quarantined": false,
+   "quiz_requested": 10,
+   "quiz_accepted": 10,
+   "quiz_tried": 10,
+   "quiz_rejected": {},
+   "quiz_generator": "offline_cloze",
+   "quiz_citations_ok": 10,
+   "missing_pages": 1,
+   "summary_points": 19,
+   "summary_citations_ok": 19,
+   "summary_page_coverage": 0.966,
+   "cards_requested": 10,
+   "cards_accepted": 8,
+   "cards_citations_ok": 8,
+   "latency_ms": {
+    "quiz": 61,
+    "summary": 30,
+    "cards": 45
+   }
+  },
+  {
+   "version_sha256": "66d95fc3efdcf206d9b0b1132cc00e103a7b4ad185f7d565487a73a8d1ed6319",
+   "title": "IT3011 week12 red black trees 1.9m",
+   "pages": 33,
+   "page_range": [
+    1,
+    33
+   ],
+   "quarantined": false,
+   "quiz_requested": 10,
+   "quiz_accepted": 7,
+   "quiz_tried": 7,
+   "quiz_rejected": {},
+   "quiz_generator": "offline_cloze",
+   "quiz_citations_ok": 7,
+   "missing_pages": 2,
+   "summary_points": 23,
+   "summary_citations_ok": 23,
+   "summary_page_coverage": 0.939,
+   "cards_requested": 10,
+   "cards_accepted": 8,
+   "cards_citations_ok": 8,
+   "latency_ms": {
+    "quiz": 74,
+    "summary": 34,
+    "cards": 48
+   }
+  },
+  {
+   "version_sha256": "71bcffd7cd7bf2c55f621f3876e61d0756271f02cfe09d7fb6fa256df84d8d1a",
+   "title": "week1-chap1-introduction-library 1.7m",
+   "pages": 29,
+   "page_range": [
+    1,
+    29
+   ],
+   "quarantined": false,
+   "quiz_requested": 10,
+   "quiz_accepted": 6,
+   "quiz_tried": 6,
+   "quiz_rejected": {},
+   "quiz_generator": "offline_cloze",
+   "quiz_citations_ok": 6,
+   "missing_pages": 2,
+   "summary_points": 19,
+   "summary_citations_ok": 19,
+   "summary_page_coverage": 0.931,
+   "cards_requested": 10,
+   "cards_accepted": 4,
+   "cards_citations_ok": 4,
+   "latency_ms": {
+    "quiz": 75,
+    "summary": 38,
+    "cards": 36
+   }
+  },
+  {
+   "version_sha256": "761309c5092058d599589216ceb2b77f1897bc5230578a5f42056a7962ce0a55",
+   "title": "lec 6-react 3.6m",
+   "pages": 61,
+   "page_range": [
+    1,
+    40
+   ],
+   "quarantined": false,
+   "quiz_requested": 10,
+   "quiz_accepted": 10,
+   "quiz_tried": 10,
+   "quiz_rejected": {},
+   "quiz_generator": "offline_cloze",
+   "quiz_citations_ok": 10,
+   "missing_pages": 0,
+   "summary_points": 33,
+   "summary_citations_ok": 33,
+   "summary_page_coverage": 1.0,
+   "cards_requested": 10,
+   "cards_accepted": 10,
+   "cards_citations_ok": 10,
+   "latency_ms": {
+    "quiz": 79,
+    "summary": 35,
+    "cards": 56
+   }
+  },
+  {
+   "version_sha256": "791f6727f761ad0d53aa378f2fcf5277c36c8a82b65b4d12bf4efadb5e475fc5",
+   "title": "c10-subsystem-design",
+   "pages": 34,
+   "page_range": [
+    1,
+    34
+   ],
+   "quarantined": false,
+   "quiz_requested": 10,
+   "quiz_accepted": 3,
+   "quiz_tried": 3,
+   "quiz_rejected": {},
+   "quiz_generator": "offline_cloze",
+   "quiz_citations_ok": 3,
+   "missing_pages": 0,
+   "summary_points": 23,
+   "summary_citations_ok": 23,
+   "summary_page_coverage": 1.0,
+   "cards_requested": 10,
+   "cards_accepted": 10,
+   "cards_citations_ok": 10,
+   "latency_ms": {
+    "quiz": 65,
+    "summary": 49,
+    "cards": 58
+   }
+  },
+  {
+   "version_sha256": "9e9235bb769965499035419176468ac995eeece9c0e9d585ad2f0cf1a64609e6",
+   "title": "chuong 4 - op-amps 7.6m",
+   "pages": 98,
+   "page_range": [
+    1,
+    40
+   ],
+   "quarantined": false,
+   "quiz_requested": 10,
+   "quiz_accepted": 8,
+   "quiz_tried": 8,
+   "quiz_rejected": {},
+   "quiz_generator": "offline_cloze",
+   "quiz_citations_ok": 8,
+   "missing_pages": 1,
+   "summary_points": 33,
+   "summary_citations_ok": 33,
+   "summary_page_coverage": 0.975,
+   "cards_requested": 10,
+   "cards_accepted": 4,
+   "cards_citations_ok": 4,
+   "latency_ms": {
+    "quiz": 92,
+    "summary": 43,
+    "cards": 33
+   }
+  },
+  {
+   "version_sha256": "ba88f0bb4c6b3cbafd0e99dc82089ee01260c966aaa19b28a12177c4baea56c6",
+   "title": "embedded system-2024.2-chap2 2.5m",
+   "pages": 46,
+   "page_range": [
+    1,
+    40
+   ],
+   "quarantined": false,
+   "quiz_requested": 10,
+   "quiz_accepted": 0,
+   "quiz_tried": 0,
+   "quiz_rejected": {},
+   "quiz_generator": "offline_cloze",
+   "quiz_citations_ok": 0,
+   "missing_pages": 0,
+   "summary_points": 23,
+   "summary_citations_ok": 23,
+   "summary_page_coverage": 1.0,
+   "cards_requested": 10,
+   "cards_accepted": 10,
+   "cards_citations_ok": 10,
+   "latency_ms": {
+    "quiz": 42,
+    "summary": 27,
+    "cards": 53
+   }
+  },
+  {
+   "version_sha256": "bfcc31758f991722211617981ecb2542838234685e44a66db4f25b9588c4e25a",
+   "title": "chap3 1.7m",
+   "pages": 11,
+   "page_range": [
+    1,
+    11
+   ],
+   "quarantined": false,
+   "quiz_requested": 10,
+   "quiz_accepted": 10,
+   "quiz_tried": 10,
+   "quiz_rejected": {},
+   "quiz_generator": "offline_cloze",
+   "quiz_citations_ok": 10,
+   "missing_pages": 0,
+   "summary_points": 13,
+   "summary_citations_ok": 13,
+   "summary_page_coverage": 1.0,
+   "cards_requested": 10,
+   "cards_accepted": 8,
+   "cards_citations_ok": 8,
+   "latency_ms": {
+    "quiz": 56,
+    "summary": 32,
+    "cards": 43
+   }
+  },
+  {
+   "version_sha256": "d83be3656f9b903e1d0d37a87f64eede572f2e21782abd6d261747055e758e9a",
+   "title": "Sumarry",
+   "pages": 12,
+   "page_range": [
+    1,
+    12
+   ],
+   "quarantined": false,
+   "quiz_requested": 10,
+   "quiz_accepted": 0,
+   "quiz_tried": 0,
+   "quiz_rejected": {},
+   "quiz_generator": "offline_cloze",
+   "quiz_citations_ok": 0,
+   "missing_pages": 1,
+   "summary_points": 6,
+   "summary_citations_ok": 6,
+   "summary_page_coverage": 0.917,
+   "cards_requested": 10,
+   "cards_accepted": 2,
+   "cards_citations_ok": 2,
+   "latency_ms": {
+    "quiz": 15,
+    "summary": 14,
+    "cards": 16
+   }
+  }
+ ],
+ "totals": {
+  "quiz_requested": 110,
+  "quiz_accepted": 57,
+  "quiz_citations_ok": 57,
+  "summary_points": 221,
+  "summary_citations_ok": 221,
+  "cards_requested": 110,
+  "cards_accepted": 75,
+  "cards_citations_ok": 75
+ },
+ "quiz_rejected": {},
+ "product_tokens": 0,
+ "latency_ms_median": 42,
+ "latency_ms_max": 92
+}

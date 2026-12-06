@@ -111,6 +111,14 @@ class SchemaAndMigration(unittest.TestCase):
             self.assertEqual(db.schema_version(con), 3)
             names = {r[0] for r in con.execute("SELECT name FROM sqlite_master")}
             self.assertNotIn("messages", names)
+        # Another session in the middle of a write: refuse, change nothing, leave no backup.
+        with closing(sqlite3.connect(path, isolation_level=None)) as other:
+            other.execute("BEGIN IMMEDIATE")
+            with patch.object(db, "LOCK_TIMEOUT", 0.1), self.assertRaises(RuntimeError):
+                db.migrate(path, self.base / "bk3")
+            other.execute("ROLLBACK")
+        self.assertFalse(any((self.base / "bk3").glob("*.sqlite3")))
+        self.assertEqual(db.migrate(path, self.base / "bk3")["status"], "migrated")
 
 
 class BudgetGateTests(SharedStore):

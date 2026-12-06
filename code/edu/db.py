@@ -9,6 +9,7 @@ import argparse
 from contextlib import closing
 from datetime import datetime, timezone
 import json
+import shutil
 from pathlib import Path
 import sqlite3
 
@@ -161,12 +162,15 @@ def _active(connection):
     return connection.execute("SELECT active_snapshot FROM corpus_state").fetchone()[0]
 
 
+LOCK_TIMEOUT = 10  # seconds to wait for other sessions before refusing
+
+
 def migrate(db_path, backup_dir=None):
     """v3 -> v4 in one transaction; additive, idempotent, verified, backup first."""
     db_path = Path(db_path).resolve()
     if not db_path.is_file():
         raise FileNotFoundError(db_path)
-    with closing(sqlite3.connect(db_path, timeout=10, isolation_level=None)) as con:
+    with closing(sqlite3.connect(db_path, timeout=LOCK_TIMEOUT, isolation_level=None)) as con:
         con.execute("PRAGMA foreign_keys = ON")
         version = schema_version(con)
         present = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
@@ -182,10 +186,16 @@ def migrate(db_path, backup_dir=None):
         backup = backup_dir / f"{db_path.stem}_before_v4_{stamp}.sqlite3"
         if backup.exists():
             raise FileExistsError(backup)
-        with closing(sqlite3.connect(backup)) as target:
-            con.backup(target)  # point-in-time copy even if the DB is in use
+        con.execute("PRAGMA wal_checkpoint(TRUNCATE)")  # no-op unless the DB uses WAL
+        try:  # exclusive first: no other session can write between the backup and the change
+            con.execute("BEGIN EXCLUSIVE")
+        except sqlite3.OperationalError as error:
+            raise RuntimeError(
+                "DB dang duoc phien khac su dung; dong ung dung roi chay lai migration"
+            ) from error
         try:
-            con.execute("BEGIN IMMEDIATE")
+            # The file is consistent while we hold the exclusive lock and have written nothing.
+            shutil.copyfile(db_path, backup)
             apply_v4(con)
             con.execute(
                 "INSERT INTO audit_log(actor,action,object,detail_json) VALUES(?,?,?,?)",

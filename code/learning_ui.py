@@ -411,6 +411,11 @@ def render_practice(store, settings, tools):
         if quiz_id is None:
             st.session_state["practice_tab"] = "new"
             st.session_state["new_report"] = (None, report)
+        elif report["accepted"] < report["requested"]:
+            st.caption(
+                f"Đã tạo {report['accepted']}/{report['requested']} câu đạt kiểm tra; "
+                "phạm vi trang này không đủ câu hỏi tốt hơn."
+            )
     active = st.session_state.get("active_quiz")
     if active:
         render_quiz(store, settings, tools, active, by_sha)
