@@ -8,6 +8,7 @@ import json
 import uuid
 
 import rag
+import retrieval
 import telemetry
 from edu.budget import BUDGET_STOP_ANSWER, BudgetGate
 from edu.db import LOCAL_USER, is_v4
@@ -115,7 +116,16 @@ def budget_stop_result(snapshot_id):
 
 
 def ask(
-    store, settings, question, subject_ids, generate, method, answer_mode, snapshot_id, history=()
+    store,
+    settings,
+    question,
+    subject_ids,
+    generate,
+    method,
+    answer_mode,
+    snapshot_id,
+    history=(),
+    version_ids=None,
 ):
     """One turn. Paid turns run under the daily 'qa' gate when the DB has schema v4."""
     policy = ANSWER_MODES.get(answer_mode) if generate else None
@@ -133,15 +143,16 @@ def ask(
         gate.stopped = True
         return budget_stop_result(snapshot_id)
     try:
-        if gate is None:
-            result = rag.answer_question(
-                store, question, subject_ids, method, generate, settings, **options
-            )
-        else:
-            with telemetry.gated(gate):
+        with retrieval.version_scope(version_ids):
+            if gate is None:
                 result = rag.answer_question(
                     store, question, subject_ids, method, generate, settings, **options
                 )
+            else:
+                with telemetry.gated(gate):
+                    result = rag.answer_question(
+                        store, question, subject_ids, method, generate, settings, **options
+                    )
     except IntegrityError:
         return dict(status="service_error", answer=INTEGRITY_ANSWER, evidence=[], run_id=None)
     if gate is not None and gate.stopped:

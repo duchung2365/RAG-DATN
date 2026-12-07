@@ -2,6 +2,8 @@
 
 import argparse
 from collections import Counter
+from contextlib import contextmanager
+from contextvars import ContextVar
 from functools import lru_cache
 import json
 import hashlib
@@ -506,6 +508,19 @@ def publish_corpus(
     return store.get_snapshot(snapshot_id)
 
 
+# "Hỏi AI về trang này": one request sees only these document versions, on every lookup.
+_VERSION_SCOPE = ContextVar("rag_version_scope", default=None)
+
+
+@contextmanager
+def version_scope(version_ids):
+    token = _VERSION_SCOPE.set(frozenset(version_ids) if version_ids else None)
+    try:
+        yield
+    finally:
+        _VERSION_SCOPE.reset(token)
+
+
 def snapshot_chunks(
     store, snapshot_id=None, subject_ids=None, version_ids=None, page_range=None, chunk_ids=None
 ):
@@ -531,6 +546,10 @@ def snapshot_chunks(
         if not allowed <= allowed_versions:
             raise IntegrityError("Phien ban tai lieu khong nam trong snapshot dang dung")
         chunks = [r for r in chunks if r["version_id"] in allowed]
+    scope = _VERSION_SCOPE.get()
+    if scope is not None:
+        # A version withdrawn since the button was clicked leaves no evidence, not an error.
+        chunks = [r for r in chunks if r["version_id"] in scope]
     if page_range is not None:
         first, last = page_range
         chunks = [r for r in chunks if first <= r["page"] <= last]

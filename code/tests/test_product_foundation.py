@@ -248,6 +248,28 @@ class ScopeAndChat(SharedStore):
         with self.assertRaises(ValueError):
             retrieval.retrieve(self.store, "x", ["a"], "bm25", 5, version_ids=["missing"])
 
+    def test_ask_about_a_page_only_sees_that_document(self):
+        versions = self.versions()
+        args = (
+            self.store,
+            self.settings,
+            "Dijkstra shortest path tree",
+            ["a"],
+            False,
+            "bm25",
+            "Chuẩn",
+            self.store.active_snapshot_id(),
+        )
+        scoped = chat.ask(*args, version_ids=[versions["tree.pdf"]])
+        self.assertTrue(scoped["retrieval_results"])
+        self.assertEqual(
+            {r["version_id"] for r in scoped["retrieval_results"]}, {versions["tree.pdf"]}
+        )
+        unscoped = chat.ask(*args)  # the scope does not leak into the next question
+        self.assertIn(
+            versions["graph.pdf"], {r["version_id"] for r in unscoped["retrieval_results"]}
+        )
+
     def test_library_lists_documents_pages_and_source_status(self):
         docs = library.documents(self.store, "a")
         graph = next(d for d in docs if d["file"] == "graph.pdf")

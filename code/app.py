@@ -647,8 +647,11 @@ def render_search(store, settings, subjects, hero):
                     )
     if not ready:
         st.info("Chưa có tài liệu sẵn sàng. Bạn có thể thêm và duyệt ở mục Quản lý.")
-    question = st.chat_input("Nhắn tin…", key="chat_prompt", disabled=not ready)
-    question = question or st.session_state.pop("queued_question", None)
+    typed = st.chat_input("Nhắn tin…", key="chat_prompt", disabled=not ready)
+    queued = st.session_state.pop("queued_question", None)
+    # Only a queued question from "Hỏi AI về trang này" carries a document scope.
+    versions = st.session_state.pop("queued_versions", None)
+    question, versions = (typed, None) if typed else (queued, versions)
     if question and question.strip():
         question = question.strip()
         # Answer in place: the question appears at once and the page is not rebuilt afterwards.
@@ -671,6 +674,7 @@ def render_search(store, settings, subjects, hero):
                     mode_label,
                     snapshot["snapshot_id"],
                     chat.recent_history(turns, scope, question),
+                    version_ids=versions,
                 )
                 thinking.empty()
                 render_results(

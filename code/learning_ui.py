@@ -48,12 +48,13 @@ def goto(page, **state):
         st.session_state[key] = value
 
 
-def ask_ai(question, subject_ids=()):
+def ask_ai(question, subject_ids=(), version_ids=None):
     """Open a new conversation on the Q&A page with this question queued."""
     goto(
         "Tra cứu",
         active_chat=uuid.uuid4().hex,
         queued_question=question,
+        queued_versions=version_ids,
         search_subjects=list(subject_ids),
         chat_prompt="",
     )
@@ -253,7 +254,11 @@ def render_document(store, settings, tools, doc, by_sha):
     actions[1].button(
         "Hỏi AI về trang này",
         on_click=ask_ai,
-        args=(f"Trang {page} của tài liệu {doc['title']} trình bày nội dung gì?", subjects),
+        args=(
+            f"Trang {page} của tài liệu {doc['title']} trình bày nội dung gì?",
+            subjects,
+            [doc["version_id"]],
+        ),
         width="stretch",
     )
     if Path(doc["source_path"]).is_file():
