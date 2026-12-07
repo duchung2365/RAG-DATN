@@ -25,3 +25,5 @@
 - Không có người duyệt thì ghi `HUMAN_REVIEW_PENDING`. Không thay bằng điểm do agent tự chấm.
 
 **Quy tắc:** sau khi đã chạy holdout, không chỉnh generator, prompt hay validator rồi chạy lại trên chính holdout này để báo cáo. Phiên bản mới cần holdout mới.
+
+**Ghi chú 07/12:** chủ dự án yêu cầu agent tự duyệt câu live. Kết quả để riêng ở `holdout_live_agent_review.json` (trường `agent_verdict`), báo cáo là AGENT_REVIEW. `reviewer_verdict` vẫn trống; HUMAN_REVIEW_PENDING không đổi.

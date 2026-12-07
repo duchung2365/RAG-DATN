@@ -17,4 +17,7 @@
 | PD-5 | 06/12 | Trần tổng `total_caps_tokens` (mọi ngày) bên cạnh trần ngày; `product` = 0 | Agent |
 | PD-6 | 06/12 | TCVN3 chỉ phát hiện + cách ly (không chuyển mã); luật distractor "lạc đề" bằng code bị bỏ vì loại nhầm 5/10, chuyển sang tầng ngữ nghĩa | Agent |
 | PD-7 | 06/12 | Holdout chốt trước khi chạy và chỉ chạy một lần; phiên bản generator mới cần holdout mới | Agent |
+| D1-grant | 07/12 | Chủ dự án "duyệt ngân sách": bật live, trần product 500k/ngày, 1M tổng (gpt-4o-mini, < ~0,5 USD) | Chủ dự án |
+| D3-grant | 07/12 | Chủ dự án "triển khai" để demo: migrate DB chính lên v4 sau khi tắt phiên app đang mở và tập dượt trên bản sao | Chủ dự án |
+| AR-1 | 07/12 | Chủ dự án yêu cầu agent tự duyệt câu hỏi: ghi riêng `agent_verdict`, báo AGENT_REVIEW, không điền `reviewer_verdict` | Chủ dự án + Agent |
 | PD-3 | 05/12 | Sinh offline (không AI) cho quiz/flashcard/tóm tắt là chế độ mặc định khi chưa có OD1, gắn nhãn "Offline – không dùng AI" | Agent |

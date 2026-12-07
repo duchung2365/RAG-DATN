@@ -1,0 +1,1902 @@
+{
+ "kind": "AGENT_REVIEW (không phải người duyệt; HUMAN_REVIEW_PENDING vẫn giữ)",
+ "reviewer": "agent:claude-opus-5.5",
+ "date": "2026-12-07",
+ "rubric": "REVIEW_RUBRIC.md (đóng băng 06/12)",
+ "limits": "Chỉ xem câu hỏi, phương án và quote; không mở toàn trang PDF. Cùng họ mô hình với hệ thống, có thể thiên lệch. Một người duyệt, không có κ.",
+ "n": 80,
+ "per_criterion": {
+  "grounded": {
+   "ok": 79,
+   "rate": 0.988,
+   "wilson95": [
+    0.933,
+    0.998
+   ]
+  },
+  "correct": {
+   "ok": 77,
+   "rate": 0.963,
+   "wilson95": [
+    0.895,
+    0.987
+   ]
+  },
+  "unique": {
+   "ok": 68,
+   "rate": 0.85,
+   "wilson95": [
+    0.756,
+    0.912
+   ]
+  },
+  "distractors": {
+   "ok": 64,
+   "rate": 0.8,
+   "wilson95": [
+    0.7,
+    0.873
+   ]
+  },
+  "useful": {
+   "ok": 52,
+   "rate": 0.65,
+   "wilson95": [
+    0.541,
+    0.745
+   ]
+  }
+ },
+ "usable": {
+  "ok": 33,
+  "rate": 0.412,
+  "wilson95": [
+   0.311,
+   0.522
+  ]
+ },
+ "threshold": "≥80% dùng được (chốt trước)",
+ "threshold_met": false,
+ "items": [
+  {
+   "title": "bai 19 bo loc so fir pha tuyen tinh .6m",
+   "page": 3,
+   "question": "Mục tiêu của bài học về bộ lọc số FIR là gì?",
+   "options": [
+    "Nắm được mục tiêu thiết bộ lọc số FIR pha tuyến tính",
+    "Hiểu rõ về bộ lọc số IIR",
+    "Nắm vững các phương pháp xử lý tín hiệu analog",
+    "Tìm hiểu về các loại tín hiệu số khác nhau"
+   ],
+   "answer_index": 0,
+   "quote": "Mục tiêu thiết bộ lọc số FIR pha tuyến tính, các giai đoạn tổng hợp cũng như ưu và nhược điểm của bộ lọc FIR.",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "hỏi mục tiêu bài học"
+   }
+  },
+  {
+   "title": "bai 19 bo loc so fir pha tuyen tinh .6m",
+   "page": 4,
+   "question": "Các thông số nào được xác định trong bước 1 của thiết kế bộ lọc?",
+   "options": [
+    "δ1, δ2, ωp, ωs",
+    "α1, α2, βp, βs",
+    "γ1, γ2, θp, θs",
+    "ε1, ε2, ζp, ζs"
+   ],
+   "answer_index": 0,
+   "quote": "δ1, δ2, ωp, ωs",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "bai 19 bo loc so fir pha tuyen tinh .6m",
+   "page": 5,
+   "question": "Giai đoạn nào trong quá trình tổng hợp bộ lọc số FIR liên quan đến việc chọn cấu trúc lượng tử hóa các hệ số của bộ lọc?",
+   "options": [
+    "Bước 2",
+    "Bước 3",
+    "Bước 4",
+    "Bước 1"
+   ],
+   "answer_index": 0,
+   "quote": "Bước 2. Chọn cấu trúc lượng tửhoá các hệsốcủa bộlọc theo sốbit hữu hạn cho phép",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "bai 19 bo loc so fir pha tuyen tinh .6m",
+   "page": 9,
+   "question": "Điều kiện nào là cần thiết để FIR có pha tuyến tính?",
+   "options": [
+    "Đáp ứng tần số H ejω = A ejω e−jαω+jβ",
+    "arg H(ejω) = α − βω",
+    "τ = φ/ω",
+    "H ejω không phụ thuộc vào tần số"
+   ],
+   "answer_index": 0,
+   "quote": "H ejω = A ejω e−jαω+jβ",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 0,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "arg H = α−βω cũng là dạng pha tuyến tính"
+   }
+  },
+  {
+   "title": "bai 19 bo loc so fir pha tuyen tinh .6m",
+   "page": 11,
+   "question": "Bộ lọc nào sau đây có đặc điểm là h(n) đối xứng và N lẻ?",
+   "options": [
+    "Bộ lọc loại 1",
+    "Bộ lọc loại 2",
+    "Bộ lọc loại 3",
+    "Bộ lọc loại 4"
+   ],
+   "answer_index": 0,
+   "quote": "Bộ lọc loại 1: h(n) đối xứng, N lẻ",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "bai 19 bo loc so fir pha tuyen tinh .6m",
+   "page": 12,
+   "question": "Bộ lọc FIR có đặc điểm gì nổi bật so với bộ lọc IIR?",
+   "options": [
+    "Bậc của bộ lọc FIR thường cao hơn bộ lọc IIR",
+    "Bộ lọc FIR không ổn định",
+    "Bộ lọc FIR không thỏa mãn pha tuyến tính",
+    "Bộ lọc FIR không có độ trễ chính xác"
+   ],
+   "answer_index": 0,
+   "quote": "Bộ lọc FIR luôn nhân quả, ổn định, thoả mãn pha tuyến tính. Tuy nhiên bậc của bộ lọc khá cao so với các bộ lọc IIR có cùng chỉ tiêu kỹ thuật.",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "Bai 1-Gioi-thieu-Truong-CNTTTT-va-CTDT",
+   "page": 8,
+   "question": "Viện CNTT&TT được thành lập vào năm nào?",
+   "options": [
+    "2009",
+    "1995",
+    "1987",
+    "2021"
+   ],
+   "answer_index": 0,
+   "quote": "• 2009: Thành lập Viện CNTT&TT",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "thông tin hành chính"
+   }
+  },
+  {
+   "title": "Bai 1-Gioi-thieu-Truong-CNTTTT-va-CTDT",
+   "page": 11,
+   "question": "Địa chỉ email của Văn phòng Trường CNTT&TT là gì?",
+   "options": [
+    "vp@soict.hust.edu.vn",
+    "tuvanhoctap@soict.hust.edu.vn",
+    "soict.hust@gmail.com",
+    "info@soict.hust.edu.vn"
+   ],
+   "answer_index": 0,
+   "quote": "Của Văn phòng: vp@soict.hust.edu.vn",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "email văn phòng"
+   }
+  },
+  {
+   "title": "Bai 1-Gioi-thieu-Truong-CNTTTT-va-CTDT",
+   "page": 15,
+   "question": "Chương trình đào tạo thạc sỹ bao gồm bao nhiêu tín chỉ?",
+   "options": [
+    "180 TC",
+    "132 TC",
+    "60 TC",
+    "48 TC"
+   ],
+   "answer_index": 0,
+   "quote": "Thạc sỹ 180 TC",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "số tín chỉ"
+   }
+  },
+  {
+   "title": "Bai 1-Gioi-thieu-Truong-CNTTTT-va-CTDT",
+   "page": 18,
+   "question": "Hệ thống nào được đề cập trong tài liệu liên quan đến nông nghiệp?",
+   "options": [
+    "AIoT và Ứng dụng trong nông nghiệp",
+    "Hệ thống dịch vụ trực tuyến thông minh",
+    "Các mô hình mạng tiên tiến",
+    "Hệ thống Xử lý dữ liệu và Truyền thông đa phương tiện"
+   ],
+   "answer_index": 0,
+   "quote": "AIoT ứng dụng trong nông nghiệp (AIoT and Applications in Agriculture)",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "tên hướng nghiên cứu"
+   }
+  },
+  {
+   "title": "Bai 1-Gioi-thieu-Truong-CNTTTT-va-CTDT",
+   "page": 21,
+   "question": "Chương trình Cử nhân tài năng Khoa học máy tính thuộc chương trình nào?",
+   "options": [
+    "ELITECH",
+    "Tài năng quốc gia",
+    "Đại học quốc tế",
+    "Công nghệ thông tin nâng cao"
+   ],
+   "answer_index": 0,
+   "quote": "Chương trình tài năng Khoa học máy tính thuộc chương trình ELITECH",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "tên chương trình"
+   }
+  },
+  {
+   "title": "08 Normalization",
+   "page": 6,
+   "question": "Một trong những vấn đề khi thiết kế cơ sở dữ liệu là gì?",
+   "options": [
+    "Anomalies",
+    "Tăng tốc độ truy vấn",
+    "Giảm dung lượng lưu trữ",
+    "Tăng tính bảo mật"
+   ],
+   "answer_index": 0,
+   "quote": "• Anomalies",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 0,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "phương án sai là lợi ích, loại được bằng thường thức"
+   }
+  },
+  {
+   "title": "08 Normalization",
+   "page": 11,
+   "question": "Trong bảng dữ liệu, khóa chính đầy đủ là gì?",
+   "options": [
+    "{student_id, subject_id}",
+    "{full_name, subject_id}",
+    "{student_id, result}",
+    "{full_name, result}"
+   ],
+   "answer_index": 0,
+   "quote": "Full Key Dependency: {student_id, subject_id} result",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "08 Normalization",
+   "page": 12,
+   "question": "Trong mối quan hệ giữa các thuộc tính A, B và C, điều nào sau đây là đúng?",
+   "options": [
+    "A transitively determines C",
+    "B transitively determines A",
+    "C transitively determines A",
+    "A không liên quan đến C"
+   ],
+   "answer_index": 0,
+   "quote": "Attribute A must be the determinant of C.",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 0,
+    "distractors": 1,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "câu thiếu ngữ cảnh A,B,C"
+   }
+  },
+  {
+   "title": "08 Normalization",
+   "page": 14,
+   "question": "Hình thức nào được mô tả là chứa một hoặc nhiều nhóm lặp lại?",
+   "options": [
+    "Unnormalized Form (UNF)",
+    "First NF",
+    "Second NF",
+    "Third NF"
+   ],
+   "answer_index": 0,
+   "quote": "A table that contains one or more repeating groups. I.e., its cell may contain multiple values",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "08 Normalization",
+   "page": 24,
+   "question": "Trong ví dụ về tập hợp R = {A, B, C, D, E, F, G}, tập hợp F có những mối quan hệ nào?",
+   "options": [
+    "AB, ABCDE, EFG, ACDFEG",
+    "AC, BD, EF, GA",
+    "AB, BC, CD, DE",
+    "AB, AE, EG, FC"
+   ],
+   "answer_index": 0,
+   "quote": "F = {AB; ABCDE; EFG; ACDFEG}",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "chép lại dữ liệu ví dụ"
+   }
+  },
+  {
+   "title": "08 Normalization",
+   "page": 26,
+   "question": "Khái niệm nào không thuộc về các loại phụ thuộc trong cơ sở dữ liệu?",
+   "options": [
+    "Transitive dependency",
+    "Full & Partial Dependency",
+    "Normalization",
+    "1NF, 2 NF, 3 NF"
+   ],
+   "answer_index": 2,
+   "quote": "• Motivation of normalization",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 0,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "'1NF, 2NF, 3NF' cũng không phải loại phụ thuộc"
+   }
+  },
+  {
+   "title": "IT3011 week12 red black trees 1.9m",
+   "page": 6,
+   "question": "Trên cây nhị phân tìm kiếm, thời gian tính toán cho tất cả các phép toán cơ bản là bao nhiêu trong trường hợp chiều cao h?",
+   "options": [
+    "O(h)",
+    "O(n)",
+    "O(log n)",
+    "O(1)"
+   ],
+   "answer_index": 0,
+   "quote": "Tất cả các phép toán cơ bản đều có thời gian tính là O(h).",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "IT3011 week12 red black trees 1.9m",
+   "page": 8,
+   "question": "Cây đỏ đen có đặc điểm nào sau đây?",
+   "options": [
+    "Mọi nút đều có màu đỏ hoặc đen.",
+    "Nút gốc có màu đỏ.",
+    "Mỗi lá đều có màu đỏ.",
+    "Nếu một nút có màu đen thì cả 2 nút con của nó đều có màu đỏ."
+   ],
+   "answer_index": 0,
+   "quote": "Mọi nút đều có màu đỏ hoặc đen.",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "IT3011 week12 red black trees 1.9m",
+   "page": 15,
+   "question": "Trong cấu trúc dữ liệu cây đỏ đen, kiểu dữ liệu nào được định nghĩa cho khóa của node?",
+   "options": [
+    "int",
+    "float",
+    "char",
+    "double"
+   ],
+   "answer_index": 0,
+   "quote": "typedef int DataType; //Kiểu dữ liệu",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "chi tiết code"
+   }
+  },
+  {
+   "title": "IT3011 week12 red black trees 1.9m",
+   "page": 17,
+   "question": "Khi chèn một nút mới vào cây, nút mới sẽ có màu gì?",
+   "options": [
+    "Đỏ",
+    "Đen",
+    "Xanh",
+    "Vàng"
+   ],
+   "answer_index": 0,
+   "quote": "Node mới thêm luôn luôn có màu đỏ",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "IT3011 week12 red black trees 1.9m",
+   "page": 18,
+   "question": "Khi chèn một nút mới vào cây, thao tác nào được thực hiện đầu tiên nếu cần phải cân bằng lại cây?",
+   "options": [
+    "Đổi màu",
+    "Xoay cây",
+    "Xóa nút",
+    "Thêm nút"
+   ],
+   "answer_index": 0,
+   "quote": "Luôn thử tô màu lại trước, nếu đổi màu không hiệu quả thì sẽ tiến hành xoay.",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "IT3011 week12 red black trees 1.9m",
+   "page": 19,
+   "question": "Trong cấu trúc cây, ai là người đứng đầu trong mối quan hệ với nút x?",
+   "options": [
+    "Ông của x",
+    "Cháu của x",
+    "Bạn của x",
+    "Hàng xóm của x"
+   ],
+   "answer_index": 0,
+   "quote": "Ông của x",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 0,
+    "distractors": 0,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "câu mơ hồ; 'Bạn/Hàng xóm' vô lý"
+   }
+  },
+  {
+   "title": "IT3011 week12 red black trees 1.9m",
+   "page": 20,
+   "question": "Khi chèn một nút mới vào cây nhị phân, nếu nút mới là nút gốc thì điều gì sẽ xảy ra?",
+   "options": [
+    "Đổi màu của nó thành màu đen",
+    "Không đổi màu",
+    "Đổi màu của nó thành màu đỏ",
+    "Chỉ kiểm tra màu của nút cha"
+   ],
+   "answer_index": 0,
+   "quote": "Nếu nút mới là nút gốc → đổi màu của nó thành màu đen",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "IT3011 week12 red black trees 1.9m",
+   "page": 21,
+   "question": "Khi chèn một nút mới vào cây mà nút chú có màu đỏ, bước đầu tiên cần thực hiện là gì?",
+   "options": [
+    "Đổi màu của nút cha và chú thành màu đen",
+    "Đổi màu của nút ông nội thành màu đen",
+    "Lặp lại quy trình với nút ông là nút x",
+    "Chèn nút mới vào vị trí của nút chú"
+   ],
+   "answer_index": 0,
+   "quote": "1. Đổi màu của nút cha và chú thành màu đen",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "IT3011 week12 red black trees 1.9m",
+   "page": 22,
+   "question": "Khi chèn một nút mới vào cây và nút chú có màu đen, bước đầu tiên cần thực hiện là gì?",
+   "options": [
+    "Xoay phải tại nút ông",
+    "Đổi màu nút ông và nút cha",
+    "Chèn nút mới vào bên trái",
+    "Chèn nút mới vào bên phải"
+   ],
+   "answer_index": 0,
+   "quote": "1. Xoay phải tại nút ông",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 0,
+    "unique": 0,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "chỉ đúng cho trường hợp LL, câu không nêu trường hợp"
+   }
+  },
+  {
+   "title": "IT3011 week12 red black trees 1.9m",
+   "page": 23,
+   "question": "Khi chèn một nút mới vào cây và nút chú màu đen, trường hợp LR sẽ thực hiện những thao tác nào?",
+   "options": [
+    "Xoay trái tại nút cha và xoay LL",
+    "Xoay phải tại nút cha và xoay RR",
+    "Chỉ thực hiện xoay trái tại nút cha",
+    "Chỉ thực hiện xoay phải tại nút cha"
+   ],
+   "answer_index": 0,
+   "quote": "Nếu nút chú màu đen: Trường hợp 2 - LR 1. Xoay trái tại nút cha 2. Xoay LL",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "week1-chap1-introduction-library 1.7m",
+   "page": 6,
+   "question": "Chủ đề nào không được đề cập trong phần giới thiệu chung?",
+   "options": [
+    "Thuật toán hình học",
+    "Kỹ thuật mảng cộng dồn",
+    "Cấu trúc dữ liệu: danh sách liên kết",
+    "Thuật toán tham lam"
+   ],
+   "answer_index": 2,
+   "quote": "• Cấu trúc dữ liệu: ngăn xếp (stack), hàng đợi (queue), tập hợp (set), các tập rời nhau (disjoint set), hàng đợi ưu tiên (priority queue), cây phân đoạn (segment tree)",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 0,
+    "correct": 0,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "tài liệu có dạy danh sách liên kết (tr.15), quote không đủ chứng minh"
+   }
+  },
+  {
+   "title": "week1-chap1-introduction-library 1.7m",
+   "page": 7,
+   "question": "Kết quả của phép tính tổng 2 số nguyên a và b là gì?",
+   "options": [
+    "Tổng của a và b",
+    "Hiệu của a và b",
+    "Tích của a và b",
+    "Thương của a và b"
+   ],
+   "answer_index": 0,
+   "quote": "Ghi ra giá trị là tổng của a và b",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 0,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "quá hiển nhiên"
+   }
+  },
+  {
+   "title": "week1-chap1-introduction-library 1.7m",
+   "page": 8,
+   "question": "Trong đoạn mã trên, biến nào được sử dụng để lưu trữ tổng của hai số nguyên a và b?",
+   "options": [
+    "res",
+    "a",
+    "b",
+    "main"
+   ],
+   "answer_index": 0,
+   "quote": "int res = a + b;",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "chi tiết code"
+   }
+  },
+  {
+   "title": "week1-chap1-introduction-library 1.7m",
+   "page": 10,
+   "question": "Chương trình trên thực hiện phép toán gì?",
+   "options": [
+    "Tính tổng của 2 số nguyên",
+    "Tính hiệu của 2 số nguyên",
+    "Tính tích của 2 số nguyên",
+    "Tính thương của 2 số nguyên"
+   ],
+   "answer_index": 0,
+   "quote": "hãy tính tổng của 2 số đó.",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 0,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "quá hiển nhiên"
+   }
+  },
+  {
+   "title": "week1-chap1-introduction-library 1.7m",
+   "page": 14,
+   "question": "Vector trong C++ có thể thực hiện thao tác nào sau đây?",
+   "options": [
+    "Thêm mới phần tử",
+    "Chỉ lưu trữ các phần tử không tuyến tính",
+    "Không thể loại bỏ phần tử",
+    "Chỉ cho phép truy cập phần tử đầu tiên"
+   ],
+   "answer_index": 0,
+   "quote": "Các thao tác: truy cập, thêm mới, loại bỏ các phần tử",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 0,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "phương án sai phủ định, loại dễ"
+   }
+  },
+  {
+   "title": "week1-chap1-introduction-library 1.7m",
+   "page": 15,
+   "question": "Danh sách liên kết đôi trong C++ có thể thực hiện thao tác nào sau đây?",
+   "options": [
+    "Thêm phần tử vào đầu, cuối, vào sau 1 vị trí",
+    "Chỉ lưu trữ các phần tử không tuyến tính",
+    "Không thể loại bỏ phần tử khỏi danh sách",
+    "Chỉ cho phép thêm phần tử vào cuối danh sách"
+   ],
+   "answer_index": 0,
+   "quote": "Các thao tác: thêm phần tử vào đầu, cuối, vào sau 1 vị trí, loại bỏ 1 phần tử khỏi danh sách",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 0,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "phương án sai phủ định, loại dễ"
+   }
+  },
+  {
+   "title": "week1-chap1-introduction-library 1.7m",
+   "page": 16,
+   "question": "Trong đoạn mã C++, thao tác nào được sử dụng để loại bỏ một phần tử khỏi danh sách liên kết đôi?",
+   "options": [
+    "L.erase(p)",
+    "L.remove(p)",
+    "L.pop_back()",
+    "L.pop_front()"
+   ],
+   "answer_index": 0,
+   "quote": "L.erase(p);//remove the item at position p",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 0,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "remove/pop_back cũng loại bỏ phần tử"
+   }
+  },
+  {
+   "title": "week1-chap1-introduction-library 1.7m",
+   "page": 18,
+   "question": "Nguyên tắc hoạt động của cấu trúc dữ liệu Stack là gì?",
+   "options": [
+    "Last In First Out - LIFO",
+    "First In First Out - FIFO",
+    "Ngẫu nhiên",
+    "Theo thứ tự tăng dần"
+   ],
+   "answer_index": 0,
+   "quote": "Thao tác: thêm và loại bỏ phần tử với nguyên tắc Last In First Out - LIFO",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "week1-chap1-introduction-library 1.7m",
+   "page": 19,
+   "question": "Nguyên tắc hoạt động của cấu trúc dữ liệu Queue trong C++ là gì?",
+   "options": [
+    "Last In First Out - LIFO",
+    "First In First Out - FIFO",
+    "Random Access",
+    "Stack"
+   ],
+   "answer_index": 1,
+   "quote": "Thao tác: thêm và loại bỏ phần tử với nguyên tắc First In First Out - FIFO",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "week1-chap1-introduction-library 1.7m",
+   "page": 20,
+   "question": "Set trong C++ có đặc điểm gì nổi bật?",
+   "options": [
+    "Lưu các phần tử không lặp giá trị",
+    "Cho phép lưu trữ các phần tử trùng lặp",
+    "Thao tác thực hiện chậm",
+    "Không hỗ trợ tìm kiếm"
+   ],
+   "answer_index": 0,
+   "quote": "• Lưu các phần tử không lặp giá trị",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "lec 6-react 3.6m",
+   "page": 21,
+   "question": "Trong cây thành phần, cách nào để cha truyền dữ liệu cho con?",
+   "options": [
+    "Thông qua Props",
+    "Thông qua Callback Function",
+    "Thông qua Context API",
+    "Thông qua Sibling"
+   ],
+   "answer_index": 0,
+   "quote": "Parent passes data to🔽 Parent → Child  Props                                              child.",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "lec 6-react 3.6m",
+   "page": 32,
+   "question": "Chức năng nào được sử dụng để cập nhật trạng thái trong React?",
+   "options": [
+    "setCount",
+    "getCount",
+    "updateCount",
+    "resetCount"
+   ],
+   "answer_index": 0,
+   "quote": "State updates are done through setter function (e.g. setCount).",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "tên hàm ví dụ"
+   }
+  },
+  {
+   "title": "c10-subsystem-design",
+   "page": 14,
+   "question": "Phương pháp nào được sử dụng để đảm bảo tính bền vững trong phân tích lớp sinh viên?",
+   "options": [
+    "OODBMS",
+    "RDBMS",
+    "Legacy Interface",
+    "Distribution"
+   ],
+   "answer_index": 0,
+   "quote": "OODBMS Persistency was discussed in Use-Case Design",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 0,
+    "distractors": 1,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "RDBMS cũng là cơ chế lưu bền"
+   }
+  },
+  {
+   "title": "c10-subsystem-design",
+   "page": 16,
+   "question": "Trong thiết kế hệ thống, DBCourseOffering được đặt vào gói/lớp nào?",
+   "options": [
+    "CourseCatalogSystem subsystem",
+    "Persistency clients",
+    "Interaction diagrams",
+    "Database initialization"
+   ],
+   "answer_index": 0,
+   "quote": "DBCourseOffering placed in CourseCatalogSystem subsystem",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "chi tiết case study"
+   }
+  },
+  {
+   "title": "c10-subsystem-design",
+   "page": 17,
+   "question": "Chức năng nào được sử dụng để lấy tất cả các khóa học có sẵn cho học kỳ hiện tại?",
+   "options": [
+    "getCourseOfferings(Semester)",
+    "createStatement()",
+    "executeQuery(String)",
+    "setData()"
+   ],
+   "answer_index": 0,
+   "quote": "1. getCourseOfferings(Semester) Retrieve all available course offerings for the current semester",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "chi tiết case study"
+   }
+  },
+  {
+   "title": "c10-subsystem-design",
+   "page": 18,
+   "question": "Chức năng nào được thực hiện để đóng đăng ký cho các khóa học?",
+   "options": [
+    "CloseRegistration",
+    "OpenRegistration",
+    "GetCourseOfferings",
+    "SubmitBill"
+   ],
+   "answer_index": 0,
+   "quote": "// close registration( )",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "tên hàm"
+   }
+  },
+  {
+   "title": "c10-subsystem-design",
+   "page": 21,
+   "question": "Phương thức nào được sử dụng để lấy danh sách các khóa học theo học kỳ trong hệ thống Catalog Course?",
+   "options": [
+    "getCourseOfferings(forSemester : Semester)",
+    "create() : CourseOffering",
+    "read(searchCriteria : string) : CourseOfferingList",
+    "executeQuery()"
+   ],
+   "answer_index": 0,
+   "quote": "getCourseOfferings(forSemester : Semester) : CourseOfferingList",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "chữ ký hàm"
+   }
+  },
+  {
+   "title": "chuong 4 - op-amps 7.6m",
+   "page": 2,
+   "question": "Chương nào trong tài liệu đề cập đến Diode và ứng dụng?",
+   "options": [
+    "Chương 2: Diode và ứng dụng",
+    "Chương 1: RLC và ứng dụng",
+    "Chương 3: Transistor và ứng dụng",
+    "Chương 4: Khuếch đại thuật toán và ứng dụng"
+   ],
+   "answer_index": 0,
+   "quote": "• Chương 2: Diode và ứng dụng",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "mục lục"
+   }
+  },
+  {
+   "title": "chuong 4 - op-amps 7.6m",
+   "page": 4,
+   "question": "Mục tiêu của tài liệu này bao gồm việc tìm hiểu về điều gì?",
+   "options": [
+    "Các tham số và đặc tính của bộ khuếch đại thuật toán lý tưởng",
+    "Cách thiết kế mạch điện tử số",
+    "Nguyên lý hoạt động của các cảm biến",
+    "Các phương pháp lập trình vi điều khiển"
+   ],
+   "answer_index": 0,
+   "quote": "Tìm hiểu các tham số và đặc tính của bộ khuếch đại thuật toán lý tưởng và phương thức phân tích của mạch op-amps lý tưởng",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 0,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "mục tiêu bài; phương án lạc đề"
+   }
+  },
+  {
+   "title": "chuong 4 - op-amps 7.6m",
+   "page": 9,
+   "question": "Điện áp đầu ra của KĐTT sẽ bị hạn chế khi nào?",
+   "options": [
+    "Khi KĐTT được phân cực bởi nguồn 1 chiều V+ và V-",
+    "Khi KĐTT không được phân cực",
+    "Khi điện áp đầu ra thấp hơn V-",
+    "Khi điện áp đầu ra cao hơn V+"
+   ],
+   "answer_index": 0,
+   "quote": "Nếu KĐTT được phân cực bởi nguồn 1 chiều V+ và V-, thì điện áp đầu ra bị hạn chế.",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "chuong 4 - op-amps 7.6m",
+   "page": 10,
+   "question": "Chương 4 của tài liệu đề cập đến chủ đề gì?",
+   "options": [
+    "Khuếch đại thuật toán",
+    "Mạch điện tử cơ bản",
+    "Lý thuyết điện từ",
+    "Hệ thống điều khiển"
+   ],
+   "answer_index": 0,
+   "quote": "Chương 4 Khuếch đại thuật toán và ứng dụng",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 0,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "mục lục"
+   }
+  },
+  {
+   "title": "chuong 4 - op-amps 7.6m",
+   "page": 12,
+   "question": "Mạch khuếch đại đảo được sử dụng để làm gì?",
+   "options": [
+    "Tạo ra mạch ổn định",
+    "Tăng cường tín hiệu",
+    "Chuyển đổi tín hiệu",
+    "Giảm nhiễu tín hiệu"
+   ],
+   "answer_index": 0,
+   "quote": "Đầu ra được nối với đầu vào đảo để tạo ra mạch ổn định: đường hồi tiếp âm.",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 0,
+    "unique": 0,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "mạch đảo dùng để khuếch đại; 'ổn định' là nhờ hồi tiếp âm"
+   }
+  },
+  {
+   "title": "chuong 4 - op-amps 7.6m",
+   "page": 16,
+   "question": "Mạch khuếch đại không đảo có đặc điểm gì nổi bật?",
+   "options": [
+    "Điện áp đầu vào được đưa trực tiếp vào đầu vào không đảo",
+    "Điện áp đầu vào được đưa vào đầu ra",
+    "Điện áp đầu vào được đưa vào đầu vào đảo",
+    "Không có đường hồi tiếp âm"
+   ],
+   "answer_index": 0,
+   "quote": "• Mạch khuếch đại không đảo • Điện áp đầu vào vI được đưa trực tiếp vào đầu vào không đảo",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "chuong 4 - op-amps 7.6m",
+   "page": 17,
+   "question": "Điều gì xảy ra với điện áp tại đầu vào đảo khi đầu vào không đảo không nối đất?",
+   "options": [
+    "Điện áp tại đầu đảo bằng điện áp tại đầu vào không đảo.",
+    "Điện áp tại đầu đảo luôn bằng 0.",
+    "Điện áp tại đầu đảo lớn hơn điện áp tại đầu vào không đảo.",
+    "Điện áp tại đầu đảo nhỏ hơn điện áp tại đầu vào không đảo."
+   ],
+   "answer_index": 0,
+   "quote": "Nếu đầu vào không đảo không nối đất, thì điện áp tại đầu đảo bằng điện áp tại đầu vào không đảo, hai đầu vào ngắn mạch ảo.",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "chuong 4 - op-amps 7.6m",
+   "page": 19,
+   "question": "Hệ số khuếch đại vòng kín của mạch khuếch đại không đảo phụ thuộc vào yếu tố nào?",
+   "options": [
+    "Không phụ thuộc vào hệ số khuếch đại vòng hở của op-amp",
+    "Phụ thuộc vào điện áp đầu vào",
+    "Phụ thuộc vào điện trở tải",
+    "Phụ thuộc vào tần số tín hiệu"
+   ],
+   "answer_index": 0,
+   "quote": "Hệ số khuếch đại vòng kín của mạch (Av) không phụ thuộc vào hệ số khuếch đại vòng hở của op-amp (Aod).",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "chuong 4 - op-amps 7.6m",
+   "page": 20,
+   "question": "Mạch lặp có đặc điểm gì về trở kháng vào?",
+   "options": [
+    "Vô cùng lớn",
+    "Bằng không",
+    "Thấp",
+    "Thay đổi tùy thuộc vào tải"
+   ],
+   "answer_index": 0,
+   "quote": "Mạch lặp có: • Trở kháng vào vô cùng lớn.",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "chuong 4 - op-amps 7.6m",
+   "page": 21,
+   "question": "Mạch khuếch đại cộng sử dụng khái niệm nào để phân tích?",
+   "options": [
+    "Đất ảo",
+    "Đất thật",
+    "Điện áp âm",
+    "Điện áp dương"
+   ],
+   "answer_index": 0,
+   "quote": "• Sử dụng khái niệm đất ảo",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "embedded system-2024.2-chap2 2.5m",
+   "page": 3,
+   "question": "Chương 2 của tài liệu đề cập đến những nội dung nào?",
+   "options": [
+    "Linh kiện điện tử",
+    "Tổ chức phần mềm hệ nhúng",
+    "Linh kiện cơ khí",
+    "Tổ chức mạng máy tính"
+   ],
+   "answer_index": 0,
+   "quote": "Chương 2. Tổchức phần cứng hệ nhúng\n\n  ❑2.1 Linh kiện điện tử\n  ❑2.2 Tổ chức cơ bản của hệ nhúng",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "mục lục"
+   }
+  },
+  {
+   "title": "embedded system-2024.2-chap2 2.5m",
+   "page": 16,
+   "question": "Các chuẩn nạp nào được đề cập trong tài liệu?",
+   "options": [
+    "JTAG, ISP",
+    "USB, UART",
+    "I2C, SPI",
+    "CAN, RS-232"
+   ],
+   "answer_index": 0,
+   "quote": "Nhiều chuẩn nạp: JTAG, ISP, …",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "embedded system-2024.2-chap2 2.5m",
+   "page": 18,
+   "question": "Oscilloscope có băng thông tối đa là bao nhiêu trong ví dụ được nêu?",
+   "options": [
+    "1 GHz",
+    "20 MHz",
+    "5 GSs",
+    "Windows embedded XP"
+   ],
+   "answer_index": 0,
+   "quote": "Ví dụ: Tektronik TDS5104 l 1 GHz bandwidth",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 0,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "'Windows embedded XP', '5 GSs' khác loại"
+   }
+  },
+  {
+   "title": "embedded system-2024.2-chap2 2.5m",
+   "page": 22,
+   "question": "Phần mềm nào được đề cập trong tài liệu có tính năng thiết kế mô phỏng sơ đồ nguyên lý?",
+   "options": [
+    "Proteus",
+    "Photoshop",
+    "AutoCAD",
+    "Microsoft Word"
+   ],
+   "answer_index": 0,
+   "quote": "Ví dụ: Proteus, Multisim,…",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 0,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "Photoshop/Word lạc đề"
+   }
+  },
+  {
+   "title": "embedded system-2024.2-chap2 2.5m",
+   "page": 24,
+   "question": "Phần mềm Altium/Protel có khả năng nào sau đây?",
+   "options": [
+    "Thiết kế sơ đồ nguyên lý (schematics)",
+    "Lập trình ứng dụng di động",
+    "Phân tích dữ liệu lớn",
+    "Thiết kế đồ họa 3D"
+   ],
+   "answer_index": 0,
+   "quote": "l Thiết kế sơ đồ nguyên lý (schematics)",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 0,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "phương án lạc đề"
+   }
+  },
+  {
+   "title": "embedded system-2024.2-chap2 2.5m",
+   "page": 25,
+   "question": "Hệ trung tâm của một hệ nhúng bao gồm những thành phần nào?",
+   "options": [
+    "CPU và bộ nhớ",
+    "Mạch điều khiển và cảm biến",
+    "Mạch khuếch đại và lọc tín hiệu",
+    "Mạch truyền thông không dây"
+   ],
+   "answer_index": 0,
+   "quote": "l CPU và bộ nhớ",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "embedded system-2024.2-chap2 2.5m",
+   "page": 26,
+   "question": "Hệ trung tâm thường bao gồm thành phần nào sau đây?",
+   "options": [
+    "CPU cùng các thành phần cần thiết",
+    "Chỉ có bộ nhớ",
+    "Chỉ có các ngoại vi cơ bản",
+    "Chỉ có board mạch của hệ thống"
+   ],
+   "answer_index": 0,
+   "quote": "Gồm CPU cùng các thành phần cần thiết tạo thành module tính toán và thực thi chương trình.",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 0,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "'Chỉ có…' loại dễ"
+   }
+  },
+  {
+   "title": "embedded system-2024.2-chap2 2.5m",
+   "page": 27,
+   "question": "Nguồn điện có chức năng gì trong mạch hoạt động?",
+   "options": [
+    "Tạo điện áp phù hợp và ổn định",
+    "Chỉ cung cấp điện áp một chiều",
+    "Chỉ sử dụng biến áp",
+    "Không cần thiết cho mạch hoạt động"
+   ],
+   "answer_index": 0,
+   "quote": "Tạo điện áp phù hợp và ổn định cho mạch hoạt động",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 0,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "'Không cần thiết' vô lý"
+   }
+  },
+  {
+   "title": "embedded system-2024.2-chap2 2.5m",
+   "page": 28,
+   "question": "IC ổn áp thường được sử dụng để làm gì?",
+   "options": [
+    "Tạo điện áp ổn định",
+    "Tăng điện áp",
+    "Giảm điện áp",
+    "Chuyển đổi điện áp"
+   ],
+   "answer_index": 0,
+   "quote": "Thường dùng IC ổn áp để tạo điện áp ổn định.",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 0,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "'Giảm điện áp' cũng đúng với IC ổn áp"
+   }
+  },
+  {
+   "title": "embedded system-2024.2-chap2 2.5m",
+   "page": 29,
+   "question": "Mạch dao động có chức năng gì?",
+   "options": [
+    "Tạo xung nhịp cho mạch hoạt động",
+    "Lưu trữ dữ liệu",
+    "Xử lý tín hiệu âm thanh",
+    "Kết nối mạng Internet"
+   ],
+   "answer_index": 0,
+   "quote": "Tạo xung nhịp cho mạch hoạt động l CPU l Real-time clock, USB IC, Ethernet IC,…",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 0,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "phương án lạc đề"
+   }
+  },
+  {
+   "title": "chap3 1.7m",
+   "page": 1,
+   "question": "Trong lý thuyết tổ hợp, chương nào liên quan đến việc tìm kiếm số lượng các cách sắp xếp hoặc chọn lựa các đối tượng?",
+   "options": [
+    "Bài toán đếm",
+    "Bài toán tối ưu tổ hợp",
+    "Bài toán tồn tại",
+    "Bài toán liệt kê tổ hợp"
+   ],
+   "answer_index": 0,
+   "quote": "Chương 1. Bài toán đếm",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "mục lục"
+   }
+  },
+  {
+   "title": "chap3 1.7m",
+   "page": 4,
+   "question": "Xâu nhị phân đầu tiên trong thuật toán sinh kế tiếp là gì?",
+   "options": [
+    "0 0 ... 0",
+    "1 1 ... 1",
+    "0 1 ... 0",
+    "1 0 ... 1"
+   ],
+   "answer_index": 0,
+   "quote": "Xâu đầu tiên sẽ là 0 0 ... 0,",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "chap3 1.7m",
+   "page": 5,
+   "question": "Tập con đầu tiên trong thuật toán sinh kế tiếp là gì?",
+   "options": [
+    "(1, 2, ..., m)",
+    "(n-m+1, n-m+2, ..., n)",
+    "(m, m+1, ..., n)",
+    "(1, 2, ..., n)"
+   ],
+   "answer_index": 0,
+   "quote": "Tập con đầu tiên là (1, 2, ... , m)",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "chap3 1.7m",
+   "page": 6,
+   "question": "Thuật toán sinh hoán vị kế tiếp bắt đầu từ hoán vị nào?",
+   "options": [
+    "(1, 2, ..., n)",
+    "(n, n-1, ..., 1)",
+    "(n-1, n, ..., 1)",
+    "(2, 1, ..., n)"
+   ],
+   "answer_index": 0,
+   "quote": "Hoán vị đầu tiên: (1, 2, ... , n)",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "chap3 1.7m",
+   "page": 7,
+   "question": "Lời giải bộ phận cấp 0 được ký hiệu như thế nào?",
+   "options": [
+    "( )",
+    "(0)",
+    "{}",
+    "[]"
+   ],
+   "answer_index": 0,
+   "quote": "Khi k = 0, lời giải bộ phận cấp 0 được ký hiệu là ( ) và còn được gọi là lời giải rỗng.",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "chap3 1.7m",
+   "page": 10,
+   "question": "Bài toán nào được nêu trong ví dụ 2?",
+   "options": [
+    "Liệt kê các tập con m phần tử của tập N = {1, 2, ..., n}",
+    "Tìm số lượng phần tử trong tập N",
+    "Sắp xếp các phần tử trong tập N",
+    "Tính tổng các phần tử trong tập N"
+   ],
+   "answer_index": 0,
+   "quote": "Bài toán: Liệt kê các tập con m phần tử của tập N = {1, 2, ..., n}.",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 0,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "hỏi nội dung ví dụ"
+   }
+  },
+  {
+   "title": "chap3 1.7m",
+   "page": 1,
+   "question": "Chương 3 của tài liệu đề cập đến vấn đề gì?",
+   "options": [
+    "Bài toán liệt kê tổ hợp",
+    "Bài toán tối ưu hóa",
+    "Bài toán tìm kiếm",
+    "Bài toán sắp xếp"
+   ],
+   "answer_index": 0,
+   "quote": "Chương 3. BÀI TOÁN LIỆT KÊ TỔ HỢP",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "mục lục"
+   }
+  },
+  {
+   "title": "chap3 1.7m",
+   "page": 2,
+   "question": "Bài toán liệt kê tổ hợp liên quan đến điều gì?",
+   "options": [
+    "Danh sách tất cả cấu hình tổ hợp thoả mãn một số tính chất cho trước",
+    "Tìm kiếm cấu hình tổ hợp tối ưu",
+    "Phân tích cấu hình tổ hợp thành các phần tử riêng lẻ",
+    "Tính toán số lượng phần tử trong một cấu hình tổ hợp"
+   ],
+   "answer_index": 0,
+   "quote": "Bài toán đưa ra danh sách tất cả cấu hình tổ hợp thoả mãn một số tính chất cho trước được gọi là bài toán liệt kê tổ hợp.",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "chap3 1.7m",
+   "page": 4,
+   "question": "Khi n=3, xâu nhị phân nào có giá trị p(b) bằng 5?",
+   "options": [
+    "101",
+    "011",
+    "100",
+    "000"
+   ],
+   "answer_index": 0,
+   "quote": "101\n5",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "chap3 1.7m",
+   "page": 6,
+   "question": "Hoán vị của tập n phần tử X = {1, 2, ..., n} được biểu diễn như thế nào?",
+   "options": [
+    "Bằng bộ có thứ tự gồm n thành phần",
+    "Bằng một tập hợp không có thứ tự",
+    "Bằng một dãy số không lặp lại",
+    "Bằng một ma trận vuông n x n"
+   ],
+   "answer_index": 0,
+   "quote": "Mỗi hoán vị từ n phần tử của X có thể biểu diễn bởi bộ có thứ tự gồm n thành phần a = (a1, a2, ... , an)",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 0,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "'dãy không lặp lại' cũng đúng"
+   }
+  },
+  {
+   "title": "Sumarry",
+   "page": 6,
+   "question": "Các điều khiển nào được coi là cơ bản trong lập trình UI?",
+   "options": [
+    "TextView, Button, ImageView, các input controls",
+    "Menu, Picker, NavigationDrawer, RecyclerView",
+    "TextView, Menu, NavigationDrawer, RecyclerView",
+    "Button, ImageView, Picker, RecyclerView"
+   ],
+   "answer_index": 0,
+   "quote": "Các điều khiển cơ bản: TextView, Button, ImageView, các input controls (edit text, checkbox, spinner, etc.)",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "Sumarry",
+   "page": 8,
+   "question": "Đâu là một trong những thư viện được sử dụng để kết nối Internet trong lập trình ứng dụng?",
+   "options": [
+    "Volley",
+    "SQLite",
+    "Room",
+    "Retrofit"
+   ],
+   "answer_index": 0,
+   "quote": "a. Volley",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 0,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "Retrofit cũng là thư viện kết nối mạng"
+   }
+  },
+  {
+   "title": "Sumarry",
+   "page": 9,
+   "question": "Trong Android, phương pháp nào được sử dụng để lưu trữ dữ liệu đơn giản và nhẹ?",
+   "options": [
+    "Shared preference",
+    "SQLite",
+    "File storage",
+    "Cloud storage"
+   ],
+   "answer_index": 0,
+   "quote": "1. Shared preference",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": ""
+   }
+  },
+  {
+   "title": "Sumarry",
+   "page": 10,
+   "question": "Trong các loại binding, loại nào liên quan đến việc sử dụng đối tượng dữ liệu có thể quan sát?",
+   "options": [
+    "Data binding",
+    "View binding",
+    "Pattern phù hợp cho ứng dụng android",
+    "Life-cycle aware data object"
+   ],
+   "answer_index": 0,
+   "quote": "Data binding\n\na. Observable data object",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 0,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "phương án khác loại"
+   }
+  },
+  {
+   "title": "Sumarry",
+   "page": 11,
+   "question": "Các giao thức nào được đề cập trong tài liệu về lập trình giao tiếp phần cứng?",
+   "options": [
+    "GPIO",
+    "I2C",
+    "SPI",
+    "CAN"
+   ],
+   "answer_index": 0,
+   "quote": "1. GPIO",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 0,
+    "distractors": 1,
+    "useful": 1,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "I2C/SPI cũng có trong tài liệu"
+   }
+  },
+  {
+   "title": "Sumarry",
+   "page": 12,
+   "question": "Địa chỉ thi trên máy tính là gì?",
+   "options": [
+    "Exam.soict.hust.edu.vn",
+    "Exam.hust.edu.vn",
+    "Exam.soict.edu.vn",
+    "Exam.edu.vn"
+   ],
+   "answer_index": 0,
+   "quote": "Địa chỉ thi trên máy tính\n\n    Exam.soict.hust.edu.vn",
+   "reviewer_verdict": null,
+   "agent_verdict": {
+    "grounded": 1,
+    "correct": 1,
+    "unique": 1,
+    "distractors": 1,
+    "useful": 0,
+    "reviewer": "agent:claude-opus-5.5",
+    "note": "địa chỉ web"
+   }
+  }
+ ]
+}

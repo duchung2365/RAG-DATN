@@ -5,8 +5,8 @@
 | Cấp | Trạng thái | Căn cứ |
 |---|---|---|
 | Software Verification | **PASS** | 243 test + 228 subtest, Ruff sạch, AppTest J1–J6, kiểm tra UI thật trên Chrome (§4) |
-| Live AI Validation | **PENDING (D1)** | Đường live chỉ chạy với fake provider; chưa gửi học liệu tới provider thật |
-| Human Quality Validation | **PENDING (D2)** | `reviewer_verdict` trống; rubric chốt sẵn ở `quality/REVIEW_RUBRIC.md` |
+| Live AI Validation | **ĐÃ CHẠY, KHÔNG ĐẠT NGƯỠNG** | D1 cấp 07/12. Holdout live: 80/110 câu, citation 80/80; agent review: 41% câu dùng được < ngưỡng 80% (§3c) |
+| Human Quality Validation | **PENDING (D2)** | `reviewer_verdict` trống. Có agent review (không thay người duyệt) |
 | User Pilot | **USER_PILOT_PENDING** | Không có người tham gia |
 
 Không cấp nào chưa thực hiện được ghi PASS.
@@ -99,7 +99,34 @@ Câu hợp lệ bị loại nhầm: **0/10**.
 - 3 tài liệu không ra câu: "Bai 1-Gioi-thieu-Truong-CNTTTT", "embedded system-2024.2-chap2", "Sumarry". Hệ thống báo thiếu, không hạ chuẩn.
 - **Chưa đo được:** độ đúng, tính duy nhất của đáp án, chất lượng distractor, độ hữu ích. Các chỉ số này cần tầng ngữ nghĩa live (D1) hoặc người duyệt (D2). 57 câu đã xuất ra `quality/holdout_items_for_review.json`, `reviewer_verdict` trống.
 - **Grounding** ở đây là grounding theo cấu trúc: quote có thật ở đúng trang. Đó không phải là bằng chứng đáp án đúng về ngữ nghĩa.
-- Live trên holdout: lệnh đã sẵn (`--set holdout --live`), ngưỡng chốt trước là ≥80% câu dùng được. **LIVE_VALIDATION_PENDING.**
+- Live trên holdout: đã chạy 07/12, xem §3c.
+
+## 3c. Holdout live (D1 cấp 07/12, chạy một lần, phiên bản đã chốt từ 6ccbea5)
+
+| Chỉ số (holdout 11 tài liệu, gpt-4o-mini, 07/12) | Kết quả |
+|---|---|
+| Câu quiz live qua validator + tầng ngữ nghĩa | 80/110; 11/11 tài liệu có câu (offline: 57/110, 8/11) |
+| Citation quiz kiểm lại | 80/80 |
+| Lý do loại nhiều nhất | answer_unsupported 75, quote_not_in_chunk 54, multiple_correct_suspect 16, distractor_near_copy 7, duplicate 7; tầng ngữ nghĩa loại thêm 4 |
+| Tóm tắt live | 195/195 ý trích tới đoạn có thật, đúng trang, phiên bản đang hoạt động. Ý viết lại nên không khớp nguyên văn (harness báo 0/219 theo phép so nguyên văn — phép đo dành cho tóm tắt trích xuất). Hỗ trợ ngữ nghĩa chưa đo |
+| Thẻ live / citation | 104/110 / 104/104 |
+| Token thật | 337.239 (kênh product, trên bản sao DB) |
+| Độ trễ | trung vị 28,8 s, tối đa 75,8 s cho mỗi lần sinh (quiz 28–76 s) |
+
+**Agent review (không phải người duyệt).** Chủ dự án yêu cầu agent tự duyệt 80 câu live theo rubric đóng băng (`quality/holdout_live_agent_review.json`, `reviewer = agent:claude-opus-5.5`; `reviewer_verdict` vẫn trống cho người).
+
+| Tiêu chí | Đạt | Wilson 95% |
+|---|---|---|
+| grounded | 79/80 (98,8%) | 0,93–1,00 |
+| correct | 77/80 (96,3%) | 0,90–0,99 |
+| unique | 68/80 (85,0%) | 0,76–0,91 |
+| distractors | 64/80 (80,0%) | 0,70–0,87 |
+| useful | 52/80 (65,0%) | 0,54–0,75 |
+| **dùng được (cả 5)** | **33/80 (41,3%)** | **0,31–0,52** |
+
+- **Không đạt ngưỡng ≥ 80% đã chốt trước.** Theo quy tắc, không chỉnh prompt rồi chạy lại trên holdout này.
+- Lỗi chính: câu hỏi vụn (mục lục, email, năm, tên hàm trong case study), phương án sai lạc đề hoặc phủ định dễ loại, vài câu có hai đáp án đúng (Volley/Retrofit, I2C/SPI), 3 câu sai (ví dụ "mạch khuếch đại đảo dùng để tạo mạch ổn định").
+- Giới hạn: agent chỉ xem câu, phương án và quote, không xem cả trang; cùng họ mô hình với hệ thống nên có thể thiên lệch; một người chấm, không có κ. **HUMAN_REVIEW_PENDING vẫn giữ.**
 
 ## 4. Kiểm tra trên giao diện thật
 
@@ -118,7 +145,7 @@ Hai lỗi phát hiện qua ảnh chụp và đã sửa:
 
 ## 5. Chưa kiểm chứng
 
-- Chưa có sinh nội dung bằng AI thật, tầng ngữ nghĩa thật (D1), người duyệt (D2) hay pilot người học (USER_PILOT_PENDING).
+- Chưa có người duyệt (D2) hay pilot người học (USER_PILOT_PENDING). Live đã chạy (§3c) nhưng không đạt ngưỡng chất lượng.
 - Chưa đo tải nhiều người dùng (thiết kế cho một người dùng cục bộ).
 - Runtime sản phẩm chỉ gọi model trả phí qua chat và embedding, cả hai đi qua BudgetGate. Judge chỉ có trong script nghiên cứu. Rerank model mặc định tắt (None) và không dùng ở runtime sản phẩm.
 - DB chính chưa nâng cấp v4: vẫn schema v3, 192 tài liệu, 345 query_runs, snapshot `6916b5ee…`. Hash file đổi từ `9b3d256a…8ffd` sang `9eafbd2d…` lúc 23:01 ngày 05/12. Nguyên nhân là một phiên `streamlit run app.py` (không do công cụ khởi động) mở DB mặc định. Lệnh `edu.db copy` đã được kiểm lại trên bản sao và không đổi hash nguồn. Nội dung logic không đổi.

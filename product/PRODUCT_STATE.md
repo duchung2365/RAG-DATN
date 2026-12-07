@@ -3,9 +3,9 @@
 Khởi động lại phiên: đọc STATE → TASKS → BLOCKERS → DECISIONS.
 
 - Nhánh: `product/p0-foundation` (từ main@5f6b721). Chỉ commit cục bộ (OD4/D4).
-- DB demo: `runtime/product_demo/app.sqlite3` (bản sao v4). DB chính `runtime/app.sqlite3` vẫn ở v3 (192 tài liệu, 345 query_runs), chưa migrate (D3). Hash file `9eafbd2d…` (đổi từ `9b3d256a…` lúc 23:01 05/12 do một phiên Streamlit không do công cụ khởi động; nội dung logic không đổi). 07/12 14:42 hash đổi tiếp thành `3c7aef02…` do một phiên `uv run streamlit run app.py` (không do công cụ khởi động) mở DB; kiểm mode=ro: vẫn v3, 192 tài liệu, 345 query_runs, 5 snapshot, integrity ok.
+- DB demo: `runtime/product_demo/app.sqlite3` (bản sao v4). DB chính `runtime/app.sqlite3` **đã migrate v4 ngày 07/12** (D3; backup `runtime/backups/app_before_v4_20261207T080747Z.sqlite3`; 12 bảng cũ giữ nguyên số bản ghi, integrity ok). Trước đó: Hash file `9eafbd2d…` (đổi từ `9b3d256a…` lúc 23:01 05/12 do một phiên Streamlit không do công cụ khởi động; nội dung logic không đổi). 07/12 14:42 hash đổi tiếp thành `3c7aef02…` do một phiên `uv run streamlit run app.py` (không do công cụ khởi động) mở DB; kiểm mode=ro: vẫn v3, 192 tài liệu, 345 query_runs, 5 snapshot, integrity ok.
 - Chạy app: `PRODUCT_USER_GUIDE.md` §1.
-- **Trạng thái cuối (06/12): P7–P10 xong phần khả thi. Software Verification PASS · Live AI Validation PENDING (D1) · Human Quality Validation PENDING (D2) · USER_PILOT_PENDING.** Chương trình kết thúc sau P10; báo cáo cuối: `BAO_CAO_TONG_HOP_FINAL.md`.
+- **Trạng thái cuối (07/12): Software Verification PASS · Live AI Validation đã chạy, không đạt ngưỡng (41% câu dùng được theo agent review, ngưỡng 80%) · Human Quality Validation PENDING · USER_PILOT_PENDING.** Live bật (D1), app chạy trên DB chính với `EDURAG_LIVE_GENERATION=1`. Chương trình kết thúc sau P10; báo cáo cuối: `BAO_CAO_TONG_HOP_FINAL.md`.
 
 ## Nhật ký milestone
 | Milestone | Ngày | Commit | Test | Ghi chú |
@@ -18,3 +18,4 @@ Khởi động lại phiên: đọc STATE → TASKS → BLOCKERS → DECISIONS.
 | P9 vòng học | 06/12 | 85d3ce4 | 241 passed | luyện lại phần yếu từ Tiến độ, thống kê thẻ tách khỏi quiz, AppTest J6 |
 | P8 freeze | 06/12 | 6ccbea5 | 243 passed | holdout manifest 11 tài liệu, rubric, harness; chốt trước khi chạy |
 | P8 kết quả + P10 | 06/12 | 54bb0d8 | 243 passed | holdout offline chạy 1 lần; migrate giữ khoá EXCLUSIVE; UI thật: báo thiếu câu khi luyện lại |
+| D1/D3 + live holdout | 07/12 | (commit kế tiếp) | 243 passed | migrate DB chính, bật live, holdout live 80/110, agent review 33/80 dùng được |

@@ -19,7 +19,7 @@ Nghiên cứu RAG (M0–M4) cho ra một lõi hỏi đáp có kiểm chứng (Po
 | Chi phí kiểm soát thế nào? | Trần theo ngày: đặt trước trước khi gửi, đối soát theo usage thật; usage không rõ thì tính trọn phần đặt trước. Đây là trần bảo thủ, không tuyệt đối. | `edu/budget.py`, test BudgetGate |
 | Dữ liệu cũ có an toàn? | DB chính chưa bị migrate, vẫn v3, dữ liệu giữ nguyên (chạy app mở DB thì hash file có thể đổi). Migration chỉ cộng thêm bảng, một transaction, có backup và hoàn tác. | User guide §3 |
 | Holdout cho kết quả gì? | 11 tài liệu chốt trước, chạy một lần: 57/110 câu qua validator, citation 57/57. Đây là grounding theo cấu trúc, không phải độ đúng. | Quality report §3b, `holdout_report.json` |
-| Live AI đã kiểm chưa? | Code và test fake provider đã có, chạy thật chờ D1. Không báo PASS. | `LiveWithFakeProvider`, BLOCKERS D1 |
+| Live AI đã kiểm chưa? | Đã chạy holdout 07/12: 80/110 câu, citation 80/80, 337k token. Agent review: đúng 96%, nhưng chỉ 41% đạt cả 5 tiêu chí < ngưỡng 80% → không đạt. | Quality report §3c |
 | Ngân sách có chặn được retry, nhiều phiên? | Mỗi lần gửi đặt trước riêng trong BEGIN IMMEDIATE, SDK không tự retry, có trần ngày và trần tổng tính cả yêu cầu đang bay. | `edu/budget.py`, test trần tổng |
 | PDF độc hại thì sao? | Văn bản hiển thị bị escape markdown, không tải ảnh/link ngoài; chỉ dẫn trong học liệu bị validator loại. | `learning_ui.safe`, mutation `prompt_injection` |
 | Có production-ready không? | Không. Đây là bản cục bộ cho một người dùng, chưa có xác thực nhiều người, chưa đo tải, chưa có pilot. | Completion report |
@@ -29,4 +29,5 @@ Nghiên cứu RAG (M0–M4) cho ra một lõi hỏi đáp có kiểm chứng (Po
 - "Câu hỏi đã được chuyên gia hoặc giảng viên xác nhận" (chưa có người duyệt).
 - "Độ chính xác quiz 69%" hay "98%" (118/170, 167/170 chỉ là số câu qua validator).
 - "W12 tốt hơn" (kết quả M4 inconclusive).
-- "Live AI đã kiểm chứng" hay "57/110 = độ chính xác" (live chờ D1; 57 là số câu qua validator).
+- "Live AI đạt yêu cầu" hay "57/110, 80/110 = độ chính xác" (đó là số câu qua validator; agent review 41% dùng được).
+- "Câu hỏi đã được duyệt" (chỉ có agent review).

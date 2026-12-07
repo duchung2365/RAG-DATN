@@ -4,11 +4,11 @@
 
 ```powershell
 cd code
-$env:RAG_DATABASE="..\runtime\product_demo\app.sqlite3"   # bản sao đã nâng cấp v4
+$env:EDURAG_LIVE_GENERATION="1"   # bật sinh bằng AI (đã được duyệt ngân sách); bỏ dòng này để chạy offline
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --browser.gatherUsageStats false
 ```
 
-Không có `RAG_DATABASE` thì app dùng DB chính `runtime/app.sqlite3`. Nếu DB đó còn ở v3, trang Tra cứu và Quản lý vẫn chạy như cũ, còn các trang học tập sẽ hiện hướng dẫn nâng cấp.
+App dùng DB chính `runtime/app.sqlite3` (đã lên v4 ngày 07/12). Muốn chạy trên bản sao thì đặt `$env:RAG_DATABASE`. Nếu DB còn ở v3, các trang học tập sẽ hiện hướng dẫn nâng cấp.
 
 ## 2. Vòng học
 
@@ -23,11 +23,11 @@ Không có `RAG_DATABASE` thì app dùng DB chính `runtime/app.sqlite3`. Nếu 
 | Luyện lại | **Tiến độ** → *Phần cần luyện lại* | Khoảng trang đúng dưới 70% có nút *Luyện lại phần này*: tạo đề 5 câu đúng khoảng trang đó (báo nếu không đủ câu). |
 | Bổ trợ | Thư viện → *Tóm tắt*, *Thẻ ghi nhớ*; **Ghi chú** | Tóm tắt theo khoảng trang có trích trang. Thẻ ghi nhớ mới tự vào hàng đợi ôn. Ghi chú tìm kiếm được. |
 
-**Nhãn nguồn sinh.** Mọi đề, tóm tắt và thẻ hiện tại đều sinh offline, không dùng AI, và được gắn nhãn "Offline – không dùng AI…". Chất lượng câu hỏi offline có hạn (xem PRODUCT_QUALITY_REPORT.md). Muốn sinh bằng AI, chủ dự án phải cấp quyền gửi học liệu tới provider (OD1): đặt `product_live_generation_permitted: true` và trần `product` > 0 trong `PRODUCT_BUDGET.json`, đặt `EDURAG_LIVE_GENERATION=1`, và có API key.
+**Nhãn nguồn sinh.** Khi bật AI, đề/tóm tắt/thẻ gắn nhãn "AI (gpt-4o-mini) · kiểm tra tự động, chưa có người duyệt"; mỗi đề mất khoảng 30–60 giây. Khi AI lỗi hoặc chạm trần ngân sách thì tự rơi về offline với nhãn "Offline – không dùng AI…". Chất lượng câu hỏi offline có hạn (xem PRODUCT_QUALITY_REPORT.md). Muốn sinh bằng AI, chủ dự án phải cấp quyền gửi học liệu tới provider (OD1): đặt `product_live_generation_permitted: true` và trần `product` > 0 trong `PRODUCT_BUDGET.json`, đặt `EDURAG_LIVE_GENERATION=1`, và có API key.
 
 ## 3. Nâng cấp DB chính lên v4 (chủ dự án tự chạy)
 
-Migration chỉ cộng thêm bảng, không sửa dữ liệu cũ. Tôi (công cụ) chưa chạy lệnh này trên DB chính.
+Migration chỉ cộng thêm bảng, không sửa dữ liệu cũ. **Đã chạy trên DB chính ngày 07/12** (backup `runtime\backups\app_before_v4_20261207T080747Z.sqlite3`); phần dưới giữ để tham khảo/hoàn tác.
 
 ```powershell
 cd code

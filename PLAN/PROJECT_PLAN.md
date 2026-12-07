@@ -508,6 +508,6 @@ Trên bộ chẩn đoán, lần đo lại của cấu hình mặc định đưa 
 
 ## 18. Sản phẩm hỗ trợ học tập EduRAG — 05/12/2026
 
-Lõi RAG (Policy C) được mở rộng thành vòng học khép kín, gồm Thư viện, Luyện tập, Ôn tập, Tiến độ và Ghi chú, trên nhánh `product/p0-foundation`. P0–P10 đã đóng (06/12): **Software Verification PASS · Live AI Validation PENDING (D1) · Human Quality Validation PENDING (D2) · USER_PILOT_PENDING**. Nội dung sinh chạy offline và có nhãn; holdout offline 57/110 câu, citation 57/57. Sinh bằng AI, người duyệt và nâng cấp DB chính chờ chủ dự án. Báo cáo cuối: [BAO_CAO_TONG_HOP_FINAL.md](../product/BAO_CAO_TONG_HOP_FINAL.md).
+Lõi RAG (Policy C) được mở rộng thành vòng học khép kín, gồm Thư viện, Luyện tập, Ôn tập, Tiến độ và Ghi chú, trên nhánh `product/p0-foundation`. P0–P10 đã đóng (06/12): **Software Verification PASS · Live AI đã chạy, không đạt ngưỡng (agent review 41% dùng được < 80%) · Human Quality Validation PENDING · USER_PILOT_PENDING**. DB chính đã lên v4 (07/12), AI bật với trần 500k/ngày. Báo cáo cuối: [BAO_CAO_TONG_HOP_FINAL.md](../product/BAO_CAO_TONG_HOP_FINAL.md).
 
 Chi tiết: [Báo cáo hoàn thành](../product/PRODUCT_COMPLETION_REPORT.md) · [Chất lượng](../product/PRODUCT_QUALITY_REPORT.md) · [Hướng dẫn sử dụng và migration](../product/PRODUCT_USER_GUIDE.md).

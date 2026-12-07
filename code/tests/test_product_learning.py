@@ -266,15 +266,23 @@ class LiveGeneration(Fresh):
             ]
         }
 
-    def test_live_generation_is_off_by_default(self):
-        with patch.dict(
-            "os.environ", {"OPENAI_API_KEY": "test-only", "EDURAG_LIVE_GENERATION": "1"}
-        ):
-            self.assertFalse(generation.live_allowed(self.settings))  # OD1 not granted in config
+    def test_live_generation_needs_owner_permission_in_config(self):
+        env = {"OPENAI_API_KEY": "test-only", "EDURAG_LIVE_GENERATION": "1"}
+        with tempfile.TemporaryDirectory() as tmp, patch.dict("os.environ", env):
+            config = Path(tmp) / "budget.json"
+            with patch.object(generation, "CONFIG", config):
+                self.assertFalse(generation.live_allowed(self.settings))  # no config file
+                config.write_text('{"product_live_generation_permitted": false}', "utf-8")
+                self.assertFalse(generation.live_allowed(self.settings))
+                config.write_text('{"product_live_generation_permitted": true}', "utf-8")
+                self.assertTrue(generation.live_allowed(self.settings))
 
     def test_product_cap_zero_blocks_live_generation_before_any_request(self):
         client = support.FakeClient({"unknown": [self.fake_item] * 10})
-        with patch.object(generation, "live_allowed", return_value=True):
+        with (
+            patch.object(generation, "live_allowed", return_value=True),
+            patch("edu.budget.daily_caps", return_value={"product": 0}),
+        ):
             quiz_id, report = self.make_quiz(2, client=client, live=True)
         self.assertEqual(client.calls, [])
         self.assertEqual(report["live_attempt"]["accepted"], 0)  # nothing was sent

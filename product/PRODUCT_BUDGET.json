@@ -1,7 +1,12 @@
 {
-  "daily_caps_tokens": {"qa": 300000, "product": 0},
-  "total_caps_tokens": {"product": 0},
-  "product_live_generation_permitted": false,
-  "notes": "qa = hoi dap Policy C (OD-B). product = sinh quiz/tom tat/flashcard/judge; 0 vi OD1 chua cap. Khong tu tang. total_caps_tokens = tran cong don moi ngay (tinh ca request dang chay).",
+  "daily_caps_tokens": {
+    "qa": 300000,
+    "product": 500000
+  },
+  "total_caps_tokens": {
+    "product": 1000000
+  },
+  "product_live_generation_permitted": true,
+  "notes": "qa = hoi dap Policy C (OD-B). product = sinh quiz/tom tat/flashcard/judge. 07/12: chu du an duyet ngan sach (D1) -> product 500k/ngay, tong 1M token (gpt-4o-mini). total_caps_tokens = tran cong don moi ngay (tinh ca request dang chay). Moi DB co so ngan sach rieng.",
   "spent_by_agent_tokens": 0
 }
