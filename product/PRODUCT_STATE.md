@@ -3,7 +3,7 @@
 Khởi động lại phiên: đọc STATE → TASKS → BLOCKERS → DECISIONS.
 
 - Nhánh: `product/p0-foundation` (từ main@5f6b721). Chỉ commit cục bộ (OD4/D4).
-- DB demo: `runtime/product_demo/app.sqlite3` (bản sao v4). DB chính `runtime/app.sqlite3` vẫn ở v3 (192 tài liệu, 345 query_runs), chưa migrate (D3). Hash file `9eafbd2d…` (đổi từ `9b3d256a…` lúc 23:01 05/12 do một phiên Streamlit không do công cụ khởi động; nội dung logic không đổi).
+- DB demo: `runtime/product_demo/app.sqlite3` (bản sao v4). DB chính `runtime/app.sqlite3` vẫn ở v3 (192 tài liệu, 345 query_runs), chưa migrate (D3). Hash file `9eafbd2d…` (đổi từ `9b3d256a…` lúc 23:01 05/12 do một phiên Streamlit không do công cụ khởi động; nội dung logic không đổi). 07/12 14:42 hash đổi tiếp thành `3c7aef02…` do một phiên `uv run streamlit run app.py` (không do công cụ khởi động) mở DB; kiểm mode=ro: vẫn v3, 192 tài liệu, 345 query_runs, 5 snapshot, integrity ok.
 - Chạy app: `PRODUCT_USER_GUIDE.md` §1.
 - **Trạng thái cuối (06/12): P7–P10 xong phần khả thi. Software Verification PASS · Live AI Validation PENDING (D1) · Human Quality Validation PENDING (D2) · USER_PILOT_PENDING.** Chương trình kết thúc sau P10; báo cáo cuối: `BAO_CAO_TONG_HOP_FINAL.md`.
 
