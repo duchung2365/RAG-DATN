@@ -7,11 +7,19 @@ toolbarMode = "auto"
 
 [theme]
 base = "light"
-primaryColor = "#6b5bdb"
-backgroundColor = "#f0f2fc"
-secondaryBackgroundColor = "#e9ebf8"
-textColor = "#292b44"
+primaryColor = "#1f6f54"
+backgroundColor = "#f6f7f4"
+secondaryBackgroundColor = "#eef2ec"
+textColor = "#1b2620"
+linkColor = "#1f6f54"
+borderColor = "#dfe5dd"
+showWidgetBorder = true
+baseRadius = "10px"
 font = "sans serif"
+
+[theme.sidebar]
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f1f5f0"
 
 [browser]
 gatherUsageStats = false

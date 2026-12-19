@@ -1282,6 +1282,47 @@ class ApplicationTests(unittest.TestCase):
             server.shutdown()
             server.server_close()
 
+    def test_streamlit_notebooks_keep_history_and_document_scope(self):
+        from streamlit.testing.v1 import AppTest
+
+        first = self.publish()
+        second = self.ingest(
+            self.pdf("another.pdf", "Dijkstra shortest path and predecessor array")
+        )
+        other = self.ingest(
+            self.pdf("other.pdf", "Dijkstra shortest path on a directed graph"), "b"
+        )
+        for document in (second, other):
+            self.approve(document)
+        version = first["version_id"]
+        retrieval.publish_corpus(self.store, [version, second["version_id"], other["version_id"]])
+        with patch.dict(
+            os.environ,
+            {
+                "RAG_DATABASE": str(self.store.path),
+                "RAG_RUNTIME": str(self.base),
+                "OPENAI_API_KEY": "",
+                "DEEPSEEK_API_KEY": "",
+            },
+        ):
+            app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run()
+            app.radio(key="page").set_value("Sổ tay theo môn").run()
+            app.button(key="notebook_a").click().run()
+            app.multiselect(key="notebook_sources_a").set_value([version]).run()
+            app.chat_input(key="chat_prompt").set_value("Dijkstra").run()
+            evidence = app.session_state["result"]["evidence"]
+            self.assertEqual({row["version_id"] for row in evidence}, {version})
+            conversation_id = app.session_state["active_chat"]
+            app.radio(key="page").set_value("Sổ tay theo môn").run()
+            app.button(key="notebook_b").click().run()
+            self.assertFalse(app.chat_message)
+            self.assertNotIn(f"history_{conversation_id}", [b.key for b in app.button])
+            app.radio(key="page").set_value("Sổ tay theo môn").run()
+            app.button(key="notebook_a").click().run()
+            self.assertEqual(app.multiselect(key="notebook_sources_a").value, [version])
+            self.assertEqual(len(app.chat_message), 2)
+            self.assertFalse(app.exception)
+
     def test_streamlit_search_and_feedback_use_shared_backend(self):
         from streamlit.testing.v1 import AppTest
 
@@ -1401,7 +1442,7 @@ class ApplicationTests(unittest.TestCase):
                 timeout=30
             )
             self.assertEqual(len(app.exception), 0)
-            self.assertEqual(app.title[0].value, "Tra cứu học liệu")
+            self.assertEqual(app.title[0].value, "Hỏi đáp học liệu")
             self.assertFalse(app.toggle(key="chat_ai_enabled").value)
             self.assertTrue(app.toggle(key="chat_ai_enabled").disabled)
             self.assertEqual(len(app.dataframe), 0)
@@ -1600,30 +1641,6 @@ class ApplicationTests(unittest.TestCase):
             self.assertEqual(len(app.exception), 0)
             self.assertIn("không khớp phiên bản", app.error[0].value)
 
-    def test_streamlit_research_page_reads_saved_results_without_api(self):
-        from streamlit.testing.v1 import AppTest
-
-        with patch.dict(
-            os.environ,
-            {
-                "RAG_DATABASE": str(self.store.path),
-                "RAG_RUNTIME": str(self.base),
-                "OPENAI_API_KEY": "",
-                "DEEPSEEK_API_KEY": "",
-            },
-        ):
-            app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run(
-                timeout=30
-            )
-            app.radio(key="page").set_value("Nghiên cứu").run(timeout=30)
-            self.assertEqual(len(app.exception), 0)
-            self.assertEqual(app.title[0].value, "Kết quả nghiên cứu")
-            # Saved files in experiments/ drive the page; the held-out verdict must stay inconclusive.
-            if (Path(__file__).resolve().parents[2] / "experiments" / "m4_analysis.json").exists():
-                self.assertIn("chưa kết luận được", app.warning[0].value)
-                self.assertGreaterEqual(len(app.metric), 4)
-            self.assertGreaterEqual(len(app.dataframe), 2)
-
     def test_long_context_and_closed_book_baselines_bypass_retrieval(self):
         self.publish()
         info = self.ingest(self.pdf("b.pdf", "Bellman Ford handles negative weights"))
@@ -1796,7 +1813,8 @@ class ApplicationTests(unittest.TestCase):
             )
             ui.radio(key="page").set_value("Quản lý").run(timeout=30)
             self.assertEqual(len(ui.exception), 0)
-            labels = set(ui.dataframe[1].value["Trạng thái"])
+            documents = next(table.value for table in ui.dataframe if "Trạng thái" in table.value)
+            labels = set(documents["Trạng thái"])
             self.assertEqual(labels, {"Đạt kiểm tra tự động", "Đã kiểm tra thủ công"})
 
     def test_streamlit_search_examples_and_management_filters(self):
@@ -1831,8 +1849,9 @@ class ApplicationTests(unittest.TestCase):
             next(
                 widget for widget in app.selectbox if widget.label == "Trạng thái tài liệu"
             ).set_value("needs_review").run(timeout=30)
-            self.assertEqual(len(app.dataframe[1].value), 1)
-            self.assertEqual(app.dataframe[1].value.iloc[0]["Tài liệu"], "pending.pdf")
+            documents = next(table.value for table in app.dataframe if "Trạng thái" in table.value)
+            self.assertEqual(len(documents), 1)
+            self.assertEqual(documents.iloc[0]["Tài liệu"], "pending.pdf")
             next(
                 widget for widget in app.text_input if widget.label == "Tìm theo tên tài liệu"
             ).set_value("not-found").run(timeout=30)
@@ -1842,3 +1861,34 @@ class ApplicationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TitlePageTests(unittest.TestCase):
+    def test_title_only_page_is_described_and_content_page_is_not(self):
+        title = dict(page=3, evidence_id="E6", text="THUẬT TOÁN ỨNG DỤNG\n\nQUY HOẠCH ĐỘNG\n\n   3")
+        body = dict(
+            page=6, evidence_id="E7", text="\n".join(f"Ý {i} của bài giảng" for i in range(5))
+        )
+        result = rag.title_page_answer("Trang 3 của tài liệu X trình bày gì?", [body, title])
+        self.assertEqual(result["status"], "answered")
+        self.assertIn("THUẬT TOÁN ỨNG DỤNG – QUY HOẠCH ĐỘNG", result["answer"])
+        self.assertIn("[E6]", result["answer"])
+        self.assertIsNone(rag.title_page_answer("Trang 6 trình bày gì?", [body, title]))
+        self.assertIsNone(rag.title_page_answer("Quy hoạch động là gì?", [body, title]))
+
+
+class UploadTests(unittest.TestCase):
+    def test_save_upload_keeps_name_and_never_overwrites(self):
+        import app
+
+        with tempfile.TemporaryDirectory() as root:
+            store = SimpleNamespace(path=Path(root) / "edu.db")
+            upload = lambda data: SimpleNamespace(name="../x/bai.pdf", getvalue=lambda: data)
+            first = app.save_upload(store, upload(b"%PDF-1 a"))
+            self.assertEqual(first, Path(root) / "uploads" / "bai.pdf")
+            self.assertEqual(app.save_upload(store, upload(b"%PDF-1 a")), first)
+            second = app.save_upload(store, upload(b"%PDF-1 b"))
+            self.assertNotEqual(second, first)
+            self.assertEqual(first.read_bytes(), b"%PDF-1 a")
+            with patch.object(app.st, "error"):
+                self.assertIsNone(app.save_upload(store, upload(b"not a pdf")))

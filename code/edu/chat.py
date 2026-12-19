@@ -30,15 +30,17 @@ def new_conversation(store):
     return conversation_id
 
 
-def list_conversations(store, limit=20):
+def list_conversations(store, limit=20, notebook_id=""):
     return [
         dict(r)
         for r in store.connection.execute(
             """SELECT c.conversation_id, c.title, c.updated_at, COUNT(m.message_id) AS turns
             FROM conversations c JOIN messages m USING(conversation_id)
-            WHERE c.user_id=? GROUP BY c.conversation_id
+            JOIN messages first ON first.conversation_id=c.conversation_id AND first.seq=1
+            WHERE c.user_id=? AND COALESCE(json_extract(first.scope_json, '$.notebook'), '')=?
+            GROUP BY c.conversation_id
             ORDER BY c.updated_at DESC, c.rowid DESC LIMIT ?""",
-            (LOCAL_USER, limit),
+            (LOCAL_USER, notebook_id, limit),
         )
     ]
 

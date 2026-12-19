@@ -151,6 +151,26 @@ def build_context(rows, budget, report=None):
     return "\n\n".join(context), evidence, used
 
 
+def title_page_answer(query, evidence):
+    """Asked about page N whose only text is a title: say so instead of refusing."""
+    match = re.search(r"\btrang\s+(\d+)", query, re.I)
+    rows = [r for r in evidence if match and r["page"] == int(match[1])]
+    lines = [
+        line.strip()
+        for r in rows
+        for line in r["text"].splitlines()
+        if line.strip() and line.strip() != str(r["page"])  # drop the slide's page-number footer
+    ]
+    if not rows or not lines or len(lines) > 3 or sum(map(len, lines)) > 120:
+        return None
+    label = rows[0]["evidence_id"]
+    answer = (
+        f"Trang {match[1]} là trang tiêu đề, chỉ có dòng chữ: “{' – '.join(lines)}” [{label}]. "
+        "Trang này không trình bày nội dung chi tiết; hãy hỏi các trang tiếp theo để xem bài giảng."
+    )
+    return dict(status="answered", answer=answer, citations=rows[:1], title_page=True)
+
+
 def _drop(row, reason, **extra):
     return dict(chunk_id=row["chunk_id"], page=row["page"], reason=reason, **extra)
 
@@ -1062,6 +1082,8 @@ def _answer_question(
             raise
         # All service errors above are sanitized before they reach here.
         result.update(status="service_error", answer=str(error), citations=[])
+    if result.get("status") == "insufficient_evidence" and generate:
+        result.update(title_page_answer(query, result.get("evidence") or []) or {})
     if trace:
         usage = {}
         for step in trace:

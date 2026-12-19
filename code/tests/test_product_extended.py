@@ -464,7 +464,7 @@ class Journeys(Base):
     def test_notes_page_adds_searches_and_deletes(self):
         with self.env():
             app = self.go(self.app().run(timeout=30), "Ghi chú")
-            app.text_input[0].set_value("Dijkstra")
+            app.text_input(key="note_title").set_value("Dijkstra")
             # A body copied from a PDF with an image link must render literally (no fetch).
             app.text_area[0].set_value("Chỉ dùng khi trọng số không âm. ![t](http://x.test/t.png)")
             next(b for b in app.button if b.label == "Lưu").click().run(timeout=30)

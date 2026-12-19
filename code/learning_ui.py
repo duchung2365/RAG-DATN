@@ -53,6 +53,7 @@ def ask_ai(question, subject_ids=(), version_ids=None):
     goto(
         "Tra cứu",
         active_chat=uuid.uuid4().hex,
+        notebook_subject=subject_ids[0] if len(subject_ids) == 1 else "",
         queued_question=question,
         queued_versions=version_ids,
         search_subjects=list(subject_ids),
@@ -194,20 +195,21 @@ def render_library(store, settings, tools):
     if not docs:
         st.info("Chưa có tài liệu nào được công bố. Thêm và duyệt tài liệu ở trang Quản lý.")
         return
-    left, right = st.columns([1, 2])
-    with left:
-        subject = subject_picker(store, "lib_subject")
-    with right:
+    with st.container(key="library_filters", horizontal=True):
         query = st.text_input("Tìm tài liệu", key="lib_query", placeholder="Tên tài liệu…")
+        subject = subject_picker(store, "lib_subject")
     shown = [
         d
         for d in library.documents(store, subject)
         if query.strip().casefold() in d["title"].casefold()
     ]
+    if not shown:
+        st.info("Không tìm thấy tài liệu khớp bộ lọc.")
+        return
     st.caption(f"{len(shown)} tài liệu")
-    for row_start in range(0, len(shown), 3):
-        for column, doc in zip(st.columns(3), shown[row_start : row_start + 3]):
-            with column.container(border=True):
+    with st.container(key="library_cards", horizontal=True):
+        for doc in shown:
+            with st.container(border=True, key=f"library_card_{doc['version_id']}"):
                 st.markdown(f"**{safe(doc['title'])}**")
                 st.caption(
                     f"{doc['page_count']} trang · {doc['chunks']} đoạn · "
@@ -218,13 +220,22 @@ def render_library(store, settings, tools):
                     key=f"open_{doc['version_id']}",
                     on_click=goto,
                     args=("Thư viện",),
-                    kwargs=dict(lib_doc=doc["version_id"], lib_page=doc["pages"][0]),
+                    kwargs=dict(lib_doc=doc["version_id"], lib_page=doc["pages"][0], lib_tab=None),
+                    icon=":material/arrow_forward:",
                     width="stretch",
                 )
 
 
 def render_document(store, settings, tools, doc, by_sha):
-    st.button("← Danh sách tài liệu", on_click=goto, args=("Thư viện",), kwargs=dict(lib_doc=None))
+    with st.container(horizontal=True):
+        st.button(
+            "Danh sách tài liệu",
+            on_click=goto,
+            args=("Thư viện",),
+            kwargs=dict(lib_doc=None),
+            icon=":material/arrow_back:",
+        )
+        st.button("Về sổ tay", on_click=goto, args=("Tra cứu",), icon=":material/forum:")
     st.subheader(safe(doc["title"]))
     if library.quarantine(library.scoped_chunks(store, version_ids=[doc["version_id"]])[1])[1]:
         st.warning(
@@ -236,39 +247,38 @@ def render_document(store, settings, tools, doc, by_sha):
         f"{safe(doc['file'])} · {doc['page_count']} trang · phiên bản {doc['version_sha256'][:12]} · "
         f"{library.SOURCE_STATUS_LABELS[library.source_status(store, doc['version_id'])]}"
     )
-    actions = st.columns(4)
-    actions[0].button(
-        "Tạo đề luyện tập",
-        on_click=goto,
-        args=("Luyện tập",),
-        kwargs=dict(
-            practice_tab="new",
-            new_subject=subjects[0] if subjects else None,
-            new_doc=doc["version_id"],
-        ),
-        width="stretch",
-    )
     page = int(st.session_state.get("lib_page") or 1)
     page = min(max(page, 1), doc["page_count"])
     st.session_state["lib_page"] = page  # clamp before the number_input is created
-    actions[1].button(
-        "Hỏi AI về trang này",
-        on_click=ask_ai,
-        args=(
-            f"Trang {page} của tài liệu {doc['title']} trình bày nội dung gì?",
-            subjects,
-            [doc["version_id"]],
-        ),
-        width="stretch",
-    )
-    if Path(doc["source_path"]).is_file():
-        actions[2].link_button(
-            "Mở PDF",
-            pdf_href(tools, doc["source_path"], doc["version_sha256"], page),
-            width="stretch",
+    with st.container(horizontal=True):
+        if Path(doc["source_path"]).is_file():
+            st.link_button(
+                "Mở PDF",
+                pdf_href(tools, doc["source_path"], doc["version_sha256"], page),
+                icon=":material/open_in_new:",
+            )
+        st.button(
+            "Hỏi AI về trang này",
+            on_click=ask_ai,
+            args=(
+                f"Trang {page} của tài liệu {doc['title']} trình bày nội dung gì?",
+                subjects,
+                [doc["version_id"]],
+            ),
+        )
+        st.button(
+            "Tạo đề luyện tập",
+            on_click=goto,
+            args=("Luyện tập",),
+            kwargs=dict(
+                practice_tab="new",
+                new_subject=subjects[0] if subjects else None,
+                new_doc=doc["version_id"],
+            ),
         )
     read, summarize_tab, cards_tab, search_tab = st.tabs(
-        ["Đọc", "Tóm tắt", "Thẻ ghi nhớ", "Tìm trong tài liệu"]
+        ["Đọc", "Tóm tắt", "Thẻ ghi nhớ", "Tìm trong tài liệu"],
+        default=st.session_state.get("lib_tab"),
     )
     with read:
         nav = st.columns([1, 2, 1])
@@ -291,8 +301,9 @@ def render_document(store, settings, tools, doc, by_sha):
             kwargs=dict(lib_page=page + 1),
             width="stretch",
         )
-        image, text = st.columns([3, 2])
-        with image:
+        with st.container(key="document_reader"):
+            image, text = st.columns([3, 2])
+        with image.container(border=True):
             try:
                 st.image(
                     tools.page_thumbnail(doc["source_path"], page, 900),
@@ -301,7 +312,8 @@ def render_document(store, settings, tools, doc, by_sha):
                 )
             except Exception:
                 st.info("Không mở được tệp PDF gốc của trang này.")
-        with text:
+        with text.container(border=True):
+            st.markdown("#### Nội dung trang")
             rows = library.page_chunks(store, doc["version_id"], page)
             if not rows:
                 st.info("Trang này không có nội dung chữ trong kho (trang ảnh, bìa hoặc đã loại).")
@@ -443,7 +455,7 @@ def render_practice(store, settings, tools):
 
 
 def render_new_quiz(store, settings):
-    with st.container(border=True):
+    with st.container(border=True, key="practice_form"):
         subject = subject_picker(store, "new_subject", allow_all=False)
         doc = document_picker(store, subject, "new_doc")
         if doc is None:
@@ -491,9 +503,10 @@ def render_quiz_list(store):
             "hoặc tạo câu luyện tập từ một câu trả lời ở trang Hỏi đáp."
         )
         return
+    cards = st.container(key="quiz_list")
     for row in quizzes:
-        with st.container(border=True):
-            left, right = st.columns([4, 1])
+        with cards.container(border=True):
+            left, right = st.columns([5, 1], vertical_alignment="center")
             left.markdown(f"**{safe(row['title'])}**")
             best = f" · điểm cao nhất {row['best']:.0%}" if row["best"] is not None else ""
             origin = "từ hội thoại" if row["origin"] == "chat" else "từ tài liệu"
@@ -619,13 +632,13 @@ def render_review(store, settings, tools):
     st.title("Ôn tập")
     if need_v4(store):
         return
-    docs, by_sha = docs_index(store)
+    _, by_sha = docs_index(store)
     stats = review.summary(store)
-    cols = st.columns(4)
-    cols[0].metric("Đến hạn hôm nay", stats["due"])
-    cols[1].metric("Đang theo dõi", stats["in_review"])
-    cols[2].metric("Đã thuộc (hộp 4–5)", stats["boxes"][4] + stats["boxes"][5])
-    cols[3].metric("Nguồn đã rút", stats["stale"])
+    with st.container(key="review_metrics", horizontal=True):
+        st.metric("Đến hạn hôm nay", stats["due"])
+        st.metric("Đang theo dõi", stats["in_review"])
+        st.metric("Đã thuộc (hộp 4–5)", stats["boxes"][4] + stats["boxes"][5])
+        st.metric("Nguồn đã rút", stats["stale"])
     session, notebook = st.tabs(["Phiên ôn", "Sổ câu sai"])
     with session:
         render_review_session(store, tools, by_sha)
@@ -740,24 +753,26 @@ def render_progress(store, settings, tools):
     learning, cost = st.tabs(["Học tập", "Chi phí AI"])
     with learning:
         stats = review.summary(store)
-        cols = st.columns(4)
-        cols[0].metric("Lần làm bài", stats["attempts"])
-        cols[1].metric("Câu đã trả lời", stats["answered"])
-        cols[2].metric(
-            "Tỉ lệ đúng",
-            f"{stats['correct'] / stats['answered']:.0%}" if stats["answered"] else "—",
-        )
-        cols[3].metric("Đến hạn ôn", stats["due"])
-        st.caption("Thẻ ghi nhớ được thống kê riêng, không cộng vào kết quả quiz.")
-        cards = st.columns(4)
-        cards[0].metric("Lượt ôn thẻ", stats["card_reviews"])
-        cards[1].metric(
-            "Thẻ nhớ được",
-            f"{stats['card_recalled'] / stats['card_reviews']:.0%}"
-            if stats["card_reviews"]
-            else "—",
-        )
+        st.subheader("Kết quả luyện tập")
+        with st.container(key="progress_quiz_metrics", horizontal=True):
+            st.metric("Lần làm bài", stats["attempts"])
+            st.metric("Câu đã trả lời", stats["answered"])
+            st.metric(
+                "Tỉ lệ đúng",
+                f"{stats['correct'] / stats['answered']:.0%}" if stats["answered"] else "—",
+            )
+        st.subheader("Ôn tập")
+        with st.container(key="progress_review_metrics", horizontal=True):
+            st.metric("Đến hạn ôn", stats["due"])
+            st.metric("Lượt ôn thẻ", stats["card_reviews"])
+            st.metric(
+                "Thẻ nhớ được",
+                f"{stats['card_recalled'] / stats['card_reviews']:.0%}"
+                if stats["card_reviews"]
+                else "—",
+            )
         rows = review.progress(store)
+        st.subheader("Theo tài liệu")
         if not rows:
             st.info("Chưa có dữ liệu. Tiến độ được tính từ các bài bạn đã nộp, không dùng số mẫu.")
         else:
@@ -883,17 +898,25 @@ def render_notes(store, settings, tools):
     st.title("Ghi chú")
     if need_v4(store):
         return
-    with st.expander("Thêm ghi chú"):
+    with st.container(key="notes_layout"):
+        browse, compose = st.columns([3, 2], gap="medium")
+    with compose:
         with st.form("note_form", clear_on_submit=True):
-            title = st.text_input("Tiêu đề")
-            body = st.text_area("Nội dung")
-            if st.form_submit_button("Lưu"):
+            st.subheader("Thêm ghi chú")
+            title = st.text_input("Tiêu đề", key="note_title")
+            body = st.text_area("Nội dung", height=160)
+            if st.form_submit_button("Lưu", type="primary", icon=":material/save:"):
                 try:
                     notes.add(store, "manual", title, body)
                     st.success("Đã lưu.")
                 except ValueError:
                     st.warning("Cần nhập tiêu đề và nội dung.")
-    query = st.text_input("Tìm ghi chú", key="note_query")
+    with browse:
+        render_note_list(store)
+
+
+def render_note_list(store):
+    query = st.text_input("Tìm ghi chú", key="note_query", placeholder="Tiêu đề hoặc nội dung…")
     rows = notes.list_notes(store, query)
     if not rows:
         st.info(
