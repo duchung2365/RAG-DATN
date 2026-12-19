@@ -6,6 +6,7 @@ import hashlib
 from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from types import SimpleNamespace
 import re
 import threading
 import time
@@ -15,9 +16,12 @@ import streamlit as st
 
 from config import ROOT, Settings, has_key
 from ingestion import ingest_one, load_pymupdf, register_catalogue, validate_artifact
-from rag import answer_question
+from edu import chat
+from edu.budget import BudgetGate
+from edu.db import is_v4
 from retrieval import publish_corpus
 from storage import Storage
+import learning_ui
 
 
 @st.cache_resource
@@ -75,6 +79,20 @@ FEEDBACK_LABELS = {
     "missing_document": "Thiếu tài liệu",
     "other": "Góp ý khác",
 }
+# Answer modes shown in the UI. "Chuẩn" is the default reference path (C); "Tiết kiệm" is the
+# research policy W12 (research/RAG_FINAL_RESEARCH_REPORT.md: cheaper, quality not proven equal).
+ANSWER_MODES = chat.ANSWER_MODES
+STEP_LABELS = {
+    "rewrite": "Diễn giải câu hỏi theo các câu trước",
+    "expand": "AI viết thêm 2 cách hỏi (tiếng Việt, tiếng Anh)",
+    "retrieve_focus": "Tìm theo các cách hỏi và gộp kết quả",
+    "select": "AI đọc và chọn tối đa 5 đoạn tốt nhất",
+    "coverage": "AI kiểm tra đã đủ thông tin chưa",
+    "retrieve_more": "Tìm bổ sung",
+    "generate": "AI viết câu trả lời có trích dẫn",
+    "repair": "AI viết lại vì trích dẫn chưa đạt",
+    "verify": "AI kiểm tra lại câu trả lời",
+}
 # How a chunk's text came to exist. AI-written or AI-edited text must never look like
 # verbatim lecture text, because citations point readers at it as the source.
 ORIGIN_NOTES = {
@@ -114,202 +132,7 @@ def status_label(version, methods):
 
 
 def apply_interface_style():
-    st.markdown(
-        """<style>
-        [data-testid="stAppDeployButton"], [data-testid="stSkillsNudgeAnchor"],
-        [data-testid="stStatusWidget"], footer {
-            display: none !important;
-        }
-        /* Streamlit dims everything while a script reruns; keep the page steady instead. */
-        [data-stale="true"], .stale-element { opacity: 1 !important; transition: none !important; }
-        html { scroll-behavior: smooth; }
-        .stApp button { transition: background-color .18s ease, border-color .18s ease,
-            color .18s ease, box-shadow .18s ease, transform .18s ease; }
-        .stApp { color: #292b44;
-            font-family: "Segoe UI", Arial, sans-serif;
-            background: radial-gradient(ellipse at 86% 8%, #d9e6ff 0, transparent 48%),
-                        radial-gradient(ellipse at 24% 70%, #e1dcfa 0, transparent 52%),
-                        linear-gradient(135deg, #f4f5ff, #edf3fc 55%, #f4effb);
-            background-attachment: fixed; }
-        .stApp h1, .stApp h2, .stApp h3, .stApp h4,
-        .stApp input, .stApp textarea, .stApp button,
-        .stApp [data-testid="stMarkdownContainer"],
-        .stApp [data-testid="stWidgetLabel"], .stApp [data-baseweb="select"],
-        .stApp [data-testid="stMetric"] {
-            font-family: "Segoe UI", Arial, sans-serif !important;
-            letter-spacing: normal;
-        }
-        [data-testid="stHeader"] { background: transparent; }
-        [data-testid="stMainBlockContainer"] { max-width: 1320px; padding: 1.8rem 3rem 4rem; }
-        [data-testid="stSidebar"] { background: #f4f5ffad; border-right: 1px solid #ffffffb3;
-            backdrop-filter: blur(24px); }
-        [data-testid="stSidebar"] [data-testid="stSidebarContent"] { padding-top: 1rem; }
-        [data-testid="stSidebar"] [data-testid="stRadio"] { margin-top: .6rem; }
-        [data-testid="stSidebar"] [data-testid="stRadio"] label {
-            padding: .8rem 1rem; border-radius: 12px; margin-bottom: .5rem; width: 100%;
-            color: #5c617f; border: 1px solid transparent;
-            transition: background-color .18s ease, border-color .18s ease, color .18s ease;
-        }
-        [data-testid="stSidebar"] [data-testid="stRadio"] label:hover { background: #ffffffb3; }
-        [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
-            background: #e3e4ff; border: 1px solid #d1d4ff; color: #4b46c7;
-        }
-        [data-testid="stSidebar"] hr { border-color: #dfe2f0; }
-        .brand { font-size: 1.35rem; font-weight: 600; color: #31314f; padding: .4rem 0; }
-        .brand-mark { display: inline-grid; place-items: center; width: 34px; height: 36px;
-            border-radius: 11px; background: linear-gradient(145deg, #8aaaff, #6856df);
-            color: white; margin-right: .5rem; box-shadow: 0 5px 16px #695ce32b; }
-        .library-summary { background: #ffffff99; border: 1px solid #ffffff; border-radius: 15px;
-            padding: 1rem; margin-top: .6rem; font-size: .82rem; color: #676d8a; line-height: 2; }
-        .library-summary strong { color: #46477b; font-weight: 650; }
-        h1 { font-size: 2.15rem !important; color: #30304f; line-height: 1.4;
-            font-weight: 600 !important; }
-        h2, h3 { font-weight: 600 !important; }
-        .section-label { font-weight: 650; font-size: 1.02rem; color: #41425f; margin-bottom: .25rem; }
-        .hero-orb { position: relative; width: 76px; height: 76px; border-radius: 25px; margin: 2.4rem auto 1.2rem;
-            background: radial-gradient(circle at 25% 20%, #f1f8ff, transparent 50%),
-                        conic-gradient(from 130deg, #6974ec, #b6b5f6, #d6e8ff, #9a8de8, #6974ec);
-            box-shadow: inset 0 0 18px #ffffffb3, 0 10px 38px #8180e83d; transform: rotate(-8deg); }
-        .hero-orb::after { content: '✦'; position: absolute; inset: 0; display: grid; place-items: center;
-            color: white; font-size: 3.2rem; text-shadow: 0 3px 12px #7a78b945; transform: rotate(8deg); }
-        .st-key-hero h1 { text-align: center; }
-        .st-key-hero { animation: fade-in .35s ease-out both; }
-        .suggestion-label { text-align: center; color: #6c6f8e; font-size: .9rem; margin: .8rem 0; }
-        [data-testid="stMetric"] { background: #ffffff8c; border: 1px solid #ffffffdb;
-            border-radius: 18px; padding: 1rem 1.15rem; box-shadow: 0 7px 24px #6965b008; }
-        [data-testid="stMetricLabel"] { color: #7c809b; font-size: .8rem; }
-        [data-testid="stMetricValue"] { color: #55538c; font-size: 1.85rem; font-weight: 650; }
-        [data-testid="stForm"], [data-testid="stExpander"], [data-testid="stVerticalBlockBorderWrapper"] {
-            background: #ffffff9e; border-color: #ffffffd9; border-radius: 18px;
-            backdrop-filter: blur(16px); box-shadow: 0 8px 30px #625f9b06; }
-        [data-testid="stForm"] { padding: 1.4rem; }
-        .st-key-search_workspace { max-width: 850px; margin: 0 auto; }
-        .st-key-chat_tools { width: fit-content; margin: 0 auto 1.2rem; padding: .3rem 1rem;
-            background: #ffffffb3; border: 1px solid #ffffffe6; border-radius: 999px;
-            box-shadow: 0 4px 16px #6a6ea60d; }
-        .st-key-chat_tools label { min-height: unset; }
-        /* Fixed input bar: fade into the page instead of a flat strip with a hard edge. */
-        [data-testid="stBottom"], [data-testid="stBottom"] > div { background: transparent !important; }
-        [data-testid="stBottom"] > div { background: linear-gradient(180deg, #f1f2fd00 0, #f1f2fdeb 38%) !important; }
-        [data-testid="stBottomBlockContainer"] { max-width: 900px; padding-top: 1.4rem; padding-bottom: 1.2rem; }
-        [data-testid="stChatInput"] { border-radius: 26px; background: #ffffff;
-            border: 1px solid #dddbf0; box-shadow: 0 6px 24px #6a6ea614;
-            transition: border-color .2s ease, box-shadow .2s ease; }
-        [data-testid="stChatInput"]:focus-within { border-color: #c3bdf2;
-            box-shadow: 0 0 0 4px #7367db14, 0 8px 28px #6a6ea61f; }
-        /* One soft ring on the rounded box: no inner square frame, no second outline. */
-        [data-testid="stChatInput"] > div, [data-testid="stChatInput"] > div > div {
-            background: transparent !important; border: 0 !important; box-shadow: none !important;
-            outline: none !important; border-radius: inherit; }
-        [data-testid="stChatInput"] textarea, [data-testid="stChatInput"] textarea:focus,
-        [data-testid="stChatInput"] textarea:focus-visible {
-            font-family: "Segoe UI", Arial, sans-serif; font-size: 1rem; line-height: 1.6;
-            background: transparent !important; outline: none !important; box-shadow: none !important; }
-        [data-testid="stChatInputSubmitButton"] { border-radius: 50%; }
-        [data-testid="stChatInputSubmitButton"]:not(:disabled) {
-            background: linear-gradient(135deg, #7d78ee, #6254d9); color: white; }
-        [data-testid="stChatInputSubmitButton"]:not(:disabled):hover { transform: scale(1.06); }
-        @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes message-in { from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: none; } }
-        [data-testid="stChatMessage"] { background: transparent; padding: .9rem 0;
-            animation: message-in .3s ease-out both; }
-        /* Question as a right-aligned bubble without an avatar, answer with a calm brand mark. */
-        [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
-            width: fit-content; max-width: 78%; margin: .6rem 0 .2rem auto;
-            background: #e6e4f8; border-radius: 20px 20px 6px 20px; padding: .7rem 1.1rem; }
-        [data-testid="stChatMessageAvatarUser"] { display: none; }
-        [data-testid="stChatMessageAvatarAssistant"] { background: linear-gradient(145deg, #8aaaff, #6856df);
-            color: white; border-radius: 10px; }
-        .source-label { font-size: .85rem; color: #7c809b; margin: .7rem 0 .45rem; }
-        .source-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            gap: .75rem; margin-bottom: .5rem; }
-        .source-card { display: flex; flex-direction: column; overflow: hidden;
-            text-decoration: none !important; color: inherit !important; background: #ffffffd9;
-            border: 1px solid #e6e5f5; border-radius: 14px; box-shadow: 0 4px 14px #6a6ea60f;
-            transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
-        a.source-card:hover { transform: translateY(-3px); border-color: #c9c4f2;
-            box-shadow: 0 10px 26px #6a6ea626; }
-        .source-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain;
-            background: #fff; border-bottom: 1px solid #eeedf8; }
-        .source-card.missing > span:first-child { display: grid; place-items: center; aspect-ratio: 4 / 3;
-            font-size: .8rem; color: #9a9cb5; background: #f6f6fb; }
-        .source-meta { display: flex; flex-direction: column; gap: .1rem; padding: .45rem .65rem .55rem; }
-        .source-page { font-weight: 600; font-size: .85rem; color: #4b46c7; }
-        .source-file { font-size: .75rem; color: #7c809b; white-space: nowrap; overflow: hidden;
-            text-overflow: ellipsis; }
-        .source-badge { width: fit-content; margin-top: .25rem; padding: .05rem .5rem; border-radius: 999px;
-            font-size: .7rem; color: #8a5a00; background: #fff1cf; }
-        .search-only { color: #6c6f8e; padding: .15rem 0 .35rem; }
-        .st-key-search_workspace [class*="st-key-ask-ai-"] [data-testid="stButton"] button { min-height: unset; width: fit-content;
-            padding: .45rem 1.1rem; border-radius: 999px; justify-content: center; color: white;
-            background: linear-gradient(115deg, #7975eb, #6254d9); border: 1px solid #7970e4;
-            box-shadow: 0 4px 12px #7468da24; }
-        .st-key-search_workspace [class*="st-key-ask-ai-"] [data-testid="stButton"] button:hover {
-            background: linear-gradient(115deg, #8581f0, #6a5de0); border-color: #7970e4; }
-        .thinking { display: flex; align-items: center; gap: .3rem; color: #7c809b; padding: .35rem 0; }
-        .thinking span { width: 7px; height: 7px; border-radius: 50%; background: #8f88e6;
-            animation: thinking 1.2s ease-in-out infinite; }
-        .thinking span:nth-child(2) { animation-delay: .15s; }
-        .thinking span:nth-child(3) { animation-delay: .3s; }
-        .thinking em { font-style: normal; margin-left: .5rem; font-size: .95rem; }
-        @keyframes thinking { 0%, 80%, 100% { opacity: .3; transform: translateY(0); }
-            40% { opacity: 1; transform: translateY(-4px); } }
-        /* Conversation list: quiet rows, the open one tinted rather than a solid button. */
-        [class*="st-key-history_"] button { justify-content: flex-start; text-align: left;
-            background: transparent; border: 1px solid transparent; color: #4f5375;
-            box-shadow: none; min-height: 2.4rem; border-radius: 11px; font-weight: 450; }
-        [class*="st-key-history_"] button:hover { background: #ffffffb3; border-color: #e3e4f5; }
-        [class*="st-key-history_"] [data-testid="stBaseButton-primary"] {
-            background: #e3e4ff; border-color: #d1d4ff; color: #4b46c7; }
-        .st-key-search_workspace [data-testid="stChatMessage"] button { min-height: unset; }
-        .st-key-search_workspace { padding-bottom: 2rem; }
-        .st-key-search_workspace [data-testid="stForm"] { border: 1px solid #fff; border-radius: 23px;
-            background: #ffffffbd; box-shadow: 0 16px 54px #6a6ea617; padding: 1.2rem 1.3rem; }
-        .st-key-search_workspace [data-testid="stTextArea"] textarea {
-            background: transparent; border: 0; box-shadow: none; padding: .9rem .3rem; font-size: 1.05rem; }
-        .st-key-search_workspace [data-testid="stTextArea"] > div { background: transparent; border-color: transparent; }
-        .st-key-search_workspace [data-testid="stButton"] button { text-align: left; justify-content: flex-start;
-            min-height: 88px; border: 1px solid #ffffffd9; background: #ffffff85; border-radius: 16px;
-            padding: 1rem; color: #5c6087; box-shadow: 0 5px 18px #7b76b607; }
-        .st-key-search_workspace [data-testid="stButton"] button:hover {
-            background: #ffffffe0; border-color: #bcb8ed; transform: translateY(-2px); }
-        .st-key-search_workspace [data-testid="stExpander"] { background: transparent; box-shadow: none; border: 0; }
-        [data-testid="stExpander"] details { border-color: #e2e1f3; border-radius: 14px; }
-        [data-testid="stExpander"] summary { padding: .8rem 1rem; border-radius: 14px;
-            transition: background-color .18s ease; }
-        [data-testid="stExpander"] summary:hover, [data-testid="stExpander"] summary:focus {
-            background: #f4f3ff; }
-        [data-testid="stTextArea"] textarea, [data-testid="stTextInput"] input {
-            font-size: .96rem; line-height: 1.6; }
-        [data-testid="stBaseButton-primary"], [data-testid="stBaseButton-primaryFormSubmit"] {
-            background: linear-gradient(115deg, #7975eb, #6254d9); border: 1px solid #7970e4;
-            color: white; border-radius: 11px; font-weight: 600; min-height: 2.7rem;
-            box-shadow: 0 4px 12px #7468da24; }
-        button:disabled { box-shadow: none !important; opacity: .5; }
-        button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid #7367db !important; outline-offset: 3px; }
-        [data-testid="stTabs"] [role="tablist"] { gap: 1.4rem; border-bottom: 1px solid #d8dbee; }
-        [data-testid="stTabs"] [role="tab"] { color: #727590; font-weight: 550; padding-bottom: 1rem; }
-        [data-testid="stTabs"] [aria-selected="true"] { color: #6254d9; }
-        [data-testid="stDataFrame"] { border-radius: 16px; overflow: hidden; }
-        [data-testid="stAlert"] { border-radius: 14px; }
-        @media (prefers-reduced-motion: reduce) {
-            .stApp *, .stApp *::before, .stApp *::after { animation: none !important; transition: none !important; }
-            html { scroll-behavior: auto; }
-        }
-        @media (prefers-reduced-transparency: reduce) {
-            [data-testid="stSidebar"], [data-testid="stForm"], [data-testid="stExpander"] { background: #f7f8ff; backdrop-filter: none; }
-        }
-        @media (max-width: 760px) {
-            [data-testid="stMainBlockContainer"] { padding: 1.4rem 1rem 2rem; }
-            h1 { font-size: 1.9rem !important; }
-            .hero-orb { margin-top: 1rem; width: 60px; height: 60px; border-radius: 20px; }
-            [data-testid="stMetric"] { padding: .75rem; }
-            [data-testid="stMetricValue"] { font-size: 1.5rem; }
-        }
-        </style>""",
-        unsafe_allow_html=True,
-    )
+    st.html(Path(__file__).with_name("interface.css"))
 
 
 def render_overview(store, coverage, management=False):
@@ -325,9 +148,9 @@ def render_overview(store, coverage, management=False):
         stats.append(
             ("Chờ kiểm tra", sum(v["status"] == "needs_review" for v in store.list_versions()))
         )
-    for column, (label, value) in zip(st.columns(len(stats)), stats):
-        column.metric(label, f"{value:,}".replace(",", "."))
-    st.write("")
+    with st.container(key="management_metrics", horizontal=True):
+        for label, value in stats:
+            st.metric(label, f"{value:,}".replace(",", "."))
 
 
 def render_feedback(store, result):
@@ -361,8 +184,19 @@ def word_stream(text, seconds=1.0):
         time.sleep(delay)
 
 
-def render_results(store, settings, result, stream=False, question=None, can_generate=False):
+def render_results(
+    store,
+    settings,
+    result,
+    stream=False,
+    question=None,
+    can_generate=False,
+    answer_mode=None,
+    scope=None,
+):
     status = result["status"]
+    if answer_mode:
+        render_steps(result, answer_mode)
     if status == "service_error":
         st.error(result["answer"])
         return
@@ -370,6 +204,8 @@ def render_results(store, settings, result, stream=False, question=None, can_gen
         st.warning(result["answer"] + " Bạn có thể hỏi lại hoặc mở các trang nguồn bên dưới.")
     if status in ("no_evidence", "insufficient_evidence"):
         st.info(result["answer"])
+    elif status == "budget_stop":
+        st.warning(result["answer"])
     elif status == "answered":
         if stream:
             st.write_stream(word_stream(result["answer"]))
@@ -387,7 +223,7 @@ def render_results(store, settings, result, stream=False, question=None, can_gen
                 "Trả lời câu này bằng AI",
                 key=f"ask-ai-{result['run_id']}",
                 on_click=ask_with_ai,
-                args=(question,),
+                args=(question, scope),
                 type="primary",
             )
     if not result["evidence"]:
@@ -403,6 +239,47 @@ def render_results(store, settings, result, stream=False, question=None, can_gen
             st.text(row["text"])
             st.divider()
     render_feedback(store, result)
+
+
+def step_tokens(step):
+    usage = step.get("usage") or {}
+    total = usage.get("total_tokens")
+    if type(total) is int:
+        return total
+    return sum(
+        v
+        for k, v in usage.items()
+        if k in ("prompt_tokens", "completion_tokens") and type(v) is int
+    )
+
+
+def render_steps(result, answer_mode):
+    """How this answer was found: a one-line summary and the steps the pipeline recorded."""
+    trace = result.get("trace")
+    if not trace:
+        return
+    calls = [step for step in trace if "usage" in step]
+    tokens = sum(step_tokens(step) for step in calls)
+    seconds = (result.get("latency_ms") or 0) / 1000
+    summary = f"Chế độ {answer_mode} · {len(calls)} lần gọi AI · {tokens:,} token".replace(",", ".")
+    summary += f" · {seconds:.1f} giây".replace(".", ",")
+    with st.expander(summary):
+        for number, step in enumerate(trace, 1):
+            stage = step.get("stage")
+            parts = []
+            if stage == "retrieve_focus":
+                parts.append(f"{len(step.get('candidate_chunk_ids', []))} đoạn ứng viên")
+            if stage == "select" and "selected" in step:
+                parts.append(f"giữ {len(step['selected'])} đoạn")
+            if stage == "retrieve_more":
+                parts.append(f"thêm {len(step.get('new_chunk_ids', []))} đoạn mới")
+            if "usage" in step:
+                parts.append(f"{step_tokens(step):,} token".replace(",", "."))
+            if step.get("latency_ms") is not None:
+                parts.append(f"{step['latency_ms'] / 1000:.1f} giây".replace(".", ","))
+            label = STEP_LABELS.get(stage, stage or "Bước khác")
+            st.markdown(f"{number}. {label}" + (f" — {', '.join(parts)}" if parts else ""))
+        st.caption(f"Đưa {len(result.get('evidence') or [])} đoạn cho AI đọc khi viết câu trả lời.")
 
 
 @st.cache_data(max_entries=512, show_spinner=False)
@@ -461,17 +338,210 @@ def render_source_pages(settings, result):
     )
 
 
-def render_search(store, settings, subjects, hero):
+def render_notebooks(store):
+    st.title("Sổ tay theo môn")
+    rows = store.coverage()
+    with st.container(key="notebook_filters", horizontal=True, vertical_alignment="bottom"):
+        query = (
+            st.text_input("Tìm môn học", placeholder="Tên hoặc mã học phần", width=420)
+            .strip()
+            .casefold()
+        )
+        st.button("Tất cả học liệu", icon=":material/forum:", on_click=open_notebook, args=("",))
+    rows = [row for row in rows if query in f"{row['name']} {row['course_code'] or ''}".casefold()]
+    if not rows:
+        st.info("Không tìm thấy môn học." if query else "Thêm môn và tài liệu trong mục Quản lý.")
+        return
+    with st.container(key="notebook_cards", horizontal=True):
+        for row in rows:
+            with st.container(border=True, key=f"course_card_{row['subject_id']}"):
+                st.markdown(f"**{learning_ui.safe(row['name'])}**")
+                course_code = f"{row['course_code']} · " if row["course_code"] else ""
+                st.caption(f"{course_code}{row['active_documents']} tài liệu đã công bố")
+                st.button(
+                    "Mở sổ tay",
+                    key=f"notebook_{row['subject_id']}",
+                    on_click=open_notebook,
+                    args=(row["subject_id"],),
+                    icon=":material/arrow_forward:",
+                    width="stretch",
+                )
+                st.button(
+                    "Bổ sung tài liệu",
+                    key=f"add_doc_{row['subject_id']}",
+                    on_click=learning_ui.goto,
+                    args=("Quản lý",),
+                    kwargs=dict(
+                        management_tab="Nhập tài liệu", add_doc_subjects=[row["subject_id"]]
+                    ),
+                    icon=":material/upload_file:",
+                    type="tertiary",
+                    width="stretch",
+                )
+
+
+def open_notebook(subject):
+    current = st.session_state.get("notebook_subject", "")
+    chats = st.session_state.setdefault("notebook_chats", {})
+    chats[current] = st.session_state.get("active_chat", uuid.uuid4().hex)
+    learning_ui.goto("Tra cứu", notebook_subject=subject)
+    select_chat(chats.get(subject, uuid.uuid4().hex))
+
+
+def set_source_choice(subject, key=None):
+    choices = st.session_state.setdefault("source_choices", {})
+    choices[subject] = st.session_state[key] if key else []
+    if key is None:
+        st.session_state.pop(f"notebook_sources_{subject}", None)
+
+
+def render_notebook_sources(store, snapshot, subject, labels):
+    if subject:
+        selected = [subject]
+    else:
+        previous = st.session_state.get("search_subjects", [])
+        st.session_state["search_subjects"] = [key for key in previous if key in labels]
+        selected = st.multiselect(
+            "Lọc theo môn",
+            list(labels),
+            format_func=labels.get,
+            placeholder="Tất cả môn có tài liệu",
+            key="search_subjects",
+        )
+
+    docs = {}
+    if snapshot:
+        for version in snapshot["versions"]:
+            subjects = store.document_subject_ids(version["document_id"])
+            if not selected or set(selected).intersection(subjects):
+                row = store.get_version(version["version_id"])
+                docs[row["version_id"]] = Path(row["source_path"]).name
+    docs = dict(sorted(docs.items(), key=lambda item: item[1].casefold()))
+    st.caption(f"{len(docs)} tài liệu đã công bố")
+    versions = None
+    if docs:
+        selection_key = f"notebook_sources_{subject}"
+        choices = st.session_state.setdefault("source_choices", {})
+        saved = choices.get(subject, [])
+        st.session_state[selection_key] = [key for key in saved if key in docs]
+        chosen = st.multiselect(
+            "Giới hạn nguồn hỏi đáp",
+            list(docs),
+            format_func=docs.get,
+            placeholder="Tất cả nguồn trong phạm vi môn",
+            key=selection_key,
+            on_change=set_source_choice,
+            args=(subject, selection_key),
+        )
+        versions = chosen if saved else None
+        if saved and not chosen:
+            st.warning("Các nguồn đã chọn nằm ngoài phạm vi hiện tại. Hãy chọn lại nguồn.")
+            st.button(
+                "Dùng tất cả nguồn",
+                on_click=set_source_choice,
+                args=(subject,),
+                width="stretch",
+            )
+        if not versions:
+            with st.expander("Danh sách nguồn"):
+                for name in docs.values():
+                    st.text(name)
+    st.button(
+        "Mở thư viện",
+        on_click=learning_ui.goto,
+        args=("Thư viện",),
+        kwargs=dict(lib_doc=None, lib_subject=subject or None),
+        width="stretch",
+    )
+    return selected, versions, docs
+
+
+def render_study_tools(store, subject, docs):
+    if learning_ui.need_v4(store):
+        return
+    tool_labels = {"Luyện tập": "Đề luyện tập", "Ôn tập": "Ôn tập và thẻ", "Ghi chú": "Ghi chú"}
+    if docs:
+        source = st.selectbox(
+            "Nguồn cho công cụ học",
+            list(docs),
+            format_func=docs.get,
+            key=f"study_source_{subject}",
+        )
+        for label in ("Tóm tắt", "Thẻ ghi nhớ"):
+            st.button(
+                label,
+                on_click=learning_ui.goto,
+                args=("Thư viện",),
+                kwargs=dict(lib_doc=source, lib_page=1, lib_subject=subject or None, lib_tab=label),
+                width="stretch",
+            )
+        source_subjects = store.document_subject_ids(store.get_version(source)["document_id"])
+        st.button(
+            tool_labels.pop("Luyện tập"),
+            on_click=learning_ui.goto,
+            args=("Luyện tập",),
+            kwargs=dict(
+                practice_tab="new",
+                new_subject=subject or source_subjects[0],
+                new_doc=source,
+                active_quiz=None,
+                new_report=None,
+            ),
+            width="stretch",
+        )
+    for page, label in tool_labels.items():
+        st.button(label, on_click=learning_ui.goto, args=(page,), width="stretch")
+
+
+def render_search(store, settings, subjects):
     snapshot = store.get_snapshot()
     active_subjects = {r["subject_id"] for r in store.coverage() if r["active_documents"]}
     labels = {s["subject_id"]: s["name"] for s in subjects if s["subject_id"] in active_subjects}
-    ready = bool(snapshot and snapshot["config"]["chunks"])
+    all_subjects = {s["subject_id"]: s["name"] for s in subjects}
+    subject = st.session_state.get("notebook_subject", "")
+    subject = subject if subject in all_subjects else ""
+    st.title(learning_ui.safe(all_subjects[subject]) if subject else "Hỏi đáp học liệu")
+    if subject:
+        st.button("Tất cả học liệu", on_click=open_notebook, args=("",), icon=":material/forum:")
+    with st.container(key="notebook_layout"):
+        side, main = st.columns([1, 3], gap="medium")
+        with side.container(key="notebook_sidebar"):
+            st.button(
+                "Cuộc trò chuyện mới", on_click=new_chat, width="stretch", icon=":material/add:"
+            )
+            with st.expander("Lịch sử trò chuyện", icon=":material/history:"):
+                history_slot = st.container()
+            with st.expander("Nguồn", icon=":material/folder_open:"):
+                selected, source_versions, docs = render_notebook_sources(
+                    store, snapshot, subject, labels
+                )
+            count = len(docs) if source_versions is None else len(source_versions)
+            st.caption(f"{count} nguồn đang dùng để trả lời")
+            with st.expander("Công cụ học", icon=":material/school:"):
+                render_study_tools(
+                    store,
+                    subject,
+                    {key: docs[key] for key in source_versions}
+                    if source_versions is not None
+                    else docs,
+                )
+        with main.container(border=True, key="notebook_chat"):
+            render_notebook_chat(
+                store, settings, snapshot, subject, selected, source_versions, docs, history_slot
+            )
+
+
+def render_notebook_chat(
+    store, settings, snapshot, subject, selected, source_versions, docs, history_slot
+):
+    ready = bool(docs and snapshot and snapshot["config"]["chunks"] and source_versions != [])
+    persist = is_v4(store)  # v3 databases keep the old in-session history
     conversations = st.session_state.setdefault("conversations", {})
     chat_id = st.session_state.setdefault("active_chat", uuid.uuid4().hex)
-    turns = conversations.setdefault(chat_id, [])
+    turns = chat.load_turns(store, chat_id) if persist else conversations.setdefault(chat_id, [])
     generation_ready = has_key("openai" if settings.generation_provider == "openai" else "deepseek")
     dense_ready = bool(snapshot and snapshot["config"]["dense"] and has_key("openai"))
-    with st.container(key="chat_tools"):
+    with st.container(key="chat_tools", horizontal=True, vertical_alignment="center", gap="medium"):
         if not generation_ready:
             st.session_state["chat_ai_enabled"] = False
         enabled = st.toggle(
@@ -485,34 +555,39 @@ def render_search(store, settings, subjects, hero):
                 else f"Chưa có khóa {settings.generation_provider.title()} trong môi trường chạy ứng dụng."
             ),
         )
+        mode_label = st.segmented_control(
+            "Chế độ trả lời",
+            list(ANSWER_MODES),
+            default="Chuẩn",
+            required=True,
+            key="answer_mode",
+            label_visibility="collapsed",
+            disabled=not (enabled and generation_ready),
+            help=(
+                "Chuẩn: tìm kỹ, AI chọn và kiểm tra tài liệu (mặc định, Policy C). "
+                "Tiết kiệm (thử nghiệm): lấy thẳng 12 đoạn đầu, ít lần gọi AI hơn, khoảng 1/3 token. "
+                "Nghiên cứu held-out chưa kết luận được chất lượng ngang Chuẩn và độ trễ p95 cao hơn."
+            ),
+        )
     generate = bool(enabled and generation_ready)
     method = "hybrid" if generate and dense_ready else "bm25"
+    mode_label = (mode_label or "Chuẩn") if generate else None
     if not generation_ready:
         st.caption(
             f"AI chưa sẵn sàng: thiếu khóa {settings.generation_provider.title()}. Hiện chỉ tìm tài liệu."
         )
-    with st.sidebar:
-        st.button("Cuộc trò chuyện mới", on_click=new_chat, use_container_width=True)
-        selected = st.multiselect(
-            "Môn học",
-            list(labels),
-            format_func=labels.get,
-            placeholder="Tất cả môn có tài liệu",
-            key="search_subjects",
+    elif generate and persist:
+        quota = BudgetGate(store, "qa").usage()
+        st.caption(
+            f"Ngân sách AI hôm nay: đã dùng {quota['used']:,} / {quota['cap']:,} token.".replace(
+                ",", "."
+            )
         )
-        # Filled at the end of the run, so a new question shows up without a second rerun.
-        history_slot = st.container()
-        documents = len(snapshot["versions"]) if snapshot else 0
-        chunks = snapshot["config"].get("chunks", 0) if snapshot else 0
-        st.markdown(
-            '<div class="library-summary"><strong>Kho học liệu của bạn</strong><br>'
-            f"{len(active_subjects)} môn học · {documents} tài liệu<br>"
-            f"{chunks:,} đoạn nội dung đang tra cứu</div>".replace(",", "."),
-            unsafe_allow_html=True,
-        )
+    elif generate:
+        st.caption("Cơ sở dữ liệu chưa nâng cấp v4: chưa có trần ngân sách theo ngày.")
     workspace = st.container(key="search_workspace")
     with workspace:
-        for turn in turns:
+        for n, turn in enumerate(turns):
             with st.chat_message("user"):
                 st.write(turn["question"])
             with st.chat_message("assistant"):
@@ -522,54 +597,71 @@ def render_search(store, settings, subjects, hero):
                     turn["result"],
                     question=turn["question"],
                     can_generate=generation_ready,
+                    answer_mode=turn.get("answer_mode"),
+                    scope=turn.get("scope"),
+                )
+                learning_ui.turn_actions(
+                    store,
+                    settings,
+                    turn["question"],
+                    turn["result"],
+                    f"{chat_id}_{n}",
                 )
         suggestions = st.empty()
-        if not turns and ready:
+        if not turns and ready and not (subject or selected or source_versions):
             examples = [
                 "Thuật toán Dijkstra cần điều kiện gì?",
                 "Khóa chính và khóa ngoại khác nhau thế nào?",
                 "Compiler và interpreter khác nhau thế nào?",
             ]
-            with suggestions.container():
-                for column, example in zip(st.columns(3), examples):
-                    column.button(
+            with suggestions.container(key="chat_suggestions"):
+                for example in examples:
+                    st.button(
                         example,
                         on_click=select_search_example,
                         args=(example,),
                         use_container_width=True,
                     )
     if not ready:
-        st.info("Chưa có tài liệu sẵn sàng. Bạn có thể thêm và duyệt ở mục Quản lý.")
-    question = st.chat_input("Nhắn tin…", key="chat_prompt", disabled=not ready)
-    question = question or st.session_state.pop("queued_question", None)
-    if question and question.strip():
+        st.info("Chưa có nguồn trong phạm vi này. Đổi bộ lọc hoặc mở Quản lý để thêm tài liệu.")
+    typed = st.chat_input("Hỏi về tài liệu…", key="chat_prompt", disabled=not ready)
+    queued = st.session_state.pop("queued_question", None)
+    versions = st.session_state.pop("queued_versions", None)
+    retry_scope = st.session_state.pop("queued_scope", None)
+    question = typed or queued
+    if typed or versions is None:
+        versions = source_versions
+    if not typed and retry_scope is not None:
+        selected = retry_scope["subjects"] if isinstance(retry_scope, dict) else retry_scope
+        versions = retry_scope.get("versions") if isinstance(retry_scope, dict) else None
+    active_versions = {row["version_id"] for row in snapshot["versions"]} if snapshot else set()
+    valid_scope = not versions or set(versions) <= active_versions
+    if question and not valid_scope:
+        st.warning("Có nguồn đã rời kho học liệu. Chọn lại nguồn rồi gửi câu hỏi.")
+    if ready and valid_scope and question and question.strip():
         question = question.strip()
         # Answer in place: the question appears at once and the page is not rebuilt afterwards.
-        hero.empty()
         suggestions.empty()
         scope = sorted(selected)
-        recent = []
-        for turn in reversed(turns[-4:]):
-            if turn.get("scope") != scope:
-                break
-            if turn["question"] != question:  # a re-asked turn is not its own context
-                recent.append(turn["question"])
+        if subject or versions:
+            scope = dict(notebook=subject, subjects=scope, versions=sorted(versions or []))
         with workspace:
             with st.chat_message("user"):
                 st.write(question)
             with st.chat_message("assistant"):
                 thinking = st.empty()
                 thinking.markdown(THINKING, unsafe_allow_html=True)
-                result = answer_question(
+                result = chat.ask(
                     store,
+                    settings,
                     question,
                     selected or None,
-                    method,
                     generate,
-                    settings,
-                    mode="retry" if generate else "baseline",
-                    history=list(reversed(recent)) if generate else (),
-                    snapshot_id=snapshot["snapshot_id"],
+                    method,
+                    mode_label,
+                    snapshot["snapshot_id"],
+                    chat.recent_history(turns, scope, question),
+                    version_ids=versions,
                 )
                 thinking.empty()
                 render_results(
@@ -579,29 +671,53 @@ def render_search(store, settings, subjects, hero):
                     stream=True,
                     question=question,
                     can_generate=generation_ready,
+                    answer_mode=mode_label,
+                    scope=scope,
                 )
-        turns.append(dict(question=question, result=result, scope=scope))
-        conversations[chat_id] = conversations.pop(chat_id)
+        turn_index = len(turns)
+        if persist:
+            chat.save_turn(store, chat_id, question, scope, mode_label, result)
+        else:
+            turns.append(
+                dict(question=question, result=result, scope=scope, answer_mode=mode_label)
+            )
+            conversations[chat_id] = conversations.pop(chat_id)
         st.session_state["result"] = result
-    history = [(key, rows) for key, rows in reversed(list(conversations.items())) if rows]
+        with workspace:
+            learning_ui.turn_actions(store, settings, question, result, f"{chat_id}_{turn_index}")
+    if persist:
+        history = [
+            (r["conversation_id"], r["title"])
+            for r in chat.list_conversations(store, notebook_id=subject)
+        ]
+    else:
+        history = [
+            (key, rows[0]["question"])
+            for key, rows in reversed(list(conversations.items()))
+            if rows
+            and (rows[0]["scope"].get("notebook", "") if isinstance(rows[0]["scope"], dict) else "")
+            == subject
+        ]
     if history:
         with history_slot:
-            st.caption("Cuộc trò chuyện")
-            for key, rows in history[:20]:
+            for key, title in history[:20]:
                 st.button(
-                    rows[0]["question"][:45],
+                    title[:45],
                     key=f"history_{key}",
                     on_click=select_chat,
                     args=(key,),
                     use_container_width=True,
                     type="primary" if key == chat_id else "secondary",
                 )
+    else:
+        history_slot.caption("Chưa có cuộc trò chuyện.")
 
 
-def ask_with_ai(question):
+def ask_with_ai(question, scope):
     """Re-ask a search-only turn with AI on, as a new turn of the same conversation."""
     st.session_state["chat_ai_enabled"] = True
     st.session_state["queued_question"] = question
+    st.session_state["queued_scope"] = scope
 
 
 def select_search_example(question):
@@ -618,25 +734,60 @@ def new_chat():
     select_chat(uuid.uuid4().hex)
 
 
+def save_upload(store, upload):
+    """Keep an uploaded PDF under runtime/uploads; datamonhoc/ stays read-only originals."""
+    data = upload.getvalue()
+    if not data.startswith(b"%PDF"):
+        st.error("Tệp tải lên không phải PDF hợp lệ.")
+        return None
+    folder = store.path.parent / "uploads"
+    folder.mkdir(exist_ok=True)
+    name = Path(upload.name).name  # strip any client-sent directory parts
+    path = folder / name
+    if path.exists() and path.read_bytes() != data:
+        path = folder / f"{hashlib.sha256(data).hexdigest()[:8]}_{name}"
+    if not path.exists():
+        path.write_bytes(data)
+    return path
+
+
 def render_add_document(store, labels):
     with st.expander("Thêm tài liệu", expanded=True):
-        sources = sorted((ROOT / "datamonhoc").rglob("*.pdf"))
-        if not sources or not labels:
-            st.info("Cần có môn học và PDF trong kho để thêm tài liệu.")
+        if not labels:
+            st.info("Cần có môn học trước khi thêm tài liệu.")
         else:
-            source = st.selectbox(
-                "Tệp PDF",
-                sources,
-                format_func=lambda p: p.relative_to(ROOT / "datamonhoc").as_posix(),
+            # A subject preset from "Bổ sung tài liệu" on a notebook card; drop stale ids.
+            preset = [s for s in st.session_state.get("add_doc_subjects", []) if s in labels]
+            st.session_state["add_doc_subjects"] = preset
+            selected = st.multiselect(
+                "Môn của tài liệu",
+                list(labels),
+                format_func=labels.get,
+                key="add_doc_subjects",
+                help="Chọn môn đã có để bổ sung tài liệu cho môn đó; có thể chọn nhiều môn.",
             )
-            selected = st.multiselect("Môn của tài liệu", list(labels), format_func=labels.get)
+            origin = st.radio(
+                "Nguồn tệp", ["Tải lên từ máy", "Chọn trong kho có sẵn"], horizontal=True
+            )
+            source = None
+            if origin == "Tải lên từ máy":
+                upload = st.file_uploader("Tệp PDF", type=["pdf"])
+                if upload is not None:
+                    source = save_upload(store, upload)
+            else:
+                sources = sorted((ROOT / "datamonhoc").rglob("*.pdf"))
+                source = st.selectbox(
+                    "Tệp PDF",
+                    sources,
+                    format_func=lambda p: p.relative_to(ROOT / "datamonhoc").as_posix(),
+                )
             layouts = {
                 "page-text": "Một trang hoặc một slide",
                 "slides-2x2": "Bốn slide trên một trang",
             }
             layout = st.selectbox("Bố cục tài liệu", list(layouts), format_func=layouts.get)
             auto_ocr = st.checkbox("Tự đọc chữ trong ảnh bằng OCR", value=True)
-            if st.button("Thêm vào kho chờ kiểm tra", disabled=not selected):
+            if st.button("Thêm vào kho chờ kiểm tra", disabled=not (selected and source)):
                 try:
                     with st.spinner("Đang đọc tài liệu và nhận dạng chữ nếu cần…"):
                         ingest_one(
@@ -900,38 +1051,22 @@ def render_management(store, subjects):
     render_overview(store, coverage, management=True)
     versions = store.list_versions()
     library, upload, review, feedback = st.tabs(
-        ["Kho học liệu", "Nhập tài liệu", "Duyệt & OCR", "Góp ý"]
+        ["Kho học liệu", "Nhập tài liệu", "Duyệt & OCR", "Góp ý"],
+        key="management_tab",
+        on_change="rerun",
     )
     with library:
-        st.subheader("Tổng quan theo môn")
-        st.dataframe(
-            [
-                {
-                    "Môn học": r["name"],
-                    "Tài liệu": r["documents"],
-                    "Đang tra cứu": r["active_documents"],
-                    "Chờ kiểm tra": r["needs_review"],
-                }
-                for r in coverage
-            ],
-            hide_index=True,
-            width="stretch",
-            height=280,
-        )
         st.subheader("Danh sách tài liệu")
-        subject_filter, status_filter, name_filter = st.columns([1, 1, 1.5])
-        with subject_filter:
+        with st.container(key="management_filters", horizontal=True):
+            keyword = st.text_input("Tìm theo tên tài liệu", placeholder="Tên tệp PDF…")
             selected = st.selectbox(
                 "Lọc theo môn", [None, *labels], format_func=lambda s: labels.get(s, "Tất cả môn")
             )
-        with status_filter:
             status = st.selectbox(
                 "Trạng thái tài liệu",
                 [None, *STATUS_LABELS],
                 format_func=lambda value: STATUS_LABELS.get(value, "Tất cả trạng thái"),
             )
-        with name_filter:
-            keyword = st.text_input("Tìm theo tên tài liệu", placeholder="Tên tệp PDF…")
         memberships = {
             v["document_id"]: store.document_subject_ids(v["document_id"]) for v in versions
         }
@@ -967,6 +1102,21 @@ def render_management(store, subjects):
             )
         else:
             st.info("Không có tài liệu khớp bộ lọc. Thử đổi môn, trạng thái hoặc tên tìm kiếm.")
+        with st.expander("Tổng quan theo môn", icon=":material/bar_chart:"):
+            st.dataframe(
+                [
+                    {
+                        "Môn học": r["name"],
+                        "Tài liệu": r["documents"],
+                        "Đang tra cứu": r["active_documents"],
+                        "Chờ kiểm tra": r["needs_review"],
+                    }
+                    for r in coverage
+                ],
+                hide_index=True,
+                width="stretch",
+                height=280,
+            )
         if active and active["versions"]:
             with st.expander("Rút tài liệu khỏi tra cứu"):
                 docs = {
@@ -1008,37 +1158,93 @@ def render_management(store, subjects):
         render_feedback_review(store)
 
 
+LEARNING_PAGES = {
+    "Thư viện": learning_ui.render_library,
+    "Luyện tập": learning_ui.render_practice,
+    "Ôn tập": learning_ui.render_review,
+    "Tiến độ": learning_ui.render_progress,
+    "Ghi chú": learning_ui.render_notes,
+}
+PAGES = ["Tra cứu", "Sổ tay theo môn", *LEARNING_PAGES, "Quản lý"]
+NAV_ICONS = {
+    "Tra cứu": "forum",
+    "Sổ tay theo môn": "menu_book",
+    "Thư viện": "local_library",
+    "Luyện tập": "quiz",
+    "Ôn tập": "replay",
+    "Tiến độ": "insights",
+    "Ghi chú": "edit_note",
+    "Quản lý": "settings",
+}
+
+
+def nav_label(page):
+    name = "Hỏi đáp" if page == "Tra cứu" else page
+    return f":material/{NAV_ICONS[page]}: {name}"
+
+
+def set_navigation(compact):
+    st.session_state["navigation_compact"] = compact
+
+
+def render_navigation():
+    compact = st.session_state.get("navigation_compact")
+    state_class = {None: "nav-auto", True: "nav-compact", False: "nav-expanded"}[compact]
+    with st.sidebar:
+        with st.container(key="app_navigation"):
+            st.markdown(
+                f'<div class="brand {state_class}"><span class="brand-mark">E</span>'
+                '<span class="brand-name">EduRAG<small>Sổ tay học liệu</small></span></div>',
+                unsafe_allow_html=True,
+            )
+            st.button(
+                "Thu gọn",
+                icon=":material/left_panel_close:",
+                help="Thu gọn thanh điều hướng",
+                key="nav_close",
+                on_click=set_navigation,
+                args=(True,),
+                width="content",
+            )
+            st.button(
+                "Mở rộng",
+                icon=":material/left_panel_open:",
+                help="Mở rộng thanh điều hướng",
+                key="nav_open",
+                on_click=set_navigation,
+                args=(False,),
+                width="stretch",
+            )
+            return st.radio(
+                "Trang",
+                PAGES,
+                format_func=nav_label,
+                label_visibility="collapsed",
+                key="page",
+            )
+
+
 def main():
     st.set_page_config(
-        page_title="Tra cứu học liệu",
+        page_title="EduRAG · Sổ tay học liệu",
         page_icon="📚",
         layout="wide",
         initial_sidebar_state="expanded",
     )
     apply_interface_style()
     settings = Settings.from_env()
-    with st.sidebar:
-        st.markdown(
-            '<div class="brand"><span class="brand-mark">▥</span> Học liệu</div>',
-            unsafe_allow_html=True,
-        )
-        st.divider()
-        page = st.radio("Trang", ["Tra cứu", "Quản lý"], label_visibility="collapsed", key="page")
+    page = render_navigation()
     with Storage(settings.database) as store:
         subjects = store.list_subjects()
         if page == "Tra cứu":
-            turns = st.session_state.get("conversations", {}).get(
-                st.session_state.get("active_chat"), []
+            render_search(store, settings, subjects)
+        elif page == "Sổ tay theo môn":
+            render_notebooks(store)
+        elif page in LEARNING_PAGES:
+            tools = SimpleNamespace(
+                source_server=source_server, page_thumbnail=page_thumbnail, origin_note=origin_note
             )
-            # The welcome block only exists before the first question of a conversation.
-            hero = st.empty()
-            if not turns:
-                with hero.container(key="hero"):
-                    st.markdown(
-                        '<div class="hero-orb" aria-hidden="true"></div>', unsafe_allow_html=True
-                    )
-                    st.title("Tra cứu học liệu")
-            render_search(store, settings, subjects, hero)
+            LEARNING_PAGES[page](store, settings, tools)
         else:
             st.title("Quản lý học liệu")
             render_management(store, subjects)

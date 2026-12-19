@@ -2,6 +2,20 @@
 
 Ngày cập nhật tổng kết: **17/11/2026**; số liệu vận hành theo mốc công bố **16/11/2026**; benchmark lịch sử chốt **06/11/2026**; Word/PowerPoint **13/11/2026**, chưa cập nhật theo corpus mới.
 
+## Sổ tay học liệu EduRAG — 14/12/2026
+
+Giao diện cũ đặt tra cứu, thư viện và luyện tập ở các trang riêng. Luồng mới bắt đầu từ **Sổ tay theo môn**, với mỗi học phần trong danh mục tương ứng một sổ tay.
+
+1. Mở sổ tay theo tên hoặc mã học phần. Khu **Nguồn** liệt kê các PDF đã công bố và cho phép giới hạn hỏi đáp vào những tài liệu đã chọn.
+2. Gửi câu hỏi ở khu **Hỏi đáp** và mở ảnh trích dẫn để đối chiếu đúng trang PDF. Có thể tra cứu trên nhiều môn từ **Tất cả học liệu**.
+3. Chọn tài liệu trong **Công cụ học** để mở thẳng phần tóm tắt, thẻ ghi nhớ hoặc tạo đề. Từ câu trả lời có bằng chứng, có thể tạo câu luyện tập và lưu câu trả lời AI vào ghi chú.
+
+DB v4 lưu các cuộc trò chuyện mới theo sổ tay. Lịch sử trước lần cập nhật này vẫn nằm trong màn hình tra cứu chung. Ghi chú và hàng đợi ôn tập dùng chung toàn ứng dụng. Sổ tay dùng danh mục học phần hiện có. Nhập PDF, duyệt OCR và công bố tài liệu thực hiện trong **Quản lý**.
+
+Thanh điều hướng bên trái có thể thu gọn thành một dải biểu tượng. Trên màn hình hẹp, dải biểu tượng là chế độ mặc định. Trang hỏi đáp gom lịch sử, nguồn và công cụ học vào một cột phụ. Sổ tay và Thư viện dùng lưới tự đổi số cột theo chiều rộng cửa sổ.
+
+Chạy từ thư mục `code` bằng `.\.venv\Scripts\python.exe -m streamlit run app.py`.
+
 ## Nâng chất lượng trả lời và giao diện tra cứu — 30/11/2026
 
 Nhánh `review-fixes`. DB, snapshot và nguồn không đổi; các phép đo chạy trên bản sao DB.
@@ -1492,3 +1506,7 @@ Khớp với xác nhận của người dùng: các bản nén chỉ đang đư�
 
 **Trạng thái sau kiểm tra:** chưa đăng ký danh mục, chưa nạp tài liệu mới, chưa đổi code/DB, chưa chạy OCR hoặc gọi API. Hai artifact cũ vẫn tổng 435 chunk. DB chính vẫn schema v1, 0 môn/tài liệu/version ở lần kiểm tra chỉ đọc trong phiên trước. Metadata chỉ mục Toán Rời Rạc đọc được: `text-embedding-3-small`, 1536 chiều, 417 chunk; checksum chunks khớp ở lần đối chiếu trước. Không dùng kết quả kiểm tra kho nguồn để tuyên bố DB hoặc toàn kho đã tra cứu được.
 
+
+## Sản phẩm học tập EduRAG (05/12/2026)
+
+Các trang Thư viện, Luyện tập, Ôn tập, Tiến độ và Ghi chú (`learning_ui.py`) gọi service trong `edu/`. Các trang này cần DB schema v4: tạo mới thì tự có v4; DB v3 phải nâng cấp bằng `python -m edu.db migrate --db <đường dẫn>`. Hỏi đáp vẫn dùng Policy C, có thêm trần token theo ngày (`product/PRODUCT_BUDGET.json`). Sinh quiz, tóm tắt và thẻ hiện chạy offline, có nhãn. Hướng dẫn: [`product/PRODUCT_USER_GUIDE.md`](../product/PRODUCT_USER_GUIDE.md).
